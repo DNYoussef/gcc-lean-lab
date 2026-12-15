@@ -22,7 +22,7 @@ only conjugation-invariants are content.
 ## Pinned versions
 
 - Lean `4.28.0` (`lean-toolchain`)
-- Mathlib `v4.28.0` (`lakefile.lean`)
+- Mathlib `v4.28.0` (`lakefile.toml`)
 
 ## Build
 
