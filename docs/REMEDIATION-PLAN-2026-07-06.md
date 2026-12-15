@@ -37,7 +37,7 @@ incremental; no rewrites.
   fae99d8 (first green build), tag v0.1.0-gcc-razor, and CI running lake build.
 - THEATER: README inventory rot - README.md:18 undercounts tests by 25; README.md:14-20 omits
   the entire meta-calculus layer (GccLeanLab/MetaCalculus.lean, 16 theorems), the generator exe
-  (GccLeanLab/VectorGen.lean + lakefile.lean:20-21), and golden_vectors.json.
+  (GccLeanLab/VectorGen.lean + lakefile.lean:20-21 as of commit 17f8aba; the lakefile is now lakefile.toml), and golden_vectors.json.
 - THEATER (gate hole): ungated golden vectors - VectorGen.lean:16-31 duplicates the Real
   definitions of MetaCalculus.lean:39 by convention (imports neither proof file); CI never
   re-runs `lake exe gccvectors`, so proofs and shipped vectors can silently diverge.
