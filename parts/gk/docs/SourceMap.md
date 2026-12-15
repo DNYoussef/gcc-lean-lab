@@ -1,6 +1,6 @@
 # From the six books to the proofs
 
-References use the printed pages, where present. Some scans repeat pages, particularly the front matter of *Meta-Calculus* and pages near the end of *The First Nonlinear System*. The section numbers are the preferred keys. Look up the indicated names in [the declaration index](Index.md). All unqualified names below are inside `GK`.
+References use the printed pages, where present. The section numbers are the preferred keys. Look up the indicated names in [the declaration index](LabAll.tsv). All unqualified names below are inside `GK`.
 
 A proof in the shared pair of scales applies to each named specialization. The entries below highlight that correspondence. The counts in the index describe the code, not the number of distinct claims in the books.
 
