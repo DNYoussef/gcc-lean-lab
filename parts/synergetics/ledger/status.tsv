@@ -1,0 +1,1332 @@
+id	section	status	theorems
+syn1_01-C1	000.127	Unmapped	
+syn1_01-C2	000.127	Unmapped	
+syn1_01-C3	000.127, 000.1271	Partial	Synergetics.scale_tv Synergetics.frequency_tv
+syn1_01-C4	100.103	Unmapped	
+syn1_01-C5	100.104, 100.1041	Scoped	Synergetics.Flags.flags_count Synergetics.Flags.subdivision Synergetics.Flags.unit_part
+syn1_01-C6	100.1041	Unmapped	
+syn1_01-C7	100.1042	Unmapped	
+syn1_01-C8	100.120	Unmapped	
+syn1_01-C9	100.2 list, 100.201	Partial	Synergetics.Boundary.tetra_counts Synergetics.Boundary.tetra_closed
+syn1_01-C10	100.301	Unmapped	
+syn1_01-C11	100.302	Unmapped	
+syn1_01-C12	100.303	Unmapped	
+syn1_01-C13	100.304	Unmapped	
+syn1_01-C14	100.321	Unmapped	
+syn1_01-C15	100.322	Unmapped	
+syn1_01-C16	100.403	Unmapped	
+syn1_01-C17	100.411-100.416	Unmapped	
+syn1_01-C18	100.51	Unmapped	
+syn1_01-C19	108.01-108.03	Unmapped	
+syn1_01-C20	109.02	Unmapped	
+explainer_01-C14	109.01	Unmapped	
+syn1_01-C21	110.00-112.00	Unmapped	
+syn1_01-C22	114.00, 142.00, 213.00	Unmapped	
+syn1_01-C23	000.112, 103.00, 120.01	Unmapped	
+syn1_01-C24	121.00	Unmapped	
+syn1_01-C25	161.00	Unmapped	
+syn1_01-C26	201.03	Unmapped	
+syn1_01-C27	222.22	Unmapped	
+syn1_01-C28	222.30-222.32	Unmapped	
+syn1_01-C29	222.01-222.02, 222.23, 222.40	Proved	Synergetics.Lattice.shell_count Synergetics.Lattice.shell_iff_shortest Synergetics.Lattice.distance_count
+syn1_01-C30	222.10	Unmapped	
+syn1_01-C31	222.23	Unmapped	
+syn1_01-C32	222.24	Unmapped	
+syn1_01-C33	222.26	Unmapped	
+syn1_01-C34	222.40-222.41	Unmapped	
+syn1_02-C1	222.30	Unmapped	
+explainer_02-C67	986 (octahedron and octant)	Unmapped	
+explainer_02-C69	986 (VE volume)	Unmapped	
+syn1_02-C2	222.42	Proved	Synergetics.Lattice.shell_count Synergetics.Lattice.shell_iff_shortest Synergetics.Lattice.distance_count
+syn1_02-C3	222.43	Unmapped	
+syn1_02-C4	222.51	Partial	Synergetics.Lattice.first_shell Synergetics.Lattice.neighbor_iff Synergetics.Lattice.distance_count Synergetics.Packing.fcc_packing Synergetics.Packing.fcc_contacts
+syn1_02-C5	222.52, 222.53	Unmapped	
+explainer_02-C59	650.11 / diamond	Unmapped	
+syn1_02-C6	223.01, 223.03, 223.21	Scoped	Synergetics.Goldberg.frequency_count Synergetics.Goldberg.class_I
+syn1_02-C7	223.01, 223.15	Unmapped	
+syn1_02-C8	223.04, 223.18, 223.50, 223.60	Conditional	Synergetics.Boundary.double_count Synergetics.Boundary.nonpolar_counts
+syn1_02-C9	223.16, 223.17	Counterexample	Synergetics.Boundary.misplaced_parentheses Synergetics.Boundary.nonpolar_counts
+syn1_02-C10	223.19, 240.64	Counterexample	Synergetics.Boundary.divisibility Synergetics.Boundary.bipyramid_closed Synergetics.Boundary.bipyramid_counts Synergetics.Boundary.bipyramid_counterexample
+syn1_02-C11	223.20	Unmapped	
+syn1_02-C12	223.20	Unmapped	
+syn1_02-C13	223.33, 223.34	Unmapped	
+syn1_02-C14	223.40, 223.41, 251.23, 251.24	Unmapped	
+syn1_02-C15	223.52	Unmapped	
+syn1_02-C16	223.61	Scoped	Synergetics.Rigidity.cube_flexible Synergetics.Rigidity.cube_brace_minimum Synergetics.Rigidity.braced_cube_rigid Synergetics.Rigidity.cube_dimensions
+syn1_02-C17	223.73	Unmapped	
+syn1_02-C18	223.71, 223.74, 223.84	Unmapped	
+syn1_02-C19	223.75	Unmapped	
+syn1_02-C20	223.87	Unmapped	
+explainer_04-C12	chapter 16, icosahedron as best sphere approximant	Unmapped	
+syn1_02-C21	224.01, 224.20, 224.13, 224.10	Conditional	Synergetics.deficit_iff_euler Synergetics.polygon_deficit
+explainer_02-C5	224.10, 224.11	Conditional	Synergetics.deficit_iff_euler Synergetics.polygon_deficit
+explainer_02-C6	224.10	Unmapped	
+syn1_02-C22	224.04, 224.05, 224.06	Unmapped	
+explainer_02-C8	224 (Table III)	Unmapped	
+syn1_02-C23	224.081, 224.082, 224.60, 224.70	Counterexample	Synergetics.Boundary.divisibility Synergetics.Boundary.bipyramid_counterexample
+syn1_02-C24	224.07, 224.11, 224.50	Unmapped	
+explainer_02-C12	224.11	Unmapped	
+syn1_02-C25	224.12	Unmapped	
+syn1_02-C26	224.40	Unmapped	
+syn1_02-C27	227.01, 227.02, 227.03	Proved	Synergetics.pair_count Synergetics.more_pairs_iff Synergetics.pair_step
+syn1_02-C28	227.03, 230.00, 230.01, 230.02	Clarified	Synergetics.triangular_eq Synergetics.tetrahedral_eq Synergetics.tetrahedral_formula
+syn1_02-C29	232.01	Unmapped	
+syn1_02-C30	240.32, 240.33	Unmapped	
+explainer_01-C17	none	Unmapped	
+explainer_02-C7	224 (Euler)	Hypothesis	Synergetics.deficit_iff_euler Synergetics.Boundary.nonpolar_counts
+syn1_02-C31	240.49	Unmapped	
+syn1_02-C32	240.44	Proved	Synergetics.Shells.cluster_formula Synergetics.Lattice.shell_eq_mesh
+syn1_02-C33	240.12, 240.15, 240.28	Unmapped	
+syn1_02-C34	240.65, 240.66	Unmapped	
+syn1_02-C35	251.04, 251.05, 251.07, 231.02	Unmapped	
+syn1_02-C36	251.19, 251.21, 610.20 ref	Conditional	Synergetics.Goldberg.incidence Synergetics.Goldberg.curvature Synergetics.Goldberg.regular_triangle_counts
+syn1_02-C37	251.21, 251.22	Unmapped	
+syn1_02-C38	251.29, 251.17	Correction	Synergetics.H3.chamber_count Synergetics.H3.regions_count Synergetics.Coxeter.mirror_components Synergetics.Coxeter.grid_components
+syn1_02-C39	251.18	Unmapped	
+syn1_02-C40	251.41	Unmapped	
+syn1_02-C41	251.46, 251.47	Unmapped	
+syn1_02-C42	260.31	Unmapped	
+syn1_02-C43	260.51	Unmapped	
+explainer_02-C44	1033 ff	Unmapped	
+syn1_02-C44	260.52	Unmapped	
+syn1_02-C45	260.53	Unmapped	
+syn1_02-C46	261.02	Unmapped	
+syn1_02-C47	261.03	Unmapped	
+explainer_02-C42	1033 ff	Unmapped	
+syn1_02-C48	261.04	Correction	Synergetics.Lattice.shell_zero Synergetics.Lattice.distance_count
+syn1_02-C49	268.03	Unmapped	
+syn1_02-C50	268.07	Unmapped	
+syn1_02-C51	269.06, 269.07	Unmapped	
+syn1_02-C52	270.18	Unmapped	
+explainer_01-C16	none	Unmapped	
+explainer_01-C19	none	Unmapped	
+syn1_02-C53	270.22, 270.23	Unmapped	
+syn1_02-C54	270.11, 270.24	Unmapped	
+syn1_03-C1	326.06	Proved	Synergetics.pair_count Synergetics.more_pairs_iff Synergetics.pair_step
+syn1_03-C2	326.06	Unmapped	
+syn1_03-C3	326.31	Unmapped	
+syn1_03-C4	345.00	Unmapped	
+syn1_03-C5	400.05, 400.40, 402.02	Scoped	Synergetics.enclosing_pairs Synergetics.polyhedral_bounds Synergetics.Boundary.tetra_counts Synergetics.Boundary.opposite_edge_pairs
+syn1_03-C6	400.10, 400.30-400.31	Unmapped	
+syn1_03-C7	400.23 and Fig. 400.30	Unmapped	
+syn1_03-C8	400.41	Unmapped	
+syn1_03-C9	400.42	Scoped	Synergetics.Mite.identify_A Synergetics.Mite.volumes Synergetics.Mite.dissection
+explainer_03-C26	chapter 13, no section	Unmapped	
+explainer_04-C28	Glossary, Mite and coupler	Unmapped	
+syn1_03-C10	400.42-400.44	Unmapped	
+syn1_03-C11	400.53	Unmapped	
+syn1_03-C12	400.663	Unmapped	
+syn1_03-C13	400.663	Unmapped	
+explainer_01-C12	none	Unmapped	
+explainer_04-C25	Appendix D item 12	Unmapped	
+syn1_03-C14	400.661-400.664	Unmapped	
+syn1_03-C15	400.666, 401.06, 421.21	Correction	Synergetics.Rigidity.velocity_dim Synergetics.Rigidity.reference_rank Synergetics.Rigidity.reference_rigid
+explainer_02-C22	435.xx (degrees of freedom; explainer's account)	Correction	Synergetics.Rigidity.velocity_dim Synergetics.Rigidity.reference_rank Synergetics.Rigidity.reference_rigid
+syn1_03-C16	Fig. 401.01 and sections 401.03-401.05	Unmapped	
+explainer_02-C23	435.xx	Unmapped	
+syn1_03-C17	401.05-401.08	Unmapped	
+syn1_03-C18	402.01	Unmapped	
+syn1_03-C19	413.01	Unmapped	
+syn1_03-C20	413.02-413.03	Unmapped	
+syn1_03-C21	414.01-414.03	Unmapped	
+syn1_03-C22	415.01-415.02	Unmapped	
+syn1_03-C23	Chart 415.03 and sections 415.12, 419.11, 419.14	Unmapped	
+syn1_03-C24	Chart 415.03, section 415.12	Unmapped	
+syn1_03-C25	415.12	Unmapped	
+syn1_03-C26	415.14	Unmapped	
+syn1_03-C27	415.16-415.17, 415.21, 415.172	Unmapped	
+syn1_03-C28	Fig. 415.22 and section 415.22	Unmapped	
+explainer_02-C55	986	Unmapped	
+explainer_02-C56	986 (spheric)	Unmapped	
+explainer_02-C68	986 (cube from tetra)	Unmapped	
+syn1_03-C29	415.30-415.32, 419.30(3), 419.34	Unmapped	
+syn1_03-C30	415.40-415.44	Unmapped	
+syn1_03-C31	415.50	Unmapped	
+explainer_01-C26	none	Unmapped	
+explainer_03-C32	chapter 14, no section	Unmapped	
+explainer_03-C33	chapter 14, no section	Scoped	Synergetics.Coxeter.distinct_normals Synergetics.Coxeter.grid_nodup Synergetics.Coxeter.directions_on_circles
+syn1_03-C32	415.52-415.53	Unmapped	
+syn1_03-C33	415.55-415.59, 417.01	Unmapped	
+explainer_02-C34	415.55	Unmapped	
+explainer_02-C35	415.55 follow-up (explainer's open question)	Unmapped	
+syn1_03-C34	416.02-416.04	Unmapped	
+explainer_02-C43	1033 ff (interprecessing)	Unmapped	
+explainer_02-C45	1033 ff (octahedron and cube from spheres)	Unmapped	
+syn1_03-C35	417.02, 417.03	Unmapped	
+syn1_03-C36	418.01	Unmapped	
+syn1_03-C37	418.02-418.03, 419.05	Unmapped	
+syn1_03-C38	419.02	Unmapped	
+syn1_03-C39	419.21-419.23	Unmapped	
+syn1_03-C40	419.30-419.36	Unmapped	
+syn1_03-C41	420.01-420.07	Unmapped	
+explainer_02-C49	420.01 / 986	Unmapped	
+syn1_03-C42	420.02, 423.04	Scoped	Synergetics.Lattice.even_orient Synergetics.Lattice.fcc_whole Synergetics.Lattice.region_whole
+syn1_03-C43	421.21, 422.03	Unmapped	
+syn1_03-C44	423.01	Unmapped	
+syn1_03-C45	423.10	Unmapped	
+syn1_03-C46	426.04-426.10	Unmapped	
+explainer_03-C18	chapter 12, sections 426.10, 426.20, 536.43, 536.44	Unmapped	
+syn1_03-C47	426.03	Unmapped	
+syn1_04-C1	426.11	Unmapped	
+syn1_04-C2	426.12	Unmapped	
+syn1_04-C3	426.20	Unmapped	
+syn1_04-C4	426.21	Unmapped	
+explainer_02-C40	1033 ff	Unmapped	
+syn1_04-C5	426.30	Unmapped	
+syn1_04-C6	426.32	Unmapped	
+syn1_04-C7	426.44	Unmapped	
+syn1_04-C8	426.45, 441.03, 445.12, 445.13	Unmapped	
+syn1_04-C9	441.03	Unmapped	
+syn1_04-C10	430.011, 430.02, 430.03	Unmapped	
+explainer_02-C15	430.03 (planar case)	Unmapped	
+explainer_02-C16	430.03	Unmapped	
+explainer_02-C18	430.03 / 986	Unmapped	
+syn1_04-C11	430.04	Unmapped	
+explainer_01-C23	none	Unmapped	
+explainer_01-C24	none	Unmapped	
+explainer_01-C25	none	Unmapped	
+explainer_01-C27	none	Unmapped	
+syn1_04-C12	430.06, 431.01	Unmapped	
+syn1_04-C13	431.02, 445.02, 445.03	Unmapped	
+syn1_04-C14	431.03, 445.15, 445.16	Unmapped	
+syn1_04-C15	431.04, 445.06, 445.07	Unmapped	
+syn1_04-C16	432.01, 432.02, 432.03, 432.04	Unmapped	
+syn1_04-C17	433.01, 433.02	Unmapped	
+explainer_03-C5	chapter 11, sections 461.05 and 456.20	Unmapped	
+syn1_04-C18	433.02, 456.22, 458.04, 461.04	Unmapped	
+syn1_04-C19	441.01, 430.02, 455.03	Unmapped	
+syn1_04-C20	441.10	Unmapped	
+syn1_04-C21	442.01	Unmapped	
+syn1_04-C22	450.11, 450.16, 451.01	Scoped	Synergetics.Coxeter.distinct_normals Synergetics.Coxeter.grid_nodup Synergetics.Coxeter.directions_on_circles
+syn1_04-C23	451.02, 451.03, 458.01	Unmapped	
+syn1_04-C24	452.01, 452.02, 452.05, 458.01	Unmapped	
+syn1_04-C25	453.01	Counterexample	Synergetics.Coxeter.mirror_components Synergetics.Coxeter.grid_components Synergetics.Coxeter.subdivision
+syn1_04-C26	454.01, 454.03-454.06	Unmapped	
+explainer_02-C75	454.02	Unmapped	
+explainer_03-C19	chapter 12, no section	Unmapped	
+explainer_04-C9	Appendix B, octahedron	Unmapped	
+syn1_04-C27	454.03-454.06	Unmapped	
+syn1_04-C28	455.02	Unmapped	
+syn1_04-C29	455.11	Unmapped	
+explainer_03-C38	chapter 14, sections 831.01, 901.13	Unmapped	
+syn1_04-C30	456.02	Unmapped	
+explainer_01-C2	none	Unmapped	
+explainer_03-C36	chapter 14, no section	Unmapped	
+syn1_04-C31	456.11, 456.01	Unmapped	
+syn1_04-C32	456.13, 458.01, 458.03	Unmapped	
+syn1_04-C33	457.01, 457.10, 457.20, 457.30	Unmapped	
+explainer_03-C35	chapter 14, no section	Unmapped	
+explainer_03-C43	chapter 14, section 458.05	Unmapped	
+syn1_04-C34	457.20, 457.21	Unmapped	
+syn1_04-C35	457.40-457.43	Unmapped	
+explainer_03-C37	chapter 14, no section	Unmapped	
+syn1_04-C36	456.05, 459.02, fig 458.12	Unmapped	
+syn1_04-C37	460.011-460.08, 461.01-461.09	Unmapped	
+explainer_03-C3	chapter 11, no section	Unmapped	
+explainer_03-C10	chapter 11, sections 966.02, 966.04	Unmapped	
+syn1_04-C38	461.08, 461.13	Unmapped	
+syn1_04-C39	461.12	Unmapped	
+syn1_04-C40	463.01, fig 463.01	Unmapped	
+syn1_04-C41	463.03, 463.04	Unmapped	
+syn1_04-C42	464.01, 464.02	Unmapped	
+syn1_04-C43	464.02, 464.03, 464.05	Unmapped	
+syn1_04-C44	464.07	Unmapped	
+syn1_04-C45	fig 465.00, 465.10, 465.01	Unmapped	
+syn1_04-C46	466.01, 466.35	Unmapped	
+syn1_04-C47	466.17, 466.18	Unmapped	
+syn1_04-C48	470.01	Unmapped	
+syn1_04-C49	470.02, fig 470.02C-D	Unmapped	
+explainer_03-C11	chapter 11, section 1032.20	Unmapped	
+syn1_04-C50	fig 470.02B	Unmapped	
+explainer_01-C22	none	Unmapped	
+explainer_02-C72	986	Unmapped	
+syn1_04-C51	445.10	Unmapped	
+syn1_05-C1	501.101	Unmapped	
+syn1_05-C2	501.11, 501.12, 507.04	Unmapped	
+syn1_05-C3	501.23, 505.11, 505.101	Hypothesis	Synergetics.deficit_iff_euler Synergetics.Boundary.nonpolar_counts
+syn1_05-C4	502.25	Unmapped	
+syn1_05-C5	505.81 to 505.83	Unmapped	
+syn1_05-C6	506.11, 506.13, 506.14	Unmapped	
+syn1_05-C7	506.41 to 506.43	Unmapped	
+syn1_05-C8	507.04	Unmapped	
+syn1_05-C9	508.20	Clarified	Synergetics.triangular_eq Synergetics.tetrahedral_eq Synergetics.tetrahedral_formula
+syn1_05-C10	508.30	Unmapped	
+syn1_05-C11	510.02, 510.07	Unmapped	
+syn1_05-C12	510.06, 510.07, 521.23	Unmapped	
+syn1_05-C13	510.07	Unmapped	
+syn1_05-C14	511.03, 511.04, 521.07, 519.30	Unmapped	
+syn1_05-C15	511.10 to 511.12	Unmapped	
+syn1_05-C16	515.011, 515.02	Unmapped	
+explainer_02-C47	515.011	Unmapped	
+syn1_05-C17	515.11, 515.101	Unmapped	
+syn1_05-C18	515.14	Unmapped	
+explainer_01-C36	240.55, 516.02, 515.14	Unmapped	
+syn1_05-C19	515.151 to 515.152	Unmapped	
+syn1_05-C20	515.31	Unmapped	
+syn1_05-C21	figure 516.03(A)	Unmapped	
+explainer_02-C50	986 (synergetics accounting)	Unmapped	
+syn1_05-C22	figure 516.03, sections 527.51 to 527.52	Scoped	Synergetics.Shells.mesh_count Synergetics.Shells.ve_count Synergetics.Shells.icosa_count Synergetics.Lattice.shell_eq_mesh
+explainer_02-C38	1033 ff (icosahedron from VE)	Unmapped	
+explainer_02-C39	1033 ff	Scoped	Synergetics.Shells.mesh_count Synergetics.Shells.ve_count Synergetics.Shells.icosa_count Synergetics.Lattice.shell_eq_mesh
+syn1_05-C23	517.22	Unmapped	
+syn1_05-C24	517.24	Unmapped	
+syn1_05-C25	518.02	Unmapped	
+syn1_05-C26	522.04 to 522.10, figure 522.09	Unmapped	
+syn1_05-C27	522.34	Unmapped	
+syn1_05-C28	522.301	Unmapped	
+syn1_05-C29	523.03	Unmapped	
+syn1_05-C30	524.31, 524.32	Unmapped	
+syn1_05-C31	526.22, 526.23	Unmapped	
+syn1_05-C32	527.08	Unmapped	
+syn1_05-C33	527.11	Unmapped	
+explainer_01-C18	none	Unmapped	
+explainer_01-C20	none	Unmapped	
+syn1_05-C34	527.22, 527.23	Unmapped	
+syn1_05-C35	527.31	Unmapped	
+explainer_02-C4	527.31	Unmapped	
+syn1_05-C36	527.53, 527.61	Unmapped	
+syn1_05-C37	527.61	Unmapped	
+syn1_05-C38	527.61, 527.62, 527.52	Scoped	Synergetics.Goldberg.frequency_count Synergetics.Goldberg.class_I
+syn1_05-C39	527.54	Unmapped	
+explainer_04-C19	chapter 16, geodesic rationale	Unmapped	
+syn1_05-C40	528.05	Unmapped	
+explainer_02-C66	986 (scaling law)	Unmapped	
+explainer_04-C11	chapter 16, ship and dome scaling	Unmapped	
+syn1_05-C41	528.04	Unmapped	
+syn1_05-C42	529.03	Unmapped	
+syn1_05-C43	517.23	Unmapped	
+syn1_05-C44	515.21	Unmapped	
+syn1_05-C45	529.04	Unmapped	
+syn1_05-C46	502.31, 515.153, 522.01, 525.01	Unmapped	
+syn1_06-C1	532.22	Unmapped	
+syn1_06-C2	532.41 (repeated 610.21, 611.01)	Unmapped	
+syn1_06-C3	533.22	Unmapped	
+syn1_06-C4	534.04	Unmapped	
+syn1_06-C5	534.03	Unmapped	
+syn1_06-C6	535.02, 535.03, 535.06, 535.07	Unmapped	
+syn1_06-C7	535.04 (also 620.11, 535.11)	Unmapped	
+syn1_06-C8	535.11	Unmapped	
+syn1_06-C9	529.40, 535.21	Unmapped	
+syn1_06-C10	536.01, 536.43	Unmapped	
+explainer_04-C26	Appendix D items 9 and 11	Unmapped	
+explainer_04-C32	Glossary, spheric	Unmapped	
+syn1_06-C11	536.03 and Fig. 536.03	Unmapped	
+syn1_06-C12	536.31, 536.32	Unmapped	
+syn1_06-C13	536.41	Unmapped	
+syn1_06-C14	537.01	Unmapped	
+syn1_06-C15	537.04, 537.05, 537.15	Unmapped	
+syn1_06-C16	537.09, 537.15, 540.04, 620.01	Unmapped	
+syn1_06-C17	537.11, 537.12, 537.131	Unmapped	
+explainer_02-C57	537.11 / domain	Unmapped	
+syn1_06-C18	537.131	Unmapped	
+syn1_06-C19	538.11, 538.14	Unmapped	
+syn1_06-C20	537.08, 538.11, 604.01	Unmapped	
+syn1_06-C21	538.13 and 537.09 (constant relative abundance)	Unmapped	
+syn1_06-C22	538.14	Unmapped	
+syn1_06-C23	538.15	Unmapped	
+syn1_06-C24	539.09, 539.10	Unmapped	
+syn1_06-C25	540.06	Unmapped	
+explainer_04-C24	Appendix D item 10	Unmapped	
+syn1_06-C26	540.11, 540.12	Unmapped	
+syn1_06-C27	540.12	Unmapped	
+syn1_06-C28	540.13	Unmapped	
+syn1_06-C29	540.31, 540.32 and Fig. 540.30	Unmapped	
+syn1_06-C30	541.17	Unmapped	
+explainer_02-C19	981 (ch.7 -> 8)	Unmapped	
+explainer_04-C30	Glossary, vector equilibrium	Unmapped	
+syn1_06-C31	541.19	Unmapped	
+explainer_03-C4	chapter 11, no section	Unmapped	
+syn1_06-C32	541.21	Unmapped	
+syn1_06-C33	541.31, 541.32	Unmapped	
+syn1_06-C34	541.06, 541.10, 541.41	Unmapped	
+syn1_06-C35	542.03	Unmapped	
+syn1_06-C36	543.11	Unmapped	
+syn1_06-C37	604.01	Unmapped	
+syn1_06-C38	605.01	Unmapped	
+syn1_06-C39	608.02, 608.25, 610.01, 614.04	Scoped	Synergetics.Rigidity.triangle_rigid Synergetics.Rigidity.polygon_flexible Synergetics.Rigidity.polygon_dimensions
+syn1_06-C40	608.10, 609.01, 608.08	Partial	Synergetics.Rigidity.nontriangular_flexible Synergetics.Rigidity.tetra_rigid Synergetics.Rigidity.cube_flexible
+explainer_01-C1	609.01	Unmapped	
+explainer_01-C31	none (Loeb's formula)	Unmapped	
+explainer_02-C24	610 / ch.7 and 9	Scoped	Synergetics.Rigidity.triangle_rigid Synergetics.Rigidity.polygon_flexible Synergetics.Rigidity.polygon_dimensions
+explainer_02-C62	610 / 986 (cube versus octahedron rigidity)	Scoped	Synergetics.Rigidity.cube_flexible Synergetics.Rigidity.cube_brace_minimum Synergetics.Rigidity.braced_cube_rigid Synergetics.Rigidity.cube_dimensions
+explainer_04-C2	Notes ch.5 note 3	Unmapped	
+syn1_06-C41	608.11	Unmapped	
+syn1_06-C42	608.22	Unmapped	
+syn1_06-C43	610.12, 620.10, 620.11	Unmapped	
+explainer_01-C3	none	Unmapped	
+explainer_03-C44	chapter 15, sections 610.12, 535.11	Unmapped	
+syn1_06-C44	610.22, 611.01, 611.02, 613.01	Unmapped	
+syn1_06-C45	611.01, 611.02, 612.10	Unmapped	
+explainer_01-C32	606.01, 612.10	Unmapped	
+explainer_01-C33	612.10	Unmapped	
+explainer_01-C34	none	Unmapped	
+syn1_06-C46	612.01	Unmapped	
+syn1_06-C47	613.01	Unmapped	
+syn1_06-C48	615.02	Scoped	Synergetics.Rigidity.cube_flexible Synergetics.Rigidity.cube_brace_minimum Synergetics.Rigidity.braced_cube_rigid Synergetics.Rigidity.cube_dimensions
+syn1_06-C49	615.04, 615.05	Unmapped	
+syn1_06-C50	615.05, 617.01	Unmapped	
+syn1_06-C51	615.06	Unmapped	
+syn1_06-C52	618.10, 540.04, 624 (section ref only)	Unmapped	
+explainer_01-C35	none	Unmapped	
+explainer_04-C23	Appendix D item 7	Unmapped	
+syn1_06-C53	620.10	Unmapped	
+syn1_06-C54	621.01, 621.02	Unmapped	
+explainer_04-C8	Appendix B, tetrahedron	Unmapped	
+syn1_06-C55	621.02	Unmapped	
+syn1_06-C56	621.05	Unmapped	
+syn1_06-C57	621.06	Unmapped	
+explainer_02-C29	1033 ff	Unmapped	
+syn1_06-C58	621.07	Unmapped	
+syn1_06-C59	621.10, 621.20, Fig. 621.10	Unmapped	
+syn1_06-C60	Fig. 621.01C	Unmapped	
+explainer_02-C71	986	Unmapped	
+syn1_06-C61	602.02	Unmapped	
+syn1_07-C1	622.10, 622.01	Unmapped	
+syn1_07-C2	623.10	Unmapped	
+syn1_07-C3	623.12	Unmapped	
+syn1_07-C4	623.12 to 623.13, 624.03, 633.02	Unmapped	
+syn1_07-C5	623.20	Unmapped	
+syn1_07-C6	624.01, 624.10, 624.11, 624.12	Unmapped	
+syn1_07-C7	625.01, 625.02	Unmapped	
+explainer_01-C29	none	Unmapped	
+explainer_02-C11	224	Unmapped	
+explainer_04-C3	chapter 16, Dymaxion map	Unmapped	
+explainer_04-C5	Appendix D item 8	Unmapped	
+syn1_07-C8	626.03	Unmapped	
+syn1_07-C9	631.01	Unmapped	
+explainer_04-C20	Appendix D item 1	Unmapped	
+syn1_07-C10	632.01	Unmapped	
+syn1_07-C11	632.02	Unmapped	
+syn1_07-C12	632.03, 634.01, 639.02	Unmapped	
+syn1_07-C13	633.01	Unmapped	
+syn1_07-C14	637.02, 638.01	Unmapped	
+syn1_07-C15	637.02	Unmapped	
+syn1_07-C16	639.01	Unmapped	
+syn1_07-C17	640.42, 640.41A/B caption, 704.01, 721.02	Unmapped	
+explainer_04-C16	chapter 16, twelve degrees of freedom	Unmapped	
+syn1_07-C18	640.03	Unmapped	
+syn1_07-C19	645.01, 645.03, 646.03, 646.11 item 6, 646.14	Unmapped	
+explainer_03-C49	chapter 15, sections 645.03-645.05	Unmapped	
+syn1_07-C20	646.11 item 5	Unmapped	
+syn1_07-C21	646.11 item 1, 646.21	Unmapped	
+syn1_07-C22	646.19, 646.20	Unmapped	
+syn1_07-C23	647.01	Unmapped	
+syn1_07-C24	650.03	Unmapped	
+syn1_07-C25	650.12	Unmapped	
+syn1_07-C26	702.01, 706.20, 706.21	Unmapped	
+syn1_07-C27	703.11, 703.12	Unmapped	
+syn1_07-C28	703.12	Unmapped	
+syn1_07-C29	703.14, 703.15	Unmapped	
+explainer_03-C40	chapter 14, sections 703.14, 703.15	Unmapped	
+syn1_07-C30	703.13	Unmapped	
+syn1_07-C31	706.30	Unmapped	
+syn1_07-C32	710.02, 715.01, 750.12	Unmapped	
+syn1_07-C33	711.01 to 711.03	Unmapped	
+syn1_07-C34	711.10, 711.20	Unmapped	
+syn1_07-C35	716.03, 717.01, 717.02	Unmapped	
+syn1_07-C36	721.01, 722.01, 724.10, 716.01	Unmapped	
+explainer_04-C1	chapter 15, tensegrity polyhedra	Unmapped	
+explainer_04-C18	chapter 15, uniform contraction of tensegrities	Unmapped	
+syn1_07-C37	723.06	Unmapped	
+syn1_07-C38	724.00, 724.01	Unmapped	
+explainer_04-C35	Appendix B title and chapter 16	Unmapped	
+syn1_07-C39	724.02	Unmapped	
+syn1_07-C40	724.30, 724.31, 724.32	Unmapped	
+syn1_07-C41	725.02, 725.03	Unmapped	
+syn1_07-C42	726.01	Unmapped	
+syn1_07-C43	730.11, 730.12	Unmapped	
+explainer_01-C30	none	Scoped	Synergetics.Rigidity.cube_flexible Synergetics.Rigidity.cube_brace_minimum Synergetics.Rigidity.braced_cube_rigid Synergetics.Rigidity.cube_dimensions
+explainer_02-C46	1033 ff / 610 (cube bracing)	Unmapped	
+explainer_04-C22	Appendix D items 2 to 5	Unmapped	
+syn1_07-C44	730.11	Unmapped	
+syn1_08-C1	770.13 and Fig. 770.11	Unmapped	
+syn1_08-C2	780.24 and footnote	Unmapped	
+syn1_08-C3	780.23	Unmapped	
+syn1_08-C4	780.31	Unmapped	
+syn1_08-C5	781.04	Unmapped	
+syn1_08-C6	782.10 to 782.12	Unmapped	
+syn1_08-C7	784.10	Unmapped	
+syn1_08-C8	784.12	Unmapped	
+syn1_08-C9	784.11 and 794.14	Unmapped	
+explainer_03-C45	chapter 15, Ch. 5 recalled	Unmapped	
+syn1_08-C10	784.20 to 784.41	Unmapped	
+syn1_08-C11	790.12 and 792.40	Unmapped	
+syn1_08-C12	790.22	Unmapped	
+explainer_03-C48	chapter 15, sections 641.01, 641.02, 700.011	Unmapped	
+explainer_04-C34	chapter 15, tension versus compression	Unmapped	
+syn1_08-C13	791.01(3)	Unmapped	
+syn1_08-C14	791.01(5)	Unmapped	
+syn1_08-C15	791.05	Unmapped	
+syn1_08-C16	792.33	Unmapped	
+syn1_08-C17	792.35	Unmapped	
+syn1_08-C18	792.34	Unmapped	
+syn1_08-C19	792.50	Unmapped	
+explainer_01-C5	none	Unmapped	
+syn1_08-C20	793.05	Unmapped	
+syn1_08-C21	794.06 to 794.07	Unmapped	
+explainer_03-C31	chapter 14, no section	Unmapped	
+syn1_08-C22	794.08 and 794.10	Unmapped	
+syn1_08-C23	794.14	Unmapped	
+syn1_08-C24	794.14	Unmapped	
+syn1_08-C25	794.15	Unmapped	
+syn1_08-C26	794.16	Unmapped	
+syn1_08-C27	794.18	Unmapped	
+syn1_08-C28	794.19, 795.09, 795.10	Unmapped	
+syn1_08-C29	794.20 and 794.21	Unmapped	
+syn1_08-C30	795.01	Unmapped	
+syn1_08-C31	795.06	Unmapped	
+syn1_08-C32	795.08	Partial	Synergetics.H3.cells_count Synergetics.H3.regions_count Synergetics.Coxeter.mirror_components
+syn1_08-C33	801.09 and 801.14	Unmapped	
+syn1_08-C34	811.04 and 814.01	Unmapped	
+explainer_01-C13	811.04, 400.08, 814.01	Unmapped	
+syn1_08-C35	812.01 and 812.03	Unmapped	
+syn1_08-C36	812.04 and 812.05	Unmapped	
+syn1_08-C37	812.06	Unmapped	
+syn1_08-C38	813.02	Unmapped	
+syn1_08-C39	813.04	Unmapped	
+syn1_08-C40	825.01 to 825.11	Unmapped	
+syn1_08-C41	825.22 to 825.25	Unmapped	
+syn1_08-C42	825.29	Unmapped	
+syn1_08-C43	825.32 and 825.33	Unmapped	
+explainer_02-C2	202.01 / explainer ch.6	Unmapped	
+explainer_02-C3	527 (dimension)	Unmapped	
+syn1_08-C44	783.01 and 831.11	Unmapped	
+syn1_08-C45	835.01 and 835.02	Scoped	Synergetics.Origami.Circle.three_folds Synergetics.Origami.Circle.sectors_cover Synergetics.Origami.Circle.sector_isometry Synergetics.Origami.Circle.packet_image Synergetics.Origami.Circle.four_layers
+syn1_09-C1	835.09-835.10	Unmapped	
+syn1_09-C2	841.15	Unmapped	
+syn1_09-C3	841.16	Unmapped	
+syn1_09-C4	841.17	Unmapped	
+explainer_02-C21	981 (ch.7)	Unmapped	
+syn1_09-C5	841.22	Unmapped	
+syn1_09-C6	841.31	Unmapped	
+syn1_09-C7	842.02-842.03	Unmapped	
+explainer_03-C39	chapter 14, sections 842.02-842.06, 455.04	Unmapped	
+syn1_09-C8	842.04, 937.14	Unmapped	
+syn1_09-C9	842.07	Unmapped	
+syn1_09-C10	901.02	Unmapped	
+syn1_09-C11	901.03	Unmapped	
+syn1_09-C12	901.03, 937.12	Unmapped	
+syn1_09-C13	901.04	Unmapped	
+syn1_09-C14	901.03 Fig. caption	Unmapped	
+syn1_09-C15	901.15, 902.31	Unmapped	
+syn1_09-C16	901.18	Unmapped	
+syn1_09-C17	902.21	Unmapped	
+syn1_09-C18	902.22, 902.30	Unmapped	
+syn1_09-C19	902.32, 902.33	Unmapped	
+syn1_09-C20	905.12, 905.35	Unmapped	
+syn1_09-C21	905.13	Unmapped	
+syn1_09-C22	905.14, 905.32	Unmapped	
+syn1_09-C23	905.33	Unmapped	
+syn1_09-C24	905.35, 905.39, 905.40	Unmapped	
+syn1_09-C25	905.41, 905.44, 905.45	Unmapped	
+syn1_09-C26	905.46, 905.47	Unmapped	
+syn1_09-C27	905.48	Unmapped	
+syn1_09-C28	905.48, 905.52	Unmapped	
+syn1_09-C29	905.62, 905.64, 915.01	Unmapped	
+syn1_09-C30	905.66, 915.01	Unmapped	
+explainer_02-C52	986 (dihedral angles)	Unmapped	
+explainer_02-C54	986 (IVM prime)	Unmapped	
+syn1_09-C31	905.62, 905.63	Unmapped	
+syn1_09-C32	905.65, Table 905.65	Unmapped	
+syn1_09-C33	905.51	Unmapped	
+explainer_03-C34	chapter 14, no section	Unmapped	
+syn1_09-C34	905.52, 905.72	Unmapped	
+syn1_09-C35	905.53, 905.55	Unmapped	
+syn1_09-C36	905.45	Unmapped	
+syn1_09-C37	905.71	Unmapped	
+syn1_09-C38	910.01	Unmapped	
+explainer_03-C15	chapter 12, section 910.01	Unmapped	
+syn1_09-C39	910.02	Unmapped	
+syn1_09-C40	910.11, 911.01-911.02, 913.01, 916.01	Partial	Synergetics.Mite.centers Synergetics.Mite.identify_A Synergetics.Mite.volumes
+explainer_03-C22	chapter 13, no section	Partial	Synergetics.Mite.centers Synergetics.Mite.identify_A Synergetics.Mite.volumes
+syn1_09-C41	914.02, 914.30	Partial	Synergetics.Origami.Net.sheet_partition Synergetics.Origami.Net.disjoint_panels Synergetics.Origami.Net.face_matches Synergetics.Origami.Net.metric_correspondence Synergetics.Origami.Net.spatial_module
+syn1_09-C42	915.20	Unmapped	
+syn1_09-C43	923.10, 923.20	Unmapped	
+syn1_09-C44	923.15	Unmapped	
+syn1_09-C45	923.21	Unmapped	
+syn1_09-C46	930.20, 930.23	Unmapped	
+syn1_09-C47	930.24-930.25	Unmapped	
+explainer_03-C46	chapter 15, no section	Unmapped	
+syn1_09-C48	933.01-933.06, Fig. 933.01	Unmapped	
+syn1_09-C49	933.04	Unmapped	
+explainer_02-C9	224 (Table III, column 5)	Unmapped	
+syn1_09-C50	934.02-934.04	Unmapped	
+syn1_09-C51	936.11-936.14	Unmapped	
+syn1_09-C52	936.17	Unmapped	
+syn1_09-C53	937.13-937.14	Unmapped	
+explainer_01-C15	none	Unmapped	
+syn1_10-C1	937.22	Unmapped	
+explainer_02-C70	986 (RD volume)	Unmapped	
+syn1_10-C2	937.21	Unmapped	
+syn1_10-C3	938.13	Unmapped	
+syn1_10-C4	938.14 and 963.10	Unmapped	
+syn1_10-C5	938.15-938.16	Unmapped	
+syn1_10-C6	942.01-942.05	Unmapped	
+syn1_10-C7	942.10 and 961.44	Proved	Synergetics.Flags.subdivision Synergetics.Flags.equal_parts Synergetics.Flags.twelve_each
+explainer_03-C21	chapter 13, no section	Unmapped	
+explainer_03-C23	chapter 13, section 914.01	Partial	Synergetics.Origami.Net.sheet_partition Synergetics.Origami.Net.disjoint_panels Synergetics.Origami.Net.face_matches Synergetics.Origami.Net.metric_correspondence Synergetics.Origami.Net.spatial_module
+explainer_03-C30	chapter 13, sections 920.01, 921.15	Unmapped	
+explainer_04-C27	Glossary, A and B modules	Unmapped	
+syn1_10-C8	942.15-942.21	Unmapped	
+syn1_10-C9	942.30	Unmapped	
+syn1_10-C10	942.40-942.42	Unmapped	
+syn1_10-C11	942.43	Unmapped	
+syn1_10-C12	942.50-942.51 and 955.01	Unmapped	
+syn1_10-C13	942.60-942.63	Unmapped	
+syn1_10-C14	942.60	Unmapped	
+syn1_10-C15	942.61	Unmapped	
+syn1_10-C16	942.64	Unmapped	
+syn1_10-C17	942.71-942.72	Scoped	Synergetics.Shells.third_shell Synergetics.FCC.cardinal201 Synergetics.FCC.directed_contacts201 Synergetics.FCC.representative_count201 Synergetics.FCC.sharp_2
+syn1_10-C18	942.73 and Table 943.00	Unmapped	
+syn1_10-C19	950.01-950.02	Unmapped	
+syn1_10-C20	950.12	Unmapped	
+syn1_10-C21	950.21 and 982.04	Unmapped	
+syn1_10-C22	950.31-950.33	Unmapped	
+syn1_10-C23	950.32 and 953.50	Unmapped	
+syn1_10-C24	953.60 and 954.09	Scoped	Synergetics.Mite.identify_A Synergetics.Mite.volumes Synergetics.Mite.dissection
+explainer_03-C24	chapter 13, section 954.09	Scoped	Synergetics.Mite.identify_A Synergetics.Mite.volumes Synergetics.Mite.dissection
+syn1_10-C25	954.04-954.07	Unmapped	
+syn1_10-C26	953.20-953.23, 954.08, 954.44, 973.25	Unmapped	
+syn1_10-C27	953.24	Unmapped	
+syn1_10-C28	953.10, 953.24, 954.01-954.03	Unmapped	
+syn1_10-C29	953.40, 954.45, 954.10A and 973.01	Unmapped	
+explainer_03-C29	chapter 13, section 954.10	Unmapped	
+syn1_10-C30	954.20-954.22, 954.41-954.43, 954.49	Unmapped	
+explainer_03-C25	chapter 13, section 954.43	Unmapped	
+syn1_10-C31	954.42, 954.47, 981.11	Unmapped	
+explainer_02-C20	981.11	Unmapped	
+explainer_03-C27	chapter 13, sections 954.47-954.50	Unmapped	
+syn1_10-C32	954.45-954.46, 954.54 and footnote 5	Unmapped	
+explainer_03-C28	chapter 13, sections 954.54, 954.58	Unmapped	
+syn1_10-C33	954.71-954.72, 954.78	Unmapped	
+syn1_10-C34	954.73-954.76	Unmapped	
+syn1_10-C35	955.02-955.06 and 974.02	Unmapped	
+syn1_10-C36	955.07-955.10 and 974.03-974.04	Unmapped	
+syn1_10-C37	955.11-955.13 and 955.40-955.41	Unmapped	
+syn1_10-C38	955.30 and 971.08	Unmapped	
+syn1_10-C39	960.05, 960.09, 970.20, 971.09-971.11 and 973.30-973.31	Unmapped	
+syn1_10-C40	964.20 and 965.03	Unmapped	
+syn1_10-C41	962.03-962.04 and 965.04	Unmapped	
+syn1_10-C42	961.10-961.20	Unmapped	
+syn1_10-C43	961.20, 961.30, 961.42	Unmapped	
+syn1_10-C44	961.40-961.41	Unmapped	
+syn1_10-C45	961.43	Unmapped	
+syn1_10-C46	966.05-966.06 and 962.06	Unmapped	
+syn1_10-C47	966.08	Unmapped	
+syn1_10-C48	966.11, 966.21	Unmapped	
+syn1_10-C49	971.01-971.07	Unmapped	
+syn1_10-C50	971.08	Unmapped	
+syn1_10-C51	973.20-973.21	Unmapped	
+syn1_10-C52	974.03	Unmapped	
+syn1_10-C53	942.70	Unmapped	
+explainer_02-C53	986	Unmapped	
+syn1_10-C54	981.03	Unmapped	
+syn1_10-C55	981.07-981.08	Unmapped	
+syn1_10-C56	981.13	Unmapped	
+syn1_10-C57	981.17	Unmapped	
+syn1_10-C58	982.05-982.06 and 982.04	Unmapped	
+syn1_10-C59	982.12 and 982.16	Unmapped	
+syn1_10-C60	982.21-982.33 and 982.43-982.46	Unmapped	
+syn1_10-C61	960.12 and 980.05	Unmapped	
+syn1_10-C62	965.01 and 960.13	Unmapped	
+syn1_10-C63	970.12 and 970.21	Unmapped	
+syn1_11-C1	982.47	Unmapped	
+syn1_11-C2	982.48	Unmapped	
+syn1_11-C3	982.48	Unmapped	
+explainer_01-C21	none	Unmapped	
+syn1_11-C4	982.48 (also 604)	Unmapped	
+syn1_11-C5	982.53	Unmapped	
+syn1_11-C6	982.54a	Unmapped	
+syn1_11-C7	982.54b,c	Unmapped	
+syn1_11-C8	982.55 and 985.01	Unmapped	
+syn1_11-C9	982.55	Unmapped	
+explainer_03-C2	chapter 11, no section	Unmapped	
+syn1_11-C10	982.57	Unmapped	
+syn1_11-C11	982.58	Partial	Synergetics.H3.cells_count Synergetics.H3.regions_count Synergetics.Coxeter.mirror_components
+syn1_11-C12	982.60	Unmapped	
+syn1_11-C13	982.62 and 982.62A	Unmapped	
+syn1_11-C14	982.63-.64	Unmapped	
+syn1_11-C15	982.70-.71 (and 986.451)	Unmapped	
+syn1_11-C16	982.72	Unmapped	
+syn1_11-C17	982.73	Unmapped	
+syn1_11-C18	982.73	Unmapped	
+syn1_11-C19	982.73 and 983.04	Unmapped	
+syn1_11-C20	982.82	Unmapped	
+explainer_03-C13	chapter 12, no section	Unmapped	
+explainer_03-C14	chapter 12, no section	Unmapped	
+syn1_11-C21	982.83	Unmapped	
+syn1_11-C22	982.84	Unmapped	
+syn1_11-C23	982.84	Unmapped	
+syn1_11-C24	983.01-.02	Unmapped	
+explainer_02-C37	1033 ff	Unmapped	
+syn1_11-C25	983.03	Unmapped	
+syn1_11-C26	985.01	Unmapped	
+syn1_11-C27	985.01-.03	Unmapped	
+syn1_11-C28	985.04	Unmapped	
+syn1_11-C29	985.05, 986.235, 986.242	Unmapped	
+syn1_11-C30	985.10	Unmapped	
+syn1_11-C31	986.023, 986.025	Unmapped	
+syn1_11-C32	986.062	Unmapped	
+syn1_11-C33	986.062-.063	Unmapped	
+syn1_11-C34	986.064	Unmapped	
+syn1_11-C35	986.067	Unmapped	
+explainer_01-C8	none	Unmapped	
+syn1_11-C36	986.068	Unmapped	
+syn1_11-C37	986.068	Unmapped	
+explainer_01-C9	none	Unmapped	
+explainer_03-C20	chapter 12, Fig 2-1b and Fig 12-6, no section	Unmapped	
+syn1_11-C38	986.074, 986.076	Unmapped	
+syn1_11-C39	986.084	Unmapped	
+syn1_11-C40	986.142, 986.143, 986.161, 986.451	Unmapped	
+syn1_11-C41	986.203-.204	Unmapped	
+syn1_11-C42	986.209	Unmapped	
+syn1_11-C43	986.212-.213	Unmapped	
+syn1_11-C44	986.220	Unmapped	
+syn1_11-C45	986.223	Unmapped	
+syn1_11-C46	986.303-.304	Unmapped	
+syn1_11-C47	986.311	Unmapped	
+syn1_11-C48	986.312	Unmapped	
+syn1_11-C49	986.314	Unmapped	
+explainer_04-C10	Appendix B, icosahedron	Unmapped	
+syn1_11-C50	986.313, 986.315	Unmapped	
+syn1_11-C51	986.317	Unmapped	
+syn1_11-C52	986.403-.405, 986.504	Unmapped	
+syn1_11-C53	986.411-.416	Unmapped	
+syn1_11-C54	986.418-.419	Unmapped	
+syn1_11-C55	986.421-.433, table 986.440	Unmapped	
+syn1_11-C56	986.452	Unmapped	
+syn1_11-C57	986.453	Unmapped	
+syn1_11-C58	986.455	Unmapped	
+syn1_11-C59	986.456-.461	Unmapped	
+syn1_11-C60	986.471-.472	Unmapped	
+syn1_11-C61	986.472	Unmapped	
+syn1_11-C62	986.476	Unmapped	
+syn1_12-C1	986.511-986.512	Unmapped	
+syn1_12-C2	986.513	Unmapped	
+syn1_12-C3	986.514-986.515	Unmapped	
+syn1_12-C4	986.517	Unmapped	
+syn1_12-C5	986.519, 986.521	Unmapped	
+syn1_12-C6	986.519, 986.543	Unmapped	
+syn1_12-C7	986.541-986.545	Unmapped	
+syn1_12-C8	986.543	Unmapped	
+syn1_12-C9	986.548	Unmapped	
+syn1_12-C10	986.550	Unmapped	
+syn1_12-C11	986.561-986.562	Unmapped	
+syn1_12-C12	986.627	Unmapped	
+syn1_12-C13	986.633-986.635	Unmapped	
+syn1_12-C14	986.721-986.722	Unmapped	
+syn1_12-C15	986.726-986.727	Unmapped	
+syn1_12-C16	986.772	Unmapped	
+syn1_12-C17	986.821	Unmapped	
+syn1_12-C18	986.832-986.833	Unmapped	
+syn1_12-C19	986.852-986.857	Unmapped	
+syn1_12-C20	986.862-986.863	Unmapped	
+syn1_12-C21	987.043	Unmapped	
+syn1_12-C22	987.051-987.052	Unmapped	
+syn1_12-C23	987.053-987.054, 987.111	Unmapped	
+syn1_12-C24	987.055	Unmapped	
+syn1_12-C25	987.074, 987.073	Unmapped	
+syn1_12-C26	987.121, 987.132-987.137	Unmapped	
+syn1_12-C27	987.211-987.213	Unmapped	
+syn1_12-C28	987.221, Fig. 987.221 caption	Unmapped	
+syn1_12-C29	987.316	Unmapped	
+syn1_12-C30	987.317-987.319	Unmapped	
+syn1_12-C31	987.325-987.327, Fig. 987.242	Unmapped	
+syn1_12-C32	987.241, Fig. 987.241 caption	Unmapped	
+syn1_12-C33	Fig. 987.326 caption	Unmapped	
+syn1_12-C34	987.411, Fig. 987.412	Unmapped	
+syn1_12-C35	987.416	Unmapped	
+syn1_12-C36	988.110-988.12, Fig. 988.12	Unmapped	
+explainer_03-C7	chapter 11, no section	Unmapped	
+explainer_03-C8	chapter 11, no section	Unmapped	
+syn1_12-C37	988.20 table	Unmapped	
+syn1_12-C38	990.01-990.04	Unmapped	
+syn1_12-C39	990.05	Unmapped	
+explainer_02-C17	430 (Table IV)	Unmapped	
+explainer_02-C61	986 (Table V)	Unmapped	
+explainer_02-C74	454.02 / 986	Unmapped	
+syn1_12-C40	995.02-995.11A, 995.12	Unmapped	
+syn1_12-C41	986.760, 986.772-986.773	Unmapped	
+syn1_12-C42	987.065	Unmapped	
+syn1_12-C43	986.634, 986.833-986.834 (volume claims on spheres)	Unmapped	
+syn1_13-C1	1001.23	Unmapped	
+syn1_13-C2	1002.11 and 1006.31	Unmapped	
+syn1_13-C3	1005.12	Unmapped	
+syn1_13-C4	1005.15, Fig. 1005.15 A to D	Unmapped	
+syn1_13-C5	1006.20	Unmapped	
+syn1_13-C6	1006.22	Unmapped	
+syn1_13-C7	1006.26	Unmapped	
+syn1_13-C8	1006.32	Unmapped	
+syn1_13-C9	1006.33	Unmapped	
+syn1_13-C10	1006.33	Unmapped	
+syn1_13-C11	1006.35 and 1032.11	Unmapped	
+syn1_13-C12	1006.41	Counterexample	Synergetics.Mite.coupler_check
+syn1_13-C13	1007.24	Unmapped	
+syn1_13-C14	1007.27	Unmapped	
+syn1_13-C15	1007.28 to 1007.29	Unmapped	
+syn1_13-C16	1007.30 to 1007.31	Unmapped	
+syn1_13-C17	1008.12 to 1008.14	Unmapped	
+syn1_13-C18	1009.20 to 1009.21	Unmapped	
+syn1_13-C19	1009.32 to 1009.35	Unmapped	
+syn1_13-C20	1009.33 and 1009.62	Unmapped	
+syn1_13-C21	1009.80 to 1009.82	Unmapped	
+syn1_13-C22	1009.86	Unmapped	
+syn1_13-C23	1009.92 and 1009.93	Unmapped	
+syn1_13-C24	1009.98	Unmapped	
+syn1_13-C25	1010.03 and 1031.12 to 1031.13	Unmapped	
+syn1_13-C26	1010.20 to 1010.22	Unmapped	
+syn1_13-C27	1011.10	Proved	Synergetics.minimum_in_space Synergetics.simplex_encloses_iff Synergetics.reference_encloses Synergetics.enclosing_pairs
+explainer_01-C11	223-style (no number given)	Unmapped	
+syn1_13-C28	1011.11	Unmapped	
+syn1_13-C29	1011.20	Unmapped	
+syn1_13-C30	1011.21	Unmapped	
+syn1_13-C31	1011.22, 1011.36, 1011.38	Unmapped	
+syn1_13-C32	1011.23	Unmapped	
+explainer_02-C25	1033 ff / ch.8	Unmapped	
+syn1_13-C33	1011.30 to 1011.32 and 1006.33	Unmapped	
+syn1_13-C34	1011.37	Unmapped	
+explainer_02-C30	1033 ff	Unmapped	
+explainer_02-C51	986 (inherent complementarity)	Unmapped	
+explainer_03-C17	chapter 12, Loeb citation	Unmapped	
+syn1_13-C35	1011.40	Unmapped	
+syn1_13-C36	1011.50 to 1011.51	Unmapped	
+syn1_13-C37	1011.51 to 1011.62	Unmapped	
+syn1_13-C38	1011.57	Partial	Synergetics.Shells.third_shell
+syn1_13-C39	1011.61 to 1011.62	Unmapped	
+syn1_13-C40	1012.11 and 1012.30	Unmapped	
+syn1_13-C41	1012.13	Unmapped	
+syn1_13-C42	1012.14	Unmapped	
+syn1_13-C43	1012.20	Unmapped	
+syn1_13-C44	1012.30 to 1012.32	Unmapped	
+syn1_13-C45	1012.34 to 1012.37	Unmapped	
+syn1_13-C46	1013.31	Unmapped	
+syn1_13-C47	1013.40 to 1013.42	Unmapped	
+syn1_13-C48	1013.61 to 1013.62	Unmapped	
+syn1_13-C49	1013.63 to 1013.64	Unmapped	
+syn1_13-C50	1022.11 to 1022.12	Unmapped	
+explainer_03-C50	chapter 14-15, no section	Unmapped	
+syn1_13-C51	1022.12 to 1022.13	Unmapped	
+syn1_13-C52	1022.14 to 1022.15	Unmapped	
+syn1_13-C53	1024.12	Unmapped	
+syn1_13-C54	1025.11	Unmapped	
+syn1_13-C55	1025.13	Unmapped	
+syn1_13-C56	1030.11	Unmapped	
+syn1_13-C57	1031.11	Unmapped	
+syn1_13-C58	1032.10	Unmapped	
+syn1_14-C1	1032.13	Unmapped	
+syn1_14-C2	1032.30	Unmapped	
+syn1_14-C3	1033.022	Unmapped	
+syn1_14-C4	1033.031	Unmapped	
+syn1_14-C5	1033.032	Unmapped	
+syn1_14-C6	1033.124	Unmapped	
+syn1_14-C7	1033.126	Unmapped	
+syn1_14-C8	1033.182-1033.184	Unmapped	
+syn1_14-C9	1033.185	Unmapped	
+syn1_14-C10	1033.192 / 1033.20	Unmapped	
+syn1_14-C11	1033.33	Unmapped	
+syn1_14-C12	1033.34	Unmapped	
+syn1_14-C13	1033.44	Unmapped	
+syn1_14-C14	1033.47-1033.48	Unmapped	
+syn1_14-C15	1033.51	Unmapped	
+syn1_14-C16	1033.52, 1033.54-1033.56	Unmapped	
+syn1_14-C17	1033.632	Unmapped	
+syn1_14-C18	1033.655-1033.656	Unmapped	
+syn1_14-C19	1033.665	Unmapped	
+syn1_14-C20	1033.666	Unmapped	
+syn1_14-C21	1033.701	Unmapped	
+syn1_14-C22	1033.704 and 1033.741	Unmapped	
+syn1_14-C23	1033.81	Unmapped	
+syn1_14-C24	1033.82	Unmapped	
+syn1_14-C25	1033.83	Unmapped	
+syn1_14-C26	1041.01	Unmapped	
+explainer_01-C28	none	Unmapped	
+syn1_14-C27	1041.11	Unmapped	
+syn1_14-C28	1041.12	Unmapped	
+syn1_14-C29	1042.02-1042.05	Unmapped	
+explainer_03-C41	chapter 14, sections 1042.05, 452.01, 455.05	Unmapped	
+syn1_14-C30	1042.05 and 1041.12	Unmapped	
+syn1_14-C31	1043.01	Unmapped	
+syn1_14-C32	1044.01-1044.07	Unmapped	
+syn1_14-C33	1044.06 (8th aspect)	Unmapped	
+explainer_04-C4	Notes ch.15 note 3	Unmapped	
+syn1_14-C34	1044.06 (9th aspect), 1050.33	Unmapped	
+syn1_14-C35	1044.03	Unmapped	
+syn1_14-C36	1050.32-1050.33	Unmapped	
+syn1_14-C37	1050.33	Unmapped	
+syn1_14-C38	1050.37	Unmapped	
+syn1_14-C39	1050.39-1050.40	Unmapped	
+syn1_14-C40	1050.43-1050.44	Partial	Synergetics.RationalTrig.spherical_spread_law Synergetics.RationalTrig.spherical_pythagoras Synergetics.RationalTrig.napier
+syn1_14-C41	1051.53-1051.54	Unmapped	
+syn1_14-C42	1052.30-1052.31	Unmapped	
+explainer_03-C42	chapter 14, section 1052.31	Unmapped	
+syn1_14-C43	1052.362-1052.363	Unmapped	
+syn1_14-C44	1052.41	Unmapped	
+syn1_14-C45	1052.44	Unmapped	
+syn1_14-C46	1052.87	Unmapped	
+syn1_14-C47	1053.11	Unmapped	
+syn1_14-C48	1053.13-1053.14	Unmapped	
+syn1_14-C49	1053.20 and 1053.33	Unmapped	
+syn1_14-C50	1053.36	Unmapped	
+syn1_14-C51	1053.37	Unmapped	
+syn1_14-C52	1053.40-1053.41	Unmapped	
+syn1_14-C53	1053.51 / 1053.51A	Unmapped	
+syn1_14-C54	1053.60	Unmapped	
+syn1_14-C55	1053.73	Unmapped	
+syn1_14-C56	1053.76-1053.77	Unmapped	
+syn1_14-C57	1033.012-1033.013, 1033.52	Unmapped	
+syn1_15-C1	1053.810-811	Unmapped	
+syn1_15-C2	1053.842-849 (table 1053.849)	Unmapped	
+syn1_15-C3	1053.813	Unmapped	
+explainer_02-C73	986 (4-frequency tetrahedron)	Unmapped	
+syn1_15-C4	1054.30-32	Unmapped	
+explainer_03-C12	chapter 11, section 931.60	Unmapped	
+syn1_15-C5	1054.56	Unmapped	
+syn1_15-C6	1055.07 and pool-table passage	Scoped	Synergetics.tetrahedral_eq Synergetics.tetrahedral_formula
+explainer_02-C26	1033 ff	Unmapped	
+explainer_02-C33	415 / ch.8 tetra stacks	Scoped	Synergetics.tetrahedral_eq Synergetics.tetrahedral_formula
+syn1_15-C7	1055.08	Unmapped	
+syn1_15-C8	1055.06	Unmapped	
+syn1_15-C9	1071.22	Unmapped	
+explainer_01-C10	none	Unmapped	
+syn1_15-C10	1071.25	Unmapped	
+syn1_15-C11	1072.10 and 1074.31	Unmapped	
+syn1_15-C12	1077.10-11	Unmapped	
+syn1_15-C13	1073.10-14	Unmapped	
+syn1_15-C14	1074.10-13	Unmapped	
+syn1_15-C15	1105.02	Unmapped	
+syn1_15-C16	1103.03	Unmapped	
+syn1_15-C17	1104.02 footnote 2 and 1468	Unmapped	
+syn1_15-C18	1106.11-12	Unmapped	
+syn1_15-C19	1106.25	Unmapped	
+syn1_15-C20	1107.10-12	Unmapped	
+syn1_15-C21	1110.10	Unmapped	
+explainer_02-C13	224 / ch.6 angle types	Unmapped	
+explainer_04-C7	Appendix A, chord factors	Unmapped	
+syn1_15-C22	1110.12	Unmapped	
+syn1_15-C23	1120.01 footnote 3	Unmapped	
+syn1_15-C24	1120.03-05	Unmapped	
+syn1_15-C25	1130.22	Unmapped	
+syn1_15-C26	1131.11	Unmapped	
+syn1_15-C27	1132.01 caption Fig. 1132.01B	Unmapped	
+syn1_15-C28	1132.12	Unmapped	
+syn1_15-C29	1132.02	Unmapped	
+syn1_15-C30	1210 pool-table passage	Unmapped	
+syn1_15-C31	1210 pool-table passage	Unmapped	
+syn1_15-C32	1210 pool-table passage	Unmapped	
+syn1_16-C1	1221.10	Unmapped	
+syn1_16-C2	1221.17 and 1221.20	Unmapped	
+syn1_16-C3	1221.20 (Indig Table B)	Unmapped	
+syn1_16-C4	1222.20	Unmapped	
+syn1_16-C5	1222.30-1222.32	Unmapped	
+syn1_16-C6	1223.12	Unmapped	
+syn1_16-C7	1223.16 and 1224.11-1224.12	Unmapped	
+syn1_16-C8	1224.14	Unmapped	
+syn1_16-C9	1224.21	Unmapped	
+syn1_16-C10	1224.21 (VE bullet)	Unmapped	
+syn1_16-C11	1224.33	Unmapped	
+syn1_16-C12	1230.10	Unmapped	
+syn1_16-C13	1230.12-1230.21	Unmapped	
+syn1_16-C14	1230.11 and 1238.21	Unmapped	
+syn1_16-C15	1232.10-1232.11	Unmapped	
+syn1_16-C16	1232.20-1232.21	Unmapped	
+syn1_16-C17	1232.22	Unmapped	
+syn1_16-C18	1232.30 (table)	Unmapped	
+syn1_16-C19	1234.01-1234.03	Unmapped	
+syn1_16-C20	1234.04	Unmapped	
+syn1_16-C21	1236.01 and 1237.01	Unmapped	
+syn1_16-C22	1238.20-1238.23 and 1238.27	Unmapped	
+syn1_16-C23	1238.25-1238.26	Unmapped	
+syn1_16-C24	1238.21	Unmapped	
+explainer_02-C28	1033 ff	Unmapped	
+syn1_16-C25	1238.40 and 1238.50	Unmapped	
+syn1_16-C26	1238.52	Unmapped	
+syn1_16-C27	1238.28 and 1238.50	Unmapped	
+syn1_16-C28	1238.30-1238.31	Unmapped	
+syn1_16-C29	1231.01-1231.02 and 1238.60	Unmapped	
+syn1_16-C30	1238.43 and 1239.11	Unmapped	
+syn1_16-C31	1239.20	Unmapped	
+syn1_16-C32	Index, entry	Unmapped	
+syn1_17-C1	268.07, 954.10A, 971.08, 982.71, 983.04, 985.08, 986.860-63, 987.312, 987.326-27, 1006.32, 1053.51	Unmapped	
+syn1_17-C2	1012.33, 1053.810	Unmapped	
+syn1_17-C3	100.105, 251.021, 251.18, 251.29, 415.50-53, 527.25, 986.204, 1040-1044.13	Unmapped	
+syn1_17-C4	251.021, 1044.00-08	Unmapped	
+syn1_17-C5	537.10-13, 400.66-666, 961.40-48, 1051.20	Unmapped	
+syn1_17-C6	400.43-44, 924.11, 953.00-25, 954.00-10, 986.422-25	Unmapped	
+syn1_17-C7	953.40, 954.10, 986.426, 986.428-440, 911.01-02, 942.15-18, 100.105, 986.413-414	Unmapped	
+syn1_17-C8	935-938, 936.12, 982.73, 985.08	Unmapped	
+syn1_17-C9	960.00-966.21, 251.24-25, 251.34, 982.12, 986.067-69, 1223.16	Unmapped	
+syn1_17-C10	222.00-53, 413.00-419.05, 415.00-03, 970.11, 971.00-10, 986.760, 1011.35-38	Unmapped	
+syn1_17-C11	224.07, 224.11, 519.21, 535.04, 1022.13	Unmapped	
+syn1_17-C12	982.60, 982.80, 985.00-08, 1053.36	Unmapped	
+syn1_17-C13	902.20-22, 905.62-65, 915.02, 985.04, 986.457-460, 1105.04, 1236.02	Unmapped	
+syn1_17-C14	1230.00-80, 955.30, 1230.20-21	Unmapped	
+syn1_17-C15	223.01-04, 223.15, 223.40, 251.22, 432.02, 937.22, 1006.33, 1033.492, 1072.10, 1074.31, 1230.11, 1230.30-33	Unmapped	
+syn1_17-C16	1033.704, 1210 (pp. 755-56), 1220.10-1223.15, Fig. 1223.12	Unmapped	
+syn1_17-C17	460.011-465.30, 466.01-43, 905.34-49, 987.050-58, 1033.43	Unmapped	
+syn1_17-C18	201.11, 201.22, 410.06-07, 420.01-427.17, 540.11-14, 982.10-16, 986.140-43, 1003.10-11	Unmapped	
+syn1_17-C19	987.052-54, 987.111, 987.413, 987.042-67	Unmapped	
+syn1_17-C20	987.100-111, 987.122-416, 987.130-37, 987.411, 902.31	Unmapped	
+syn1_17-C21	410.02, 423.10, 455.02, 970.12, 970.21, 980.00-84, 982.20, 982.80, 985.01-02, 986.088, 1022.11-12, 1032.22	Unmapped	
+syn1_17-C22	415.03, 415.12, 415.16, 415.17, 905.41, 955.07-08, 974.04, 982.43	Unmapped	
+syn1_17-C23	251.39, 270.24, 905.34-49, 905.55, 937.14, 963.10, 1005.63	Unmapped	
+syn1_17-C24	417.00-04, 260.50-53, 527.08	Unmapped	
+syn1_18-C1	401.00-07	Correction	Synergetics.Rigidity.velocity_dim Synergetics.Rigidity.reference_rank Synergetics.Rigidity.reference_rigid
+syn1_18-C2	961.40-48	Partial	Synergetics.Rigidity.tetra_rigid Synergetics.Rigidity.tetra_dimensions Synergetics.Rigidity.five_bars
+syn1_18-C3	223.64 / 223.67	Scoped	Synergetics.enclosing_pairs Synergetics.polyhedral_bounds Synergetics.Boundary.tetra_counts Synergetics.Boundary.opposite_edge_pairs
+syn1_18-C4	224.01-60	Unmapped	
+syn1_18-C5	986.061-65, Fig. 986.061, 1041-1044.13	Unmapped	
+syn1_18-C6	227.01-03, Table 227.01	Unmapped	
+syn1_18-C7	1238.27-28	Unmapped	
+syn1_18-C8	1033.70-77	Unmapped	
+syn1_18-C9	222.01-51, 415.10-12, 986.170-72	Unmapped	
+syn1_18-C10	1033.30-36, 461.00-14	Unmapped	
+syn1_18-C11	251.15, 825.29, 841.16, 841.30	Unmapped	
+syn1_18-C12	986.204, 923.15	Definition	Synergetics.reference_regular Synergetics.reference_tv Synergetics.tv_eq_volume_ratio
+syn1_18-C13	540.11-14, 982.60, 985.01-08, 990.01-05, Table 985.10	Unmapped	
+syn1_18-C14	1033.111-113, 1033.112	Unmapped	
+syn1_18-C15	986.634-35, 1053.10-17, 1053.60-62, Table 1053.41, 223.64 Col. 3	Partial	Synergetics.scale_tv Synergetics.frequency_tv
+syn1_18-C16	621.04, 962.04	Unmapped	
+syn1_18-C17	224.01-11, 223.07	Unmapped	
+syn1_18-C18	1007.22-31, 986.061-65, 223.04, 223.16-20, 400.23	Hypothesis	Synergetics.deficit_iff_euler Synergetics.Boundary.nonpolar_counts
+syn1_18-C19	615-617.04, 608.01-08	Unmapped	
+syn1_18-C20	100.101-05, 100.301-03, 100.304	Unmapped	
+syn2_01-C1	000.127	Partial	Synergetics.scale_tv Synergetics.frequency_tv
+syn2_01-C2	100.321	Unmapped	
+syn2_01-C3	000.127 / 000.1271	Unmapped	
+syn2_01-C4	000.112	Unmapped	
+syn2_01-C5	000.114-000.116	Unmapped	
+syn2_01-C6	poster	Unmapped	
+syn2_01-C7	poster p15 and 100.411 (second use)	Unmapped	
+syn2_01-C8	poster	Unmapped	
+syn2_01-C9	poster p15 text, Napier's rules	Partial	Synergetics.RationalTrig.spherical_spread_law Synergetics.RationalTrig.spherical_pythagoras Synergetics.RationalTrig.napier
+syn2_01-C10	Poster	Unmapped	
+syn2_01-C11	poster	Unmapped	
+syn2_01-C12	poster p18 caption	Unmapped	
+syn2_01-C13	poster p18/19 and 202.03, 223.67	Unmapped	
+syn2_01-C14	page 19	Unmapped	
+syn2_01-C15	poster p23	Unmapped	
+syn2_01-C16	100.103-100.104	Scoped	Synergetics.Flags.flags_count Synergetics.Flags.subdivision Synergetics.Flags.unit_part
+syn2_01-C17	100.201	Partial	Synergetics.Boundary.tetra_counts Synergetics.Boundary.tetra_closed
+syn2_01-C18	100.301	Unmapped	
+explainer_02-C63	986 (similar pieces)	Unmapped	
+explainer_02-C65	986 (irregular tetrahedron subdivided)	Unmapped	
+syn2_01-C19	100.303, 100.413-100.414	Unmapped	
+syn2_01-C20	100.304	Unmapped	
+syn2_01-C21	100.411-100.416	Unmapped	
+syn2_01-C22	100.51	Unmapped	
+syn2_01-C23	223.34	Unmapped	
+syn2_01-C24	251.021, 251.18	Unmapped	
+syn2_01-C25	251.17, 251.29	Counterexample	Synergetics.Coxeter.mirror_components Synergetics.Coxeter.grid_components Synergetics.Coxeter.subdivision
+syn2_01-C26	251.19	Unmapped	
+syn2_01-C27	260.12	Unmapped	
+syn2_01-C28	100.031 and 260.11	Unmapped	
+syn2_01-C29	260.31-260.33	Unmapped	
+syn2_01-C30	260.51	Unmapped	
+syn2_01-C31	260.52, 261.03-261.04	Correction	Synergetics.Lattice.shell_zero Synergetics.Lattice.distance_count
+syn2_01-C32	260.53	Unmapped	
+explainer_03-C6	chapter 11, no section	Unmapped	
+syn2_01-C33	261.02	Unmapped	
+syn2_01-C34	265.08-265.13	Unmapped	
+syn2_01-C35	100.403, 100.331, p18 caption, and 100.201	Unmapped	
+syn2_02-C1	268.02, 270.22, 270.23, 400.663	Unmapped	
+syn2_02-C2	400.663	Unmapped	
+syn2_02-C3	400.663	Counterexample	Synergetics.Boundary.divisibility Synergetics.Boundary.bipyramid_closed Synergetics.Boundary.bipyramid_counts Synergetics.Boundary.bipyramid_counterexample
+syn2_02-C4	269.06, 269.07, 505.82, 505.83	Unmapped	
+syn2_02-C5	270.18, 501.23	Unmapped	
+syn2_02-C6	268.07	Unmapped	
+syn2_02-C7	268.07	Unmapped	
+syn2_02-C8	270.11, 270.24, 461.12	Unmapped	
+syn2_02-C9	419.11, 419.21, 419.30 (2), 466.35	Proved	Synergetics.Lattice.shell_count Synergetics.Lattice.shell_iff_shortest Synergetics.Lattice.distance_count
+explainer_02-C36	1033 ff (VE shell counts)	Proved	Synergetics.Lattice.shell_count Synergetics.Lattice.shell_iff_shortest Synergetics.Lattice.distance_count
+syn2_02-C10	419.11, 419.14	Unmapped	
+syn2_02-C11	419.22, 419.23	Unmapped	
+syn2_02-C12	419.30, 419.31, 419.32, 419.36	Unmapped	
+syn2_02-C13	419.30 (3), Fig. 419.30, 419.34	Unmapped	
+syn2_02-C14	415.17, 415.172	Unmapped	
+syn2_02-C15	400.654, 400.661, 400.664, 401.08, 421.21, 537.06, 537.09	Partial	Synergetics.Rigidity.tetra_rigid Synergetics.Rigidity.tetra_dimensions Synergetics.Rigidity.five_bars
+syn2_02-C16	270.16, 270.17	Unmapped	
+syn2_02-C17	426.04	Unmapped	
+syn2_02-C18	537.131, 421.21, 466.11	Unmapped	
+explainer_02-C27	1033 ff	Unmapped	
+explainer_03-C1	chapter 11 intro, no section	Unmapped	
+explainer_04-C31	Notes ch.8 note 2	Unmapped	
+syn2_02-C19	466.04, 466.11, 466.12, 466.13, 466.14	Unmapped	
+syn2_02-C20	466.02	Unmapped	
+syn2_02-C21	466.16, 466.17, 466.18	Unmapped	
+syn2_02-C22	466.21	Unmapped	
+syn2_02-C23	466.35, 466.31	Unmapped	
+syn2_02-C24	506.42	Unmapped	
+syn2_02-C25	527.08	Unmapped	
+syn2_02-C26	326.06	Proved	Synergetics.pair_count Synergetics.more_pairs_iff Synergetics.pair_step
+syn2_02-C27	326.06	Unmapped	
+syn2_02-C28	515.152	Unmapped	
+syn2_02-C29	537.09, 537.08	Unmapped	
+syn2_02-C30	537.131	Unmapped	
+syn2_02-C31	441.021, 461.11	Unmapped	
+syn2_02-C32	526.14	Unmapped	
+syn2_02-C33	533.22	Unmapped	
+syn2_02-C34	268.07, 419.37	Unmapped	
+syn2_03-C1	540.11	Unmapped	
+syn2_03-C2	540.11	Scoped	Synergetics.Lattice.even_orient Synergetics.Lattice.fcc_whole Synergetics.Lattice.region_whole
+explainer_02-C60	986 / 1033 (volume ratios)	Counterexample	Synergetics.Lattice.mixed_range Synergetics.Lattice.mixed_quarters Synergetics.Lattice.sharp_quarter
+explainer_04-C21	Appendix D item 6	Unmapped	
+syn2_03-C3	540.12	Unmapped	
+syn2_03-C4	540.13	Unmapped	
+syn2_03-C5	540.32	Unmapped	
+syn2_03-C6	541.17	Unmapped	
+syn2_03-C7	541.19 (also 610.31, 938.13-.14)	Unmapped	
+syn2_03-C8	542.03	Unmapped	
+explainer_02-C32	1033 ff	Proved	Synergetics.pair_count Synergetics.more_pairs_iff Synergetics.pair_step
+syn2_03-C9	542.01-.02	Scoped	Synergetics.enclosing_pairs Synergetics.polyhedral_bounds Synergetics.Boundary.tetra_counts Synergetics.Boundary.opposite_edge_pairs
+syn2_03-C10	543.11	Unmapped	
+syn2_03-C11	608.22	Unmapped	
+syn2_03-C12	608.25, 608.31	Unmapped	
+syn2_03-C13	608.23-.24	Unmapped	
+syn2_03-C14	610.24, 610.31	Unmapped	
+syn2_03-C15	621.31	Unmapped	
+syn2_03-C16	621.32	Unmapped	
+syn2_03-C17	646.11(1), 646.21, 792.50	Unmapped	
+syn2_03-C18	646.11(3), 537.51-.52, 646.19	Unmapped	
+syn2_03-C19	646.11(4)	Unmapped	
+syn2_03-C20	646.11(5), 791.01(3)	Unmapped	
+syn2_03-C21	791.01(5)	Unmapped	
+syn2_03-C22	791.05	Unmapped	
+syn2_03-C23	791.04, 826.13, 986.025	Unmapped	
+syn2_03-C24	646.18-.19	Unmapped	
+syn2_03-C25	646.20	Unmapped	
+syn2_03-C26	792.32-.33	Unmapped	
+syn2_03-C27	792.35	Unmapped	
+syn2_03-C28	792.34	Unmapped	
+syn2_03-C29	792.02	Unmapped	
+syn2_03-C30	792.40	Unmapped	
+syn2_03-C31	794.07	Unmapped	
+syn2_03-C32	794.08	Unmapped	
+syn2_03-C33	794.11, 794.13	Unmapped	
+syn2_03-C34	794.14	Unmapped	
+syn2_03-C35	794.14	Unmapped	
+syn2_03-C36	794.15-.16	Unmapped	
+syn2_03-C37	794.18	Unmapped	
+syn2_03-C38	794.19-.20	Unmapped	
+syn2_03-C39	795.01	Unmapped	
+syn2_03-C40	795.06	Unmapped	
+syn2_03-C41	795.08	Partial	Synergetics.H3.cells_count Synergetics.H3.regions_count Synergetics.Coxeter.mirror_components
+syn2_03-C42	812.05	Unmapped	
+syn2_03-C43	812.06	Unmapped	
+syn2_03-C44	841.31	Unmapped	
+syn2_03-C45	923.15	Unmapped	
+syn2_03-C46	935.21, 935.23	Unmapped	
+syn2_03-C47	935.221, 935.22	Unmapped	
+syn2_03-C48	936.11	Unmapped	
+syn2_03-C49	936.12-.15, 936.19	Unmapped	
+syn2_03-C50	936.17-.18	Unmapped	
+syn2_03-C51	937.13	Unmapped	
+syn2_03-C52	937.14	Unmapped	
+syn2_03-C53	937.20-.21	Unmapped	
+syn2_03-C54	938.12-.14	Unmapped	
+syn2_03-C55	938.15-.16	Unmapped	
+syn2_03-C56	954.10A	Unmapped	
+syn2_03-C57	982.62A	Unmapped	
+syn2_03-C58	986.023	Unmapped	
+syn2_03-C59	986.049	Unmapped	
+explainer_03-C16	chapter 12, Fig 9-8 and section 986.049b (context)	Unmapped	
+syn2_04-C1	986.061	Unmapped	
+syn2_04-C2	986.062	Unmapped	
+syn2_04-C3	986.063	Unmapped	
+explainer_02-C64	986 (similar slicing)	Unmapped	
+syn2_04-C4	986.064	Unmapped	
+syn2_04-C5	986.067	Unmapped	
+syn2_04-C6	986.068	Unmapped	
+syn2_04-C7	986.068	Unmapped	
+syn2_04-C8	986.069	Unmapped	
+syn2_04-C9	986.074-986.076	Unmapped	
+syn2_04-C10	986.142	Unmapped	
+explainer_02-C48	986.131b, 222.25	Partial	Synergetics.Lattice.first_shell Synergetics.Lattice.neighbor_iff Synergetics.Lattice.distance_count Synergetics.Packing.fcc_packing Synergetics.Packing.fcc_contacts
+explainer_04-C29	Glossary, system and IVM	Unmapped	
+syn2_04-C11	986.161-986.163	Unmapped	
+syn2_04-C12	986.203-986.204	Unmapped	
+syn2_04-C13	986.209	Unmapped	
+syn2_04-C14	986.212-986.213	Unmapped	
+syn2_04-C15	986.220	Unmapped	
+syn2_04-C16	986.221-986.222	Unmapped	
+syn2_04-C17	986.222 footnote	Unmapped	
+syn2_04-C18	986.223	Unmapped	
+syn2_04-C19	986.235	Conditional	Synergetics.deficit_iff_euler Synergetics.polygon_deficit
+syn2_04-C20	986.241-986.242	Unmapped	
+syn2_04-C21	986.303-986.304	Unmapped	
+syn2_04-C22	986.311-986.312	Partial	Synergetics.H3.cells_count Synergetics.H3.regions_count Synergetics.Coxeter.mirror_components
+syn2_04-C23	986.311 and 986.317	Unmapped	
+syn2_04-C24	986.313, 986.403, 986.511, 986.542	Unmapped	
+syn2_04-C25	986.314	Unmapped	
+syn2_04-C26	986.402 and 986.455-986.457, 986.504	Unmapped	
+syn2_04-C27	986.458-986.461	Unmapped	
+syn2_04-C28	986.471-986.472	Unmapped	
+syn2_04-C29	986.476	Unmapped	
+syn2_04-C30	986.411-986.415	Unmapped	
+syn2_04-C31	986.418-986.433, table 986.440	Partial	Synergetics.Mite.volumes Synergetics.Mite.coupler_check
+syn2_04-C32	986.451-986.453	Unmapped	
+syn2_04-C33	986.504-986.516	Unmapped	
+syn2_04-C34	986.541-986.545	Unmapped	
+syn2_04-C35	986.519, 986.543, 986.547, 986.549	Unmapped	
+syn2_04-C36	986.522-986.524, 986.702	Unmapped	
+syn2_04-C37	986.550 (table)	Unmapped	
+syn2_04-C38	986.561-986.562	Unmapped	
+syn2_04-C39	986.571	Unmapped	
+syn2_04-C40	986.633-986.635	Unmapped	
+syn2_04-C41	986.721-986.722	Unmapped	
+syn2_04-C42	986.726-986.729	Unmapped	
+syn2_04-C43	986.730	Unmapped	
+syn2_04-C44	986.121-986.123	Unmapped	
+explainer_01-C6	410.011	Unmapped	
+syn2_04-C45	986.454, 986.584	Unmapped	
+syn2_05-C1	986.760, 986.772	Unmapped	
+syn2_05-C2	986.772-773	Unmapped	
+syn2_05-C3	986.821	Unmapped	
+syn2_05-C4	986.833	Unmapped	
+syn2_05-C5	986.852-854, 986.857	Unmapped	
+syn2_05-C6	986.862-863	Unmapped	
+syn2_05-C7	987.043	Unmapped	
+syn2_05-C8	987.051-.054	Unmapped	
+syn2_05-C9	987.055	Unmapped	
+syn2_05-C10	987.074	Unmapped	
+syn2_05-C11	987.072	Unmapped	
+syn2_05-C12	987.121, 987.131-.137	Unmapped	
+syn2_05-C13	987.211-.213	Unmapped	
+explainer_02-C41	1033 ff (nests)	Unmapped	
+syn2_05-C14	987.221, 987.315	Unmapped	
+syn2_05-C15	987.242, 987.326, 1033.48	Unmapped	
+syn2_05-C16	987.312, 987.326, 1033.183	Unmapped	
+syn2_05-C17	987.317-.319	Unmapped	
+syn2_05-C18	987.065, 987.322	Unmapped	
+syn2_05-C19	987.324, 1033.126, 1033.182-.184	Unmapped	
+syn2_05-C20	987.416, 988.20 table	Unmapped	
+syn2_05-C21	995.11A, 995.12	Unmapped	
+syn2_05-C22	1001.23	Unmapped	
+syn2_05-C23	1005.15	Unmapped	
+syn2_05-C24	1006.32	Unmapped	
+syn2_05-C25	987.326, Fig. 987.326	Unmapped	
+syn2_05-C26	1033.31-.36	Unmapped	
+syn2_05-C27	1007.24-.27, 1007.31	Unmapped	
+syn2_05-C28	1007.28-.29	Unmapped	
+syn2_05-C29	1013.41, 1013.34, 1013.33	Unmapped	
+syn2_05-C30	1013.62-.64	Unmapped	
+syn2_05-C31	1033.44, 1033.43-.48	Unmapped	
+syn2_05-C32	987.325, 987.314, 1033.011	Unmapped	
+syn2_06-C1	1033.51	Unmapped	
+syn2_06-C2	1033.52	Unmapped	
+syn2_06-C3	1033.54-.55	Unmapped	
+syn2_06-C4	1033.54	Unmapped	
+syn2_06-C5	1033.601	Unmapped	
+syn2_06-C6	1033.612	Unmapped	
+syn2_06-C7	1033.621	Unmapped	
+syn2_06-C8	1033.632 and 1053.848-.849	Unmapped	
+syn2_06-C9	1033.632	Unmapped	
+syn2_06-C10	1033.656	Unmapped	
+syn2_06-C11	1033.656	Unmapped	
+syn2_06-C12	1033.666	Unmapped	
+syn2_06-C13	1072.10, 1074.31	Unmapped	
+syn2_06-C14	1077.10-.11	Unmapped	
+syn2_06-C15	1033.701-.704	Unmapped	
+syn2_06-C16	1033.701, 1033.74, 1033.82-.92	Unmapped	
+syn2_06-C17	1033.741	Unmapped	
+syn2_06-C18	1033.82-.83	Unmapped	
+syn2_06-C19	1041.11-.12	Unmapped	
+syn2_06-C20	1041.12-.13	Unmapped	
+syn2_06-C21	1043.01	Unmapped	
+syn2_06-C22	1044.05-.07	Unmapped	
+syn2_06-C23	1044.06 (8th aspect)	Unmapped	
+explainer_02-C10	224 / ch.6 example	Unmapped	
+syn2_06-C24	1044.06 (9th aspect), 1050.33	Counterexample	Synergetics.Boundary.divisibility Synergetics.Boundary.bipyramid_counterexample
+syn2_06-C25	1044.12	Unmapped	
+syn2_06-C26	1050.32-.33	Unmapped	
+syn2_06-C27	1053.51 table	Unmapped	
+syn2_06-C28	1053.601	Unmapped	
+syn2_06-C29	1053.36	Unmapped	
+syn2_06-C30	1053.36	Unmapped	
+syn2_06-C31	1053.37	Unmapped	
+syn2_06-C32	1053.73-.77	Unmapped	
+syn2_06-C33	1053.74-.75	Unmapped	
+syn2_06-C34	1053.76-.77	Unmapped	
+syn2_06-C35	1053.810-.811	Unmapped	
+syn2_06-C36	1053.842-.847	Unmapped	
+syn2_06-C37	1052.33	Unmapped	
+syn2_06-C38	1052.362-.363	Unmapped	
+syn2_06-C39	1052.81-.88	Unmapped	
+syn2_06-C40	1052.87	Unmapped	
+syn2_06-C41	1224.21 (several bullets)	Unmapped	
+syn2_06-C42	1224.21	Unmapped	
+syn2_06-C43	1224.21	Unmapped	
+syn2_06-C44	1224.11-.12, .32-.33	Unmapped	
+syn2_06-C45	1224.14	Unmapped	
+syn2_06-C46	1131.11-.13	Unmapped	
+syn2_06-C47	1132.01-.02, Fig 1132.01B	Unmapped	
+syn2_06-C48	1132.12-.13	Unmapped	
+syn2_06-C49	1238.23-.24	Unmapped	
+syn2_06-C50	1238.52	Unmapped	
+syn2_06-C51	1238.52, 1238.24, 1238.28	Unmapped	
+syn2_06-C52	1238.25-.26	Unmapped	
+syn2_06-C53	1238.27-.28	Unmapped	
+syn2_06-C54	1238.43	Unmapped	
+syn2_06-C55	1238.51	Unmapped	
+syn2_06-C56	1050.35-.38	Unmapped	
+explainer_04-C33	Glossary, right isosceles triangle	Unmapped	
+syn2_06-C57	1050.40-.44	Unmapped	
+syn2_06-C58	1072.10, 1073.11-.14, 1074.31-.32	Unmapped	
+syn2_06-C59	Loeb G, Eq (1)	Unmapped	
+syn2_06-C60	Loeb G, tables	Unmapped	
+syn2_06-C61	Loeb G, powers of tau	Unmapped	
+syn2_06-C62	Appendix Table 987.132G	Unmapped	
+syn2_07-C1	987.137D	Unmapped	
+syn2_07-C2	987.137D	Unmapped	
+syn2_07-C3	987.132G	Unmapped	
+syn2_07-C4	987.137D / 987.132G	Unmapped	
+syn2_07-C5	987.137D	Unmapped	
+syn2_07-C6	1132.01D	Unmapped	
+syn2_07-C7	987.137D	Unmapped	
+syn2_07-C8	987.137D	Unmapped	
+syn2_07-C9	987.132G, 987.137D, 1132.01D	Unmapped	
+syn2_08-C1	1025.14 / 1238.21 / 1041.10-13	Unmapped	
+syn2_08-C2	986.730 etc.	Unmapped	
+syn2_08-C3	415.16	Unmapped	
+syn2_08-C4	223.01-04	Unmapped	
+syn2_08-C5	223.01-91	Unmapped	
+syn2_08-C6	222.00-53, 413-419.05	Unmapped	
+syn2_08-C7	1053.20-21 / 457.20-22	Unmapped	
+syn2_08-C8	251.41	Unmapped	
+syn2_08-C9	905.45-49 etc.	Partial	Synergetics.Mite.centers Synergetics.Mite.identify_A Synergetics.Mite.volumes
+syn2_08-C10	1012.33	Unmapped	
+syn2_08-C11	1033.601 / 100.402 etc.	Unmapped	
+syn2_08-C12	986.413, 987.121	Unmapped	
+syn2_08-C13	1223.10-16	Unmapped	
+syn2_08-C14	970.12 / 980.00-84 / 1022.11	Unmapped	
+syn2_08-C15	1054.10-74	Unmapped	
+syn2_09-C1	971.08, 982.71, 982.73, 983.04, 985.08, 1053.51	Unmapped	
+syn2_09-C2	224.07, 224.11, 519.21, 535.04, 1022.13	Unmapped	
+syn2_09-C3	401.00-07, 426.10-12, 505.25, 521.09, 537.00-22, 605.01, 780.24, 982.71, 1030.10	Unmapped	
+syn2_09-C4	464.07, 502.25, 511.03, 519.30, 521.06-07, 537.10-13, 621.10, 721.00-02, 961.40-48, 1051.20, 1106.23	Partial	Synergetics.Rigidity.tetra_rigid Synergetics.Rigidity.tetra_dimensions Synergetics.Rigidity.five_bars
+syn2_09-C5	100.201, 526.14, 542.04, 1044.07, 1044.12-13	Unmapped	
+syn2_09-C6	415.50-53, 1040-1042.05, 1238.21, 986.204, 987.111	Unmapped	
+syn2_09-C7	1041.10-13, 986.061-65, 1025.14, 1043.00-02, 1044	Unmapped	
+syn2_09-C8	227.01-03, 230.00-02, 415.14, 508.20, 508.30, 510.06, 623.12, 905.47, 954.71, 971.10-11, 973.31, 1232.22	Scoped	Synergetics.tetrahedral_eq Synergetics.tetrahedral_formula
+syn2_09-C9	251.38, 251.47, 415.00-03, 418.01-06, 421.10, 616.03, 942.70, 964.10, 964.30, 970.11, 971.00-10, 1011.35-38, 1052.20	Unmapped	
+syn2_09-C10	982.60, 982.80, 985.00-08, 1053.36	Unmapped	
+syn2_09-C11	962.40-42, 963.10, 980-982.30, 982.40-73, 982.83, 985.01	Unmapped	
+syn2_09-C12	1053.10-17, 1053.40, 1053.60-61, Table 1053.41, Table 1053.51, 1106.11	Partial	Synergetics.scale_tv Synergetics.frequency_tv
+syn2_09-C13	508.20, 905.40, 1011.30-38, 905.31-49 (hierarchy of pulsating arrays)	Unmapped	
+syn2_09-C14	905.65, 915.00-02, 915.20, 985.08, 930-934.04	Unmapped	
+syn2_09-C15	1230.00-80, 955.30, 1230.20-21	Unmapped	
+syn2_09-C16	1033.70-77	Unmapped	
+syn2_09-C17	638.02, 636.00-01, 637.00-02, 639.01-02, 905.71, 942.02	Unmapped	
+explainer_01-C4	none	Unmapped	
+explainer_01-C7	none	Unmapped	
+explainer_01-C37	201.02	Unmapped	
+explainer_02-C1	208.00 (via explainer ch.6)	Unmapped	
+explainer_02-C14	430 (ch.7 planar)	Unmapped	
+explainer_02-C31	Kepler / ch.8	Unmapped	
+explainer_02-C58	986 (IVM prime duality)	Unmapped	
+explainer_03-C9	chapter 11, no section	Unmapped	
+explainer_03-C47	chapter 15, no section	Unmapped	
+explainer_04-C6	Appendix A	Unmapped	
+explainer_04-C13	chapter 16, Mercator description	Unmapped	
+explainer_04-C14	chapter 16, distortion of the icosahedral map	Unmapped	
+explainer_04-C15	chapter 16, vertices in the ocean	Unmapped	
+explainer_04-C17	chapter 16, hanging bookshelf	Unmapped	
