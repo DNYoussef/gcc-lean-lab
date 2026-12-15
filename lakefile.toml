@@ -1,0 +1,48 @@
+name = "gcc-lean-lab"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["GccLeanLab", "GrossmanKatz", "Synergetics", "CrossMath", "Connections"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+version = "git#v4.28.0"
+
+[[lean_lib]]
+name = "GccLeanLab"
+
+[[lean_lib]]
+name = "GrossmanKatz"
+srcDir = "parts/gk"
+roots = ["GrossmanKatz", "GKLogMetric", "GKResearchBridges", "GKRelatives", "GKResearchLab"]
+globs = ["GrossmanKatz.*", "GKLogMetric", "GKResearchBridges", "GKRelatives.*", "GKResearchLab.*"]
+leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "Synergetics"
+srcDir = "parts/synergetics"
+globs = ["Synergetics.*", "Fuller.+"]
+leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "CrossMath"
+srcDir = "parts/crossmath"
+roots = ["CrossMath", "Observations"]
+globs = ["CrossMath.*", "Observations.*"]
+leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "Connections"
+srcDir = "parts/connections"
+globs = ["Connections.*"]
+leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_exe]]
+name = "gccvectors"
+root = "GccLeanLab.VectorGen"
