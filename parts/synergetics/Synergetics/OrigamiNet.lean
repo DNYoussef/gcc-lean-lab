@@ -6,7 +6,7 @@ import Mathlib.Tactic.Module
 /-!
 # One triangular development of the A module
 
-MERGED.md explainer_03-C23, syn1_09-C41. A zigzag of three hinges gives a
+Claim ids (ledger/status.tsv): explainer_03-C23, syn1_09-C41. A zigzag of three hinges gives a
 triangular net for the A module. This is a metric development of the four
 faces. It does not prescribe a collision-free folding trajectory.
 

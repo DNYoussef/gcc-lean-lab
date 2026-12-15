@@ -9,7 +9,7 @@ The most useful dividing line is whether the two vacancy arrangements can be com
 | Question | Answer | Evidence |
 |---|---|---|
 | Does the whole site history through $D=\lfloor3m/2\rfloor$ classify every site? | Yes, and $D$ is minimal. | Earlier Lean theorem at all positive scales |
-| Does just the **last** ordinary count at $D$ classify every site? | Proved on two central regions and for comparable keys. The unrestricted statement remains open in this project. | Lean at scales 1–11. Modular search through 250 |
+| Does just the **last** ordinary count at $D$ classify every site? | Proved on two central regions and for comparable keys. The unrestricted statement remains open in this project. | Lean at scales 1-5 in this repository (`FCC.finite_range`). Scales 6-11 were checked in Lean in the earlier 0.5.0 release by modules that are not in this repository; the modular search through 250 is separate computational evidence |
 | Do global totals after two deletions through $4m$ classify the missing pair? | **No for every $m\ge7$.** Even the surviving graphs can be nonisomorphic. | Lean counterexample family |
 | Is $D_2=\max(4m,\lfloor(9m-5)/2\rfloor)$ the exact depth for every pair? | The lower bound is proved. The upper bound remains open in this project. | Lean lower bound for every scale. A single global total at $D_2$ distinguished every pair class at scales 1–17 in the computations |
 | Do distance and angle resolve the ambiguity? | With matched endpoint classes and an axial anchor, squared distance suffices. In general even the Gram matrix fails. | Lean positive theorem and counterexample |
@@ -52,7 +52,7 @@ $$
 T_{29}(p,r)-T_{29}(p,q)=71{,}850{,}564{,}528{,}600.
 $$
 
-Isomorphic graphs have identical totals at every length. This gap proves nonisomorphism even if the entire embedding and all vertex labels are forgotten. The exact identity is `Vacancy.Twist.seven`. Both totals themselves appear in `research/long_pairs.csv` from the independent arithmetic test.
+Isomorphic graphs have identical totals at every length. This gap proves nonisomorphism even if the entire embedding and all vertex labels are forgotten. The exact identity is `Vacancy.Twist.seven`. Both totals were also computed by an independent arithmetic test in the earlier release; that output file is not in this repository.
 
 ### The all-scale argument
 

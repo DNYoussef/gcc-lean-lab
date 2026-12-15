@@ -3,7 +3,7 @@ import Synergetics.Tetravolume
 /-!
 # What "whole number" volume requires
 
-MERGED.md, syn1_03-C42, syn2_03-C2, explainer_02-C48/C60. Work in
+Claim ids (ledger/status.tsv): syn1_03-C42, syn2_03-C2, explainer_02-C48/C60. Work in
 the even-coordinate-sum lattice. After adjoining cell centers we also
 allow odd-sum sites and triples with all fractional parts equal to 1/2.
 -/

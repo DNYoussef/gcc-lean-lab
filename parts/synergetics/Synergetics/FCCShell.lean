@@ -6,7 +6,7 @@ import Mathlib.Data.Int.Interval
 /-!
 # Counting actual FCC sites on a cuboctahedral shell
 
-MERGED.md, syn1_01-C29, syn2_02-C9 and explainer_02-C36. The shell
+Claim ids (ledger/status.tsv): syn1_01-C29, syn2_02-C9 and explainer_02-C36. The shell
 is the boundary of the intersection of a cube and an octahedron, restricted
 to sites of even coordinate sum. Separate the two horizontal square caps.
 On each remaining level use four half-open quadrants to avoid double counting.

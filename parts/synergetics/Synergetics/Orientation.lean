@@ -3,7 +3,7 @@ import Synergetics.Flags
 /-!
 # The two orientations of A
 
-MERGED.md, syn1_10-C7. Order each chamber from vertex through midpoint
+Claim ids (ledger/status.tsv): syn1_10-C7. Order each chamber from vertex through midpoint
 and face center to tetrahedron center. Interchanging the first two parent
 vertices pairs each positive chamber with a negative one.
 -/

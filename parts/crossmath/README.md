@@ -278,6 +278,6 @@ Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): 
 this part (37 `CrossMath`, 22 `Observations`) compiled. `Audit.lean` walked 5,948 safe kernel
 declarations from 121 project modules (this part plus the GrossmanKatz and Synergetics modules
 it imports), rejected project axioms and unsafe public declarations, and found only `propext`,
-`Classical.choice` and `Quot.sound`. Repository-wide, an axiom audit that imports all 276 modules of the four new parts walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The wider mathematical goals identified as
+`Classical.choice` and `Quot.sound`. Across the 276 library modules in the four new libraries, an axiom audit that imports all of them walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files of the GrossmanKatz, Synergetics and CrossMath parts are not library modules; each was run separately with `lake env lean` and exited 0. The wider mathematical goals identified as
 open in this guide are absent from the conclusions, or appear as explicit hypotheses.
 

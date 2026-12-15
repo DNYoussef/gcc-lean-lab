@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 /-!
 # Boundary counts and angular deficit
 
-MERGED.md, syn1_02-C8 to C10, C21, C23, syn1_18-C3, syn2_03-C9,
+Claim ids (ledger/status.tsv): syn1_02-C8 to C10, C21, C23, syn1_18-C3, syn2_03-C9,
 syn2_04-C19, explainer_02-C5. Euler characteristic two is explicit.
 These are combinatorial statements. No embedding or rigidity is inferred.
 -/

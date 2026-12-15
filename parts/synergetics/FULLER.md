@@ -275,7 +275,7 @@ The coordinate change $a\mapsto 2\otimes a$ has inverse $a\mapsto \frac12\otimes
 
 The project compiles with Lean and Mathlib 4.19.0. It has 78 modules, including 33 added for these topics, and all 45 earlier modules are unchanged. All 60 examples passed. The audit followed the dependencies of 2,735 theorem declarations, including generated ones, and found exactly `propext`, `Classical.choice` and `Quot.sound`. The index includes 810 public theorems, of which 513 are in the new modules. All index names were resolved in Lean.
 
-In the extracted project, run `lake exe cache get` followed by `python3 tools/verify.py --modules-only`. After building, the following short file displays the exact type and logical dependencies of the ordered-pair theorem.
+In the original release the check was `lake exe cache get` followed by a Python verification script (historical; not in this repository). In this repository build with `lake build Synergetics` from the repository root. After building, the following short file displays the exact type and logical dependencies of the ordered-pair theorem.
 
 ```lean
 import Synergetics

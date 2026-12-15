@@ -19,7 +19,7 @@ lake env lean Examples.lean
 lake env lean Audit.lean
 ```
 
-For a combined check including the ledger and the single-file export, run `python tools/verify.py` with Python 3.10 or later. The Python scripts use only the standard library. The proofs require only Lean and Mathlib. A local package mirror can be selected with the optional `--packages` argument to the verification script.
+The original release also had a combined Python check of the ledger and the single-file export (historical; the script and export are not in this repository). The proofs require only Lean and Mathlib.
 
 In a new Lean file in the project, start with the following.
 
@@ -109,9 +109,9 @@ A neighbor step has normalized squared length one. Each step changes a coordinat
 
 ## Source record and limits
 
-The original `ledger/MERGED.md` is preserved byte for byte. It has 826 records from *Synergetics*, 308 from *Synergetics 2* and 197 from *A Fuller Explanation*. Its 1,331 identifiers match the supplied INDEX. The combined registers group two readings into 4,339 groups. The last two index chunks of each Fuller volume add 76 MERGED records absent from those groups. These counts describe overlapping sources and must not be added together.
+In the original release the full claim ledger (historical; not in this repository, because it quotes the books) had 826 records from *Synergetics*, 308 from *Synergetics 2* and 197 from *A Fuller Explanation*. Its 1,331 identifiers match the supplied INDEX. The combined registers group two readings into 4,339 groups. The last two index chunks of each Fuller volume add 76 ledger records absent from those groups. These counts describe overlapping sources and must not be added together.
 
-Open `ledger/MERGED-status.tsv` and filter `scope_status` to find the 59 entries with a specific connection to this release. The other 1,272 entries are marked Unmapped. Each row keeps the source location, source verdicts, limited proof scope, declaration names and file locations. Several source records repeat a single mathematical statement. One record may also contain unrelated assertions.
+At release 0.1.0, 59 entries had a specific connection to that release and 1,272 were Unmapped. In this repository, open `ledger/status.tsv` and filter the status column; each row keeps the claim identifier, the section number, the status and the theorem names. Several source records repeat a single mathematical statement. One record may also contain unrelated assertions.
 
 | Status | Meaning |
 |---|---|
@@ -121,6 +121,6 @@ Open `ledger/MERGED-status.tsv` and filter `scope_status` to find the 59 entries
 | Correction, Clarified, Counterexample | The scope column records the repair or the witness against the stated generalization. |
 | Unmapped | This release makes no determination. |
 
-Edit `ledger/targets.tsv` when adding results. Then run `python tools/ledger.py` to regenerate the status table. The script checks source IDs, required ledger fields and declaration names. The table preserves both the original reader verdict and any later lead verdict.
+`ledger/targets.tsv` lists the ledger identifiers each result addresses, with its status, theorem names and scope. The script that regenerated the original status table, and the reader and lead verdicts it kept, are historical and not in this repository.
 
 The project uses the supplied ledgers as textual evidence. It does not independently authenticate the books' printed pages. Euler's formula for arbitrary embedded polyhedra, general triangulation of lattice polytopes, a tiling of space by Mites, physical rigidity and the universal kissing-number bound remain outside this release. A useful next geometric goal is to prove the cube, octahedron, rhombic dodecahedron and vector-equilibrium volumes from certified hull decompositions with explicit scales.

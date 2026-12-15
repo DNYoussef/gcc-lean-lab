@@ -5,7 +5,7 @@ import Mathlib.Data.Fin.Tuple.Sort
 /-!
 # Barycentric subdivision into 24 parts
 
-MERGED.md, syn1_01-C5, syn1_09-C40, syn1_10-C7 and syn2_01-C16.
+Claim ids (ledger/status.tsv): syn1_01-C5, syn1_09-C40, syn1_10-C7 and syn2_01-C16.
 An ordering selects a vertex, its incident edge, an incident face and the
 whole tetrahedron. The four centers form one chamber. For a regular parent
 these are Fuller's A modules. For an arbitrary parent we prove equality of

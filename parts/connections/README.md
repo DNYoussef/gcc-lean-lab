@@ -22,8 +22,10 @@ ported GrossmanKatz, Synergetics and CrossMath builds:
   the logit chart for `y (1 + y)` on `y > 0`.
 
 In the assembled repository (Lean 4.28.0, Mathlib v4.28.0) `lake build` of all default targets,
-this part included, exited 0 from an empty build folder, and the repository-wide axiom audit
-over all 276 new modules found only `propext`, `Classical.choice` and `Quot.sound`. Build this
+this part included, exited 0 from an empty build folder, and an axiom audit over the 276 library
+modules in the four new libraries (this part's six included) found only `propext`,
+`Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files
+of the other parts were run separately and exited 0. Build this
 part with `lake build Connections` from the repository root.
 
 ## What is not claimed
@@ -47,9 +49,9 @@ such a `z` to exist, so the theorems take `z` as given.
 | `IsExactChart.deriv_mul` | On `D`, `z' * f = 1`. |
 | `IsExactChart.hasDerivAt_comp` | Along a solution of `y' = f y` that is in `D`, `z (y t)` has derivative `1`. |
 | `IsExactChart.sub_eq` | If the solution stays in `D` on `[s, t]`, then `z (y t) - z (y s) = t - s`. |
-| `IsExactChart.euler_exact`, `IsExactChart.rk4_exact` | In the chart the right-hand side is the constant `1`, so one explicit Euler step, or one classical Runge-Kutta 4 step, of any size `dt >= 0` lands exactly on `z (y (s + dt))`. |
+| `IsExactChart.euler_exact`, `IsExactChart.rk4_exact` | In the chart the right-hand side is the constant `1`, so one explicit Euler step, or one classical Runge-Kutta 4 step, of any size `dt >= 0` lands exactly on `z (y (s + dt))`, provided `y` solves `y' = f y` and stays in `D` at every `r` in `[s, s + dt]`. |
 | `IsExactChart.sub_eq_sub` | Two exact charts for the same field differ by a constant on any interval inside the domain. |
-| `IsExactChart.add_const`, `IsExactChart.const_mul` | A chart plus a constant is a chart; scaling the field by `k` divides the chart by `k`. |
+| `IsExactChart.add_const`, `IsExactChart.const_mul` | A chart plus a constant is a chart; scaling the field by a nonzero `k` divides the chart by `k`. |
 | `sub_eq_mul_of_hasDerivAt` | A function with constant derivative `c` on `[s, t]` changes by `c (t - s)`. |
 | `hasDerivAt_logRatio` | `log ((1 + y) / (1 - y))` has derivative `2 / (1 - y^2)` on `-1 < y < 1`. |
 
@@ -81,8 +83,8 @@ an exact chart for `1 - y^2` on `-1 < y < 1` (at `y = 1/2` the two derivatives a
 |---|---|
 | `isExactChart_tsallis_decode` | The Tsallis decoder is the exact chart of the linear field `1 + (1 - q) x` on its realm, for every `q`. |
 | `tsallis_linear_flow` | Every global solution of `x' = 1 + (1 - q) x` in the realm is uniform in the GK scale `Tsallis.chart q`. |
-| `qlog_eq_power_chart` | The q-logarithm equals the power chart for `y^q` plus the constant `-1 / (1 - q)`. Box-Cox with exponent `lambda`, the q-logarithm with `q = 1 - lambda`, and the exact chart of `y^(1 - lambda)` are one choice. |
-| `qlog_flow` | Along a solution of `y' = y^q`, the q-logarithm advances by exactly the elapsed time. |
+| `qlog_eq_power_chart` | For `q` not equal to 1 and a positive input, the q-logarithm equals the power chart for `y^q` plus the constant `-1 / (1 - q)`. Box-Cox with exponent `lambda`, the q-logarithm with `q = 1 - lambda`, and the exact chart of `y^(1 - lambda)` are one choice. |
+| `qlog_flow` | For `q` not equal to 1, a positive-valued `y` and `s <= t`: if `y' = y^q` at every point of `[s, t]`, the q-logarithm advances from `s` to `t` by exactly `t - s`. (At `q = 1` the q-logarithm is the ordinary logarithm, a separate case.) |
 
 ## Rapidity (links ExactChart, GrossmanKatz and Synergetics)
 

@@ -3,7 +3,8 @@ import Synergetics.WalkCertificate
 /-!
 # Kernel-checked finite instances of the scalar FCC conjecture
 
-Regenerate the proposed rows using tools/rows.py. The data are untrusted inputs.
+The proposed rows came from a generator script in the original release (historical; not in this
+repository). The data are untrusted inputs.
 Every row and every final pairwise inequality is checked by kernel reduction.
 -/
 

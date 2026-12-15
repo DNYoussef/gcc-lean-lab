@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 
 /-!
 # Minimum enclosure
-MERGED.md, syn1_03-C5, syn1_13-C27, syn1_18-C3, syn2_03-C9.
+Claim ids (ledger/status.tsv): syn1_03-C5, syn1_13-C27, syn1_18-C3, syn2_03-C9.
 
 We test the convex hull for nonempty ambient interior. This excludes a flat
 collection of four points. The dimension argument works in every dimension.

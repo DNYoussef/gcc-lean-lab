@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Events and relationships
 
-MERGED.md, syn1_02-C27, syn1_03-C1, syn2_02-C26, explainer_02-C32.
+Claim ids (ledger/status.tsv): syn1_02-C27, syn1_03-C1, syn2_02-C26, explainer_02-C32.
 An event is simply a label. A *direct and unique relationship* is an unordered
 two-element subset. There are no self-links and no assumption about physical forces.
 -/

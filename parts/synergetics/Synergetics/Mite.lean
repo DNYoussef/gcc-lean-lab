@@ -5,7 +5,7 @@ import Mathlib.Analysis.Convex.Join
 /-!
 # A, B and the Mite
 
-MERGED.md, syn1_09-C40, syn1_10-C24, syn2_04-C31, explainer_03-C22/C24.
+Claim ids (ledger/status.tsv): syn1_09-C40, syn1_10-C24, syn2_04-C31, explainer_03-C22/C24.
 Use the diagonal P(t)=(t,t,t) from the octahedral center P(0) to the
 reference tetrahedral center P(1/2). The shared face has center P(1/3).
 Reflection in its plane sends P(1/2) to P(1/6).

@@ -5,7 +5,7 @@ import Mathlib.Data.Fintype.Prod
 /-!
 # Shells as subdivided surfaces
 
-MERGED.md, syn1_01-C29, syn1_02-C32/C48, syn1_05-C22, syn2_02-C9
+Claim ids (ledger/status.tsv): syn1_01-C29, syn1_02-C32/C48, syn1_05-C22, syn2_02-C9
 and explainer_02-C36/C39. Each node has exactly one owner feature.
 At frequency k+1 each edge has k internal positions. A strictly internal
 triangular node has three positive barycentric integers of sum k+1,

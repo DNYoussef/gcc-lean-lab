@@ -176,7 +176,7 @@ Here $D_2$ is the least round at which the history of global totals distinguishe
 
 The longer delay comes from two sites on opposite sides of the crystal whose transverse endpoint coordinates differ by opposite quarter turns. For short enough connecting walks, the octahedral faces cannot interfere. The remaining box constraints let us exchange two axes in the step schedule and reverse the one-dimensional counts. These operations keep every cross count equal. The two vacancy totals must therefore remain equal as well.
 
-The project archive contains this lower-bound argument in `research/pair_delay.md` for mathematical review. Lean checks the $4m$ bound. The stronger estimate still awaits formal verification. The proposed universal upper bound remains open. In the computation, the scale 9–13 test uses arithmetic modulo $2^{64}$. Every class has a distinct residue, which implies distinct integer totals. A separate direct computation with arbitrary-precision integers confirms that the selected witness pairs first differ exactly at the candidate rounds for scales 7–13.
+The original project archive contained this lower-bound argument as a research note for mathematical review (earlier release; not in this repository). Lean checks the $4m$ bound. The stronger estimate still awaits formal verification. The proposed universal upper bound remains open. In the computation, the scale 9–13 test uses arithmetic modulo $2^{64}$. Every class has a distinct residue, which implies distinct integer totals. A separate direct computation with arbitrary-precision integers confirms that the selected witness pairs first differ exactly at the candidate rounds for scales 7–13.
 
 ## 6. How to use the results
 

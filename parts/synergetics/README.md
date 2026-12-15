@@ -4,10 +4,14 @@
 
 Lean 4 checks of mathematical statements extracted from R. Buckminster Fuller, Synergetics 1
 and 2 (1975, 1979), with related geometry (Coxeter reflection groups, rigidity, FCC and E8
-packing and kissing numbers, foams, origami, rational trigonometry, gyrovector spaces). Each
-Fuller claim is cited by its paragraph number and is proved, repaired or refuted in Lean.
-[ledger/status.tsv](ledger/status.tsv) lists which, by claim identifier, section number, status
-and theorem names. No book text is included. Two global packing-density results (FCC and E8
+packing and kissing numbers, foams, origami, rational trigonometry, gyrovector spaces). The
+project formalizes selected claims from these books and from *A Fuller Explanation* (197 of the
+ledger entries, ids starting `explainer`), cited by paragraph number.
+[ledger/status.tsv](ledger/status.tsv) records each ledger entry's claim identifier, section
+number, status and theorem names. Of its 1,331 entries, 1,242 are Unmapped (no determination
+here); the other 89 are Scoped 27, Partial 25, Proved 11, Counterexample 9, Correction 6,
+Conditional 5, Hypothesis 3, Clarified 2 and Definition 1, so a mapped entry is not always a
+full proof of the claim as stated. No book text is included. Two global packing-density results (FCC and E8
 optimality) are external and are not proved here. The code was written with AI assistance; the
 Lean kernel check is the evidence.
 
@@ -38,7 +42,7 @@ lake env lean parts/synergetics/Examples.lean
 Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): `Audit.lean`
 checked 4,987 theorem declarations across 152 modules (150 `Synergetics` modules that contain
 theorems, plus `Fuller.Counts` and `Fuller.Volumes`) and found only `propext`, `Quot.sound` and
-`Classical.choice`. All 1,373 names in `ledger/Theorems.tsv` resolve to theorems. Repository-wide, an axiom audit that imports all 276 modules of the four new parts walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`.
+`Classical.choice`. All 1,373 names in `ledger/Theorems.tsv` resolve to theorems. Across the 276 library modules in the four new libraries, an axiom audit that imports all of them walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files of the GrossmanKatz, Synergetics and CrossMath parts are not library modules; each was run separately with `lake env lean` and exited 0.
 
 ## Find a proof
 

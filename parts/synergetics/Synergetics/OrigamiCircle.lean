@@ -5,7 +5,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # A flat quarter-disc packet
 
-MERGED.md syn1_08-C45. The three diameters are x = y, x = 0 and y = 0.
+Claim ids (ledger/status.tsv): syn1_08-C45. The three diameters are x = y, x = 0 and y = 0.
 The diagonal splits only two opposite quadrants. The resulting six panels
 have angles 45, 45, 90, 45, 45, 90 degrees in circular order. We model
 ideal zero-thickness folding without specifying a stacking order.

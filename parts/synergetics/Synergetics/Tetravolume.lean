@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Tetravolume is a ratio of actual volumes
 
-MERGED.md, syn1_18-C12 and syn1_01-C3. In raw Cartesian coordinates a
+Claim ids (ledger/status.tsv): syn1_18-C12 and syn1_01-C3. In raw Cartesian coordinates a
 nearest-neighbor edge has squared length 2. The reference tetrahedron has
 determinant of absolute value 2. The standard simplex's measure cancels.
 -/

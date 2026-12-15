@@ -45,7 +45,7 @@ Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): 
 walked 3,242 safe kernel declarations from the 55 modules of this part, checked 1,409 named
 theorems and 420 other public entries against `docs/LabAll.tsv`, and accepted only `propext`,
 `Quot.sound` and `Classical.choice` as transitive axioms. It rejects any project axiom and any
-unsafe public declaration; `sorry` would appear as `sorryAx` and fail it. Repository-wide, an axiom audit that imports all 276 modules of the four new parts walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`.
+unsafe public declaration; `sorry` would appear as `sorryAx` and fail it. Across the 276 library modules in the four new libraries, an axiom audit that imports all of them walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files of the GrossmanKatz, Synergetics and CrossMath parts are not library modules; each was run separately with `lake env lean` and exited 0.
 
 The 4.28 port changed proofs, imports and seven statements. The seven statement edits are
 explicit-argument changes forced by Mathlib: `NormedSpace.exp R x` became `NormedSpace.exp x` in
