@@ -111,7 +111,7 @@ A neighbor step has normalized squared length one. Each step changes a coordinat
 
 In the original release the full claim ledger (historical; not in this repository, because it quotes the books) had 826 records from *Synergetics*, 308 from *Synergetics 2* and 197 from *A Fuller Explanation*. Its 1,331 identifiers match the supplied INDEX. The combined registers group two readings into 4,339 groups. The last two index chunks of each Fuller volume add 76 ledger records absent from those groups. These counts describe overlapping sources and must not be added together.
 
-At release 0.1.0, 59 entries had a specific connection to that release and 1,272 were Unmapped. In this repository, open `ledger/status.tsv` and filter the status column; each row keeps the claim identifier, the section number, the status and the theorem names. Several source records repeat a single mathematical statement. One record may also contain unrelated assertions.
+At release 0.1.0, 59 entries had a specific connection to that release and 1,272 were Unmapped. In this repository, open `ledger/status.tsv` and filter the status column; each row keeps the claim identifier, the source location where one is recorded, the status and the theorem names. The scope column named in the table below is in `ledger/targets.tsv`, keyed by the same claim identifiers (its `ids` column). Several source records repeat a single mathematical statement. One record may also contain unrelated assertions.
 
 | Status | Meaning |
 |---|---|

@@ -6,9 +6,11 @@ Lean 4 checks of mathematical statements extracted from R. Buckminster Fuller, S
 and 2 (1975, 1979), with related geometry (Coxeter reflection groups, rigidity, FCC and E8
 packing and kissing numbers, foams, origami, rational trigonometry, gyrovector spaces). The
 project formalizes selected claims from these books and from *A Fuller Explanation* (197 of the
-ledger entries, ids starting `explainer`), cited by paragraph number.
-[ledger/status.tsv](ledger/status.tsv) records each ledger entry's claim identifier, section
-number, status and theorem names. Of its 1,331 entries, 1,242 are Unmapped (no determination
+ledger entries, ids starting `explainer`).
+[ledger/status.tsv](ledger/status.tsv) records each ledger entry's claim identifier, its source
+location (paragraph or section number where available; some entries have a chapter only or
+none), status and theorem names; [ledger/targets.tsv](ledger/targets.tsv) gives the scope of
+each mapped result. Of the 1,331 entries in status.tsv, 1,242 are Unmapped (no determination
 here); the other 89 are Scoped 27, Partial 25, Proved 11, Counterexample 9, Correction 6,
 Conditional 5, Hypothesis 3, Clarified 2 and Definition 1, so a mapped entry is not always a
 full proof of the claim as stated. No book text is included. Two global packing-density results (FCC and E8
