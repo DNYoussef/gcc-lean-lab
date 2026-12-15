@@ -1,0 +1,105 @@
+# Connections
+
+Theorems that join the other parts of this repository: the generated (non-Newtonian)
+calculus part (`GrossmanKatz`, `GKRelatives`), the Synergetics part (`Synergetics`) and
+the CrossMath part (`CrossMath`). It holds one general theorem, the exact chart for a
+scalar autonomous equation, its six standard instances, and bridges that show the same
+object appearing in two or three of the other parts.
+
+The code was written with AI assistance; the kernel check is the evidence.
+
+What was run, with Lean 4.28.0 and Mathlib v4.28.0, one module at a time against the
+ported GrossmanKatz, Synergetics and CrossMath builds:
+
+- Each of the five modules and the `Connections` root compiled with exit 0 and no errors.
+- `#print axioms` on all 34 theorems in the five modules reported only `propext`,
+  `Classical.choice` and `Quot.sound`. A planted `sorry` theorem checked in the same run
+  reported `sorryAx`, so the check can fail.
+- A word search of the `.lean` files for `sorry`, `admit`, `native_decide` and `axiom`
+  found nothing; the same search found the planted control.
+- Two wrong charts, stated with the proofs of the true instances, were rejected by Lean:
+  `arctan` for `1 - y^2` (type mismatch, `1 / (1 + x^2)` against `1 / (1 - x^2)`), and
+  the logit chart for `y (1 + y)` on `y > 0`.
+
+In the assembled repository (Lean 4.28.0, Mathlib v4.28.0) `lake build` of all default targets,
+this part included, exited 0 from an empty build folder, and the repository-wide axiom audit
+over all 276 new modules found only `propext`, `Classical.choice` and `Quot.sound`. Build this
+part with `lake build Connections` from the repository root.
+
+## What is not claimed
+
+- The exact-chart results are identities in exact real arithmetic. They do not bound
+  floating-point error, step counts or tolerances, and they do not rank solvers.
+- Transport of a derivative between calculi (the GK bridges) is a statement about
+  derivatives in coordinates. It is not a statement about numerical accuracy.
+- Nothing here identifies a finite difference on a geometric grid with a derivative in
+  log time.
+
+## ExactChart (Mathlib only)
+
+`IsExactChart f z D` says: on the domain `D` the field `f` is nonzero and `z` has
+derivative `1 / f`. In the usual setting `f` is continuous and nonzero on an open
+interval and `z` is an antiderivative of `1 / f` there; continuity is only needed for
+such a `z` to exist, so the theorems take `z` as given.
+
+| Lean name | Statement |
+|---|---|
+| `IsExactChart.deriv_mul` | On `D`, `z' * f = 1`. |
+| `IsExactChart.hasDerivAt_comp` | Along a solution of `y' = f y` that is in `D`, `z (y t)` has derivative `1`. |
+| `IsExactChart.sub_eq` | If the solution stays in `D` on `[s, t]`, then `z (y t) - z (y s) = t - s`. |
+| `IsExactChart.euler_exact`, `IsExactChart.rk4_exact` | In the chart the right-hand side is the constant `1`, so one explicit Euler step, or one classical Runge-Kutta 4 step, of any size `dt >= 0` lands exactly on `z (y (s + dt))`. |
+| `IsExactChart.sub_eq_sub` | Two exact charts for the same field differ by a constant on any interval inside the domain. |
+| `IsExactChart.add_const`, `IsExactChart.const_mul` | A chart plus a constant is a chart; scaling the field by `k` divides the chart by `k`. |
+| `sub_eq_mul_of_hasDerivAt` | A function with constant derivative `c` on `[s, t]` changes by `c (t - s)`. |
+| `hasDerivAt_logRatio` | `log ((1 + y) / (1 - y))` has derivative `2 / (1 - y^2)` on `-1 < y < 1`. |
+
+The six instances, each with its exact domain:
+
+| Lean name | Field `f` | Domain | Chart `z` |
+|---|---|---|---|
+| `isExactChart_exp` | `exp y` | all `y` | `1 - exp (-y)` |
+| `isExactChart_mul_one_add` | `y (1 + y)` | `y > 0` | `log (y / (1 + y))` |
+| `isExactChart_arctan` | `1 + y^2` | all `y` | `arctan y` |
+| `isExactChart_artanh` | `1 - y^2` | `-1 < y < 1` | `artanh y` (rapidity) |
+| `isExactChart_power` | `k y^p`, `k` nonzero, `p` not 1 | `y > 0` | `y^(1-p) / (k (1-p))` (Box-Cox, exponent `1 - p`) |
+| `isExactChart_logistic` | `y (1 - y)` | `0 < y < 1` | `log (y / (1 - y))` (logit) |
+
+`not_isExactChart_arctan_one_sub_sq` is a rejected chart, proved false: `arctan` is not
+an exact chart for `1 - y^2` on `-1 < y < 1` (at `y = 1/2` the two derivatives are
+`4/5` and `4/3`).
+
+## Generated (links ExactChart and GrossmanKatz)
+
+| Lean name | Statement |
+|---|---|
+| `hasD_of_isExactChart` | If the inverse of a GK scale `sigma` is an exact chart for `f`, every solution of `y' = f y` has GK derivative `sigma 1` (classical input, `sigma` output): a generated calculus is ordinary calculus in coordinates. |
+| `eq_uniform_of_isExactChart` | A global solution that stays in the domain is GK-uniform, `y t = sigma (t + c)`. |
+
+## Tsallis (links ExactChart and GKRelatives)
+
+| Lean name | Statement |
+|---|---|
+| `isExactChart_tsallis_decode` | The Tsallis decoder is the exact chart of the linear field `1 + (1 - q) x` on its realm, for every `q`. |
+| `tsallis_linear_flow` | Every global solution of `x' = 1 + (1 - q) x` in the realm is uniform in the GK scale `Tsallis.chart q`. |
+| `qlog_eq_power_chart` | The q-logarithm equals the power chart for `y^q` plus the constant `-1 / (1 - q)`. Box-Cox with exponent `lambda`, the q-logarithm with `q = 1 - lambda`, and the exact chart of `y^(1 - lambda)` are one choice. |
+| `qlog_flow` | Along a solution of `y' = y^q`, the q-logarithm advances by exactly the elapsed time. |
+
+## Rapidity (links ExactChart, GrossmanKatz and Synergetics)
+
+| Lean name | Statement |
+|---|---|
+| `rapid_eq_artanh` | The gyrovector rapidity equals `artanh` on `-1 < x < 1`. |
+| `sigmoidal_symm_eq` | The inverse of the GK sigmoidal scale is twice the rapidity. |
+| `isExactChart_rapid` | The gyrovector rapidity is an exact chart for `1 - y^2`. |
+| `isExactChart_sigmoidal` | The inverse of the GK sigmoidal scale is an exact chart for `(1 - y^2) / 2`. |
+| `sigmoidal_flow` | Every global solution of `y' = (1 - y^2) / 2` in `(-1, 1)` is uniform in the sigmoidal scale. |
+| `toDisk_add` | GK sigmoidal addition, `(x + y) / (1 + x y)`, is Moebius gyroaddition along every diameter of the unit disk. |
+| `rapidity_flow` | The flow of `y' = 1 - y^2`: `y t = (y s + tanh (t - s)) / (1 + y s tanh (t - s))`. |
+| `rapidity_flow_line` | The same flow on a diameter: the state at `t` is the state at `s` gyro-added to the point at rapidity `t - s`. |
+
+## Elasticity (links GrossmanKatz and CrossMath)
+
+| Lean name | Statement |
+|---|---|
+| `slope_hasDerivAt` | For a positive power mixture, the CrossMath slope is the derivative of the log of the mixture total in log input: the elasticity. |
+| `bigeometric_eq_exp_slope` | The GK bigeometric derivative of the mixture is the exponential of that slope. |
