@@ -1,0 +1,94 @@
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+
+/-!
+# Minimum enclosure
+MERGED.md, syn1_03-C5, syn1_13-C27, syn1_18-C3, syn2_03-C9.
+
+We test the convex hull for nonempty ambient interior. This excludes a flat
+collection of four points. The dimension argument works in every dimension.
+-/
+namespace Synergetics
+
+abbrev Point := Fin 3 → ℝ
+
+def encloses {d n : ℕ} (p : Fin n → Fin d → ℝ) : Prop :=
+  (interior (convexHull ℝ (Set.range p))).Nonempty
+
+theorem minimum_enclosure {d n : ℕ} (p : Fin n → Fin d → ℝ)
+    (h : encloses p) : d + 1 ≤ n := by
+  have hs := affineSpan_eq_top_of_nonempty_interior h
+  haveI : Nonempty (Fin n) := Fintype.card_pos_iff.mp
+    (AffineSubspace.card_pos_of_affineSpan_eq_top ℝ _ _ hs)
+  have hv := AffineSubspace.vectorSpan_eq_top_of_affineSpan_eq_top ℝ _ _ hs
+  have hdim := finrank_vectorSpan_range_add_one_le ℝ p
+  rw [hv, finrank_top, Module.finrank_pi, Fintype.card_fin, Fintype.card_fin] at hdim
+  exact hdim
+
+theorem minimum_in_space {n : ℕ} (p : Fin n → Point) (h : encloses p) : 4 ≤ n :=
+  minimum_enclosure p h
+
+theorem simplex_encloses_iff {d : ℕ} (p : Fin (d+1) → Fin d → ℝ) :
+    encloses p ↔ AffineIndependent ℝ p := by
+  unfold encloses
+  rw [interior_convexHull_nonempty_iff_affineSpan_eq_top]
+  constructor
+  · intro hs
+    rw [affineIndependent_iff_finrank_vectorSpan_eq ℝ p (Fintype.card_fin (d+1)),
+      AffineSubspace.vectorSpan_eq_top_of_affineSpan_eq_top ℝ _ _ hs,
+      finrank_top, Module.finrank_pi, Fintype.card_fin]
+  · intro hi
+    exact hi.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr (by simp [Module.finrank_pi])
+
+/-- Reference sites in the odd-sum translate of the face-centered cubic lattice. -/
+def v : Point := ![1, 0, 0]
+def w : Point := ![0, 1, 0]
+def z : Point := ![0, 0, 1]
+def apex : Point := ![1, 1, 1]
+def reference : Fin 4 → Point := ![v, w, z, apex]
+
+/-- Attainment of the lower bound, proved independently of the volume formula. -/
+theorem reference_encloses : encloses reference := by
+  rw [simplex_encloses_iff, affineIndependent_iff_of_fintype]
+  intro a hsum hvec i
+  rw [Finset.weightedVSub_eq_linear_combination _ hsum, Fin.sum_univ_four] at hvec
+  rw [Fin.sum_univ_four] at hsum
+  have h0 := congrFun hvec 0
+  have h1 := congrFun hvec 1
+  have h2 := congrFun hvec 2
+  change a 0 * 1 + a 1 * 0 + a 2 * 0 + a 3 * 1 = 0 at h0
+  change a 0 * 0 + a 1 * 1 + a 2 * 0 + a 3 * 1 = 0 at h1
+  change a 0 * 0 + a 1 * 0 + a 2 * 1 + a 3 * 1 = 0 at h2
+  fin_cases i
+  · change a 0 = 0
+    linarith
+  · change a 1 = 0
+    linarith
+  · change a 2 = 0
+    linarith
+  · change a 3 = 0
+    linarith
+
+/-- Convex hull of the four supplied points, allowing degeneracy. -/
+def hull (a b c d : Point) : Set Point := convexHull ℝ {a, b, c, d}
+
+theorem range_four (a b c d : Point) :
+    Set.range ![a, b, c, d] = ({a, b, c, d} : Set Point) := by
+  ext x
+  simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨i, rfl⟩
+    fin_cases i <;> simp
+  · rintro (rfl | rfl | rfl | rfl)
+    · exact ⟨0, rfl⟩
+    · exact ⟨1, rfl⟩
+    · exact ⟨2, rfl⟩
+    · exact ⟨3, rfl⟩
+
+theorem reference_interior : (interior (hull v w z apex)).Nonempty := by
+  have h := reference_encloses
+  rwa [encloses, reference, range_four] at h
+
+end Synergetics

@@ -1,0 +1,55 @@
+import Synergetics.Orientation
+import Synergetics.Consequences
+import Synergetics.Distance
+import Synergetics.WalkLattice
+import Synergetics.WalkFinite
+import Synergetics.WalkAxis
+import Synergetics.WalkBalance
+import Synergetics.WalkResidual
+import Synergetics.WalkGraph
+import Synergetics.WalkHistory
+import Synergetics.WalkCollision
+import Synergetics.WalkRefinement
+import Synergetics.WalkWeighted
+import Synergetics.VacancyHistory
+import Synergetics.Vacancy201
+import Synergetics.VacancyIso
+import Synergetics.VacancyDouble
+
+import Synergetics.CoxeterH3
+import Synergetics.RigidityStress
+import Synergetics.Buckyball
+import Synergetics.RationalSpace
+import Synergetics.Kissing
+import Synergetics.KissingEquality
+import Synergetics.KissingDesign
+import Synergetics.ContactSymmetry
+import Synergetics.PackingBound
+import Synergetics.FourierPacking
+import Synergetics.KelvinTiling
+import Synergetics.Foams
+import Synergetics.PenroseGrowth
+import Synergetics.Inflation
+import Synergetics.Hat
+import Synergetics.OrigamiCircle
+import Synergetics.OrigamiNet
+import Synergetics.GyroEinstein
+
+import Synergetics.DoubleRenewalFar
+import Synergetics.FoamAreaRigidity
+import Synergetics.FoldMotionBoundary
+import Synergetics.GyroHigherBoost
+import Synergetics.GyroHigherDisk
+import Synergetics.HatLocalCount
+import Synergetics.PackingLimitSpectral
+import Synergetics.PackingMeasured
+import Synergetics.PairAxis
+import Synergetics.PairEncoding
+import Synergetics.ParentRigidity
+import Synergetics.ScalarWide
+import Synergetics.TwistExact
+import Synergetics.JointRecovery
+import Synergetics.GraphQuestions
+import Synergetics.PartialRecovery
+
+/-! # Synergetics, graph symmetry and related geometry -/

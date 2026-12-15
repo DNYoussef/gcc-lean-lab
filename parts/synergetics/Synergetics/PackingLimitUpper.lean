@@ -1,0 +1,150 @@
+import Synergetics.PackingLimitKernel
+import Synergetics.PackingLimitExamples
+
+/-!
+# A Euclidean packing upper bound from a positive-type test function
+
+The centers need only be pairwise separated. All samples are finite by
+compactness. The background radius exceeds the observation radius by
+three packing radii. After the observation radius tends to infinity,
+the fixed truncation radius in the background estimate can be removed.
+-/
+set_option autoImplicit false
+noncomputable section
+namespace Synergetics.Packing
+open MeasureTheory Set Filter Topology Metric
+open scoped RealInnerProductSpace
+
+variable {n : ℕ} {r : ℝ} {ι : Type*} (x : ι → Space n)
+  (hr : 0 < r) (sep : ∀ i j, i ≠ j → 2*r ≤ dist (x i) (x j))
+
+include hr sep in
+theorem finite_centers (o : Space n) (T : ℝ) :
+    {i | dist (x i) o < T}.Finite := by
+  obtain ⟨t,_,ht,h⟩ := (isCompact_closedBall o T).finite_cover_balls hr
+  let A := {i | dist (x i) o < T}
+  have pick (i : A) : ∃ y : t, dist (x i.val) y.val < r := by
+    obtain ⟨y,hy,hm⟩ := mem_iUnion₂.mp (h (mem_closedBall.mpr (le_of_lt i.property)))
+    exact ⟨⟨y,hy⟩,mem_ball.mp hm⟩
+  choose f hf using pick
+  have inj : Function.Injective f := by
+    intro i j e
+    by_contra ne
+    have u := sep i.val j.val (fun g => ne (Subtype.ext g))
+    have a := hf i
+    have b := hf j
+    rw [e] at a
+    rw [dist_comm] at b
+    linarith [dist_triangle (x i.val) (f j).val (x j.val)]
+  letI : Finite t := finite_coe_iff.mpr ht
+  exact finite_coe_iff.mp (Finite.of_injective f inj)
+
+include sep in
+private theorem occupied_sample {S : Finset ι} {o : Space n} {R : ℝ}
+    (hs : ∀ i, i ∈ S ↔ dist (x i) o < R+r) :
+    volume.real (occupiedSet x r o R) ≤ S.card * volume.real (ball (0 : Space n) r) := by
+  let U := ⋃ i ∈ S, ball (x i) r
+  have s : occupiedSet x r o R ⊆ U := by
+    rintro y ⟨hy,h⟩
+    obtain ⟨i,hi⟩ := mem_iUnion.mp h
+    refine mem_iUnion₂.mpr ⟨i,(hs i).mpr ?_,hi⟩
+    rw [mem_ball,dist_comm] at hi
+    linarith [mem_ball.mp hy,dist_triangle (x i) y o]
+  have b : U ⊆ ball o (R+r+r) := by
+    intro y hy
+    obtain ⟨i,hi,h⟩ := mem_iUnion₂.mp hy
+    rw [mem_ball]
+    linarith [(hs i).mp hi,mem_ball.mp h,dist_triangle y (x i) o]
+  have hd : (↑S : Set ι).PairwiseDisjoint (fun i => ball (x i) r) := by
+    intro i _ j _ h
+    apply ball_disjoint_ball
+    simpa only [two_mul] using sep i j h
+  refine le_trans (measureReal_mono s (measure_ne_top_of_subset b measure_ball_lt_top.ne)) ?_
+  have ev (i : ι) : volume.real (ball (x i) r) = volume.real (ball (0 : Space n) r) := by
+    rw [Measure.real,Measure.real,Measure.addHaar_ball_center]
+  unfold U
+  rw [measureReal_biUnion_finset hd (fun _ _ => measurableSet_ball)
+    (fun _ _ => measure_ball_lt_top.ne)]
+  simp only [ev,Finset.sum_const,nsmul_eq_mul,le_refl]
+
+namespace PackingKernel
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  (P : PackingKernel n r H)
+
+include hr sep in
+theorem occupied_bound (o : Space n) (R : ℝ) {d : ℝ} (hd : 2*r ≤ d) :
+    volume.real (occupiedSet x r o R) ≤
+    P.K 0 * (volume.real (ball o (R+3*r-d)) * P.partialMass d +
+       (volume.real (ball o (R+3*r)) - volume.real (ball o (R+3*r-d))) * P.absoluteMass) *
+      volume.real (ball (0 : Space n) r) := by
+  let S := (finite_centers x hr sep o (R+r)).toFinset
+  have hs (i) : i ∈ S ↔ dist (x i) o < R+r := by simp [S]
+  have b := P.sample_bound x sep S o (T := R+3*r) (fun i hi => by linarith [(hs i).mp hi])
+  have e := P.background_energy o (R+3*r) hd (by linarith)
+  exact le_trans (occupied_sample x sep hs)
+    (mul_le_mul_of_nonneg_right (b.trans (mul_le_mul_of_nonneg_left e P.positive.le))
+      measureReal_nonneg)
+
+def upper (d R : ℝ) := P.K 0 * ((1+(3*r-d)/R)^n * P.partialMass d +
+    ((1+3*r/R)^n - (1+(3*r-d)/R)^n) * P.absoluteMass) * volume.real (ball (0 : Space n) r)
+
+include hr sep in
+theorem finite_upper [NeZero n] (o : Space n) {d R : ℝ} (hd : 2*r ≤ d) (hR : d < R) :
+    coveredFraction x r o R ≤ P.upper d R := by
+  have h : 0 < R := by linarith
+  have hv : 0 < volume.real (ball o R) := by
+    apply ENNReal.toReal_pos _ measure_ball_lt_top.ne
+    exact (isOpen_ball.measure_pos volume (nonempty_ball.mpr h)).ne'
+  have e := P.occupied_bound x hr sep o R hd
+  rw [show R+3*r-d = R+(3*r-d) by ring,CellPacking.scale_shift o h (d := 3*r-d)
+    (by linarith),CellPacking.scale_shift o h (d := 3*r) (by linarith)] at e
+  rw [coveredFraction,div_le_iff₀ hv,upper]
+  exact e.trans_eq (by ring)
+
+
+omit [CompleteSpace H] in
+theorem upper_tendsto (d : ℝ) :
+    Tendsto (P.upper d) atTop (𝓝 (P.K 0 * P.partialMass d * volume.real (ball (0 : Space n) r))) := by
+  have h (a : ℝ) : Tendsto (fun R : ℝ => (1+a/R)^n) atTop (𝓝 1) := by
+    have t : Tendsto (fun R : ℝ => a/R) atTop (𝓝 0) :=
+      tendsto_const_nhds.div_atTop tendsto_id
+    simpa using (t.const_add 1).pow n
+  have t := (((h (3*r-d)).mul_const (P.partialMass d)).add
+    (((h (3*r)).sub (h (3*r-d))).mul_const P.absoluteMass)).const_mul (P.K 0)
+  simpa only [upper,one_mul,sub_self,zero_mul,add_zero] using
+    t.mul_const (volume.real (ball (0 : Space n) r))
+
+include hr sep in
+/-- The upper density bound applies to arbitrary separated sets of centers
+and to arbitrary choices of the observation center at each radius. -/
+theorem density_limsup [NeZero n] (o : ℝ → Space n) :
+    limsup (fun R => coveredFraction x r (o R) R) atTop ≤
+      P.K 0 * volume.real (ball (0 : Space n) r) := by
+  have t : Tendsto (fun d => P.K 0 * P.partialMass d * volume.real (ball (0 : Space n) r))
+      atTop (𝓝 (P.K 0 * volume.real (ball (0 : Space n) r))) := by
+    simpa only [mul_one] using
+      (P.partialMass_tendsto.const_mul (P.K 0)).mul_const (volume.real (ball (0 : Space n) r))
+  apply ge_of_tendsto t
+  filter_upwards [eventually_ge_atTop (2*r)] with d hd
+  have h : (fun R => coveredFraction x r (o R) R) ≤ᶠ[atTop] P.upper d :=
+    (eventually_gt_atTop d).mono fun R hR => P.finite_upper x hr sep (o R) hd hR
+  exact (limsup_le_limsup h (isCoboundedUnder_le_of_le _ (x := (0:ℝ))
+    (fun _ => div_nonneg measureReal_nonneg measureReal_nonneg))
+    (P.upper_tendsto d).isBoundedUnder_le).trans_eq (P.upper_tendsto d).limsup_eq
+
+end PackingKernel
+
+namespace E8
+
+/-- This is a conditional step. To conclude the E₈ upper bound it remains
+to supply an actual test function together with the Gram and sign proofs. -/
+theorem kernel_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] (P : PackingKernel 8 radius H) (exactHeight : P.K 0 = 1)
+    (y : ι → Space 8) (h : ∀ i j, i ≠ j → 2*radius ≤ dist (y i) (y j))
+    (o : ℝ → Space 8) :
+    limsup (fun R => coveredFraction y radius (o R) R) atTop ≤ Real.pi^4 / 384 := by
+  simpa only [exactHeight,one_mul,ball_volume] using P.density_limsup y radius_pos h o
+
+end E8
+end Synergetics.Packing
+end
