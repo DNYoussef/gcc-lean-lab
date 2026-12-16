@@ -52,3 +52,10 @@ leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
 [[lean_exe]]
 name = "gccvectors"
 root = "GccLeanLab.VectorGen"
+
+[[lean_lib]]
+name = "Kuramoto"
+srcDir = "parts/kuramoto"
+roots = ["Kur", "SourceReview"]
+globs = ["Kur.*", "SourceReview"]
+leanOptions = {weak.linter.mathlibStandardSet = false}
