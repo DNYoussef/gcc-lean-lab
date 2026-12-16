@@ -10,7 +10,9 @@ Reading of the letters (from Decoder.md): `b` is `sum |f|` over all line reading
 candidate difference `f`; `a` is the mass of the 10 largest readings and `s` the mass of the
 11 largest. The certified bound is `a <= 5b/12` (CheckLAD.log: the 10 largest carry at most
 5/12), and the sorted-average step gives `10 s <= 11 a`. Then an 11-entry corrupted set `B`
-has `sum_B |f| <= s`, so the residual-loss increase `b - 2 s` is at least `b/12 > 0`.
+has `sum_B |f| <= s`, so `b - 2 s`, which the decoder argument uses as a lower bound on the
+residual-loss increase, is at least `b/12`. That margin is strictly positive only when `b > 0`;
+the theorem itself allows `a = b = s = 0`.
 
 As a Lean statement this is plain linear arithmetic on three reals. It has no tie to
 tomography beyond the hypotheses, which are assumed here, not derived: the `5/12` bound rests

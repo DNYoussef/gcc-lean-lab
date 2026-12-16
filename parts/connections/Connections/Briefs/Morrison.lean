@@ -5,7 +5,9 @@ import Mathlib
 
 Source: Computing-Briefs.zip, Morrison, Lean/Extension.lean (`Review.dual_replay`,
 "proposed, not compiled"). Checked against Decoder-style text: the brief's matrix `H` is 60
-times an orthogonal projector, so a reading vector `f` in its range satisfies `H f = 60 f`.
+times an orthogonal projector. If `H` is 60 times an orthogonal projector, every vector in its
+range satisfies the premise below. The premise says only that `H` sends `f` to `60 f`, which
+also allows `f = 0`.
 
 Plain statement: if a certificate row `z` satisfies `z H = d (s H)` and `f` is fixed by `H`
 with eigenvalue 60, then `z . f = d (s . f)`. No symmetry of `H` and no projector property is

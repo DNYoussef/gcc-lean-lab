@@ -6,7 +6,8 @@ import Mathlib
 Ledger row I46: `7 (m - 2) >= 63` forces `m >= 11`. Here `m` is a natural number of bases
 and `-` is truncated subtraction (harmless: a truncated value 0 gives `0 >= 63`, false).
 
-Proved: any `m` with `63 <= 7 * (m - 2)` has `m >= 11`, and 11 is the least such `m`.
+Proved: any `m` with `63 <= 7 * (m - 2)` has `m >= 11`, and 11 is the least such `m`. The least-value result checks that 11 itself satisfies the
+inequality and then applies the lower bound.
 
 NOT proved: the generic-existence half (that some set of `m` bases, argued from 9 mutually
 unbiased bases in dimension 8, actually achieves the property). Nothing here touches quantum
