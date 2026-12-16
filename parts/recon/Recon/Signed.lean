@@ -105,9 +105,9 @@ theorem restore (f : ℝ → T) (sep : f 1 ≠ f (-1)) (same : agree G H f) : G 
   have v := sign k j
   rw [hk,l] at v
   have w := anti i j
-  have d1 : d ≠ 1 := by linarith
-  have d2 : d ≠ -1 := by linarith
-  have d0 : d ≠ 0 := by linarith
+  have d1 : Ne d (1) := by linarith
+  have d2 : Ne d (-1) := by linarith
+  have d0 : Ne d (0) := by linarith
   rcases g.levels i j ij with a|a|a|a <;> rcases h.levels i j ij with c|c|c|c <;>
     rcases ht with rfl|rfl <;> (try norm_num [a,c,d1,d2,d0] at u v w) <;>
     (try norm_num [a,c,d1,d2,d0]) <;> grind
