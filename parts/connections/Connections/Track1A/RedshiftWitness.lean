@@ -17,11 +17,16 @@ Sources.
 * Same zip, `Lean/Extension.lean` (uncompiled draft), `geometric_grid_witness`:
   `0 <= q^6 - (2*q^6+2*q^3)*x + (q^6+4*q^3+1)*x^2 - (2*q^3+2)*x^3 + x^4`.
 
-The second grid is geometric: `1 + z_i = (6/5)^i` for `i = 0..4`, so `t_i = i * log (6/5)`
-and `W(p)` is the quartic `P(y) = sum_i b_i y^i` evaluated at `y = (6/5)^p`. We prove, with the
-exact rational weights: `P(y) = (y - 1)^2 (y - (6/5)^3)^2`; the logged decimals are exact;
-`W >= 0`; `W(p) = 0` exactly at `p = 0` and `p = 3`; `W'(0) = W'(3) = 0`; every positive
-mixture of `exp(p t)` terms gives a nonnegative statistic; matter plus Lambda gives zero.
+Scope: the Lean covers only the fixed second grid, which is geometric with ratio `q = 6/5`:
+`1 + z_i = (6/5)^i` for `i = 0..4`, so `t_i = i * log (6/5)` and `W(p)` is the quartic
+`P(y) = sum_i b_i y^i` evaluated at `y = (6/5)^p`. The source's argument for any five strictly
+increasing log-redshifts (zero count for exponential sums, invertibility of the weight system)
+is not formalized here. For this grid we prove, with the exact rational weights:
+`P(y) = (y - 1)^2 (y - (6/5)^3)^2`; the logged decimals are exact; `W >= 0`; `W(p) = 0` exactly
+at `p = 0` and `p = 3`; the value and first derivative of `W` vanish at both roots (exact
+order two is not stated in Lean); every finite mixture of `exp(p t)` terms with nonnegative
+coefficients gives a nonnegative statistic; matter plus Lambda gives zero for any real
+amplitudes.
 -/
 
 open Finset
@@ -125,14 +130,17 @@ theorem gridW_deriv_zero_of_root {p0 : Real} (h0 : gridW p0 = 0) :
   rw [hmin.hasDerivAt_eq_zero hd] at hd
   exact hd
 
-/-- Source: "impose W(0) = W'(0) = W(3) = W'(3) = 0". -/
+/-- Value and derivative vanish at both roots. Source: "impose W(0) = W'(0) = W(3) = W'(3) = 0".
+This states vanishing of `W` and `W'` only; that each root has exact order two (nonzero second
+derivative) holds on paper and is not stated here. -/
 theorem gridW_double_roots :
     gridW 0 = 0 /\ HasDerivAt gridW 0 0 /\ gridW 3 = 0 /\ HasDerivAt gridW 0 3 :=
   And.intro gridW_zero (And.intro (gridW_deriv_zero_of_root gridW_zero)
     (And.intro gridW_three (gridW_deriv_zero_of_root gridW_three)))
 
-/-- "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class": if
-`H(t)^2 = sum_k c_k exp(p_k t)` with every `c_k >= 0`, the weighted statistic is nonnegative,
+/-- "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class", for every finite mixture with
+nonnegative coefficients: if `H(t)^2 = sum_k c_k exp(p_k t)` with every `c_k >= 0` (the sign
+assumption is needed), the weighted statistic is nonnegative,
 because it equals `sum_k c_k W(p_k)`. -/
 theorem grid_statistic_nonneg {iota : Type*} [Fintype iota] (c p : iota -> Real)
     (hc : forall k, 0 <= c k) :

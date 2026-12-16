@@ -11,7 +11,8 @@ Source: `Downloads/math/Hendrickx.pdf`, page 3 ("03 / LOWER BOUND AND OPEN CASE"
    ab >= 240 implies a + b >= 31."
 
 and later on the same page: "At 31 inputs only 15 and 16 can achieve a product of 240 or
-more." Page 1 states that the directed 16 + 15 schedule attains 31.
+more." Page 1 states that the directed 16 + 15 schedule attains 31; that schedule's existence
+rests on the source's construction certificate and is not proved here.
 
 Only the arithmetic is formalized here. The dependency count (a final value depends on at
 most `a * b` inputs) and the matrix factorizations stay outside Lean, as the source says.
@@ -33,8 +34,9 @@ theorem hendrickx_two_round_budget {a b : Nat} (h : 240 <= a * b) : 31 <= a + b 
   have := hendrickx_mul_le_225 (a := a) (b := b) (by omega)
   omega
 
-/-- The bound is attained: 15 + 16 = 31 inputs with product exactly 240 (source p1:
-"16 incoming values per node, followed by 15"). -/
+/-- The arithmetic bound is attained by budgets 15 and 16: 15 + 16 = 31 with product exactly
+240. This checks the numbers only; the existence of the 240-node schedule with these budgets
+(source p1: "16 incoming values per node, followed by 15") is the source's construction. -/
 theorem hendrickx_budget_attained : 15 * 16 = 240 /\ 15 + 16 = 31 := by
   decide
 

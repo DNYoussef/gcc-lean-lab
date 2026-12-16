@@ -22,28 +22,35 @@ Sources.
    1/2 - 3*sqrt(5)/20, 3*sqrt(5)/20 + 1/2]"; `Checks/Spectrum.py`:
   "assert K.is_positive_definite and (s.eye(3)-K).is_positive_definite".
 
-What is proved below, all with exact rationals.
+What is proved below, in exact arithmetic (the entries are rational except the cross entry
+`sqrt 10/20` of `K`). The block, repair and dilation results are over real matrices; the
+scalar test is over complex unit directions.
 
 1. The Schur complement of `C0 = I` is `S = C2 - A^2 = [[1,4],[4,1]]/100`, with eigenvalues
    `1/20 = 0.05` (eigenvector `(1,1)`) and `-3/100 = -0.03` (eigenvector `(1,-1)`).
 2. The block matrix `[[I, A], [A, C2]]` is not positive semidefinite: at `(-Av, v)` with
    `v = (1,-1)` the form is `-3/50`, i.e. `-0.03` per unit `|v|^2 = 2`.
 3. Every scalar projection passes: for every complex unit `x`, `b - m^2 >= (u - 4/25)^2/4 +
-   9/2500` with `u = |x1| |x2|`, `m^2 < b < m`, and the two-atom law (mass `m^2/b` at `b/m`,
-   the rest at `0`) has moments `1, m, b`.
-4. Repair when only `C2` moves: any `D` making `[[I, A], [A, C2 + D]]` positive semidefinite has
-   `v . D v >= 3/50 = 0.03 |v|^2`, so `D` has Rayleigh quotient at least 0.03 along `v` (hence
-   operator norm at least 0.03; the norm step itself is not formalized). Adding exactly
+   9/2500` with `u = |x1| |x2|`, `m^2 < b < m`; the two-atom law (mass `m^2/b` at `b/m`, the
+   rest at `0`) is formalized through its data and identities: weight in `(0,1)`, atom in
+   `(0,1)`, and the two moment identities. No measure object is built.
+4. Repair when only `C2` moves: any real `D` making `[[I, A], [A, C2 + D]]` positive
+   semidefinite has `v . D v >= 3/50 = 0.03 |v|^2`. This is a directional inequality: the
+   Rayleigh quotient of `D` along `v` is at least 0.03. The step to operator norm at least 0.03
+   (and that the rank-one shift has norm exactly 0.03) is on paper, not formalized. Adding exactly
    `0.03 vv*` (unit `v`), i.e. `[[3/200,-3/200],[-3/200,3/200]]`, gives `C2' = [[7/80,1/40],
    [1/40,47/80]]` and a positive semidefinite block matrix.
 5. The dilation: `K = [[1/4,0,s],[0,3/4,s],[s,s,1/2]]`, `s = sqrt 10/20 = 1/sqrt 40`, is
    positive definite with `I - K` positive definite; compressing `I, K, K^2` to the first two
-   coordinates gives `I, A, C2'`; `det (K - t I) = -(t - 1/2) ((t - 1/2)^2 - 9/80)`, whose roots
-   are `1/2` and `1/2 +- 3 sqrt 5/20`. The final step of the source (the spectral projectors of
-   `K` give a positive matrix measure on `[0,1]` with moments `I, A, C2'`) is the spectral
-   theorem applied to `0 < K < I` and is not restated here.
+   coordinates gives `I, A, C2'`; the shifted determinant factors as
+   `det (K - t I) = -(t - 1/2) ((t - 1/2)^2 - 9/80)`, and a companion theorem verifies that it
+   vanishes at `1/2` and `1/2 +- 3 sqrt 5/20`. The final step of the source (the spectral
+   projectors of `K` give a positive matrix measure on `[0,1]` with moments `I, A, C2'`) is a
+   paper application of the spectral theorem to `0 < K < I` and is not formalized here.
 
-Not formalized: the noise threshold 0.012343 (the source calls it approximate and sufficient).
+Not formalized: the noise threshold. The exact sufficient radius on paper is
+`0.03 / (1 + sqrt 5/4)^2`, approximately 0.0123429667; the source's rounded 0.012343 is slightly
+above it (the source calls its value approximate and sufficient).
 -/
 
 open Matrix
@@ -100,7 +107,8 @@ theorem jay_block_form : dotProduct jayW (mulVec (jayBlock jayC2) jayW) = -3 / 5
   . simp [jayV, dotProduct, Fin.sum_univ_two]
     norm_num
 
-/-- The joint data fail: `[[I, A], [A, C2]]` is not positive semidefinite. -/
+/-- The joint data fail: the real block matrix `[[I, A], [A, C2]]` is not positive
+semidefinite. -/
 theorem jay_block_not_posSemidef : Not (jayBlock jayC2).PosSemidef := by
   intro h
   have h1 := h.dotProduct_mulVec_nonneg jayW
@@ -119,8 +127,9 @@ theorem herm_form_two (M : Matrix (Fin 2) (Fin 2) Real) (hM : M 1 0 = M 0 1)
 
 /-- Every fixed complex direction passes the scalar three-moment test, with the source's
 margin: for `|x0|^2 + |x1|^2 = 1`, `m = x*Ax`, `b = x*C2x`, `u = |x0| |x1|`:
-`b - m^2 >= (u - 4/25)^2/4 + 9/2500`, `m^2 < b < m`, and mass `m^2/b` at `b/m` (rest at 0)
-is a probability law on `[0,1]` with first moment `m` and second moment `b`. -/
+`b - m^2 >= (u - 4/25)^2/4 + 9/2500`, `m^2 < b < m`, and the two-atom law (mass `m^2/b` at
+`b/m`, rest at 0) through its data and identities: `0 < m^2/b < 1`, `0 < b/m < 1`, first moment
+`m` and second moment `b`. -/
 theorem jay_scalar_test (x : Fin 2 -> Complex)
     (hx : Complex.normSq (x 0) + Complex.normSq (x 1) = 1) :
     let m := (dotProduct (star x) (mulVec (jayA.map (fun r : Real => (r : Complex))) x)).re
@@ -188,8 +197,9 @@ theorem jay_repair_eq : jayC2rep = jayC2 + jayRepair /\
   . simp [jayRepair, jayV, dotProduct, mulVec, Fin.sum_univ_two]
     norm_num
 
-/-- Necessity: any change `D` of `C2` alone that makes the block matrix positive semidefinite
-has `v . D v >= 3/50 = 0.03 |v|^2`. -/
+/-- Necessity, as a directional inequality: any real change `D` of `C2` alone that makes the
+block matrix positive semidefinite has `v . D v >= 3/50 = 0.03 |v|^2`. The operator-norm
+consequence is on paper. -/
 theorem jay_repair_necessary (D : Matrix (Fin 2) (Fin 2) Real)
     (h : (jayBlock (jayC2 + D)).PosSemidef) :
     3 / 100 * dotProduct jayV jayV <= dotProduct jayV (mulVec D jayV) := by
@@ -299,7 +309,7 @@ theorem jayK_one_sub_posDef : (1 - jayK).PosDef := by
     ext i
     fin_cases i <;> simp [h0, h1, h2]
 
-/-- The characteristic polynomial of `K`: `det (K - t I) = -(t - 1/2) ((t - 1/2)^2 - 9/80)`. -/
+/-- The shifted determinant of `K`: `det (K - t I) = -(t - 1/2) ((t - 1/2)^2 - 9/80)`. -/
 theorem jayK_charpoly (t : Real) :
     (jayK - diagonal (fun _ => t)).det = -(t - 1 / 2) * ((t - 1 / 2) ^ 2 - 9 / 80) := by
   have hs := jayT_sq
@@ -307,7 +317,8 @@ theorem jayK_charpoly (t : Real) :
   simp [jayK, diagonal]
   linear_combination (2 * t - 1) * hs
 
-/-- Its roots are the eigenvalues printed in `Spectrum.log`: `1/2` and `1/2 +- 3 sqrt 5/20`. -/
+/-- Companion to `jayK_charpoly`: the shifted determinant vanishes at the three values printed
+in `Spectrum.log`, `1/2` and `1/2 +- 3 sqrt 5/20`. -/
 theorem jayK_eigenvalues :
     (jayK - diagonal (fun _ => (1 / 2 : Real))).det = 0 /\
     (jayK - diagonal (fun _ => 1 / 2 + 3 * Real.sqrt 5 / 20)).det = 0 /\
