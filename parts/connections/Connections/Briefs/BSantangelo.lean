@@ -5,9 +5,9 @@ import Observations.ContactOrder
 
 Source: Physics-Briefs.zip, Santangelo, Lean/Extension.lean (`two_orders`).
 
-Plain meaning: along the prescribed approach direction `direction k 1 d`, the
-rigidity cubic equals `d ^ (k+2)`; the order-(k+1) approach therefore gives the
-order-k value times `d`.
+Plain meaning: the path index k and the order of the cubic differ by two. For
+d >= 0, the cubic along the path `direction k 1 d` equals `d ^ (k+2)`, and the
+next path (index k+1) gives `d ^ (k+3)`, which is the previous value times `d`.
 
 This is a direct corollary of `Observations.Joint.prescribe` (used with c = 1,
 twice). The brief's statement is correct as written; nothing is weakened.

@@ -7,8 +7,10 @@ Source: Alberti-Proofs.zip, Lean/Extension.lean (`ratio_obstruction`).
 
 Plain meaning: if for two samples i, j the cross-ratio of the two signals
 differs by more than the noise allows, namely
-`(1+e)^2 * x j * z i < (1-e)^2 * x i * z j`, then no common gain and no
-measurement can make the two responses overlap within relative error `e`.
+`(1+e)^2 * x j * z i < (1-e)^2 * x i * z j`, then, for positive
+responses and relative error 0 <= e < 1, no positive relative gain and no shared
+measurement vector on the sample set can make the two responses overlap within
+relative error `e` (the `Confusable` model of `GK.ShapeTest`).
 
 Direct corollary of `GK.ShapeTest.confusable_iff` (the nonempty hypothesis is
 supplied by the sample `i`). The brief's statement is correct as written.

@@ -7,11 +7,12 @@ Source: Computing-Briefs.zip, Cohn, Lean/Extension.lean (`cardinal`, `on_axis`);
 context in Cohn.pdf, section "One copy".
 
 In the PDF, for a unit representative `a` of an E8 line, `B(x) = t(4t^2-1)/3`
-with `t = a . x` is called a cardinal cubic: distinct representatives have
-inner products in {-1/2, 0, 1/2} (where B = 0) and `a . a = 1` (where B = 1).
+with `t = a . x` is called a cardinal cubic: unit representatives of distinct
+E8 lines have inner products in {-1/2, 0, 1/2} (where B = 0; antipodal
+representatives of the same line are excluded) and `a . a = 1` (where B = 1).
 
-HONEST SCOPE: the Lean statements below are only the one-variable arithmetic
-of that polynomial in `t`. They say nothing about E8, inner products,
+HONEST SCOPE: the two theorems below only evaluate the polynomial in `t` at
+four scalars (-1/2, 0, 1/2 and 1). They say nothing about E8, inner products,
 the 120 lines, or the basis claim; those were not formalized in the brief and
 are not here. Neither theorem is a corollary of an existing repo theorem.
 -/
