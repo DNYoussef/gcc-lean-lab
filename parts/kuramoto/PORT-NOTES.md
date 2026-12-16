@@ -32,7 +32,9 @@ No theorem statement and no definition changed. Five proof lines changed, all fo
   old pointwise form.
 
 The ported .lean files keep the unicode notation of the source so they can be diffed
-line by line against the audited 4.19 files; this notes file is ASCII.
+line by line against the audited 4.19 files and so notation is not rewritten (lane rule
+of 2026-12-16: ported files keep their Unicode, everything authored here is ASCII). This
+notes file and REFERENCES.md are ASCII. Citations: REFERENCES.md.
 
 Statement check: the printed signatures of original, exclusion, logExclusion,
 exactSquare, budget, sync692, sync686, sync712, sync708, remaining and the printed
