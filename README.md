@@ -17,7 +17,7 @@ only conjugation-invariants are content.
 
 ## Libraries
 
-Besides the core above, the repository holds four Lean libraries, each a default build target with its own README:
+Besides the core above, the repository holds five Lean libraries, each a default build target; the first four have their own README:
 
 | Library | Source | Modules | What it is |
 |---|---|---|---|
@@ -25,8 +25,9 @@ Besides the core above, the repository holds four Lean libraries, each a default
 | `Synergetics` | [parts/synergetics](parts/synergetics) | 156 | Checks of selected mathematical claims from Buckminster Fuller's *Synergetics* 1 and 2 and *A Fuller Explanation*, with related geometry. [ledger/status.tsv](parts/synergetics/ledger/status.tsv) records each claim's status; most ledger entries are not mapped to a Lean result. |
 | `CrossMath` | [parts/crossmath](parts/crossmath) | 59 | A cross-field collection connecting the two parts above to other areas (Maslov limits, rigidity, Conway games, Laws of Form, Clifford algebra, creative telescoping, de Branges spaces, Rule 110), plus finite certificates in `Observations`. |
 | `Connections` | [parts/connections](parts/connections) | 6 | Theorems that join the other parts: the exact chart for a scalar autonomous equation, its standard instances, and bridges between the parts. |
+| `Discovery` | [parts/discovery](parts/discovery) | 15 | Choosing measurements that tell hidden states apart: snapshot and single-pulse experiments on a four-oscillator Kuramoto ring with exact success conditions, calibration invariants of value-slope-curvature jets under unknown gain and time scale, the best single-site pulse, a sharp fault budget for discriminating two positive response profiles under missing and corrupted readings, and its use for a 240-direction contact readout and FCC vacancy detection. Build with `lake build Discovery`. |
 
-The books are cited, not reproduced; the claim is always the Lean statement. The code was written with AI assistance, and the Lean kernel check is the evidence. An axiom audit that imports all 276 library modules of these four libraries walked 12,726 declarations and found only `propext`, `Classical.choice` and `Quot.sound`. Each part's own audit and examples run with `lake env lean parts/<part>/Audit.lean` and `lake env lean parts/<part>/Examples.lean` (GrossmanKatz, Synergetics and CrossMath).
+The books are cited, not reproduced; the claim is always the Lean statement. The code was written with AI assistance, and the Lean kernel check is the evidence. An axiom audit that imports all 276 library modules of the first four libraries walked 12,726 declarations and found only `propext`, `Classical.choice` and `Quot.sound`. Each part's own audit and examples run with `lake env lean parts/<part>/Audit.lean` and `lake env lean parts/<part>/Examples.lean` (GrossmanKatz, Synergetics and CrossMath).
 
 ## Pinned versions
 
@@ -36,13 +37,13 @@ The books are cited, not reproduced; the claim is always the Lean statement. The
 ## Build
 
 ```bash
-# All five libraries (first build downloads the Mathlib cache;
+# All six libraries (first build downloads the Mathlib cache;
 # a clean build of everything took about 70 minutes on one thread)
 lake exe cache get
 lake build
 
 # One library at a time
-lake build GrossmanKatz   # or Synergetics, CrossMath, Connections, GccLeanLab
+lake build GrossmanKatz   # or Synergetics, CrossMath, Connections, Discovery, GccLeanLab
 
 # Zero-imports core, instant verdict
 lean GCC_CanonicalCore.lean

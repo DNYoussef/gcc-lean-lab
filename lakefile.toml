@@ -1,7 +1,7 @@
 name = "gcc-lean-lab"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["GccLeanLab", "GrossmanKatz", "Synergetics", "CrossMath", "Connections"]
+defaultTargets = ["GccLeanLab", "GrossmanKatz", "Synergetics", "CrossMath", "Connections", "Discovery"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -42,6 +42,12 @@ name = "Connections"
 srcDir = "parts/connections"
 globs = ["Connections.*"]
 leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "Discovery"
+srcDir = "parts/discovery"
+globs = ["Discovery.*"]
+leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
 
 [[lean_exe]]
 name = "gccvectors"
