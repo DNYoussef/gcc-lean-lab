@@ -304,4 +304,4 @@ lean GCC_CanonicalCore.lean
 
 ---
 
-NOTE (capture context): the downloaded file in C:\Users\17175\Downloads is GCC_Mathlib_Lab_Capstone.lean (v1) -- it still contains the MulCommMagma bug at line 128 that the v2 package fixed. The v2 file and GCC_CanonicalCore.lean were offered as downloads in the conversation but only the v1 patch zip/files are in Downloads.
+NOTE (capture context): the downloaded file in the local downloads folder is GCC_Mathlib_Lab_Capstone.lean (v1) -- it still contains the MulCommMagma bug at line 128 that the v2 package fixed. The v2 file and GCC_CanonicalCore.lean were offered as downloads in the conversation but only the v1 patch zip/files are in Downloads.
