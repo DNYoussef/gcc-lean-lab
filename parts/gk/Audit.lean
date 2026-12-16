@@ -23,7 +23,7 @@ run_cmd do
         if ci.isUnsafe then continue
         roots := roots.push ci.name
         if ci.isAxiom then throwError "Project axiom {ci.name}"
-  let index ← IO.FS.readFile "parts/gk/docs/LabAll.tsv"
+  let index := (← IO.FS.readFile "parts/gk/docs/LabAll.tsv").replace "\r\n" "\n"
   for line in (index.splitOn "\n").drop 1 do
     if line.isEmpty then continue
     let [mod, _, kind, id] := line.splitOn "\t" | throwError "Malformed index row {line}"

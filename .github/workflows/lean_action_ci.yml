@@ -15,8 +15,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
+      - name: Build libraries outside the default targets
+        run: lake build Reconstruction Kuramoto
       - name: Discovery axiom audit
         run: lake env lean parts/discovery/Audit.lean
+      - name: Kuramoto axiom audit
+        run: lake env lean parts/kuramoto/Audit.lean
+      - name: CrossMath axiom audit
+        run: lake env lean parts/crossmath/Audit.lean
+      - name: Grossman-Katz axiom audit
+        run: lake env lean parts/gk/Audit.lean
+      - name: Synergetics axiom audit
+        run: lake env lean parts/synergetics/Audit.lean
+      - name: Reconstruction axiom audit
+        run: lake env lean parts/recon/Audit.lean
       - name: Golden-vector drift gate
         run: |
           lake build gccvectors

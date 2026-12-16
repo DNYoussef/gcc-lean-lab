@@ -1,3 +1,4 @@
 golden_vectors.json -text
 *.sh text eol=lf
 docs/REMEDIATION-PLAN-2026-07-06.md text eol=lf
+*.tsv text eol=lf
