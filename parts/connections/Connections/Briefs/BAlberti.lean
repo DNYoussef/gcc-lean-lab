@@ -1,0 +1,29 @@
+import GKResearchLab.ShapeTest
+
+/-!
+# Alberti brief: a ratio gap rules out confusability
+
+Source: Alberti-Proofs.zip, Lean/Extension.lean (`ratio_obstruction`).
+
+Plain meaning: if for two samples i, j the cross-ratio of the two signals
+differs by more than the noise allows, namely
+`(1+e)^2 * x j * z i < (1-e)^2 * x i * z j`, then no common gain and no
+measurement can make the two responses overlap within relative error `e`.
+
+Direct corollary of `GK.ShapeTest.confusable_iff` (the nonempty hypothesis is
+supplied by the sample `i`). The brief's statement is correct as written.
+-/
+
+namespace Connections.Briefs
+
+theorem ratio_obstruction {iota : Type*} {s : Finset iota}
+    {x z : iota -> Real} {e : Real} (he : 0 <= e) (he' : e < 1)
+    (hx : forall i, Membership.mem s i -> 0 < x i) (hz : forall i, Membership.mem s i -> 0 < z i)
+    {i j : iota} (hi : Membership.mem s i) (hj : Membership.mem s j)
+    (gap : (1+e)^2 * x j * z i < (1-e)^2 * x i * z j) :
+    Not (GK.ShapeTest.Confusable s x z e) := by
+  intro h
+  exact (not_le.mpr gap)
+    ((GK.ShapeTest.confusable_iff (Exists.intro i hi) he he' hx hz).mp h i hi j hj)
+
+end Connections.Briefs
