@@ -1,9 +1,5 @@
 # gcc-lean-lab: Generator Coordinate Calculus, kernel-checked
 
-This repository does not prove that phi governs physics. It proves that
-generated calculi are transported coordinate structures, and gives checked
-instruments for choosing coordinates where systems simplify.
-
 The doctrine, machine-checked: pick a chart; transport the structure; prove
 what is invariant; search empirically for the chart that compresses the
 phenomenon. Anything that depends on the specific generator is convention;
