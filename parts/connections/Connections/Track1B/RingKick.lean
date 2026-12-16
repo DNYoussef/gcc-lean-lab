@@ -23,11 +23,19 @@ Model: `Discovery.Ring` (dtheta_i/dt = K times the sum of sin(theta_j -
 theta_i) over the two ring neighbours; `Q` is R^2 and `slope` is dQ/dt along
 any flow, `slope_eq`). Here R = sqrt Q. The claims are correct as stated:
 R = sin(delta/2)/2 after the kick, dR/dt = K r with the three r above (for
-0 < delta < 2 pi), and on 0 <= delta <= pi/2 the worst-case gap is
+0 < delta < 2 pi), and on 0 <= delta <= pi/2 the normalized gap is
 s - 2 s^3, maximized exactly at delta = arccos(2/3) = 2 arcsin(1/sqrt 6)
-(about 48.19 degrees), with maximum 2/(3 sqrt 6) (about 0.2722).
-`Discovery.Ring` already proves the stronger snapshot results; this file
-only adds the source's slope protocol. It reuses `one_B` and `one_C`.
+(about 48.19 degrees); evaluating the gap there gives 2/(3 sqrt 6) (about
+0.2722). The normalized gap is a separation of the rates divided by K: the
+minimum separation of the actual derivatives is |K| times it, so
+discrimination needs known, nonzero coupling (at K = 0 all three derivatives
+vanish). The source's error cutoffs 0.1121 (30 degrees) and 0.1361 (optimum)
+are rounded-up approximations of half the normalized gap, about 0.112071934
+and 0.136082763; a guaranteed discrimination needs absolute slope error
+strictly below half the actual gap.
+`Discovery.Ring` supplies `one_B`, `one_C` and `slope_eq`, and separately
+verifies a two-site pulse readout; this file adds the source's one-site kick
+slope protocol.
 -/
 
 noncomputable section
@@ -68,7 +76,7 @@ theorem kick_R {d : Real} (h0 : 0 <= d) (h1 : d <= 2 * Real.pi) :
   rw [show sin (d / 2) ^ 2 / 4 = (sin (d / 2) / 2) ^ 2 by ring]
   exact Real.sqrt_sq (by linarith)
 
-/-! ## Rate of dQ/dt right after the kick -/
+/-! ## Instantaneous derivative of Q after the kick -/
 
 theorem kick_slope_A (K d : Real) :
     slope K d (Real.pi / 2) Real.pi (Real.pi + Real.pi / 2) = K * sin (d / 2) * sin (d / 2) ^ 3 := by
@@ -136,7 +144,9 @@ theorem rate_C {K t d : Real} {a b c e : Real -> Real} (f : FlowAt K a b c e t)
   . rw [ha, hb, hc, he, kick_Q_C]
   . rw [ha, hb, hc, he, kick_slope_C]
 
-/-- The 60-degree numbers: R = 1/4 and rates K/8, 3K/4, 3K/8. -/
+/-- At 60 degrees the coherence and derivative formulas evaluate to R = 1/4
+and K/8, 3K/4, 3K/8. The derivative statements themselves are `rate_A`,
+`rate_B`, `rate_C`. -/
 theorem sixty (K : Real) :
     sin (Real.pi / 3 / 2) / 2 = 1 / 4 /\ K * sin (Real.pi / 3 / 2) ^ 3 = K / 8 /\
       K * (2 * sin (Real.pi / 3 / 2) * (1 - sin (Real.pi / 3 / 2) ^ 2)) = 3 * K / 4 /\
@@ -151,11 +161,12 @@ def rA (s : Real) : Real := s ^ 3
 def rB (s : Real) : Real := 2 * s * (1 - s ^ 2)
 def rC (s : Real) : Real := s * (1 - s ^ 2)
 
-/-- Smallest pairwise separation of the three rates. -/
+/-- Normalized gap: smallest pairwise separation of the three normalized
+rates. The actual derivatives are separated by |K| times this. -/
 def gap (s : Real) : Real := min (min |rB s - rC s| |rC s - rA s|) |rB s - rA s|
 
-/-- On 0 <= s with 2 s^2 <= 1 (that is, kicks of 0 to 90 degrees) the
-smallest separation is s - 2 s^3 (the A-C pair). -/
+/-- On 0 <= s with 2 s^2 <= 1 (which holds for s = sin(d/2) when d is
+between 0 and 90 degrees) the normalized gap is s - 2 s^3 (the A-C pair). -/
 theorem gap_eq {s : Real} (h0 : 0 <= s) (h1 : 2 * s ^ 2 <= 1) : gap s = s - 2 * s ^ 3 := by
   have p : 0 <= s * (1 - 2 * s ^ 2) := mul_nonneg h0 (by linarith)
   have q : 0 <= s ^ 3 := pow_nonneg h0 3
@@ -215,9 +226,11 @@ theorem opt_angle :
   ring
 
 /-- The source's optimization over kicks of 0 to 90 degrees: every angle in
-[0, Real.pi/2] has worst-case gap at most that of arccos(2/3) (about 48.19
-degrees, gap 2/(3 sqrt 6), about 0.2722), with equality exactly at
-arccos(2/3). -/
+[0, pi/2] has normalized gap at most that of arccos(2/3) (about 48.19
+degrees), with equality exactly at arccos(2/3). This theorem states the
+comparison and uniqueness; the exact maximum value 2/(3 sqrt 6) (about
+0.2722) follows by evaluating the gap at the optimizer (`gap_eq`,
+`opt_angle`). -/
 theorem optimal_kick {d : Real} (h0 : 0 <= d) (h1 : d <= Real.pi / 2) :
     gap (sin (d / 2)) <= gap (sin (arccos (2 / 3) / 2)) /\
       (gap (sin (d / 2)) = gap (sin (arccos (2 / 3) / 2)) <-> d = arccos (2 / 3)) := by

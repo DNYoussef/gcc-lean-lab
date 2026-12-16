@@ -18,12 +18,12 @@ Sources:
   $\lvert W-\bar v\Delta f\rvert\le\|v-\bar v\|_2\|f'-\overline{f'}\|_2$.
   Equality uses proportional centered signals."
 
-Finite-sum form. Index set `i`, positive step weights `w i` (their total is
-b - a), force samples `v i`, path-velocity samples `x i` (samples of f').
-Then `sum w x` is the displacement f(b) - f(a), `sum w v x` is the work W,
-and `mean w v`, `mean w x` are the source's interval means v-bar and u-bar.
-The integral form is the limit of these quadrature sums and is not
-formalized here.
+Finite-sum form. Index set `i`, positive weights `w i`, force samples
+`v i`, path-velocity samples `x i`. The weighted sums define discrete
+displacement (`sum w x`), work (`sum w v x`), and means (`mean w v`,
+`mean w x`). When the weights are quadrature weights, these sums approximate
+the corresponding continuous quantities. The integral bound and quadrature
+convergence are outside this formalization.
 
 The source states only the "if" half of the equality case. The exact
 equality case also includes constant v (then both sides are zero); the
@@ -46,8 +46,8 @@ theorem centered_sum (w g : I -> Real) (hW : Not (univ.sum w = 0)) :
   field_simp
   ring
 
-/-- Work minus the mean force times the displacement is the weighted
-covariance of force and velocity. -/
+/-- Discrete work minus the mean force times the discrete displacement is
+the weighted sum of centered products of force and velocity. -/
 theorem endpoint_identity (w v x : I -> Real) (hW : Not (univ.sum w = 0)) :
     (univ.sum fun i => w i * v i * x i) - mean w v * (univ.sum fun i => w i * x i) =
       univ.sum fun i => w i * (v i - mean w v) * (x i - mean w x) := by

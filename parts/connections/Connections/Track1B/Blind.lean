@@ -13,6 +13,11 @@ PDF's subscripts and superscripts are written here in ASCII):
    Homogeneity preserves the zero along the entire ray."
   "(1,1,1,0,0,0,0,0) / sqrt3   50%   73.106%"
 
+The square-root denominator is read from the PDF text layer: pdftotext
+-layout renders it "/ 3" with a dropped glyph; pypdf extraction gives the
+square-root character (U+221A) before the 3. Read literally, "/ 3" would give
+quartic value 1/9; "/ sqrt 3" gives exactly 1, which agrees with 73.106%.
+
 The root set is the repo's own `Synergetics.Packing.E8.roots`, in doubled
 integer coordinates (all coordinates of one parity, sum divisible by four,
 squared length 8), with `roots_count : roots.card = 240`,
@@ -96,9 +101,9 @@ theorem quartic_all_240 :
         forall r : Real, quartic (fun i => r * (p i : Real)) = 0 :=
   And.intro roots_count (fun p hp r => quartic_ray p hp r)
 
-/-- The source's untested direction (1,1,1,0,0,0,0,0)/sqrt 3 gives value 1
-(logit 1, the source's 73.106% = 1/(1+exp(-1))), so the quartic is not the
-zero function. -/
+/-- The unit witness (1,1,1,0,0,0,0,0)/sqrt 3 gives quartic value 1, so the
+quartic is not the zero function. Under the source's binary softmax, this
+gives approximately 73.106%. -/
 theorem quartic_witness :
     quartic (fun i : Fin 8 => if (i : Nat) < 3 then 1 / Real.sqrt 3 else 0) = 1 := by
   have h : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
