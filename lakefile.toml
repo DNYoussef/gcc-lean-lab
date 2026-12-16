@@ -49,6 +49,13 @@ srcDir = "parts/discovery"
 globs = ["Discovery.*"]
 leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
 
+[[lean_lib]]
+name = "Reconstruction"
+srcDir = "parts/recon"
+roots = ["Recon"]
+globs = ["Bridge.+", "Recon.*"]
+leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
+
 [[lean_exe]]
 name = "gccvectors"
 root = "GccLeanLab.VectorGen"
