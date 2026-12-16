@@ -7,11 +7,11 @@ References. The reported interval 0.6929077... <= mu_c <= 0.717 comes from
 K. P. O'Keeffe, arXiv:2610.21271 and arXiv:2611.40684 (unrefereed 2026
 preprints; abstract pages checked 2026-12-16). `sync708` is a local,
 conditional result below 0.717 (see Kur.Sync). `sync692` and `sync686` also
-assume the population balance hypotheses `upper` and `lower`; their
-densities lie below the preprint lower bound 0.6929077..., and
-parts/kuramoto/REFERENCES.md (entry 1) explains why those hypotheses exclude
-the states of arXiv:2610.21271. None of these theorems moves either
-reported bound.
+assume the population balance hypotheses `upper` and `lower`. They have
+minimum density thresholds of 0.692 and 0.686. Entry 1 of
+parts/kuramoto/REFERENCES.md explains why those population balance
+hypotheses exclude the S7 split states used for the preprint's lower bound.
+None of these theorems moves either reported bound.
 -/
 namespace Kur
 open Real Finset

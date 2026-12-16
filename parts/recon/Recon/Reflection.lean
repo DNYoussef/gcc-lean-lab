@@ -4,7 +4,7 @@ import Recon.Repair
 References. `reflected` asks that the family be closed under the reflections
 j -> j - <i, j> i, as roots of squared length 2 are in a simply laced root
 system (see Humphreys, cited in Recon/Roots.lean). We did not search the
-literature for `singleton`; the plan notes it as likely known.
+literature for `singleton`.
 -/
 noncomputable section
 namespace Recon

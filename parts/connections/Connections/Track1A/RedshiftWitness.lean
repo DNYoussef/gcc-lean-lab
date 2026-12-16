@@ -30,7 +30,7 @@ amplitudes.
 
 References (checked 2026-12-16 at the arXiv abstract pages).
 
-* Other null tests of a cosmological constant built from H(z):
+* Related null tests for a cosmological constant:
   V. Sahni, A. Shafieloo, A. A. Starobinsky, "Two new diagnostics of dark
   energy", Phys. Rev. D 78 (2008) 103502, arXiv:0807.3548,
   doi:10.1103/PhysRevD.78.103502 (the Om diagnostic); and C. Zunckel,

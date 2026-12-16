@@ -23,10 +23,10 @@ References (checked 2026-12-16 at the arXiv abstract page).
 
 * Exact recovery by l1 (least absolute deviation) decoding when the number
   of arbitrary corruptions is not too large: E. Candes and T. Tao, "Decoding
-  by Linear Programming", arXiv:math/0502327. The source's 5/12 mass bound
-  (largest readings carry less than half the l1 mass) is a condition of the
-  kind used in such exact-recovery proofs; the lemma below is only its last
-  arithmetic step.
+  by Linear Programming", arXiv:math/0502327. The Shang brief's certificate
+  bounds the mass of the ten largest readings by five twelfths of the total
+  absolute mass. `loss_margin` proves the arithmetic consequence of that
+  bound and the sorting inequality.
 -/
 
 namespace Connections.Briefs

@@ -59,8 +59,9 @@ References (checked 2026-12-16 at the pages named).
   C. R. Johnson, "Matrix Analysis", 2nd ed., Cambridge University Press,
   2012, doi:10.1017/CBO9781139020411 (publisher page; no section number is
   given because the text was not read).
-* The block test is the positivity condition of a truncated matrix moment
-  problem. For such problems on a finite interval see S. M. Zagorodnyuk,
+* Positive semidefiniteness of this block Hankel matrix is a necessary
+  moment condition. Support on a fixed interval imposes additional
+  constraints. For such problems on a finite interval see S. M. Zagorodnyuk,
   "Truncated matricial moment problems on a finite interval: the operator
   approach", arXiv:0910.3882 (abstract page).
 * We did not search the lattice field theory literature for this specific

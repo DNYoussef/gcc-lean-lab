@@ -7,7 +7,8 @@ very same relative entropy used in the resistance theorem. -/
 
 /-!
 References. `maximum` is the Gibbs variational formula: log sum exp x is the
-maximum over probability vectors w of sum w (x - log w), boundary included.
+maximum over probability vectors w of sum w (x - log w), boundary included,
+with zero-weight summands defined by continuity.
 Equivalently, the convex conjugate of log-sum-exp is the negative entropy on
 the probability simplex: S. Boyd and L. Vandenberghe, "Convex Optimization",
 Cambridge University Press, 2004, doi:10.1017/CBO9780511804441, Example 3.25

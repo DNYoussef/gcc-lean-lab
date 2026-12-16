@@ -10,7 +10,7 @@ section or equation is named). The 2026 preprints are unrefereed. How each
 Lean theorem relates to them: parts/kuramoto/REFERENCES.md.
 
 Model and energy landscape.
-* F. A. Rodrigues, T. K. DM. Peron, P. Ji, J. Kurths, "The Kuramoto model in
+* F. A. Rodrigues, T. K. D. M. Peron, P. Ji, J. Kurths, "The Kuramoto model in
   complex networks", Physics Reports 610 (2016) 1-98, arXiv:1511.07139.
 * S. Ling, R. Xu, A. S. Bandeira, "On the Landscape of Synchronization
   Networks: A Perspective from Nonconvex Optimization", arXiv:1809.11083.
@@ -26,8 +26,12 @@ Upper bounds on the critical connectivity mu_c.
   globally synchronizing", arXiv:2608.20010 (2026).
 * K. P. O'Keeffe, "Below 3/4: the critical connectivity of Kuramoto networks
   is at most 0.717", arXiv:2611.40684 (2026).
+
+Upper bound on the dynamical threshold.
 * K. P. O'Keeffe, "Below 3/4: Kuramoto networks with connectivity 0.717 are
-  globally synchronizing", arXiv:2612.02130 (2026).
+  globally synchronizing", arXiv:2612.02130 (2026; unrefereed preprint
+  reporting almost-everywhere synchronization at augmented connectivity
+  0.717 and above).
 
 Lower-bound constructions.
 * A. Townsend, M. Stillman, S. H. Strogatz, "Dense networks that do not

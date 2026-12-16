@@ -4,15 +4,17 @@ import Bridge.Arithmetic
 One list of positive integer inputs is fixed before either geometry is given. -/
 
 /-!
-References. An `admissible` code is 240 unit vectors in R^8 with pairwise
-inner products at most 1/2, the directions of a kissing arrangement of 240
-unit spheres. E. Bannai and N. J. A. Sloane, "Uniqueness of Certain
+References. An `admissible` family consists of unit vectors in R^8 with
+distinct-pair inner products at most 1/2. With the separate 240-element
+hypothesis in `universal`, it describes a kissing arrangement of 240 unit
+spheres. E. Bannai and N. J. A. Sloane, "Uniqueness of Certain
 Spherical Codes", Canadian Journal of Mathematics 33(2) (1981) 437-449,
 doi:10.4153/CJM-1981-038-7 (publisher page, abstract read 2026-12-16), show
 that this arrangement is essentially unique and comes from E8. The theorems
 here do not use that result (they use the repo's `optimal_distribution`),
-and they recover the labelled Gram matrix, which uniqueness up to isometry
-does not give.
+and `universal` proves that equality of the fixed readings is equivalent to
+equality of the labelled Gram matrices, which uniqueness up to isometry does
+not give.
 -/
 noncomputable section
 namespace Bridge.Carrier

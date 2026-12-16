@@ -40,7 +40,7 @@ slope protocol.
 References (checked 2026-12-16 at the arXiv abstract page).
 
 * The Kuramoto model on networks and its order parameter: F. A. Rodrigues,
-  T. K. DM. Peron, P. Ji, J. Kurths, "The Kuramoto model in complex
+  T. K. D. M. Peron, P. Ji, J. Kurths, "The Kuramoto model in complex
   networks", Physics Reports 610 (2016) 1-98, arXiv:1511.07139,
   doi:10.1016/j.physrep.2015.10.008 (review).
 * The kick protocol and its optimal angle come from the source transcript;
