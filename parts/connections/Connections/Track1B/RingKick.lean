@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 Source: C:\Users\17175\Downloads\applications of math\trasncript of ideas.txt
 (IDEAS-LEDGER I50, "T:" lines):
-- T:2988-2990 "A - Quarter turns | 0, 90, 180, 270" / "B - Alternating
+- T:2989-2991 "A - Quarter turns | 0, 90, 180, 270" / "B - Alternating
   opposites | 0, 180, 0, 180" / "C - Adjacent pairs | 0, 0, 180, 180"
   (degree signs dropped).
 - T:3022 "Advance the first oscillator by exactly 60 degrees, then release it."
