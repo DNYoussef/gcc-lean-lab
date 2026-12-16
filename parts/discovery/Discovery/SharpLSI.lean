@@ -2,7 +2,8 @@ import Discovery.SharpRate
 
 /-! Corollaries of the sharp entropy rate: the standard log-Sobolev form with
 constant R/2 (sharp over laws), robustness of the rate under conductance
-perturbation, and the exact single-edge rate. Sources: prior-art report
+perturbation, and the single-edge Bobkov-Tetali lower bound, sharp at the
+half-half law. Sources: prior-art report
 entropy-pa/PRIOR-ART.md, sections 1 to 3 and 5; plan item 1.6 in
 PLAN-OPEN-PROBLEMS.md. This file is ASCII only. -/
 noncomputable section
@@ -143,10 +144,12 @@ theorem robust_pointwise (hw0 : forall e, 0 <= w0 e) (ht : 0 < t)
     mul_le_mul_of_nonneg_left (prod_dom (a := a) (b := b) dom u) rp.le]
 
 /-- Conductance robustness, infimum form (plan item 1.6): under the same
-hypotheses the perturbed network w is connected, its resistance diameter R
-satisfies t * R <= R0, and its optimal uniform rate (the infimum of D/H over
+hypotheses the resistance diameter R of the perturbed network w satisfies
+t * R <= R0, and its optimal uniform rate (the infimum of D/H over
 all laws and densities, equal to 8/R by `sharp_infimum`) is at least
-t * (8 / R0). Source: PLAN-OPEN-PROBLEMS.md section 2, item 1.6. -/
+t * (8 / R0). Proof step (not part of the statement): w is connected, since
+every positive nominal edge stays positive. Source: PLAN-OPEN-PROBLEMS.md
+section 2, item 1.6. -/
 theorem robust_rate (hw0 : forall e, 0 <= w0 e) (ht : 0 < t)
     (dom : forall e, t * w0 e <= w e) (conn : Connected a b w0) :
     t * diameter a b w <= diameter a b w0 /\
@@ -182,7 +185,7 @@ theorem robust_rate (hw0 : forall e, 0 <= w0 e) (ht : 0 < t)
 end Robust
 
 section Edge
-/-! Single edge, exact (Bobkov and Tetali 2006, Example 3.9, pp. 304-305,
+/-! Single edge: Bobkov-Tetali lower bound, sharp at the half-half law (Bobkov and Tetali 2006, Example 3.9, pp. 304-305,
 where the derivation is left as an exercise; PRIOR-ART.md section 3(A)).
 Write P = r^2 and Q = s^2 for the two masses and K = (1/r + 1/s)^2. With
 t = x/y the claim reduces to bt r s t >= 0, where bt is convex because
@@ -328,8 +331,8 @@ theorem single_edge {c : Real} (hc : 0 <= c) {p : Bool -> Real} {u : Bool -> Pos
   rw [ep, pp, mul_assoc c, mul_assoc c]
   exact mul_le_mul_of_nonneg_left k hc
 
-/-- At the half-half law the single-edge bound is attained in the limit: the
-infimum of D/H over all densities at p = (1/2, 1/2) is exactly 8c, the value of
+/-- Single edge of conductance c > 0, half-half law: the Bobkov-Tetali lower
+bound is sharp there, attained in the limit: the infimum of D/H over all densities at p = (1/2, 1/2) is exactly 8c, the value of
 c (1/sqrt p + 1/sqrt q)^2 at p = 1/2. Proved from the existing `pair_infimum`
 and the single-edge resistance 1/c. Source: Bobkov-Tetali 2006, Example 3.9
 ("with equality when a = b"); PRIOR-ART.md section 3(A). -/
