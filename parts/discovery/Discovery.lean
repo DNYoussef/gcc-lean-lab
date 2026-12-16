@@ -6,3 +6,4 @@ import Discovery.Snapshots
 import Discovery.Extremes
 import Discovery.GasketSharp
 import Discovery.Code240
+import Discovery.SharpLSI
