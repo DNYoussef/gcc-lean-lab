@@ -22,4 +22,10 @@ jobs:
         run: |
           lake build gccvectors
           bash scripts/golden_gate.sh
+      # Build the API docs as a check only: nothing is published. build-page is off
+      # because docs/ holds notes, not a Jekyll site; homepage points away from docs/.
       - uses: leanprover-community/docgen-action@v1
+        with:
+          build-page: false
+          deploy: false
+          homepage: api-docs-build
