@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
+      - name: Discovery axiom audit
+        run: lake env lean parts/discovery/Audit.lean
       - name: Golden-vector drift gate
         run: |
           lake build gccvectors

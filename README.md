@@ -25,9 +25,9 @@ Besides the core above, the repository holds five Lean libraries, each a default
 | `Synergetics` | [parts/synergetics](parts/synergetics) | 156 | Checks of selected mathematical claims from Buckminster Fuller's *Synergetics* 1 and 2 and *A Fuller Explanation*, with related geometry. [ledger/status.tsv](parts/synergetics/ledger/status.tsv) records each claim's status; most ledger entries are not mapped to a Lean result. |
 | `CrossMath` | [parts/crossmath](parts/crossmath) | 59 | A cross-field collection connecting the two parts above to other areas (Maslov limits, rigidity, Conway games, Laws of Form, Clifford algebra, creative telescoping, de Branges spaces, Rule 110), plus finite certificates in `Observations`. |
 | `Connections` | [parts/connections](parts/connections) | 6 | Theorems that join the other parts: the exact chart for a scalar autonomous equation, its standard instances, and bridges between the parts. |
-| `Discovery` | [parts/discovery](parts/discovery) | 15 | Choosing measurements that tell hidden states apart: snapshot and single-pulse experiments on a four-oscillator Kuramoto ring with exact success conditions, calibration invariants of value-slope-curvature jets under unknown gain and time scale, the best single-site pulse, a sharp fault budget for discriminating two positive response profiles under missing and corrupted readings, and its use for a 240-direction contact readout and FCC vacancy detection. Build with `lake build Discovery`. |
+| `Discovery` | [parts/discovery](parts/discovery) | 15 | Choosing measurements that tell hidden states apart: snapshot and single-pulse experiments on a four-oscillator Kuramoto ring with exact success conditions, calibration invariants of value-slope-curvature jets under unknown gain and time scale, the optimal single-site pulse up to a quarter turn, plus guarantees for wider pulses (`wide_works`), a sharp fault budget for discriminating two positive response profiles under missing and corrupted readings, and its use for a 240-direction contact readout and FCC vacancy detection. Build with `lake build Discovery`. |
 
-The books are cited, not reproduced; the claim is always the Lean statement. The code was written with AI assistance, and the Lean kernel check is the evidence. An axiom audit that imports all 276 library modules of the first four libraries walked 12,726 declarations and found only `propext`, `Classical.choice` and `Quot.sound`. Each part's own audit and examples run with `lake env lean parts/<part>/Audit.lean` and `lake env lean parts/<part>/Examples.lean` (GrossmanKatz, Synergetics and CrossMath).
+The books are cited, not reproduced; the claim is always the Lean statement. The code was written with AI assistance, and the Lean kernel check is the evidence. An axiom audit that imports all 276 library modules of the first four libraries walked 12,726 declarations and found only `propext`, `Classical.choice` and `Quot.sound`. Each part's own audit runs with `lake env lean parts/<part>/Audit.lean` (GrossmanKatz, Synergetics, CrossMath and Discovery; CI runs the Discovery audit), and its examples with `lake env lean parts/<part>/Examples.lean` (GrossmanKatz, Synergetics and CrossMath).
 
 ## Pinned versions
 
@@ -37,8 +37,7 @@ The books are cited, not reproduced; the claim is always the Lean statement. The
 ## Build
 
 ```bash
-# All six libraries (first build downloads the Mathlib cache;
-# a clean build of everything took about 70 minutes on one thread)
+# All six libraries (first build downloads the Mathlib cache)
 lake exe cache get
 lake build
 
