@@ -18,6 +18,15 @@ As a Lean statement this is plain linear arithmetic on three reals. It has no ti
 tomography beyond the hypotheses, which are assumed here, not derived: the `5/12` bound rests
 on the external certificate (LAD.json), and `10 s <= 11 a` on sorting. It is only the last
 arithmetic step of the exact-recovery argument. Not a corollary of a repo theorem.
+
+References (checked 2026-12-16 at the arXiv abstract page).
+
+* Exact recovery by l1 (least absolute deviation) decoding when the number
+  of arbitrary corruptions is not too large: E. Candes and T. Tao, "Decoding
+  by Linear Programming", arXiv:math/0502327. The source's 5/12 mass bound
+  (largest readings carry less than half the l1 mass) is a condition of the
+  kind used in such exact-recovery proofs; the lemma below is only its last
+  arithmetic step.
 -/
 
 namespace Connections.Briefs

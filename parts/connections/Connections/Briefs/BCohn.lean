@@ -15,6 +15,18 @@ HONEST SCOPE: the two theorems below only evaluate the polynomial in `t` at
 four scalars (-1/2, 0, 1/2 and 1). They say nothing about E8, inner products,
 the 120 lines, or the basis claim; those were not formalized in the brief and
 are not here. Neither theorem is a corollary of an existing repo theorem.
+
+References (checked 2026-12-16 at the pages named).
+
+* The 240 E8 roots are listed as an example of a sharp configuration in
+  H. Cohn and A. Kumar, "Universally optimal distribution of points on
+  spheres", J. Amer. Math. Soc. 20 (2007) 99-148, arXiv:math/0607446
+  (abstract page).
+* The 240-point kissing arrangement in R^8 and the tight 7-design in
+  dimension 8 are unique: E. Bannai and N. J. A. Sloane, "Uniqueness of
+  Certain Spherical Codes", Canadian Journal of Mathematics 33(2) (1981)
+  437-449, doi:10.4153/CJM-1981-038-7 (publisher page, abstract read).
+  Context only; nothing here uses either result.
 -/
 
 namespace Connections.Briefs

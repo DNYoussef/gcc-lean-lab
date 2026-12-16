@@ -5,6 +5,17 @@ import Kur.Tail
 import Kur.Apply
 import GKLogMetric
 
+/-!
+References. Equally spaced q-grid states are compared with the twisted states
+on circulant networks of R. Yoneda, T. Tatsukawa and J. Teramae,
+arXiv:2104.05954, doi:10.1063/5.0054271; their Theorem 2, eqs. (43)-(44)
+(arXiv PDF, latest version, p. 6), gives the supremum 0.683875... over
+twisted states on circulants. The constant 0.683877 in `screen` and
+`exclusion` lies just above that value. A converse of this kind (a bound for
+grid labellings on every weighted graph) we did not find stated in the
+sources consulted (parts/kuramoto/REFERENCES.md). Checked 2026-12-16.
+-/
+
 noncomputable section
 namespace Kur
 open Real Finset

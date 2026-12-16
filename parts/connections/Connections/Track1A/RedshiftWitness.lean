@@ -27,6 +27,17 @@ at `p = 0` and `p = 3`; the value and first derivative of `W` vanish at both roo
 order two is not stated in Lean); every finite mixture of `exp(p t)` terms with nonnegative
 coefficients gives a nonnegative statistic; matter plus Lambda gives zero for any real
 amplitudes.
+
+References (checked 2026-12-16 at the arXiv abstract pages).
+
+* Other null tests of a cosmological constant built from H(z):
+  V. Sahni, A. Shafieloo, A. A. Starobinsky, "Two new diagnostics of dark
+  energy", Phys. Rev. D 78 (2008) 103502, arXiv:0807.3548,
+  doi:10.1103/PhysRevD.78.103502 (the Om diagnostic); and C. Zunckel,
+  C. Clarkson, "A litmus test for Lambda", Phys. Rev. Lett. 101 (2008)
+  181301, arXiv:0807.4304, doi:10.1103/PhysRevLett.101.181301.
+  The statistic W here is a different construction; we did not compare it
+  with either test.
 -/
 
 open Finset

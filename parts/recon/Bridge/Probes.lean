@@ -3,6 +3,13 @@ import CrossMath.Maslov
 
 /-! The positive temperature probe is a sum of the actual Maslov operators
 from the two libraries. The same row family must be used in all four readings. -/
+
+/-!
+References. Background on Maslov dequantization, under which the soft maximum
+h log sum exp (x / h) tends to the maximum as h tends to 0: G. L. Litvinov,
+"The Maslov dequantization, idempotent and tropical mathematics: A brief
+introduction", arXiv:math/0507014 (abstract page, checked 2026-12-16).
+-/
 noncomputable section
 namespace Bridge.Probes
 open Finset Real

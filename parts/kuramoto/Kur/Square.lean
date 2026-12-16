@@ -1,4 +1,10 @@
 import Kur.Edges
+
+/-!
+References. `budget` applies the test direction of Kur.Shear, the test
+function of S. Lepsveridze and S. Zhang, arXiv:2608.20010 v1, Section 4,
+eq. (14). Kur.FineEdge repeats the argument with finer constants.
+-/
 noncomputable section
 namespace Kur
 open Real Finset

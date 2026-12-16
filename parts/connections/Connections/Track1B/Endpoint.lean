@@ -28,6 +28,14 @@ convergence are outside this formalization.
 The source states only the "if" half of the equality case. The exact
 equality case also includes constant v (then both sides are zero); the
 `iff` below includes it.
+
+References (checked 2026-12-16 at the publisher page).
+
+* The Cauchy-Schwarz inequality with its equality case is classical; see
+  J. M. Steele, "The Cauchy-Schwarz Master Class: An Introduction to the Art
+  of Mathematical Inequalities", Cambridge University Press, 2004,
+  doi:10.1017/CBO9780511817106. The centered form here is the same
+  inequality applied to mean-subtracted samples.
 -/
 
 namespace Connections.Track1B.Endpoint

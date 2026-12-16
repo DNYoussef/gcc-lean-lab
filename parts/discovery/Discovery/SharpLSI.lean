@@ -6,6 +6,33 @@ perturbation, and the single-edge Bobkov-Tetali lower bound, sharp at the
 half-half law. Sources: prior-art report
 entropy-pa/PRIOR-ART.md, sections 1 to 3 and 5; plan item 1.6 in
 PLAN-OPEN-PROBLEMS.md. This file is ASCII only. -/
+
+/-!
+References (checked 2026-12-16 at the pages named).
+
+* S. G. Bobkov and P. Tetali, "Modified Logarithmic Sobolev Inequalities in
+  Discrete Settings", J. Theoret. Probab. 19 (2006) 289-336,
+  doi:10.1007/s10959-006-0016-3 (read in the paper's PDF). Example 3.9
+  (pp. 304-305) gives the two-point bound rho_0 >= (a+b)/2 + sqrt(ab), with
+  equality when a = b; `single_edge` and `single_edge_half` are that bound in
+  conductance form. Proposition 3.6 (p. 300) orders the constants
+  rho <= rho_0 <= rho_1 <= rho_2 <= lambda_1; its proof (p. 301) contains
+  the inequality behind `sqrt_bound`, 4 E(sqrt u) <= E(u, log u). On p. 303,
+  around (3.10) and (3.11), the paper attributes the symmetric two-point
+  log-Sobolev constant to Gross and the non-symmetric one to Diaconis and
+  Saloff-Coste; those original papers were not opened here.
+* Effective resistance and the Dirichlet and Thomson energy principles:
+  P. G. Doyle and J. L. Snell, "Random Walks and Electric Networks",
+  arXiv:math/0001057 (abstract page and PDF).
+* A uniform-in-law bound of the same order with a weaker constant can be
+  derived from the capacitary criteria of A. Schlichting and M. Slowik,
+  "Poincare and logarithmic Sobolev constants for metastable Markov chains
+  via capacitary inequalities", Ann. Appl. Probab. 29 (2019) 3438-3488,
+  doi:10.1214/19-AAP1484, arXiv:1705.05135 (abstract page). The derivation
+  is ours; see parts/discovery/REFERENCES.md, item 3.
+* That R/2 is exactly the best log-Sobolev constant uniform over laws
+  (`log_sobolev_iff`) we did not find stated in the sources consulted.
+-/
 noncomputable section
 namespace Discovery.Entropy
 open Finset Real Filter GK GK.EntropyMixing

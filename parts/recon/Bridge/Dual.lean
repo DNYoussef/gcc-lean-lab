@@ -4,6 +4,15 @@ import Discovery.Code240
 /-! Recover the log partition as the exact best entropy-plus-price score,
 including boundary distributions. Its slack on positive profiles is the
 very same relative entropy used in the resistance theorem. -/
+
+/-!
+References. `maximum` is the Gibbs variational formula: log sum exp x is the
+maximum over probability vectors w of sum w (x - log w), boundary included.
+Equivalently, the convex conjugate of log-sum-exp is the negative entropy on
+the probability simplex: S. Boyd and L. Vandenberghe, "Convex Optimization",
+Cambridge University Press, 2004, doi:10.1017/CBO9780511804441, Example 3.25
+(p. 93); checked 2026-12-16 in the authors' PDF and on the publisher page.
+-/
 noncomputable section
 namespace Bridge.Dual
 open Real Finset GK GK.EntropyMixing Bridge.Entropy

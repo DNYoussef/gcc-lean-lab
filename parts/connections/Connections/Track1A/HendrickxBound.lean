@@ -16,6 +16,15 @@ rests on the source's construction certificate and is not proved here.
 
 Only the arithmetic is formalized here. The dependency count (a final value depends on at
 most `a * b` inputs) and the matrix factorizations stay outside Lean, as the source says.
+
+References (checked 2026-12-16 at the arXiv abstract page).
+
+* Background on exact average consensus in a minimum number of linear
+  rounds, with lower bounds for linear consensus protocols:
+  J. M. Hendrickx, R. M. Jungers, A. Olshevsky, G. Vankeerberghen, "Graph
+  diameter, eigenvalues, and minimum-time consensus", arXiv:1211.6324.
+  That paper concerns a fixed undirected graph; it is background, not the
+  source of the counting bound below.
 -/
 
 namespace Connections.Track1A

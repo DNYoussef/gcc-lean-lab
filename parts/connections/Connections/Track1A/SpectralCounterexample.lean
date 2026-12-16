@@ -51,6 +51,20 @@ scalar test is over complex unit directions.
 Not formalized: the noise threshold. The exact sufficient radius on paper is
 `0.03 / (1 + sqrt 5/4)^2`, approximately 0.0123429667; the source's rounded 0.012343 is slightly
 above it (the source calls its value approximate and sufficient).
+
+References (checked 2026-12-16 at the pages named).
+
+* The Schur complement criterion for positive semidefiniteness of a 2 x 2
+  block matrix, used in items 1 and 4, is classical; see R. A. Horn and
+  C. R. Johnson, "Matrix Analysis", 2nd ed., Cambridge University Press,
+  2012, doi:10.1017/CBO9781139020411 (publisher page; no section number is
+  given because the text was not read).
+* The block test is the positivity condition of a truncated matrix moment
+  problem. For such problems on a finite interval see S. M. Zagorodnyuk,
+  "Truncated matricial moment problems on a finite interval: the operator
+  approach", arXiv:0910.3882 (abstract page).
+* We did not search the lattice field theory literature for this specific
+  example (scalar tests passing while the block test fails).
 -/
 
 open Matrix

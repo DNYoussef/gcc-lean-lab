@@ -1,4 +1,14 @@
 import Kur.Square
+
+/-!
+References. `exactSquare` is known for simple graphs: S. Lepsveridze and
+S. Zhang, arXiv:2608.20010 v1, Section 6, Lemma 11 (an exact quarter-turn
+local minimum has every edge inside one cluster), and K. P. O'Keeffe,
+arXiv:2611.40684, whose abstract says a cubic calculation settles the square
+states. The argument here (the trace test from Kur.Stability) is different
+from Lemma 11's test function and allows weights in [0, 1]. Checked in the
+arXiv PDF and abstract page 2026-12-16.
+-/
 open Real Finset Filter Topology
 noncomputable section
 namespace Kur

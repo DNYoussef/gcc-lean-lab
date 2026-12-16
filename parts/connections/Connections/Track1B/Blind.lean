@@ -23,6 +23,21 @@ integer coordinates (all coordinates of one parity, sum divisible by four,
 squared length 8), with `roots_count : roots.card = 240`,
 `minimal_count` and `root_iff`. Coordinates x1..x4 of the source are
 indices 0..3 here. The claim is correct as stated.
+
+References (checked 2026-12-16 at the pages named).
+
+* E8 is one of the finite reflection groups in the classification; see
+  J. E. Humphreys, "Reflection Groups and Coxeter Groups", Cambridge
+  University Press, 1990, doi:10.1017/CBO9780511623646, Chapter 2,
+  "Classification of finite reflection groups" (chapter title checked on the
+  publisher page; text not read).
+* The 240 roots are the minimal vectors of the E8 lattice, listed as an
+  example of a sharp configuration in H. Cohn and A. Kumar, "Universally
+  optimal distribution of points on spheres", J. Amer. Math. Soc. 20 (2007)
+  99-148, doi:10.1090/S0894-0347-06-00546-7, arXiv:math/0607446 (abstract
+  page).
+* Vanishing of this quartic on the 240 roots is a finite check; we did not
+  search the literature for this particular polynomial.
 -/
 
 namespace Connections.Track1B.Blind
