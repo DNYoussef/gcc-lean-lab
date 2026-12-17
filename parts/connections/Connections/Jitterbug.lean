@@ -9,5 +9,7 @@ import Connections.Jitterbug.NonOverlap
   to the octahedron.
 * `NonOverlap` (W5): the 66 pairwise non-overlap inequalities (balls of diameter equal to the
   bar length) hold along the path exactly up to and including the icosahedron; the twelve
-  sites stay distinct until the octahedron.
+  sites stay distinct until the octahedron. The bar frame continues to the octahedron. At
+  every parameter after the icosahedron, the balls of bar-length diameter overlap at all six
+  brace pairs, so hard spheres can follow this path only as far as the icosahedron.
 -/

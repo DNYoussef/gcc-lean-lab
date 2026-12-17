@@ -3,12 +3,13 @@ import Connections.Jitterbug.Motion
 /-!
 # The 66 non-overlap inequalities along the jitterbug (plan item 2.6, W5)
 
-Source: `Downloads/math/Synergetics_Research_Review.md:22`: "Formalize the normalized jitterbug
-path with all 66 nonoverlap inequalities." The source gives no further definition. We read the
-66 as the `66 = C(12, 2)` unordered pairs of the twelve sites (`pairs_card`), and use two
-definitions, both stated here because the source fixes neither:
+Source: the project's private notes (not published). They ask for the jitterbug path to be
+formalized with 66 non-overlap inequalities, and the source does not define those
+inequalities. We read the 66 as the `66 = C(12, 2)` unordered pairs of the twelve sites
+(`pairs_card`), and use two definitions, both stated here because the source fixes neither:
 
-* `NonOverlap p`: Fuller's packing reading. Balls of diameter `sqrt 2` (the bar length) centred
+* `NonOverlap p`: our equal-ball packing interpretation. Balls of diameter `sqrt 2` (the bar
+  length) centred
   at the twelve sites have pairwise disjoint interiors, i.e. every pair `i < j` has squared
   distance at least `2`. Touching is allowed.
 * `Distinct p`: the weakest reading. No two of the twelve sites coincide.
@@ -20,8 +21,9 @@ Results on the path `jitter t`, `t` in `[0, 1]` (the path of `Motion.lean`):
   `t > icoTime` the inequality fails for the six CrossMath brace pairs (`brace_lengthSq`), for
   example sites `0` and `2`. There is no first failing parameter: the failure set
   `(icoTime, 1]` is open on the left, and `icoTime` is the last parameter where all 66 hold.
-* `ico_contacts`: at `icoTime` exactly the 30 CrossMath bars of `regular` are at squared
-  distance `2` (the 24 path bars plus the six braces), so 30 of the 66 hold with equality.
+* `ico_contacts`: all 30 CrossMath bars (the 24 path bars plus the six braces) have squared
+  distance `2` at `icoTime`, so at least 30 of the 66 inequalities hold with equality. The
+  converse (that no other pair is at squared distance `2`) is not proved here.
 * `distinct_iff`: `Distinct (jitter t)` holds exactly when `t < 1`; at `t = 1` the six brace
   pairs coincide (`jitter_one_braces`).
 
@@ -125,7 +127,7 @@ theorem icoTime_mem : 0 <= icoTime /\ icoTime <= 1 := by
   unfold icoTime; constructor <;> linarith
 
 /-- At the icosahedron all 30 CrossMath bars, braces included, have squared length `2`:
-30 of the 66 inequalities hold with equality. -/
+at least 30 of the 66 inequalities hold with equality. -/
 theorem ico_contacts (k : Fin 30) :
     lengthSq (jitter icoTime) (bars k).1 (bars k).2 = 2 := by
   have h2 := sqrt_two_facts.1
