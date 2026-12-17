@@ -1,4 +1,4 @@
-import Discovery.SharpRate
+import Discovery.SharpRate -- SharpLSI is not needed: only SharpRate's definitions are used
 
 /-!
 # Entropy decay at a fixed equilibrium law: generic two-sided bounds (plan 2.8, I47)
@@ -58,7 +58,9 @@ def lawRates (a b : E -> V) (w : E -> Real) (p : V -> Real) : Set Real :=
   Quotients (fun u : V -> Pos => Normalized Finset.univ p u)
     (fun u => entropy Finset.univ p u) (fun u => prod a b w u)
 
-/-- The best entropy-decay rate alpha(p) = inf D/H at the fixed law p. -/
+/-- The best entropy-decay rate alpha(p) = inf D/H at the fixed law p, when the quotient set
+`lawRates` is nonempty. (If it is empty, as for a point-mass law with no positive-entropy
+normalized density, `sInf` is 0 and this is not the best rate.) -/
 def lawRate (a b : E -> V) (w : E -> Real) (p : V -> Real) : Real :=
   sInf (lawRates a b w p)
 
