@@ -5,22 +5,18 @@ import Mathlib
 
 Sources.
 
-* `Downloads/math/Physics-Applications.pdf`, page 2 ("02 / 01 / LATTICE FIELD THEORY"):
-  "The model requires the block matrix with rows [C0,C1] and [C1,C2] to be positive
-   semidefinite" ... "C0 = I, C1 = A = diag(1/4, 3/4), C2 = A^2 + [[1,4],[4,1]] / 100" ...
-  "For any unit complex x put m = x*Ax, b = x*C2x and u = |x1x2|. Direct calculation gives
-   b - m^2 >= (u - 4/25)^2/4 + 9/2500. Also A - C2 is positive definite. Thus m^2 < b < m. A
-   probability measure with mass m^2/b at b/m and the remainder at zero realizes these
-   moments." ... "Use v = (1,-1)/sqrt 2 and the stacked test vector (-Av,v). The block
-   quadratic form is -0.03." ... "Adding 0.03 vv* to C2 is necessary in norm and sufficient.
-   Form K with upper block A, bottom-right 1/2 and cross column (1,1)/sqrt 40. Its eigenvalues
-   are 1/2 and 1/2 +- 3 sqrt 5/20. Compressing I, K and K^2 onto the first two coordinates
-   gives exactly the repaired data."
-* `Physics-Briefs.zip / Jay / Jay-Proofs.zip`, `Checks/Spectrum.log`:
-  "Smallest scalar variance 9/2500 block violation -3/100" and "Repaired second moment and
-   positive contraction Matrix([[7/80, 1/40], [1/40, 47/80]])", "Eigenvalues [1/2,
-   1/2 - 3*sqrt(5)/20, 3*sqrt(5)/20 + 1/2]"; `Checks/Spectrum.py`:
-  "assert K.is_positive_definite and (s.eye(3)-K).is_positive_definite".
+* The I23 example in the lattice field theory section of the project's
+  private Physics Applications brief (working notes, not published). It
+  fixes `C0 = I`, `C1 = A = diag(1/4, 3/4)` and
+  `C2 = A^2 + [[1,4],[4,1]]/100`, and argues three things. Every scalar
+  projection passes the moment test, through an explicit two-atom law. The
+  joint block test fails along the stacked vector `(-Av, v)` with
+  `v = (1,-1)/sqrt 2`. Adding the rank-one shift `0.03 vv*` to `C2`
+  repairs it, and a 3 x 3 positive contraction `K` whose compression
+  reproduces the repaired data witnesses the repair.
+* The brief's exact-arithmetic check script and its log (private) confirm
+  the smallest scalar variance 9/2500, the block violation -3/100, the
+  repaired matrix and the eigenvalues of `K`.
 
 What is proved below, in exact arithmetic (the entries are rational except the cross entry
 `sqrt 10/20` of `K`). The block, repair and dilation results are over real matrices; the
