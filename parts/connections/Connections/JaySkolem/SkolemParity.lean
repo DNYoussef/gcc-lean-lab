@@ -31,7 +31,8 @@ What is proved here, with no oracle:
    (walk counts of a finite graph, whose adjacency matrix is symmetric) is NOT proved here.
 
 Not proved: the Skolem-Mahler-Lech theorem for general (non-symmetric) recurrences; the
-symmetric case needs only that the eigenvalues are real, which is what removes the oracle.
+symmetric case: orthogonal diagonalization gives a real power sum. Splitting into even and odd
+indices makes its bases nonnegative, which is what removes the oracle.
 -/
 
 open Matrix Filter
