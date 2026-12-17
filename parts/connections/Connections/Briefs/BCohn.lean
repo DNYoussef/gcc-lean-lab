@@ -4,9 +4,9 @@ import Mathlib
 # Cohn brief: the cardinal cubic on unit representatives
 
 Source: Computing-Briefs.zip, Cohn, Lean/Extension.lean (`cardinal`, `on_axis`);
-context in Cohn.pdf, section "One copy".
+context in the brief's private write-up (not published).
 
-In the PDF, for a unit representative `a` of an E8 line, `B(x) = t(4t^2-1)/3`
+In the brief, for a unit representative `a` of an E8 line, `B(x) = t(4t^2-1)/3`
 with `t = a . x` is called a cardinal cubic: unit representatives of distinct
 E8 lines have inner products in {-1/2, 0, 1/2} (where B = 0; antipodal
 representatives of the same line are excluded) and `a . a = 1` (where B = 1).
