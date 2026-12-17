@@ -5,13 +5,15 @@ import Connections.RedshiftGeneral.ExpZeros
 
 Sources (data, read for the statements only).
 
-* `Downloads/math/Physics-Applications.pdf`, page 5 ("05 / 03 / COSMOLOGY"): `H(z)^2` is a
-  positive sum of `exp(p t)` with `t = log(1+z)` and `p = 3(1+w)`; "let
-  W(p) = sum_i b_i exp(p t_i). Choose b_5 = 1 and impose W(0) = W'(0) = W(3) = W'(3) = 0";
-  "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class"; "The two double roots exhaust all
-  possible zeros"; "Pure pressureless matter plus a cosmological constant gives zero".
-* IDEAS-LEDGER row I26 and section "Five-observation cosmology test": the sign argument is the
-  zero count for exponential sums (two double zeros use all four zeros of a five-term sum).
+* The project's private cosmology notes (not published): `H(z)^2` is a positive sum of
+  `exp(p t)` with `t = log(1+z)` and `p = 3(1+w)`. Define W(p) = sum_i b_i exp(p t_i), choose
+  b_5 = 1 and impose W(0) = W'(0) = W(3) = W'(3) = 0. The notes claim that the statistic
+  sum_i b_i H(z_i)^2 is nonnegative for every mixture in this class, that the two double roots
+  account for all zeros, and that pure pressureless matter plus a cosmological constant gives
+  zero.
+* The project's private ideas notes (not published), five-observation cosmology test: the sign
+  argument is the zero count for exponential sums (two double zeros use all four zeros of a
+  five-term sum).
 
 `Connections.Track1A.RedshiftWitness` proves all of this for one fixed geometric grid
 (`1 + z_i = (6/5)^i`). Here the grid is arbitrary: `t : Fin 5 -> Real` is any strictly
@@ -361,7 +363,7 @@ theorem null_nonneg (t b : Fin 5 -> Real) (ht : StrictMono t) (hb : 0 < b 4) (hW
     . exact le_of_lt (null_pos t b ht hb hW p h0 h3)
 
 /-- The zero set is exactly `{0, 3}`, and the null conditions make the first derivative vanish at
-both (source: "The two double roots exhaust all possible zeros"). -/
+both (the source claims the two double roots account for all zeros). -/
 theorem null_eq_zero_iff (t b : Fin 5 -> Real) (ht : StrictMono t) (hb : 0 < b 4)
     (hW : NullConds t b) (p : Real) : expSum b t p = 0 <-> p = 0 \/ p = 3 := by
   constructor
@@ -374,7 +376,7 @@ theorem null_eq_zero_iff (t b : Fin 5 -> Real) (ht : StrictMono t) (hb : 0 < b 4
     . exact hW.1
     . exact hW.2.2.1
 
-/-- "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class": for any finite family of
+/-- The statistic sum_i b_i H(z_i)^2 is nonnegative for every mixture in this class: for any finite family of
 components `H^2(t) = sum_k c_k exp(p_k t)` with every `c_k >= 0` and any real `p_k`. -/
 theorem null_statistic_nonneg (t b : Fin 5 -> Real) (ht : StrictMono t) (hb : 0 < b 4)
     (hW : NullConds t b) {iota : Type*} [Fintype iota] (c p : iota -> Real)

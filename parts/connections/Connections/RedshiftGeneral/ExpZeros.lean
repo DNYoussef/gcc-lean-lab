@@ -5,8 +5,8 @@ import Mathlib
 
 An exponential sum `E(x) = sum_{i < n} c_i exp(x lam_i)` with pairwise distinct real exponents
 `lam_i` that vanishes at `n` distinct real points has every coefficient zero
-(`coeff_zero_of_zeros`). This is the "a nonzero sum of `n` exponentials with distinct exponents has at most `n - 1`
-distinct real zeros" lemma, proved by the classical Rolle induction: divide by `exp(x lam_0)`, differentiate,
+(`coeff_zero_of_zeros`). This is the lemma that a nonzero sum of `n` exponentials with distinct exponents has at most `n - 1`
+distinct real zeros, proved by the classical Rolle induction: divide by `exp(x lam_0)`, differentiate,
 and get an `(n - 1)`-term sum with a zero strictly between each pair of consecutive zeros.
 
 Multiplicity enters the applications only through `dropped_zero_of_double`: a zero of `E` at which
