@@ -3,17 +3,17 @@ import Discovery.SharpRate -- SharpLSI is not needed: only SharpRate's definitio
 /-!
 # Entropy decay at a fixed equilibrium law: generic two-sided bounds (plan 2.8, I47)
 
-Definitions are the ones of `Discovery.Entropy` (SharpEntropy-Results.pdf p. 1: "Use a
-probability law p, a positive density u of p-mean one and natural logarithms"):
+Definitions are the ones of `Discovery.Entropy` (from the project's private entropy notes, not
+published: a probability law p, a positive density u of p-mean one, natural logarithms):
 
 * H(u) = `entropy univ p u` = sum_i p_i u_i log u_i, for `Normalized univ p u`
-  (GK.EntropyMixing, parts/gk/GKResearchLab/EntropyMixing.lean).
+  (GK.EntropyMixing).
 * D(u) = `prod a b w u` = sum_e w_e (u(a e) - u(b e)) (log u(a e) - log u(b e))
-  (parts/discovery/Discovery/Bounds.lean).
+  (Discovery.Bounds).
 * alpha(p) = `lawRate a b w p` = inf { D(u)/H(u) : u normalized for p, H(u) > 0 }.
-  This is the fixed-law version of `Discovery.Entropy.rates` (SharpRate.lean), whose
-  infimum over all laws is 8/R (`sharp_infimum`). The source says (p. 1): "For a fixed law
-  the same bound holds, but its optimal rate may be higher."
+  This is the fixed-law version of `Discovery.Entropy.rates` (Discovery.SharpRate), whose
+  infimum over all laws is 8/R (`sharp_infimum`). The source remarks that for a fixed law
+  the same bound holds, but its optimal rate may be higher.
 
 Proved here, for any finite network and any fixed law p:
 * `lawRate_ge`: a pointwise bound 8 H <= C D for all normalized u gives 8/C <= alpha(p).

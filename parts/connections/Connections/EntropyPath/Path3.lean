@@ -6,7 +6,7 @@ import Connections.EntropyPath.FixedLaw
 Network: vertices 0 - 1 - 2, edge 0 joins 0 and 1 with conductance w1 > 0, edge 1 joins
 1 and 2 with conductance w2 > 0. Resistance diameter R = 1/w1 + 1/w2 (`path_diameter`).
 H, D and alpha(p) = `lawRate` are as in `FixedLaw.lean` (source definitions of
-Discovery.Entropy; SharpEntropy-Results.pdf pp. 1-2).
+Discovery.Entropy, from the project's private entropy notes, not published).
 
 Main results:
 * `path_gain`: for every law p (no positivity needed) and every normalized density u,
@@ -17,7 +17,7 @@ Main results:
   positive variance, 8/((1 - g) R) <= alpha(p) <= 2 E(h) / Var_p(h).
 * `symmetric_bounds`: w = (1, 1), p = (s, 1 - 2s, s): 8/((1 - (1-2s)/128) 2) <= alpha(p) <= 2/s.
 
-Not proved: a closed form for alpha(p). The prior-art numerics (path3.py) give
+Not proved: a closed form for alpha(p). The prior-art numerics (a private script, not published) give
 alpha = 2/s at s = 1/3, 0.45, 0.49 (the upper bound here is attained there numerically) and
 alpha < 2 gap for p = (0.1, 0.8, 0.1); none of that is formalized. The lower bound's gain g is
 far from sharp (it is proportional to p_1 and tends to 0 as the middle mass vanishes, which is
