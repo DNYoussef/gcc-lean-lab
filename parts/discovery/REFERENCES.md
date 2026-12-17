@@ -21,8 +21,10 @@ What is known:
    doi:10.1007/s10959-006-0016-3. Example 3.9 (pp. 304-305) gives, for the two-point chain,
    rho_0 >= (a + b)/2 + sqrt(ab), with equality when a = b (derivation left to the reader). For one edge
    of conductance w and law (p, q) this reads rate >= w (1/sqrt p + 1/sqrt q)^2 >= 8 w, with equality for
-   the best rate at the balanced law: our theorem for a single edge. Proposition 3.6 (p. 300),
-   rho_0 <= lambda_1, is the linearization behind our sharpness step.
+   the best rate at the balanced law: our theorem for a single edge. The linearization behind
+   our sharpness step is Proposition 3.5: each constant is at most lambda_1, proved by applying the
+   inequality to 1 + f/n and letting n grow. Proposition 3.6 puts the constants in a chain ending in
+   lambda_1. (Proposition numbers as in the author-hosted preprint.)
 2. Classical ingredients of the proof: the sharp two-point log-Sobolev inequality (P. Diaconis and
    L. Saloff-Coste, "Logarithmic Sobolev inequalities for finite Markov chains", Ann. Appl. Probab. 6
    (1996) 695-750; cited as reproduced in Bobkov-Tetali 2006, (3.11) p. 303, not re-read at source); the
