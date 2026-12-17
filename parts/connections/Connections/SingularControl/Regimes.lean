@@ -6,9 +6,10 @@ import Mathlib.Tactic.Module
 /-!
 # Singular control regimes: minimum-norm cost near a singular placement (I03)
 
-Source: C:\Users\17175\Downloads\math\applications of math\Holmes-Cerfon.pdf
-pp 1-3, and Checks/FusionRigidity.py in Holmes-Cerfon-Proofs.zip (same
-derivation as Santangelo-Proofs Rigidity.md:11-26). The source defines
+Source ("the source" below): the project's private notes on sticky-sphere
+rigidity (not published). They claim a four-way classification of the
+minimum kinematic cost of brace commands near a singular frame, with an
+exact symbolic check of the finite algebra. The source defines
 
   E(d,y) = min { |z|^2 | R(d) z = (0_24, y) }
 

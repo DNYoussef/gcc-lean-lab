@@ -4,8 +4,10 @@ import Observations.OrderLimit
 /-!
 # The command classification on the source frame (I03)
 
-Source: Holmes-Cerfon.pdf pp 2-3 and Checks/FusionRigidity.py in
-Holmes-Cerfon-Proofs.zip. This file instantiates the lemmas of
+Source ("the source" below): the project's private notes on sticky-sphere
+rigidity (not published). They claim that commands on the six braces split
+into four classes by how fast the minimum kinematic cost grows as the moved
+joint approaches the singular frame. This file instantiates the lemmas of
 `Connections.SingularControl.Regimes` on the repository's own objects:
 
 * rate map: `CrossMath.Rigidity.rigidity (Observations.Joint.placement k 1 d)
@@ -239,7 +241,7 @@ theorem tangentMap_slope {k : Nat} (hk : 0 < k) (v : V) :
   congr 1
   abel
 
-/-! ## Explicit lifts (recomputed with SymPy, checked here row by row) -/
+/-! ## Explicit lifts (found with a computer algebra system, checked here row by row) -/
 
 /-- A lift of `y - S(y) e0`; it lifts `y` itself when `S(y) = 0`. -/
 def zeroSumLift (y : Fin 6 -> Real) : Sites 12 3 :=
