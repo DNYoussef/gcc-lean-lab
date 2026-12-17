@@ -49,7 +49,7 @@ Each file's header gives its source, its references and what it does not prove.
 | `EntropyPath` | Entropy decay on the three-vertex path at a fixed equilibrium law: two-sided bounds. |
 | `FisherOrientation` | A block decomposition of the restricted Fisher matrix, and a dimension-count lower bound on the number of rotated copies. |
 | `Jitterbug` | The cuboctahedron-to-octahedron motion with all 24 bar lengths fixed. Equal balls at the vertices avoid overlap exactly up to the icosahedron. |
-| `SingularControl` | Four growth classes for the minimum cost of a command near a singular frame, assuming one limit law (`LeadingLaw`) that is not proved here. |
+| `SingularControl` | Four growth classes for the minimum cost of a command near a singular frame, from one limit law (`LeadingLaw`), proved in `Leading` for the Euclidean norm and every `k >= 1`; for other norms it stays an assumption. |
 | `FccTriality` | The mod-3 layer label on the FCC lattice. |
 | `Briefs` | Single steps taken from longer arguments. |
 

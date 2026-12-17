@@ -21,15 +21,18 @@ Velocities live in any real normed space `V` identified with `Sites 12 3` by
 a linear equivalence `e`. Every theorem below holds for whatever norm `V`
 carries, with the hypothesis `LeadingLaw` read in that norm. For `k >= 1`,
 the source's Euclidean matrix limit implies `LeadingLaw` when `e` preserves
-the coordinate Euclidean norm. `LeadingLaw` remains unproved here, and
-changing the norm can change its coefficient (so it can then be false).
+the coordinate Euclidean norm. `Connections.SingularControl.Leading` proves
+`LeadingLaw` in that norm for every `k >= 1`; changing the norm can change
+its coefficient (so it can then be false).
 
 ## Hypothesis kept
 
 `LeadingLaw e k`: for every command `x`,
 `d^(k+2) * minNorm (rateMap e k d) x -> sqrt 3888 * |stress x|`.
 It follows from the source's step 1 (lim d^(2m) G(d)^-1 = 3888 sigma
-sigma^T, G = R R^T) in the Euclidean norm. It is NOT proved here.
+sigma^T, G = R R^T) in the Euclidean norm. This file does not prove it;
+`leadingLaw_euclidean` in `Connections.SingularControl.Leading` does, for the
+Euclidean norm and `k >= 1`.
 
 ## What is proved, with no other hypothesis
 
@@ -406,9 +409,9 @@ theorem gammaK_eq {k : Nat} (hk : 0 < k) :
 
 /-! ## The four rows -/
 
-/-- The source's step 1, kept as a hypothesis (not proved here). We checked it
-numerically for the Euclidean norm at k = 1, 2, 3 on the full 30 x 36 matrix;
-that is evidence, not proof, and for another norm it may be false. -/
+/-- The source's step 1, a hypothesis in this file, where the norm is arbitrary.
+For the Euclidean norm and `k >= 1` it is `leadingLaw_euclidean` in
+`Connections.SingularControl.Leading`; for another norm it may be false. -/
 def LeadingLaw (k : Nat) : Prop :=
   forall x : Fin 30 -> Real, Tendsto (fun d => d ^ (k + 2) * minNorm (rateMap e k d) x)
     (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.sqrt 3888 * |stress x|))
