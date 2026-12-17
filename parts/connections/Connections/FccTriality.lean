@@ -40,7 +40,9 @@ theorem halfSum_add (u v : fcc) : halfSum (u + v) = halfSum u + halfSum v := by
     (a.1 + a.2.1 + a.2.2) / 2 + (b.1 + b.2.1 + b.2.2) / 2
   omega
 
-/-- Half the coordinate sum reduced modulo three. -/
+/-- Half the coordinate sum reduced modulo three. It labels the three ABC stacking layers
+along the (1,1,1) direction. The name refers to this mod-3 label only, not to D4 or Spin(8)
+triality. -/
 def triality : AddMonoidHom fcc (ZMod 3) where
   toFun v := (halfSum v : ZMod 3)
   map_zero' := by change ((0 : Int) : ZMod 3) = 0; exact Int.cast_zero
