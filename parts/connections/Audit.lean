@@ -21,9 +21,8 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let src : System.FilePath := "parts/connections"
-  -- Excluded: Audit (this file) and VectorGen, the gccvectors program, which states no theorem
-  -- and is built by its own step.
-  let excluded : List Name := [`Audit, `GccLeanLab.VectorGen]
+  -- Excluded: Audit (this file).
+  let excluded : List Name := [`Audit]
   let mut mods : Array Name := #[]
   for p in <- src.walkDir do
     if p.extension == some "lean" then
@@ -33,10 +32,9 @@ run_cmd do
   let own := mods.size
   let base : System.FilePath := "GccLeanLab"
   for p in <- base.walkDir do
-    if p.extension == some "lean" then
-      let m <- moduleNameOfFileName p (some ".")
-      unless excluded.contains m do mods := mods.push m
+    if p.extension == some "lean" then mods := mods.push (<- moduleNameOfFileName p (some "."))
   if mods.size == own then throwError "No source files found under {base}"
+  mods := mods.push `GccLeanLab
   let env <- importModules (mods.map fun m => { module := m }) {}
   let ok := [``propext, ``Classical.choice, ``Quot.sound]
   -- Check every stored copy of every constant in every loaded module that is not from a

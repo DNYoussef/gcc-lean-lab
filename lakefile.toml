@@ -16,6 +16,7 @@ version = "git#v4.28.0"
 
 [[lean_lib]]
 name = "GccLeanLab"
+globs = ["GccLeanLab.*"]
 
 [[lean_lib]]
 name = "GrossmanKatz"
