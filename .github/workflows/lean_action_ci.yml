@@ -29,6 +29,8 @@ jobs:
         run: lake env lean parts/synergetics/Audit.lean
       - name: Reconstruction axiom audit
         run: lake env lean parts/recon/Audit.lean
+      - name: Connections axiom audit
+        run: lake env lean parts/connections/Audit.lean
       - name: Golden-vector drift gate
         run: |
           lake build gccvectors
