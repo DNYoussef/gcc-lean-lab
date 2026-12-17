@@ -27,6 +27,18 @@ run_cmd do
     unless inEnv.contains m do throwError "{m} is on disk under {src} but not imported"
   for m in inEnv do
     unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
+  -- Check every stored copy of every constant in every loaded module that is not from a
+  -- package. Lean merges equal-typed theorems of two modules into one constant, so a walk
+  -- by name can follow the clean copy and miss a sorry in the other, or in its helpers.
+  let packages := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
+    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli]
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless packages.contains mod.getRoot do
+      for ci in data.constants do
+        for c in ci.getUsedConstantsAsSet do
+          if env.find? c matches some (.axiomInfo _) then
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
+              throwError "{ci.name} in {mod} uses axiom {c}"
   let mut roots : Array Name := #[]
   let mut modules := 0
   for modName in env.header.moduleNames, md in env.header.moduleData do
@@ -39,12 +51,6 @@ run_cmd do
         if ci.isUnsafe && !ci.name.isInternal then throwError "Unsafe declaration {ci.name}"
         if ci.isUnsafe then continue
         roots := roots.push ci.name
-        -- Check this stored copy itself: Lean merges equal-typed theorems of two modules into one
-        -- constant, so a walk by name could see only the clean copy.
-        for c in ci.getUsedConstantsAsSet do
-          if env.find? c matches some (.axiomInfo _) then
-            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
-              throwError "{ci.name} in {modName} uses axiom {c}"
         if ci.isAxiom then throwError "Project axiom {ci.name}"
   if roots.isEmpty then throwError "No project declarations were imported"
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
