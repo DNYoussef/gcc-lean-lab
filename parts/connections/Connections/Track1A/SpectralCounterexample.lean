@@ -195,7 +195,7 @@ theorem jay_scalar_test (x : Fin 2 -> Complex)
 /-- The rank-one repair `0.03 v v*` for the unit vector `(1,-1)/sqrt 2`. -/
 def jayRepair : Matrix (Fin 2) (Fin 2) Real := !![3 / 200, -3 / 200; -3 / 200, 3 / 200]
 
-/-- The repaired second moment from `Spectrum.log`: `[[7/80, 1/40], [1/40, 47/80]]`. -/
+/-- The repaired second moment from the brief's check log: `[[7/80, 1/40], [1/40, 47/80]]`. -/
 def jayC2rep : Matrix (Fin 2) (Fin 2) Real := !![7 / 80, 1 / 40; 1 / 40, 47 / 80]
 
 /-- `C2' = C2 + 0.03 vv*`, and the repair has Rayleigh quotient exactly `0.03` along `v`. -/
@@ -243,7 +243,7 @@ theorem jayT_sq : jayT * jayT = 1 / 40 := by
   simp only [jayT]
   nlinarith
 
-/-- The positive contraction `K` of `Spectrum.log`. -/
+/-- The positive contraction `K` of the brief's check log. -/
 noncomputable def jayK : Matrix (Fin 3) (Fin 3) Real :=
   !![1 / 4, 0, jayT; 0, 3 / 4, jayT; jayT, jayT, 1 / 2]
 
@@ -262,7 +262,7 @@ theorem jayK_compress :
     fin_cases i <;> fin_cases j <;>
       simp [jayK, jayC2rep] <;> linarith
 
-/-- `K` is positive definite (source: `K.is_positive_definite`). -/
+/-- `K` is positive definite. -/
 theorem jayK_posDef : jayK.PosDef := by
   have hs := jayT_sq
   rw [posDef_iff_dotProduct_mulVec]
@@ -291,7 +291,7 @@ theorem jayK_posDef : jayK.PosDef := by
     ext i
     fin_cases i <;> simp [h0, h1, h2]
 
-/-- `I - K` is positive definite (source: `(s.eye(3)-K).is_positive_definite`). -/
+/-- `I - K` is positive definite. -/
 theorem jayK_one_sub_posDef : (1 - jayK).PosDef := by
   have hs := jayT_sq
   rw [posDef_iff_dotProduct_mulVec]
@@ -329,7 +329,7 @@ theorem jayK_charpoly (t : Real) :
   linear_combination (2 * t - 1) * hs
 
 /-- Companion to `jayK_charpoly`: the shifted determinant vanishes at the three values printed
-in `Spectrum.log`, `1/2` and `1/2 +- 3 sqrt 5/20`. -/
+in the brief's check log, `1/2` and `1/2 +- 3 sqrt 5/20`. -/
 theorem jayK_eigenvalues :
     (jayK - diagonal (fun _ => (1 / 2 : Real))).det = 0 /\
     (jayK - diagonal (fun _ => 1 / 2 + 3 * Real.sqrt 5 / 20)).det = 0 /\

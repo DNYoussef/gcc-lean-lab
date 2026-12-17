@@ -5,7 +5,7 @@ import Mathlib
 
 Source: the project's private opportunity-map notes (not published), which state a next
 lemma: if I_k >= 0 and k I_k - (k+1) I_{k+1} >= c I_k for every k >= k_0 >= 1 with c > 0, then
-summing gives sum_{k >= k_0} I_k <= k_0 I_{k_0} / c.
+the tail is bounded: sum_{k >= k_0} I_k <= k_0 I_{k_0} / c.
 
 The claim is true as stated. The proof telescopes: `c * I k <= k * I k - (k+1) * I (k+1)`
 summed over `k0 <= k < k0 + n` gives `c * (partial sum) + (k0 + n) * I (k0 + n) <= k0 * I k0`.

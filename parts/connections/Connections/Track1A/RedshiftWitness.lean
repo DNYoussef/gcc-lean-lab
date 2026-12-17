@@ -108,7 +108,7 @@ theorem exp_three_log : Real.exp (3 * Real.log (6 / 5)) = (6 / 5 : Real) ^ 3 := 
   rw [Real.exp_log (by norm_num)] at h
   simpa using h
 
-/-- "The two double roots exhaust all possible zeros": `W(p) = 0` iff `p = 0` or `p = 3`. -/
+/-- On this grid, `W` vanishes exactly at 0 and 3. -/
 theorem gridW_eq_zero_iff (p : Real) : gridW p = 0 <-> p = 0 \/ p = 3 := by
   have hL : Not (Real.log (6 / 5) = 0) := by
     have : (0 : Real) < Real.log (6 / 5) := Real.log_pos (by norm_num)
@@ -131,7 +131,7 @@ theorem gridW_hasDerivAt (p : Real) :
   simp only [one_mul] at this
   exact this
 
-/-- Double zeros: since `W >= 0` and `W(p0) = 0`, `W` has a local minimum there. -/
+/-- Vanishing first derivative at a zero: since `W >= 0` and `W(p0) = 0`, `W` has a local minimum there. -/
 theorem gridW_deriv_zero_of_root {p0 : Real} (h0 : gridW p0 = 0) :
     HasDerivAt gridW 0 p0 := by
   have hmin : IsLocalMin gridW p0 :=
@@ -148,8 +148,7 @@ theorem gridW_double_roots :
   And.intro gridW_zero (And.intro (gridW_deriv_zero_of_root gridW_zero)
     (And.intro gridW_three (gridW_deriv_zero_of_root gridW_three)))
 
-/-- "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class", for every finite mixture with
-nonnegative coefficients: if `H(t)^2 = sum_k c_k exp(p_k t)` with every `c_k >= 0` (the sign
+/-- The grid statistic is nonnegative for finite mixtures with nonnegative coefficients: if `H(t)^2 = sum_k c_k exp(p_k t)` with every `c_k >= 0` (the sign
 assumption is needed), the weighted statistic is nonnegative,
 because it equals `sum_k c_k W(p_k)`. -/
 theorem grid_statistic_nonneg {iota : Type*} [Fintype iota] (c p : iota -> Real)
@@ -165,7 +164,7 @@ theorem grid_statistic_nonneg {iota : Type*} [Fintype iota] (c p : iota -> Real)
   rw [e]
   exact sum_nonneg fun k _ => mul_nonneg (hc k) (gridW_nonneg (p k))
 
-/-- "Pure pressureless matter plus a cosmological constant gives zero":
+/-- The grid statistic vanishes for the two terms with exponents 0 and 3:
 `H^2 = Om exp(3 t) + OL exp(0 t)`. -/
 theorem grid_statistic_matter_lambda (Om OL : Real) :
     Finset.sum univ (fun i : Fin 5 => gridB i * (Om * Real.exp (3 * gridT i) + OL * Real.exp (0 * gridT i)))

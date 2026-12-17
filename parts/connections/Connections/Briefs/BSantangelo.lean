@@ -3,7 +3,7 @@ import Observations.ContactOrder
 /-!
 # Santangelo brief: two contact orders
 
-Source: Physics-Briefs.zip, Santangelo, Lean/Extension.lean (`two_orders`).
+Source: a proposed lemma in the private Santangelo brief (not published).
 
 Plain meaning: the path index k and the order of the cubic differ by two. For
 d >= 0, the cubic along the path `direction k 1 d` equals `d ^ (k+2)`, and the

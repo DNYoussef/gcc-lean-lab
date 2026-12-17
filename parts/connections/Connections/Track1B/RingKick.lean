@@ -10,9 +10,9 @@ compare three phase configurations on a ring of four oscillators: A, quarter tur
 (0, 90, 180, 270 degrees); B, alternating opposites (0, 180, 0, 180); C, adjacent pairs
 (0, 0, 180, 180). The protocol advances the first oscillator by exactly 60 degrees and
 releases it. At 60 degrees the notes give R_A = R_B = R_C = 1/4 and rates K/8, 3K/4, 3K/8.
-With s = sin(delta/2) they give r_A = s^3, r_B = 2 s (1 - s^2), r_C = s (1 - s^2). The
-smallest separation between any two response rates is g(s) = s - 2 s^3, maximized at
-s = 1/sqrt 6, delta about 48.19 degrees. The notes say the scheme assumes a known coupling
+With s = sin(delta/2) they give r_A = s^3, r_B = 2 s (1 - s^2), r_C = s (1 - s^2). For
+kicks from 0 to 90 degrees, the normalized minimum gap is g(s) = s - 2 s^3. It is
+maximized at s = 1/sqrt 6, or about 48.19 degrees. The notes say the scheme assumes a known coupling
 strength and the three specified candidate configurations.
 
 Model: `Discovery.Ring` (dtheta_i/dt = K times the sum of sin(theta_j -

@@ -109,8 +109,7 @@ theorem quartic_all_240 :
   And.intro roots_count (fun p hp r => quartic_ray p hp r)
 
 /-- The unit witness (1,1,1,0,0,0,0,0)/sqrt 3 gives quartic value 1, so the
-quartic is not the zero function. Under the source's binary softmax, this
-gives approximately 73.106%. -/
+quartic is not the zero function. -/
 theorem quartic_witness :
     quartic (fun i : Fin 8 => if (i : Nat) < 3 then 1 / Real.sqrt 3 else 0) = 1 := by
   have h : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)

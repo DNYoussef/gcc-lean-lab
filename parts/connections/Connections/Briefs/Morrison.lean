@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-# Dual replay (Morrison brief, Computing-Briefs.zip)
+# Dual replay (Morrison brief)
 
-Source: Computing-Briefs.zip, Morrison, Lean/Extension.lean (`Review.dual_replay`,
-"proposed, not compiled"). Checked against Decoder-style text: the brief's matrix `H` is 60
+Source: an uncompiled proposed lemma in the private Morrison brief (not published). The
+brief's matrix `H` is 60
 times an orthogonal projector. If `H` is 60 times an orthogonal projector, every vector in its
 range satisfies the premise below. The premise says only that `H` sends `f` to `60 f`, which
 also allows `f = 0`.

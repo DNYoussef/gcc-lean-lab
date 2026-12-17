@@ -3,7 +3,7 @@ import GKResearchLab.ShapeTest
 /-!
 # Alberti brief: a ratio gap rules out confusability
 
-Source: Alberti-Proofs.zip, Lean/Extension.lean (`ratio_obstruction`).
+Source: a proposed lemma in the private Alberti brief (not published).
 
 Plain meaning: if for two samples i, j the cross-ratio of the two signals
 differs by more than the noise allows, namely

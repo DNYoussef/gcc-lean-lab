@@ -6,8 +6,8 @@ import Mathlib
 Source: the project's private notes on two-round exact averaging (not published). They
 argue that if a row reads at most a values in round one and b in round two, any final value
 depends on at most a * b original coordinates, and that exact averaging needs all 240
-coefficients nonzero. For a + b <= 30 the product is at most 225, so a * b >= 240 forces
-a + b >= 31. At 31 inputs only the budgets 15 and 16 reach a product of 240 or more. The
+coefficients nonzero. A combined budget of at most 30 caps the product at 225, so
+a * b >= 240 forces a + b >= 31. At 31 inputs only the budgets 15 and 16 reach a product of 240 or more. The
 notes also say a directed 16 + 15 schedule attains 31; that schedule's existence rests on the
 notes' construction certificate and is not proved here.
 
