@@ -26,9 +26,9 @@ edges of the 8 triangles (one per sign octant), and every bar has squared length
   whose convex hull is the CrossMath octahedron `CrossMath.Solids.oct 1` (`jitter_one_hull`).
 
 Proved: continuity of the motion, constancy of all 24 bar lengths on `[0, 1]`, and the three
-endpoint identifications. Each triangle keeps its three side lengths, so it moves rigidly;
-the rotation angle of each triangle is not computed here. Not proved: that this motion is
-tangent to any particular one of the six first-order modes, or anything about the other five.
+configuration identifications. Each triangle keeps its three side lengths, so it moves rigidly;
+the rotation angle of each triangle is not computed here. The relation
+between the path's tangent and the first-order modes is left open.
 -/
 
 noncomputable section
@@ -116,7 +116,7 @@ theorem long_ico : long (Real.sqrt 2 / 2) = Real.goldenRatio * (Real.sqrt 2 / 2)
 theorem jitter_zero : jitter 0 = vectorEq := by
   rw [fcc_match, rescale_frame, jitter, sub_zero, long_one]; norm_num
 
-/-- Middle of the path: the CrossMath regular icosahedron `regular`, with its labels. -/
+/-- Icosahedral stage: the CrossMath regular icosahedron `regular`, with its labels. -/
 theorem jitter_ico : jitter icoTime = regular := by
   rw [ico_match, rescale_frame, jitter, icoTime, sub_sub_cancel, long_ico, CrossMath.Icosa.scale]
   congr 1 <;> ring
@@ -159,7 +159,7 @@ theorem oct_one_convex : Convex Real (CrossMath.Solids.oct 1) := by
 /-- One sixth of the slack `1 - (|x 0| + |x 1| + |x 2|)`. -/
 def octSlack (x : Point) : Real := (1 - (abs (x 0) + abs (x 1) + abs (x 2))) / 6
 
-/-- Barycentric weights of `x` on the six vertices `octa`. -/
+/-- Convex-combination weights of `x` on the six vertices `octa`, for `x` in `oct 1`. -/
 def octWeights (x : Point) : Fin 6 -> Real :=
   ![(abs (x 0) + x 0) / 2 + octSlack x, (abs (x 0) - x 0) / 2 + octSlack x,
     (abs (x 1) + x 1) / 2 + octSlack x, (abs (x 1) - x 1) / 2 + octSlack x,
