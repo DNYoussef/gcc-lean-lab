@@ -8,17 +8,16 @@ Extends `Connections.Track1A.SpectralCounterexample` (definitions `jayA`, `jayC2
 `jay_repair_posSemidef` are reused, not restated). Norms on matrices are the l2 operator norm
 (`open scoped Matrix.Norms.L2Operator`); vector lengths are Euclidean, `sqrt (x . x)`.
 
-Sources.
+Sources (the project's private spectral-repair brief and its checking script, not published).
 
-* `Physics-Briefs.zip / Jay / Jay.pdf`, page 2: "Use v = (1,-1)/sqrt 2 and the stacked test
-  vector (-Av,v). The block quadratic form is -0.03. If each Cj changes by at most eps in
-  operator norm, the witness changes by at most eps(1 + sqrt5/4)^2. Rejection is guaranteed for
-  eps below 0.0123429. This is a sufficient bound." ... "Adding 0.03 vv* to C2 is necessary in
-  norm and sufficient." Page 1: "minimum operator-norm repair = 0.03". Page 3: "For
-  perturbations DeltaCj, |Delta witness| <= maxj ||DeltaCj|| (1 + sqrt5/4)^2 ... using
-  ||Av|| = sqrt5/4".
-* `Jay-Proofs.zip / Checks/Spectrum.py`: `eps=Q(3,100)/(1+s.sqrt(Q(5,16)))**2`, printed in
-  `Spectrum.log` as "Per-matrix sufficient noise threshold 0.012342966664469483".
+* The brief takes v = (1,-1)/sqrt 2 and the stacked test vector (-Av, v), on which the block
+  quadratic form is -0.03. If each Cj changes by at most eps in operator norm, the witness
+  changes by at most eps (1 + sqrt5/4)^2, so rejection is guaranteed for eps below 0.0123429;
+  the brief calls this a sufficient bound only. It says adding 0.03 vv* to C2 is necessary in
+  norm and sufficient (minimum operator-norm repair 0.03). For perturbations DeltaCj the
+  witness shift is at most maxj ||DeltaCj|| (1 + sqrt5/4)^2, using ||Av|| = sqrt5/4.
+* The checking script computes the threshold exactly as 3/100 / (1 + sqrt(5/16))^2 and prints
+  0.012342966664469483.
 
 What is proved.
 
@@ -35,11 +34,11 @@ What is proved.
     `jay_noise_reject`: for every `eps < 0.03 / (1 + sqrt 5/4)^2` every perturbation in the class
     leaves the block matrix not positive semidefinite.
     `jay_noise_radius_bounds`: `0.0123429 < 0.03 / (1 + sqrt 5/4)^2 < 0.012343`, so the
-    source's "below 0.0123429" is inside the proved region and its rounded 0.012343 is not.
+    source's threshold 0.0123429 is inside the proved region and its rounded 0.012343 is not.
 
 Not proved: that `0.03 / (1 + sqrt 5/4)^2` is the largest radius with guaranteed rejection.
-It is the radius certified by this one witness vector (the source calls it "a sufficient
-bound"); a perturbation of norm exactly this size that makes the block positive semidefinite
+It is the radius certified by this one witness vector (the source calls it only a sufficient
+bound); a perturbation of norm exactly this size that makes the block positive semidefinite
 is not constructed, and none is claimed.
 -/
 
@@ -220,7 +219,7 @@ theorem jay_witness_shift (E0 E1 E2 : Matrix (Fin 2) (Fin 2) Real) (eps : Real)
         linarith
     _ <= _ := by linarith
 
-/-- The source's radius `0.03 / (1 + sqrt 5/4)^2` (`Spectrum.py`: `Q(3,100)/(1+sqrt(Q(5,16)))**2`). -/
+/-- The source's radius `0.03 / (1 + sqrt 5/4)^2` (exactly `3/100 / (1 + sqrt(5/16))^2`). -/
 def jayNoiseRadius : Real := 3 / 100 / (1 + Real.sqrt 5 / 4) ^ 2
 
 theorem jayNoiseRadius_mul : jayNoiseRadius * (1 + Real.sqrt 5 / 4) ^ 2 = 3 / 100 := by

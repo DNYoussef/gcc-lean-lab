@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # Skolem parity tail for symmetric matrices (B28)
 
-Source: `Downloads/math/Comparison.lean`, theorem `Comparison.vacancy_tail`, whose docstring
-says "Needs the recurrence representation and a zero-set oracle. The Lean proof does not
-construct either of them." Its oracle hypothesis is
+Source: theorem `Comparison.vacancy_tail` of a private draft (not published). It needs a
+recurrence representation and a zero-set oracle, and the draft's Lean proof constructs neither.
+Its oracle hypothesis is
 
   `zeroSet : exists Z, forall a b k, seq a b k = 0 <-> patternAt (Z (a,b)) k`
 
@@ -26,8 +26,8 @@ What is proved here, with no oracle:
 5. `int_symm_zero_pattern`: the same for an integer symmetric matrix and integer vectors.
 6. `vacancy_tail_symm`: the conclusion of `Comparison.vacancy_tail` (for any two counting
    functions `x, y`, e.g. `deleted m p` and `deleted m q`), with the zero-set oracle removed.
-   The recurrence-form hypothesis is kept, in the stronger shape "the difference is
-   `u . A^k v` for an integer symmetric `A`". Whether the FCC vacancy counts have that shape
+   The recurrence-form hypothesis is kept, in the stronger shape that the difference is
+   `u . A^k v` for an integer symmetric `A`. Whether the FCC vacancy counts have that shape
    (walk counts of a finite graph, whose adjacency matrix is symmetric) is NOT proved here.
 
 Not proved: the Skolem-Mahler-Lech theorem for general (non-symmetric) recurrences; the
@@ -41,7 +41,7 @@ noncomputable section
 
 namespace Connections.JaySkolem
 
-/-- Verbatim copy (ASCII spelling) of `Comparison.patternAt` from `Downloads/math/Comparison.lean`:
+/-- Verbatim copy (ASCII spelling) of `Comparison.patternAt` from that private draft:
 `k` is in the finite list `Z.1`, or lies on a progression `t.1, t.1 + t.2, ...` with `t` in `Z.2`. -/
 def patternAt (Z : Prod (List Nat) (List (Prod Nat Nat))) (k : Nat) : Prop :=
   Membership.mem Z.1 k \/ exists t, Membership.mem Z.2 t /\ t.1 <= k /\ k % t.2 = t.1 % t.2
