@@ -3,15 +3,12 @@ import Connections.Track1A.HendrickxBound
 /-!
 # Two-round linear protocols: the dependency count (I17, plan item 1.3)
 
-Source: `Downloads/math/Hendrickx.pdf`, page 3 ("03 / LOWER BOUND AND OPEN CASE"):
-
-  "If a row reads at most a values in round one and b in round two, any final value can
-   depend on at most ab original coordinates. Exact averaging requires all 240 coefficients
-   to be nonzero."
-
-and page 1, the communication model: each round replaces every state with a linear
+Source: the project's private brief on two-round averaging (not published). It states that if
+a row reads at most a values in round one and b in round two, any final value can depend on at
+most a*b original coordinates, and that exact averaging requires all 240 coefficients to be
+nonzero. The brief also fixes the communication model: each round replaces every state with a linear
 combination of selected previous states; there is no memory of the original input after the
-first update. Page 2 writes the two stages as matrices with `(V/15)(U/16) = J/240`.
+first update. The brief writes the two stages as matrices with `(V/15)(U/16) = J/240`.
 
 Model used here. Round one is a matrix `Q`, round two is a matrix `P`, both square over the
 node type `n`. The matrix-product support theorems (`rowSupport_mul_witness`,
@@ -20,8 +17,8 @@ semiring of entries. Protocol composition is taken over the reals, as in
 `card_le_mul_of_exact_average`: there the final state is `P *v (Q *v x)`, so the final value at
 node `i` is row `i` of `P * Q` (this identification uses associativity of multiplication). "Reads at most `a`
 values" means the row support (indices with a nonzero entry) has at most `a` elements.
-The per-round bound is a uniform bound over all rows, which is the source's "per-round
-maxima even for nonuniform row supports".
+The per-round bound is a uniform bound over all rows, which is the source's point that
+per-round maxima suffice even for nonuniform row supports.
 
 What is proved:
 * `rowSupport_mul_witness`: a nonzero entry `(P * Q) i j` needs some `k` with `P i k` and
@@ -62,7 +59,7 @@ theorem rowSupport_mul_witness [NonUnitalNonAssocSemiring R]
     . intro h0; exact hk.2 (by rw [h0, zero_mul])
     . intro h0; exact hk.2 (by rw [h0, mul_zero])
 
-/-- Source, p3: "any final value can depend on at most ab original coordinates". Round one
+/-- Source: any final value can depend on at most a*b original coordinates. Round one
 `Q` reads at most `a` values per row, round two `P` at most `b`. -/
 theorem card_rowSupport_mul_le [NonUnitalNonAssocSemiring R] [DecidableEq R]
     (P Q : Matrix n n R) {a b : Nat}
@@ -94,7 +91,7 @@ theorem card_le_mul_of_full_row [NonUnitalNonAssocSemiring R] [DecidableEq R]
   have := card_rowSupport_mul_le P Q hQ hP i
   rwa [hs, Finset.card_univ] at this
 
-/-- Source, p1 and p3: a two-round linear protocol that computes the exact average of every
+/-- Source: a two-round linear protocol that computes the exact average of every
 real input vector at every node, with round-one rows reading at most `a` values and
 round-two rows at most `b`, satisfies `card n <= a * b`. -/
 theorem card_le_mul_of_exact_average [Nonempty n] (P Q : Matrix n n Real) {a b : Nat}
@@ -112,8 +109,8 @@ theorem card_le_mul_of_exact_average [Nonempty n] (P Q : Matrix n n Real) {a b :
     have hc : (0 : Real) < Fintype.card n := by exact_mod_cast Fintype.card_pos
     exact (one_div_pos.mpr hc).ne'
 
-/-- The full two-round lower bound for 240 nodes (source p3: "ab >= 240 implies
-a + b >= 31"), with the dependency count proved rather than assumed. -/
+/-- The full two-round lower bound for 240 nodes (source: a*b >= 240 implies
+a + b >= 31), with the dependency count proved rather than assumed. -/
 theorem two_round_240_budget (P Q : Matrix n n Real) {a b : Nat}
     (hcard : Fintype.card n = 240)
     (hQ : forall k, (rowSupport Q k).card <= a) (hP : forall i, (rowSupport P i).card <= b)
