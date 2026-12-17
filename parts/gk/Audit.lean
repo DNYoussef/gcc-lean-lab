@@ -9,6 +9,23 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  -- Coverage: the project modules in this environment must be exactly the .lean files
+  -- under parts/gk, so a dropped import or a file that nothing imports fails here.
+  -- Excluded: Audit (this file) and Examples, which is not in any library target.
+  let src : System.FilePath := "parts/gk"
+  let excluded : List Name := [`Audit, `Examples]
+  let mut onDisk : Array Name := #[]
+  for p in <- src.walkDir do
+    if p.extension == some "lean" then
+      let m <- moduleNameOfFileName p (some src)
+      unless excluded.contains m do onDisk := onDisk.push m
+  if onDisk.isEmpty then throwError "No source files found under {src}"
+  let tops := onDisk.map (fun m => m.getRoot)
+  let inEnv := env.header.moduleNames.filter (fun m => tops.contains m.getRoot)
+  for m in onDisk do
+    unless inEnv.contains m do throwError "{m} is on disk under {src} but not imported"
+  for m in inEnv do
+    unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
   let mut roots : Array Name := #[]
   let mut modules := 0
   let mut sourceNames : NameSet := {}
@@ -24,7 +41,11 @@ run_cmd do
         roots := roots.push ci.name
         if ci.isAxiom then throwError "Project axiom {ci.name}"
   let index := (<- IO.FS.readFile "parts/gk/docs/LabAll.tsv").replace "\r\n" "\n"
-  for line in (index.splitOn "\n").drop 1 do
+  if index.contains '\r' then throwError "Stray carriage return in parts/gk/docs/LabAll.tsv"
+  let lines := index.splitOn "\n"
+  unless lines.headD "" == "module\tline\tkind\tname" do
+    throwError "Unexpected header in parts/gk/docs/LabAll.tsv: {lines.headD ""}"
+  for line in lines.drop 1 do
     if line.isEmpty then continue
     let [mod, _, kind, id] := line.splitOn "\t" | throwError "Malformed index row {line}"
     let n := id.toName
@@ -40,7 +61,9 @@ run_cmd do
     else
       if ci matches .thmInfo _ then throwError "Unexpected theorem {n}"
       other := other + 1
-  if modules != 55 || roots.isEmpty then throwError "The full set of modules was not imported"
+  if roots.isEmpty then throwError "No project declarations were imported"
+  -- The index row count is pinned: an emptied or truncated index fails here.
+  unless thms + other == 1829 do throwError "Expected 1829 index entries, found {thms + other}"
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
   for a in state.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do

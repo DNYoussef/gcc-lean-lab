@@ -10,6 +10,23 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  -- Coverage: the project modules in this environment must be exactly the .lean files
+  -- under parts/crossmath, so a dropped import or a file that nothing imports fails here.
+  -- Excluded: Audit (this file) and Examples, which is not in any library target.
+  let src : System.FilePath := "parts/crossmath"
+  let excluded : List Name := [`Audit, `Examples]
+  let mut onDisk : Array Name := #[]
+  for p in <- src.walkDir do
+    if p.extension == some "lean" then
+      let m <- moduleNameOfFileName p (some src)
+      unless excluded.contains m do onDisk := onDisk.push m
+  if onDisk.isEmpty then throwError "No source files found under {src}"
+  let tops := onDisk.map (fun m => m.getRoot)
+  let inEnv := env.header.moduleNames.filter (fun m => tops.contains m.getRoot)
+  for m in onDisk do
+    unless inEnv.contains m do throwError "{m} is on disk under {src} but not imported"
+  for m in inEnv do
+    unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
   let mut roots : Array Name := #[]
   let mut modules := 0
   for modName in env.header.moduleNames, md in env.header.moduleData do
