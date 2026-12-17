@@ -47,6 +47,9 @@ run_cmd do
     if p.extension == some "lean" then
       let m <- moduleNameOfFileName p (some src)
       unless excluded.contains m do onDisk := onDisk.push m
+  for line in <- IO.FS.lines (src / "SourceReview.lean") do
+    unless line.isEmpty || line.startsWith "import " do
+      throwError "SourceReview must only import, found: {line}"
   if onDisk.isEmpty then throwError "No source files found under {src}"
   let tops := onDisk.map (fun m => m.getRoot)
   let inEnv := env.header.moduleNames.filter (fun m => tops.contains m.getRoot)
@@ -64,6 +67,12 @@ run_cmd do
         if ci.isAxiom then throwError "Axiom {ci.name} declared in {modName}"
         if ci.isUnsafe then throwError "Unsafe declaration {ci.name} in {modName}"
         roots := roots.push ci.name
+        -- Check this stored copy itself: Lean merges equal-typed theorems of two modules into one
+        -- constant, so a walk by name could see only the clean copy.
+        for c in ci.getUsedConstantsAsSet do
+          if env.find? c matches some (.axiomInfo _) then
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
+              throwError "{ci.name} in {modName} uses axiom {c}"
   for r in roots do
     for a in <- liftCoreM (collectAxioms r) do
       unless ok.contains a do throwError "{r} depends on unexpected axiom {a}"

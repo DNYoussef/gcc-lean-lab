@@ -41,6 +41,15 @@ run_cmd do
     if (`Synergetics).isPrefixOf modName || (`Fuller).isPrefixOf modName then
       roots := roots.push name
       modules := modules.insert modName
+  for modName in env.header.moduleNames, md in env.header.moduleData do
+    if (`Synergetics).isPrefixOf modName || (`Fuller).isPrefixOf modName then
+      for ci in md.constants do
+        -- Check this stored copy itself: Lean merges equal-typed theorems of two modules into one
+        -- constant, so a walk by name could see only the clean copy.
+        for c in ci.getUsedConstantsAsSet do
+          if env.find? c matches some (.axiomInfo _) then
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
+              throwError "{ci.name} in {modName} uses axiom {c}"
   if roots.isEmpty then throwError "No project declarations found"
   let (_, state) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
   let allowed := #[`propext, `Classical.choice, `Quot.sound]

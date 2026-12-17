@@ -39,6 +39,12 @@ run_cmd do
         if ci.isUnsafe && !ci.name.isInternal then throwError "Unsafe declaration {ci.name}"
         if ci.isUnsafe then continue
         roots := roots.push ci.name
+        -- Check this stored copy itself: Lean merges equal-typed theorems of two modules into one
+        -- constant, so a walk by name could see only the clean copy.
+        for c in ci.getUsedConstantsAsSet do
+          if env.find? c matches some (.axiomInfo _) then
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
+              throwError "{ci.name} in {modName} uses axiom {c}"
         if ci.isAxiom then throwError "Project axiom {ci.name}"
   let index := (<- IO.FS.readFile "parts/gk/docs/LabAll.tsv").replace "\r\n" "\n"
   if index.contains '\r' then throwError "Stray carriage return in parts/gk/docs/LabAll.tsv"

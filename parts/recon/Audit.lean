@@ -37,6 +37,12 @@ run_cmd do
         if ci.isAxiom then throwError "Axiom {ci.name} declared in {modName}"
         if ci.isUnsafe then throwError "Unsafe declaration {ci.name} in {modName}"
         roots := roots.push ci.name
+        -- Check this stored copy itself: Lean merges equal-typed theorems of two modules into one
+        -- constant, so a walk by name could see only the clean copy.
+        for c in ci.getUsedConstantsAsSet do
+          if env.find? c matches some (.axiomInfo _) then
+            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
+              throwError "{ci.name} in {modName} uses axiom {c}"
         if ci matches .thmInfo _ then theorems := theorems + 1
   if theorems == 0 then throwError "No theorems found"
   for n in [`Recon.classification, `Recon.singleton, `Recon.reflected_restore,
