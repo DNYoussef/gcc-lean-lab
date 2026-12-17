@@ -18,16 +18,18 @@ joint approaches the singular frame. This file instantiates the lemmas of
 * stress: `stress`, 2 on the 24 face bars and -3 on the six braces.
 
 Velocities live in any real normed space `V` identified with `Sites 12 3` by
-a linear equivalence `e`. The source's constants are for the Euclidean norm
-(`V = R^36`); every theorem below holds for whatever norm `V` carries, with
-the hypothesis `LeadingLaw` read in that norm.
+a linear equivalence `e`. Every theorem below holds for whatever norm `V`
+carries, with the hypothesis `LeadingLaw` read in that norm. For `k >= 1`,
+the source's Euclidean matrix limit implies `LeadingLaw` when `e` preserves
+the coordinate Euclidean norm. `LeadingLaw` remains unproved here, and
+changing the norm can change its coefficient (so it can then be false).
 
 ## Hypothesis kept
 
 `LeadingLaw e k`: for every command `x`,
 `d^(k+2) * minNorm (rateMap e k d) x -> sqrt 3888 * |stress x|`.
-This is the source's step 1 (lim d^(2m) G(d)^-1 = 3888 sigma sigma^T).
-It is NOT proved here.
+It follows from the source's step 1 (lim d^(2m) G(d)^-1 = 3888 sigma
+sigma^T, G = R R^T) in the Euclidean norm. It is NOT proved here.
 
 ## What is proved, with no other hypothesis
 
@@ -63,6 +65,9 @@ Each of the first three rows is a scaled limit. It gives growth of the
 cost exactly like `d^-(2m)`, `d^-(2m-2)` or `d^-(2m-4)` when its limiting
 coefficient is positive (S, F or Delta nonzero); when the coefficient is 0
 it says only that the cost is of smaller order, and the next row applies.
+For `k >= 1` the cases are exhaustive: the first nonzero entry among S, F
+and Delta picks the row, and if all three vanish `row_bounded` applies.
+Lean states the four rows one by one; there is no single combined theorem.
 `minNorm` and `cost` are infima; that they are attained is not used.
 -/
 
@@ -401,7 +406,9 @@ theorem gammaK_eq {k : Nat} (hk : 0 < k) :
 
 /-! ## The four rows -/
 
-/-- The source's step 1, kept as a hypothesis (not proved here). -/
+/-- The source's step 1, kept as a hypothesis (not proved here). We checked it
+numerically for the Euclidean norm at k = 1, 2, 3 on the full 30 x 36 matrix;
+that is evidence, not proof, and for another norm it may be false. -/
 def LeadingLaw (k : Nat) : Prop :=
   forall x : Fin 30 -> Real, Tendsto (fun d => d ^ (k + 2) * minNorm (rateMap e k d) x)
     (nhdsWithin 0 (Set.Ioi 0)) (nhds (Real.sqrt 3888 * |stress x|))

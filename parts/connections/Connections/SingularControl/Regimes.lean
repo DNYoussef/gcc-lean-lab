@@ -19,8 +19,8 @@ argues in three steps:
   1. lim d^(2m) G(d)^-1 = 3888 sigma sigma^T  (G = R R^T, sigma the stress of
      R(0), 2 on the first 24 rows and -3 on the last six);
   2. for S = 0 take a lift R0 z0 = r; with R(d) = R0 + d T(xi) the residual
-     is -d T(xi) z0, and "adding a bounded lift changes the minimum norm by
-     at most the norm of that lift, so the leading divergence is preserved";
+     is -d T(xi) z0, and a bounded extra lift moves the minimum norm by at
+     most its own norm, so the leading growth of the residual survives;
   3. on q, solve R0 z1 = -T(s) z0; the residual after the lift z0 + d z1,
      divided by d^2, has stress pairing gamma_k.
 
@@ -57,9 +57,13 @@ the infimum of `norm z ^ 2`, which is the source's E; `cost_eq_sq` shows
   `z -> d^m z` from Real to one command, a = 1), so `regime` is not vacuous.
 
 Reading against the source (sigma as above, a^2 = 3888, m = k + 2):
-j = 0 gives 3888 (sigma r)^2 = 3888 * 9 S^2 = 34992 S^2 d^(-2m);
-j = 1 gives 3888 F^2 d^(-2m+2), F the stress pairing of the first residual;
-j = 2 gives 3888 gamma_k^2 Delta^2 d^(-2m+4).
+j = 0: coefficient 3888 (sigma r)^2 = 3888 * 9 S^2 = 34992 S^2, with
+  leading term 34992 S^2 d^(-2m);
+j = 1: coefficient 3888 F^2 (the first residual pairs to -F), leading term
+  3888 F^2 d^(-2m+2);
+j = 2: coefficient 3888 gamma_k^2 Delta^2, leading term
+  3888 gamma_k^2 Delta^2 d^(-2m+4).
+Each leading term is claimed only when its coefficient is positive.
 
 ## The abstract lemmas do not classify by themselves
 
@@ -75,9 +79,12 @@ CrossMath.Struts.bars` with explicit lifts checked in Lean.
 
 ## What is NOT proved
 
-* Step 1 for the 12-joint frame (the 3888 law, the minor
-  1528823808 * cubic, rank 29 of R(0)) is the hypothesis `hlead`; proving it
-  needs a symbolic 30 x 30 determinant and adjugate limit, not done here.
+* Step 1 for the 12-joint frame is the hypothesis `hlead`, which contains
+  only the norm limit. The source derives it from a pinned maximal minor
+  equal to 1528823808 times the cubic and from rank 29 of R(0); those are
+  ingredients of the source's derivation, not part of the hypothesis, and
+  proving the limit needs a symbolic 30 x 30 determinant and adjugate
+  limit, not done here.
 * The constant 3888 is part of that hypothesis. F, gamma_k and the lifts
   are checked in `Connections.SingularControl.Frame`, not in this file.
 * In this file the lifts (`R0 z0 = r`, `R0 z1 = -(T0 z0)`) are hypotheses.
@@ -299,9 +306,9 @@ theorem regime_cost {R : Real -> Rate V (iota -> Real)} {sigma : Rate (iota -> R
 
 /-- Step 2 of the source (j = 1): with `R d = R0 + d T d` and a lift
 `R0 z0 = r`, the scaled infimum `d^(m-1) * minNorm (R d) r` tends to
-`a * |sigma (T0 z0)|`, the stress pairing of the first residual. This is
-divergence one order slower than the leading law only when that pairing is
-nonzero; when it is 0 the theorem says only that the scaled limit is 0. -/
+`a * |sigma (T0 z0)|`, built from the stress pairing of the first residual.
+A positive `a * |sigma (T0 z0)|` gives growth of order `d^(-(m-1))`. A zero
+coefficient gives a zero scaled limit. -/
 theorem first_cancellation {R : Real -> Rate V (iota -> Real)}
     {sigma : Rate (iota -> Real) Real} {a : Real} {m : Nat} (hm : 1 < m)
     (hsurj : Filter.Eventually (fun d => Function.Surjective (R d)) (nhdsWithin 0 (Set.Ioi 0)))
@@ -321,8 +328,10 @@ theorem first_cancellation {R : Real -> Rate V (iota -> Real)}
 
 /-- Step 3 of the source (j = 2): lifts `R0 z0 = r` and `R0 z1 = -(T0 z0)`,
 first-order change `tau1` of `T d z0`. The scaled infimum
-`d^(m-2) * minNorm (R d) r` tends to `a * |sigma (tau1 + T0 z1)|` (the
-source's gamma_k times |Delta|); divergence only when that is positive. -/
+`d^(m-2) * minNorm (R d) r` tends to `a * |sigma (tau1 + T0 z1)|`, where the
+absolute stress pairing `|sigma (tau1 + T0 z1)|` is the source's gamma_k
+times |Delta|. A positive coefficient gives growth of order `d^(-(m-2))`; a
+zero coefficient gives a zero scaled limit. -/
 theorem second_cancellation {R : Real -> Rate V (iota -> Real)}
     {sigma : Rate (iota -> Real) Real} {a : Real} {m : Nat} (hm : 2 < m)
     (hsurj : Filter.Eventually (fun d => Function.Surjective (R d)) (nhdsWithin 0 (Set.Ioi 0)))
