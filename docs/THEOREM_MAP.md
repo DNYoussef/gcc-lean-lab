@@ -1,7 +1,7 @@
 # THEOREM MAP
 
 Every proved statement, indexed. Line numbers from the v0.1.0-gcc-razor tag.
-"Toolkit concept" points into `meta-calculus-toolkit` (Desktop) where the
+"Toolkit concept" points into `meta-calculus-toolkit` where the
 same mathematics runs numerically; published anchors are in that repo's
 `references/` tree and `CITATION_INDEX.md`.
 

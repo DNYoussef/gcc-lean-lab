@@ -1,7 +1,6 @@
 # Kuramoto package: port notes (Lean 4.19 to 4.28)
 
-Source: the audited 4.19 build at
-D:\Projects\metacalculus-audit-runs\20261215-kuramoto-build\pkg (Kur/*.lean, Kur.lean,
+Source: the audited 4.19 build of the original package (Kur/*.lean, Kur.lean,
 Audit.lean, SourceReview.lean). Target: Lean v4.28.0, Mathlib v4.28.0, library `Kuramoto`
 (srcDir parts/kuramoto, roots Kur and SourceReview, not a default target).
 
