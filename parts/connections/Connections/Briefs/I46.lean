@@ -12,6 +12,14 @@ inequality and then applies the lower bound.
 NOT proved: the generic-existence half (that some set of `m` bases, argued from 9 mutually
 unbiased bases in dimension 8, actually achieves the property). Nothing here touches quantum
 information; it is the arithmetic inequality only.
+
+References (checked 2026-12-16 at the arXiv abstract page).
+
+* The unproved existence half rests on mutually unbiased bases. For prime
+  power dimension d there are d + 1 of them, and in any dimension there are
+  at most d + 1: S. Bandyopadhyay, P. O. Boykin, V. Roychowdhury, F. Vatan,
+  "A new proof for the existence of mutually unbiased bases",
+  arXiv:quant-ph/0103162. The theorems in this file are arithmetic only.
 -/
 
 namespace Connections.Briefs

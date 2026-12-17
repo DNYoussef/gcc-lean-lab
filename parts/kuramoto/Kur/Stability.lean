@@ -1,6 +1,16 @@
 import Kur.Base
 import Synergetics.FourierPacking
 import CrossMath.Rigidity
+
+/-!
+References. `energy` is the energy function studied by S. Ling, R. Xu and
+A. S. Bandeira, arXiv:1809.11083 (their E(theta) carries an extra factor
+1/2). `Stable` is the second-order (Hessian) condition. Kassabov, Strogatz
+and Townsend, arXiv:2105.11406, explain in their abstract why 0.75 is the
+best upper bound a purely linear stability analysis can give; the results
+below 0.75 in this package are local and conditional (see Kur.Sync and
+Kur.Frontier). Full list: Kur.lean.
+-/
 noncomputable section
 namespace Kur
 open Real Finset Filter Topology

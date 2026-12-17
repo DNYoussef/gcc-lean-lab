@@ -5,22 +5,18 @@ import Mathlib
 
 Sources.
 
-* `Downloads/math/Physics-Applications.pdf`, page 2 ("02 / 01 / LATTICE FIELD THEORY"):
-  "The model requires the block matrix with rows [C0,C1] and [C1,C2] to be positive
-   semidefinite" ... "C0 = I, C1 = A = diag(1/4, 3/4), C2 = A^2 + [[1,4],[4,1]] / 100" ...
-  "For any unit complex x put m = x*Ax, b = x*C2x and u = |x1x2|. Direct calculation gives
-   b - m^2 >= (u - 4/25)^2/4 + 9/2500. Also A - C2 is positive definite. Thus m^2 < b < m. A
-   probability measure with mass m^2/b at b/m and the remainder at zero realizes these
-   moments." ... "Use v = (1,-1)/sqrt 2 and the stacked test vector (-Av,v). The block
-   quadratic form is -0.03." ... "Adding 0.03 vv* to C2 is necessary in norm and sufficient.
-   Form K with upper block A, bottom-right 1/2 and cross column (1,1)/sqrt 40. Its eigenvalues
-   are 1/2 and 1/2 +- 3 sqrt 5/20. Compressing I, K and K^2 onto the first two coordinates
-   gives exactly the repaired data."
-* `Physics-Briefs.zip / Jay / Jay-Proofs.zip`, `Checks/Spectrum.log`:
-  "Smallest scalar variance 9/2500 block violation -3/100" and "Repaired second moment and
-   positive contraction Matrix([[7/80, 1/40], [1/40, 47/80]])", "Eigenvalues [1/2,
-   1/2 - 3*sqrt(5)/20, 3*sqrt(5)/20 + 1/2]"; `Checks/Spectrum.py`:
-  "assert K.is_positive_definite and (s.eye(3)-K).is_positive_definite".
+* The I23 example in the lattice field theory section of the project's
+  private Physics Applications brief (working notes, not published). It
+  fixes `C0 = I`, `C1 = A = diag(1/4, 3/4)` and
+  `C2 = A^2 + [[1,4],[4,1]]/100`, and argues three things. Every scalar
+  projection passes the moment test, through an explicit two-atom law. The
+  joint block test fails along the stacked vector `(-Av, v)` with
+  `v = (1,-1)/sqrt 2`. Adding the rank-one shift `0.03 vv*` to `C2`
+  repairs it, and a 3 x 3 positive contraction `K` whose compression
+  reproduces the repaired data witnesses the repair.
+* The brief's exact-arithmetic check script and its log (private) confirm
+  the smallest scalar variance 9/2500, the block violation -3/100, the
+  repaired matrix and the eigenvalues of `K`.
 
 What is proved below, in exact arithmetic (the entries are rational except the cross entry
 `sqrt 10/20` of `K`). The block, repair and dilation results are over real matrices; the
@@ -51,6 +47,21 @@ scalar test is over complex unit directions.
 Not formalized: the noise threshold. The exact sufficient radius on paper is
 `0.03 / (1 + sqrt 5/4)^2`, approximately 0.0123429667; the source's rounded 0.012343 is slightly
 above it (the source calls its value approximate and sufficient).
+
+References (checked 2026-12-16 at the pages named).
+
+* The Schur complement criterion for positive semidefiniteness of a 2 x 2
+  block matrix, used in items 1 and 4, is classical; see R. A. Horn and
+  C. R. Johnson, "Matrix Analysis", 2nd ed., Cambridge University Press,
+  2012, doi:10.1017/CBO9781139020411 (publisher page; no section number is
+  given because the text was not read).
+* Positive semidefiniteness of this block Hankel matrix is a necessary
+  moment condition. Support on a fixed interval imposes additional
+  constraints. For such problems on a finite interval see S. M. Zagorodnyuk,
+  "Truncated matricial moment problems on a finite interval: the operator
+  approach", arXiv:0910.3882 (abstract page).
+* We did not search the lattice field theory literature for this specific
+  example (scalar tests passing while the block test fails).
 -/
 
 open Matrix
@@ -184,7 +195,7 @@ theorem jay_scalar_test (x : Fin 2 -> Complex)
 /-- The rank-one repair `0.03 v v*` for the unit vector `(1,-1)/sqrt 2`. -/
 def jayRepair : Matrix (Fin 2) (Fin 2) Real := !![3 / 200, -3 / 200; -3 / 200, 3 / 200]
 
-/-- The repaired second moment from `Spectrum.log`: `[[7/80, 1/40], [1/40, 47/80]]`. -/
+/-- The repaired second moment from the brief's check log: `[[7/80, 1/40], [1/40, 47/80]]`. -/
 def jayC2rep : Matrix (Fin 2) (Fin 2) Real := !![7 / 80, 1 / 40; 1 / 40, 47 / 80]
 
 /-- `C2' = C2 + 0.03 vv*`, and the repair has Rayleigh quotient exactly `0.03` along `v`. -/
@@ -232,7 +243,7 @@ theorem jayT_sq : jayT * jayT = 1 / 40 := by
   simp only [jayT]
   nlinarith
 
-/-- The positive contraction `K` of `Spectrum.log`. -/
+/-- The positive contraction `K` of the brief's check log. -/
 noncomputable def jayK : Matrix (Fin 3) (Fin 3) Real :=
   !![1 / 4, 0, jayT; 0, 3 / 4, jayT; jayT, jayT, 1 / 2]
 
@@ -251,7 +262,7 @@ theorem jayK_compress :
     fin_cases i <;> fin_cases j <;>
       simp [jayK, jayC2rep] <;> linarith
 
-/-- `K` is positive definite (source: `K.is_positive_definite`). -/
+/-- `K` is positive definite. -/
 theorem jayK_posDef : jayK.PosDef := by
   have hs := jayT_sq
   rw [posDef_iff_dotProduct_mulVec]
@@ -280,7 +291,7 @@ theorem jayK_posDef : jayK.PosDef := by
     ext i
     fin_cases i <;> simp [h0, h1, h2]
 
-/-- `I - K` is positive definite (source: `(s.eye(3)-K).is_positive_definite`). -/
+/-- `I - K` is positive definite. -/
 theorem jayK_one_sub_posDef : (1 - jayK).PosDef := by
   have hs := jayT_sq
   rw [posDef_iff_dotProduct_mulVec]
@@ -318,7 +329,7 @@ theorem jayK_charpoly (t : Real) :
   linear_combination (2 * t - 1) * hs
 
 /-- Companion to `jayK_charpoly`: the shifted determinant vanishes at the three values printed
-in `Spectrum.log`, `1/2` and `1/2 +- 3 sqrt 5/20`. -/
+in the brief's check log, `1/2` and `1/2 +- 3 sqrt 5/20`. -/
 theorem jayK_eigenvalues :
     (jayK - diagonal (fun _ => (1 / 2 : Real))).det = 0 /\
     (jayK - diagonal (fun _ => 1 / 2 + 3 * Real.sqrt 5 / 20)).det = 0 /\

@@ -1,4 +1,12 @@
 import Kur.Exclude
+
+/-!
+References. The test direction exp(i a_j) (1 + 1.4 i u_j), whose real and
+imaginary parts are `X` and `Y`, is the bulk test function
+F(v) = i^j (1 + i t_v) of S. Lepsveridze and S. Zhang, arXiv:2608.20010 v1,
+Section 4, eq. (14), with i^j replaced by exp(i a_j) and t_v = 1.4 u_v.
+Credit for the test function is theirs. Checked in the arXiv PDF 2026-12-16.
+-/
 noncomputable section
 namespace Kur
 open Real Finset Filter Topology

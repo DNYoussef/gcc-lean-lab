@@ -3,7 +3,7 @@
 
 Lean counterparts of entries in meta-calculus-portfolio docs/FORMULA_CLAIMS.json,
 taken from the agreed PROVABLE_NOW queue of the Lane C triage
-(metacalculus-audit-runs/20261121-proof-techniques/laneC/TRIAGE.md).
+(private audit notes, not published).
 Where an entry is only a definition, the theorems state the defining
 properties the registry or its authority record asserts. Scope differences
 from the registry wording are stated in the docstrings and in

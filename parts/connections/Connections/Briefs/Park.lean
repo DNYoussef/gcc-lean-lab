@@ -1,15 +1,14 @@
 import Mathlib
 
 /-!
-# Centering is shift invariant (Park brief, Computing-Briefs.zip)
+# Centering is shift invariant (Park brief)
 
-Source: Computing-Briefs.zip, Park, Lean/Extension.lean (`Review.center_shift`,
-"proposed, not compiled").
+Source: an uncompiled proposed lemma in the private Park brief (not published).
 
 Plain statement: for weights `p` summing to 1, centering `v + a` against `p` gives the same
 as centering `v`: `(v j + a) - sum p i (v i + a) = v j - sum p i v i`. The brief's statement
-is faithful. It is the scalar cancellation behind "centering log-probability changes removes
-a common additive shift"; the matrix and Fisher-geometry argument in the brief is not
+is faithful. It is the scalar cancellation that makes centered log-probability changes
+ignore a common additive shift; the matrix and Fisher-geometry argument in the brief is not
 formalized here. Direct finite sum identity, not a corollary of a repo theorem.
 -/
 

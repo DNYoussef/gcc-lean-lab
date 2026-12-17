@@ -3,7 +3,7 @@
 
 Lean counterparts of the eight entries of meta-calculus-portfolio
 docs/FORMULA_CLAIMS.json that the owner resolution of the Lane C triage
-(metacalculus-audit-runs/20261121-proof-techniques/laneC/TRIAGE.md,
+(private audit notes, not published,
 section "Resolution") moved to PROVABLE_NOW under the rule "classify by the
 narrowest precise statement the entry makes". Only those narrow statements
 are proved here; the broader claim of each entry is recorded as not covered

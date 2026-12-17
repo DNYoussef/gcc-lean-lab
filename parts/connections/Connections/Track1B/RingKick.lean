@@ -5,19 +5,15 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 /-!
 # Track 1B, item 1.4: the ring-of-four kick experiment (I50)
 
-Source: C:\Users\17175\Downloads\applications of math\trasncript of ideas.txt
-(IDEAS-LEDGER I50, "T:" lines):
-- T:2989-2991 "A - Quarter turns | 0, 90, 180, 270" / "B - Alternating
-  opposites | 0, 180, 0, 180" / "C - Adjacent pairs | 0, 0, 180, 180"
-  (degree signs dropped).
-- T:3022 "Advance the first oscillator by exactly 60 degrees, then release it."
-- T:3029 "R_A=R_B=R_C=\frac14."; T:3038-3040 rates "K/8", "3K/4", "3K/8".
-- T:3053 "s=\sin(\delta/2)."; T:3060-3062 "r_A&=s^3", "r_B&=2s(1-s^2)",
-  "r_C&=s(1-s^2)".
-- T:3068-3083 "the smallest separation between any two response rates is
-  g(s)=s-2s^3." "s=\frac1{\sqrt6}." "\delta\approx48.19^\circ."
-- T:3096 "This assumes known coupling strength and the three specified
-  candidate configurations."
+Source: the project's private notes on ring experiments (item I50; not published). They
+compare three phase configurations on a ring of four oscillators: A, quarter turns
+(0, 90, 180, 270 degrees); B, alternating opposites (0, 180, 0, 180); C, adjacent pairs
+(0, 0, 180, 180). The protocol advances the first oscillator by exactly 60 degrees and
+releases it. At 60 degrees the notes give R_A = R_B = R_C = 1/4 and rates K/8, 3K/4, 3K/8.
+With s = sin(delta/2) they give r_A = s^3, r_B = 2 s (1 - s^2), r_C = s (1 - s^2). For
+kicks from 0 to 90 degrees, the normalized minimum gap is g(s) = s - 2 s^3. It is
+maximized at s = 1/sqrt 6, or about 48.19 degrees. The notes say the scheme assumes a known coupling
+strength and the three specified candidate configurations.
 
 Model: `Discovery.Ring` (dtheta_i/dt = K times the sum of sin(theta_j -
 theta_i) over the two ring neighbours; `Q` is R^2 and `slope` is dQ/dt along
@@ -36,6 +32,15 @@ strictly below half the actual gap.
 `Discovery.Ring` supplies `one_B`, `one_C` and `slope_eq`, and separately
 verifies a two-site pulse readout; this file adds the source's one-site kick
 slope protocol.
+
+References (checked 2026-12-16 at the arXiv abstract page).
+
+* The Kuramoto model on networks and its order parameter: F. A. Rodrigues,
+  T. K. D. M. Peron, P. Ji, J. Kurths, "The Kuramoto model in complex
+  networks", Physics Reports 610 (2016) 1-98, arXiv:1511.07139,
+  doi:10.1016/j.physrep.2015.10.008 (review).
+* The kick protocol and its optimal angle come from the private source notes;
+  we did not search the experiment-design literature for them.
 -/
 
 noncomputable section

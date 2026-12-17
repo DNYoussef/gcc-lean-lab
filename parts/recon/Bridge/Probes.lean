@@ -3,6 +3,14 @@ import CrossMath.Maslov
 
 /-! The positive temperature probe is a sum of the actual Maslov operators
 from the two libraries. The same row family must be used in all four readings. -/
+
+/-!
+References. Background on Maslov dequantization, under which the soft maximum
+h log sum exp (x / h) tends to the maximum as positive h tends to 0, for a
+nonempty finite family: G. L. Litvinov,
+"The Maslov dequantization, idempotent and tropical mathematics: A brief
+introduction", arXiv:math/0507014 (abstract page, checked 2026-12-16).
+-/
 noncomputable section
 namespace Bridge.Probes
 open Finset Real
@@ -49,7 +57,7 @@ theorem gap_pos {d a b : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
   rw [lt_div_iff₀ (by positivity)]
   nlinarith [mul_pos ha hb]
 
-/-- Rational stimuli can encode the logarithm of any prescribed q > 1. -/
+/-- For positive `d` and real `q > 1`, strengths `d*q` and `d*(q^2-1)` give gap `log q`. -/
 theorem program {d q : ℝ} (hd : 0 < d) (hq : 1 < q) :
     gap d (d*q) (d*(q^2-1)) = log q := by
   have h : 0 < q^2-1 := by nlinarith

@@ -2,7 +2,7 @@
 # Meta-calculus operator layer
 
 Formalizes the operator core of the meta-calculus toolkit
-(Desktop/meta-calculus-toolkit, `meta_calculus/core/derivatives.py`):
+(the meta-calculus toolkit, `meta_calculus/core/derivatives.py`):
 
 * the gradient transform `g * |g| ^ (2k-1)` and its safe window (0, 1/2] -
   the formal spec for the Python k-guardrail

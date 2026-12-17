@@ -1,4 +1,15 @@
 import Kur.Gap
+
+/-!
+References. For simple graphs with (delta + 1)/n >= 0.717, K. P. O'Keeffe,
+arXiv:2611.40684 v1, Theorem 1 (unrefereed), proves that every local minimum
+of the energy is synchronized. `Dense A mu` (row sums, diagonal included, at
+least mu n) matches that (delta + 1)/n convention for a simple graph with
+ones on the diagonal. `sync712` is a local, conditional result: symmetric
+weights in [0, 1], density 0.712, and states within a max-norm box of
+centered offsets around a quarter-turn configuration (`Around`). Checked in
+the arXiv PDF 2026-12-16.
+-/
 namespace Kur
 open Real Finset
 variable {n : ℕ}

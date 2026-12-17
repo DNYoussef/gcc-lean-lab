@@ -5,6 +5,21 @@ import Kur.Tail
 import Kur.Apply
 import GKLogMetric
 
+/-!
+References. Equally spaced q-grid states are compared with the twisted states
+on circulant networks of R. Yoneda, T. Tatsukawa and J. Teramae,
+arXiv:2104.05954, doi:10.1063/5.0054271; their Theorem 2, eqs. (43)-(44)
+(arXiv PDF, latest version, p. 6), report a supremum of 0.683875... for
+stable nonsynchronous twisted states on circulants. The constant 0.683877 in
+`screen` and `exclusion` lies just above that value. For weights in [0, 1]
+and grids with at least two points other than the four-point grid, `screen`
+bounds total weight under Hessian stability and `exclusion` bounds minimum
+row density at a local minimum. Both bounds include population imbalance and
+displacement terms. A converse of this kind for grid labellings on every
+weighted graph we did not find stated in the sources consulted
+(parts/kuramoto/REFERENCES.md). Checked 2026-12-16.
+-/
+
 noncomputable section
 namespace Kur
 open Real Finset

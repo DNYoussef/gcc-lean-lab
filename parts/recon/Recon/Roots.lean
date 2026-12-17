@@ -1,4 +1,13 @@
 import Recon.Counts
+
+/-!
+References. `Root X` models the roots e_a - e_b (a /= b) of the root system of
+type A, and `gram` is their inner product (`realization`). For root systems
+and finite reflection groups see J. E. Humphreys, "Reflection Groups and
+Coxeter Groups", Cambridge University Press, 1990,
+doi:10.1017/CBO9780511623646, Chapters 1 and 2 (chapter titles checked on
+the publisher page 2026-12-16; text not read).
+-/
 noncomputable section
 namespace Recon.A
 open Finset

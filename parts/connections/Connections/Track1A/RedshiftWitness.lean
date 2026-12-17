@@ -5,16 +5,15 @@ import Mathlib
 
 Sources.
 
-* `Downloads/math/Physics-Applications.pdf`, page 5 ("05 / 03 / COSMOLOGY"):
-  "H(z)^2 is a positive sum of exp(pt), where t = log(1+z) and p = 3(1+w)." ...
-  "let W(p) = sum_i b_i exp(p t_i). Choose b_5 = 1 and impose W(0) = W'(0) = W(3) = W'(3) = 0."
-  ... "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class" ... "The two double roots
-  exhaust all possible zeros" ... "Pure pressureless matter plus a cosmological constant
-  gives zero."
-* `Physics-Briefs.zip / Shafieloo / Shafieloo-Proofs.zip`, `Checks/Expansion.log` line 7:
-  "synthetic redshifts ['0', '.2', '.44', '.728', '1.0736'] coefficients ['2.985984',
-  '-9.427968', '10.897984', '-5.456', '1']".
-* Same zip, `Lean/Extension.lean` (uncompiled draft), `geometric_grid_witness`:
+* The I26 example in the cosmology section of the project's private Physics Applications
+  brief (working notes, not published). It says H(z)^2 is a positive sum of exp(p t), with
+  t = log(1+z) and p = 3(1+w). With W(p) = sum_i b_i exp(p t_i), b_5 = 1, it imposes
+  W(0) = W'(0) = W(3) = W'(3) = 0, and concludes that sum_i b_i H(z_i)^2 >= 0 for every
+  mixture in this class, that the two double roots exhaust all possible zeros, and that pure
+  pressureless matter plus a cosmological constant gives zero.
+* The Shafieloo brief's exact-arithmetic check log (private) lists the synthetic redshifts
+  0, 0.2, 0.44, 0.728, 1.0736 with coefficients 2.985984, -9.427968, 10.897984, -5.456, 1.
+* The same brief's uncompiled draft Lean file states `geometric_grid_witness`:
   `0 <= q^6 - (2*q^6+2*q^3)*x + (q^6+4*q^3+1)*x^2 - (2*q^3+2)*x^3 + x^4`.
 
 Scope: the Lean covers only the fixed second grid, which is geometric with ratio `q = 6/5`:
@@ -27,6 +26,17 @@ at `p = 0` and `p = 3`; the value and first derivative of `W` vanish at both roo
 order two is not stated in Lean); every finite mixture of `exp(p t)` terms with nonnegative
 coefficients gives a nonnegative statistic; matter plus Lambda gives zero for any real
 amplitudes.
+
+References (checked 2026-12-16 at the arXiv abstract pages).
+
+* Related null tests for a cosmological constant:
+  V. Sahni, A. Shafieloo, A. A. Starobinsky, "Two new diagnostics of dark
+  energy", Phys. Rev. D 78 (2008) 103502, arXiv:0807.3548,
+  doi:10.1103/PhysRevD.78.103502 (the Om diagnostic); and C. Zunckel,
+  C. Clarkson, "A litmus test for Lambda", Phys. Rev. Lett. 101 (2008)
+  181301, arXiv:0807.4304, doi:10.1103/PhysRevLett.101.181301.
+  The statistic W here is a different construction; we did not compare it
+  with either test.
 -/
 
 open Finset
@@ -35,7 +45,7 @@ noncomputable section
 
 namespace Connections.Track1A
 
-/-- Source `Extension.lean` `geometric_grid_witness`, as an identity: the quartic with the
+/-- The brief's `geometric_grid_witness`, as an identity: the quartic with the
 logged coefficient pattern is the square `((x - 1) (x - q^3))^2`. -/
 theorem geometric_grid_factor (x q : Real) :
     q ^ 6 - (2 * q ^ 6 + 2 * q ^ 3) * x + (q ^ 6 + 4 * q ^ 3 + 1) * x ^ 2
@@ -47,7 +57,7 @@ def gridB : Fin 5 -> Real :=
   ![2985984 / 1000000, -(9427968 / 1000000), 10897984 / 1000000, -(5456 / 1000), 1]
 
 /-- The weights are the pattern of `geometric_grid_factor` at `q = 6/5`; the decimals
-printed in `Expansion.log` line 7 (2.985984, -9.427968, 10.897984, -5.456, 1) are exact. -/
+printed in the brief's check log (2.985984, -9.427968, 10.897984, -5.456, 1) are exact. -/
 theorem gridB_eq_pattern :
     gridB = ![(6 / 5 : Real) ^ 6, -(2 * (6 / 5) ^ 6 + 2 * (6 / 5) ^ 3),
       (6 / 5) ^ 6 + 4 * (6 / 5) ^ 3 + 1, -(2 * (6 / 5) ^ 3 + 2), 1] := by
@@ -98,7 +108,7 @@ theorem exp_three_log : Real.exp (3 * Real.log (6 / 5)) = (6 / 5 : Real) ^ 3 := 
   rw [Real.exp_log (by norm_num)] at h
   simpa using h
 
-/-- "The two double roots exhaust all possible zeros": `W(p) = 0` iff `p = 0` or `p = 3`. -/
+/-- On this grid, `W` vanishes exactly at 0 and 3. -/
 theorem gridW_eq_zero_iff (p : Real) : gridW p = 0 <-> p = 0 \/ p = 3 := by
   have hL : Not (Real.log (6 / 5) = 0) := by
     have : (0 : Real) < Real.log (6 / 5) := Real.log_pos (by norm_num)
@@ -121,7 +131,7 @@ theorem gridW_hasDerivAt (p : Real) :
   simp only [one_mul] at this
   exact this
 
-/-- Double zeros: since `W >= 0` and `W(p0) = 0`, `W` has a local minimum there. -/
+/-- Vanishing first derivative at a zero: since `W >= 0` and `W(p0) = 0`, `W` has a local minimum there. -/
 theorem gridW_deriv_zero_of_root {p0 : Real} (h0 : gridW p0 = 0) :
     HasDerivAt gridW 0 p0 := by
   have hmin : IsLocalMin gridW p0 :=
@@ -130,7 +140,7 @@ theorem gridW_deriv_zero_of_root {p0 : Real} (h0 : gridW p0 = 0) :
   rw [hmin.hasDerivAt_eq_zero hd] at hd
   exact hd
 
-/-- Value and derivative vanish at both roots. Source: "impose W(0) = W'(0) = W(3) = W'(3) = 0".
+/-- Value and derivative vanish at both roots. The brief imposes W(0) = W'(0) = W(3) = W'(3) = 0.
 This states vanishing of `W` and `W'` only; that each root has exact order two (nonzero second
 derivative) holds on paper and is not stated here. -/
 theorem gridW_double_roots :
@@ -138,8 +148,7 @@ theorem gridW_double_roots :
   And.intro gridW_zero (And.intro (gridW_deriv_zero_of_root gridW_zero)
     (And.intro gridW_three (gridW_deriv_zero_of_root gridW_three)))
 
-/-- "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class", for every finite mixture with
-nonnegative coefficients: if `H(t)^2 = sum_k c_k exp(p_k t)` with every `c_k >= 0` (the sign
+/-- The grid statistic is nonnegative for finite mixtures with nonnegative coefficients: if `H(t)^2 = sum_k c_k exp(p_k t)` with every `c_k >= 0` (the sign
 assumption is needed), the weighted statistic is nonnegative,
 because it equals `sum_k c_k W(p_k)`. -/
 theorem grid_statistic_nonneg {iota : Type*} [Fintype iota] (c p : iota -> Real)
@@ -155,7 +164,7 @@ theorem grid_statistic_nonneg {iota : Type*} [Fintype iota] (c p : iota -> Real)
   rw [e]
   exact sum_nonneg fun k _ => mul_nonneg (hc k) (gridW_nonneg (p k))
 
-/-- "Pure pressureless matter plus a cosmological constant gives zero":
+/-- The grid statistic vanishes for the two terms with exponents 0 and 3:
 `H^2 = Om exp(3 t) + OL exp(0 t)`. -/
 theorem grid_statistic_matter_lambda (Om OL : Real) :
     Finset.sum univ (fun i : Fin 5 => gridB i * (Om * Real.exp (3 * gridT i) + OL * Real.exp (0 * gridT i)))

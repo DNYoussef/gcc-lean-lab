@@ -8,15 +8,13 @@ import Mathlib.Tactic.Positivity
 /-!
 # Track 1B, item 1.7: endpoint work under a variation budget
 
-Sources:
-- C:\Users\17175\Downloads\math\GKResearchMap.md:173 "Put
-  $\bar v=(\int_a^b v(t)\,dt)/(b-a)$ and $\bar u=(f(b)-f(a))/(b-a)$. Subtract
-  the means and apply Cauchy-Schwarz to obtain" (display at lines 175-179:
-  $|W-\bar v(f(b)-f(a))|^2 \le (\int_a^b (v-\bar v)^2\,dt)(\int_a^b(f'-\bar u)^2\,dt)$),
-  and :181 "Equality holds when $f'-\bar u$ is proportional to $v-\bar v$."
-- C:\Users\17175\Downloads\math\GKOpportunityMap.md:292 "bound
-  $\lvert W-\bar v\Delta f\rvert\le\|v-\bar v\|_2\|f'-\overline{f'}\|_2$.
-  Equality uses proportional centered signals."
+Sources: the project's private research-map and opportunity-map notes (not published).
+- The research-map notes put vbar = (int_a^b v dt)/(b-a) and ubar = (f(b)-f(a))/(b-a),
+  subtract the means and apply Cauchy-Schwarz to get
+  |W - vbar (f(b)-f(a))|^2 <= (int_a^b (v-vbar)^2 dt)(int_a^b (f'-ubar)^2 dt),
+  with equality when f' - ubar is proportional to v - vbar.
+- The opportunity-map notes restate it as |W - vbar Delta f| <= ||v - vbar||_2
+  ||f' - mean of f'||_2, with equality for proportional centered signals.
 
 Finite-sum form. Index set `i`, positive weights `w i`, force samples
 `v i`, path-velocity samples `x i`. The weighted sums define discrete
@@ -28,6 +26,14 @@ convergence are outside this formalization.
 The source states only the "if" half of the equality case. The exact
 equality case also includes constant v (then both sides are zero); the
 `iff` below includes it.
+
+References (checked 2026-12-16 at the publisher page).
+
+* The Cauchy-Schwarz inequality with its equality case is classical; see
+  J. M. Steele, "The Cauchy-Schwarz Master Class: An Introduction to the Art
+  of Mathematical Inequalities", Cambridge University Press, 2004,
+  doi:10.1017/CBO9780511817106. The centered form here is the same
+  inequality applied to mean-subtracted samples.
 -/
 
 namespace Connections.Track1B.Endpoint

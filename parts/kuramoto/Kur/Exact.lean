@@ -1,4 +1,14 @@
 import Kur.Square
+
+/-!
+References. The reference notes describe cubic perturbation arguments for
+the simple-graph case in the unrefereed preprints arXiv:2608.20010
+(S. Lepsveridze and S. Zhang) and arXiv:2611.40684 (K. P. O'Keeffe).
+`exactSquare` uses a Hessian trace test and a group shift, and allows weights
+in [0, 1]. See entries 2 and 8 of parts/kuramoto/REFERENCES.md. The exact
+Lemma 11 locator remains unverified. Checked in the arXiv PDF and abstract
+page 2026-12-16.
+-/
 open Real Finset Filter Topology
 noncomputable section
 namespace Kur
