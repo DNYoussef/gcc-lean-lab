@@ -7,14 +7,14 @@ import Mathlib.Data.Real.Archimedean
 /-!
 # Orientation lower bound by a dimension count (I20)
 
-Source: `Downloads/math/Cohn.pdf` (Cohn brief), pages 2 and 3.
+Source: the project's private Cohn brief (not published).
 
-Page 2: every rotated copy's span `V` of quartic evaluations contains the common space
+First part of the brief: every rotated copy's span `V` of quartic evaluations contains the common space
 `|x|^2 * (quadratics)` of dimension 36, so `dim(V_1 + ... + V_m) <= min(330, 36 + 84 m)`.
-Page 3, "A broader problem": "Suppose a spherical design in dimension d has an isotropic sixth
-moment and quartic evaluation rank r. Let q = d(d+1)/2 and N = binomial(d+3,4). The same
-argument bounds the m-copy rank by q + m(r - q). When r > q, at least the ceiling of
-(N - q)/(r - q) copies is necessary."
+Its broader statement: if a spherical design in dimension d has an isotropic sixth moment and
+quartic evaluation rank r, with q = d(d+1)/2 and N = binomial(d+3,4), the same argument bounds
+the m-copy rank by q + m(r - q); when r > q, at least the ceiling of (N - q)/(r - q) copies is
+necessary.
 
 What is proved here (the linear-algebra counting step, over any division ring):
 * `finrank_sup_le`: if subspaces `V_i` of `E` all contain a common subspace `Q` and each has
@@ -26,15 +26,15 @@ What is proved here (the linear-algebra counting step, over any division ring):
   quadratics in `d` variables (functions on `Sym (Fin d) 4`, `Sym (Fin d) 2`) have dimensions
   `binomial(d+3, 4)` and `binomial(d+1, 2)`, so `N` and `q` above are those dimensions.
 * `e8_four_orientations_needed`: in the quartic coefficient space in 8 variables
-  (dimension 330), any family of copies, each spanned by 120 vectors (one per root line) and
-  each containing a common 36-dimensional subspace, that spans everything has at least 4
-  copies; and `ceil((330 - 36)/(120 - 36)) = 4`.
+  (dimension 330), any family of copies, 120 vectors per copy, each
+  copy's span containing a common 36-dimensional subspace, that spans everything has at least
+  4 copies; and `ceil((330 - 36)/(120 - 36)) = 4`.
 
-Not proved here, and taken as hypotheses: that an isotropic sixth moment forces each copy's
-span to contain `|x|^2 * (quadratics)` (the source's differentiate-twice argument), and the
-identification of point evaluations with fourth powers. Not proved at all: that E8 attains the
-bound (the source's rank-330 certificate for four explicit rotations, computed modulo 1009 in
-`Cohn-Proofs.zip: Checks/verify.py`), that one copy has rank exactly 120, and the almost-sure
+The theorem assumes each copy contains `Q`. Applying it to E8 requires deriving that
+containment from sixth-moment isotropy and identifying the root-line point evaluations with
+fourth powers. Both steps are outside this formalization. Not proved at all: that E8 attains
+the bound (the brief's rank-330 certificate for four explicit rotations, computed modulo 1009
+by a private script, not published), that one copy has rank exactly 120, and the almost-sure
 sufficiency of four Haar-random rotations.
 -/
 

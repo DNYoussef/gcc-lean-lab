@@ -6,19 +6,18 @@ import Mathlib.Algebra.BigOperators.Field
 /-!
 # Restricted Fisher decomposition (I19)
 
-Source: `Downloads/math/Park.pdf` (Park brief), pages 2 and 3, and
-`Park-Proofs.zip: Checks/Fisher.py` (its `center`, `cov`, `read` functions).
+Source: the project's private Park brief and its checking script (not published).
 
-Page 2: with logits `z(x) = c + W x` and `p = softmax c`, the log-probability change
+First part of the brief: with logits `z(x) = c + W x` and `p = softmax c`, the log-probability change
 `L_v(i) = [log P(tv)_i - log p_i] / t` equals `(W v)_i` plus a token-independent offset, so
 `Cov_p(L_v, L_u) = v^T W^T [diag(p) - p p^T] W u` for any nonzero steps.
 
-Page 3: "Choose a common subset S of tokens. Write a = p(S), b = 1 - a and suppose both are
-positive. Let C_S and C_R be the conditional covariance matrices of the vector of
-log-probability changes on S and its complement. Let delta be the difference of conditional
-means. G = a C_S + b C_R + ab delta delta^T so G >= a C_S."
+Second part: choose a common subset S of tokens, write a = p(S), b = 1 - a, both positive. Let
+C_S and C_R be the conditional covariance matrices of the vector of log-probability changes on
+S and its complement, and delta the difference of conditional means. Then
+G = a C_S + b C_R + ab delta delta^T, so G >= a C_S.
 
-Definitions follow `Fisher.py`: for a weight vector `w` and rows `X i`,
+Definitions follow the brief's checking script: for a weight vector `w` and rows `X i`,
 `cov(X, w) = sum_i w_i (X_i - w X)(X_i - w X)^T`; the conditional laws are `p|_S / a` and
 `p|_R / b` (R = complement of S); `delta = mean_S - mean_R`. Here `HSMul.hSMul a M` is the
 scalar multiple `a * M` (written without the bullet symbol to keep the file ASCII).
@@ -28,7 +27,7 @@ What is proved:
   common offset vector, then `Cov_p(X) = W^T (diag p - p p^T) W` (needs only `sum p = 1`).
 * `readout_eq_add_offset`: the finite-step log-softmax readout has exactly that form, for any
   nonzero per-direction steps `t k` (directions are the basis vectors, as in the source's
-  "baseline and eight basis perturbations").
+  baseline and eight basis perturbations).
 * `cov_total_decomp`: the law of total covariance `Cov_p(X) = a C_S + b C_R + ab dd^T` for any
   real `p` with `sum p = 1`, `a <> 0`, `b <> 0`.
 * `cov_sub_cond_posSemidef`: `Cov_p(X) - a C_S` is positive semidefinite when `p >= 0`,
@@ -36,8 +35,8 @@ What is proved:
 * `fisher_softmax_decomp`, `fisher_softmax_ge`: the same facts for
   `G = W^T (diag p - p p^T) W` with `p = softmax c` and `X` the finite-step readout.
 
-Not proved here: the three-token directional Fisher values 0 and about 0.543807 (page 3),
-the nonlinear-logit diagnostic (page 2) and any statement about real language models.
+Not proved here: the three-token directional Fisher values 0 and about 0.543807,
+the nonlinear-logit diagnostic and any statement about real language models.
 -/
 
 open Matrix Finset
@@ -69,7 +68,7 @@ noncomputable def condCov (w : I -> Real) (s : Finset I) (X : Matrix I K Real) :
   HSMul.hSMul (Inv.inv (mass w s)) (scatter w s X (condMean w s X))
 
 /-- Covariance of the rows under `p` (the mean is `sum_i p_i X_i`; meaningful when
-`sum p = 1`). This is `cov(X, p)` of `Fisher.py`. -/
+`sum p = 1`). This is the brief's `cov(X, p)`. -/
 def cov (p : I -> Real) (X : Matrix I K Real) : Matrix K K Real :=
   scatter p univ X (moment p univ X)
 
@@ -104,7 +103,7 @@ theorem fisher_apply  [DecidableEq I] (p : I -> Real) (W : Matrix I K Real) (j k
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by ring
 
 /-- Centering removes a common offset: if `X_i = W_i + o` for every token `i`, then the
-covariance of the readout under `p` is the restricted Fisher matrix. (Park p2.) -/
+covariance of the readout under `p` is the restricted Fisher matrix. -/
 theorem cov_eq_fisher_of_offset  [DecidableEq I] (p : I -> Real) (W X : Matrix I K Real) (o : K -> Real)
     (hp : univ.sum p = 1) (hX : forall i k, X i k = W i k + o k) :
     cov p X = fisher p W := by
@@ -128,7 +127,7 @@ theorem cov_eq_fisher_of_offset  [DecidableEq I] (p : I -> Real) (W X : Matrix I
 
 /-- Law of total covariance: `Cov_p(X) = a C_S + b C_R + ab delta delta^T` with
 `a = p(S)`, `b = p(compl S)`, `delta = mean_S - mean_R`. Holds for any real weights with
-`sum p = 1`, `a <> 0`, `b <> 0`. (Park p3.) -/
+`sum p = 1`, `a <> 0`, `b <> 0`. -/
 theorem cov_total_decomp  [DecidableEq I] (p : I -> Real) (X : Matrix I K Real) (S : Finset I)
     (hp : univ.sum p = 1) (ha : Ne (mass p S) 0) (hb : Ne (mass p (compl S)) 0) :
     cov p X = HSMul.hSMul (mass p S) (condCov p S X)
@@ -166,7 +165,7 @@ theorem scatter_posSemidef (w : I -> Real) (s : Finset I) (X : Matrix I K Real) 
 
 /-- The Loewner bound `Cov_p(X) >= a C_S`: the difference is positive semidefinite when the
 weights are nonnegative, sum to one, and both `a = p(S)` and `b = p(compl S)` are positive.
-(Park p3, "so G >= a C_S".) -/
+-/
 theorem cov_sub_cond_posSemidef  [DecidableEq I] (p : I -> Real) (X : Matrix I K Real)
     (S : Finset I) (hp : univ.sum p = 1) (hp0 : forall i, 0 <= p i) (ha : 0 < mass p S)
     (hb : 0 < mass p (compl S)) :
@@ -189,14 +188,14 @@ noncomputable def logSoftmax (z : I -> Real) (i : I) : Real :=
 noncomputable def softmax (z : I -> Real) (i : I) : Real :=
   Real.exp (z i) / univ.sum fun j => Real.exp (z j)
 
-/-- The finite-step readout of `Fisher.py` (`read`): column `k` is
+/-- The finite-step readout of the brief's script: column `k` is
 `L_{e_k}(i) = [log softmax(c + t_k W e_k)_i - log softmax(c)_i] / t_k`. -/
 noncomputable def readout (c : I -> Real) (W : Matrix I K Real) (t : K -> Real) :
     Matrix I K Real :=
   fun i k => (logSoftmax (fun l => c l + t k * W l k) i - logSoftmax c i) / t k
 
-/-- The readout is `W` plus a token-independent offset (Park p2: "This vector equals Wv plus
-a token-independent offset from the log normalizer"). -/
+/-- The readout is `W` plus a token-independent offset (the
+source notes the offset comes from the log normalizer). -/
 theorem readout_eq_add_offset (c : I -> Real) (W : Matrix I K Real) (t : K -> Real)
     (ht : forall k, Ne (t k) 0) (i : I) (k : K) :
     readout c W t i k = W i k +
@@ -224,8 +223,8 @@ theorem mass_softmax_pos (c : I -> Real) {S : Finset I} (hS : S.Nonempty) :
   exact div_pos (Real.exp_pos _)
     (Finset.sum_pos (fun j _ => Real.exp_pos _) Finset.univ_nonempty)
 
-/-- Park p2 + p3 in one statement: with `p = softmax c` and `X` the finite-step readout
-(any nonzero steps), `G = W^T (diag p - p p^T) W = Cov_p(X) = a C_S + b C_R + ab dd^T`. -/
+/-- Both parts of the brief in one statement: with `p = softmax c`, `X` the finite-step readout
+(any nonzero per-direction steps) and any `S` such that both `S` and its complement are nonempty, `G = W^T (diag p - p p^T) W = Cov_p(X) = a C_S + b C_R + ab dd^T`. -/
 theorem fisher_softmax_decomp  [DecidableEq I] (c : I -> Real) (W : Matrix I K Real)
     (t : K -> Real) (ht : forall k, Ne (t k) 0) (S : Finset I) (hS : S.Nonempty)
     (hR : (compl S).Nonempty) :
@@ -248,7 +247,8 @@ theorem fisher_softmax_decomp  [DecidableEq I] (c : I -> Real) (W : Matrix I K R
     (mass_softmax_pos c hR).ne'
 
 /-- `G >= a C_S` in the Loewner order for the softmax Fisher matrix and the finite-step
-readout, for any common subset `S` with nonempty complement. -/
+readout, for any nonzero per-direction steps and any `S` such that both `S` and its complement
+are nonempty. -/
 theorem fisher_softmax_ge  [DecidableEq I] (c : I -> Real) (W : Matrix I K Real)
     (t : K -> Real) (ht : forall k, Ne (t k) 0) (S : Finset I) (hS : S.Nonempty)
     (hR : (compl S).Nonempty) :

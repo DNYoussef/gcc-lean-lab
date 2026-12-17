@@ -9,6 +9,6 @@ import Connections.FisherOrientation.OrientationBound
   semidefinite.
 * `OrientationBound` (I20, Cohn brief): copies sharing a common `q`-dimensional subspace, each
   of dimension at most `r`, need `m >= ceil((N - q)/(r - q))` copies to span an
-  `N`-dimensional space; the E8 numbers give `m >= 4`. The E8 attainment (rank 330) is not
+  `N`-dimensional space; the E8 numbers give `m >= 4` under these hypotheses. The E8 attainment (rank 330) is not
   proved.
 -/
