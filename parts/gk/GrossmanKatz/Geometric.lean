@@ -266,7 +266,7 @@ theorem hasD_bigeometric {f : ℝ → Pos} {a : Pos} {s : ℝ}
   rw [bigeometric_hasD_iff, geometric_apply, Real.log_exp]
   apply h.congr_deriv
   -- remaining identity: f(a) * ((a s / f(a)) / a) = s, true because a and f(a) are nonzero
-  -- (field_simp clears the denominators, ring closes the resulting polynomial identity)
+  -- (field_simp clears the denominators and closes the goal; ring is kept as a fallback, never run)
   have ha := a.property.ne'
   have hf := (f a.val).property.ne'
   field_simp <;> ring
