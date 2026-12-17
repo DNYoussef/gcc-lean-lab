@@ -5,16 +5,15 @@ import Mathlib
 
 Sources.
 
-* `Downloads/math/Physics-Applications.pdf`, page 5 ("05 / 03 / COSMOLOGY"):
-  "H(z)^2 is a positive sum of exp(pt), where t = log(1+z) and p = 3(1+w)." ...
-  "let W(p) = sum_i b_i exp(p t_i). Choose b_5 = 1 and impose W(0) = W'(0) = W(3) = W'(3) = 0."
-  ... "sum_i b_i H(z_i)^2 >= 0 for every mixture in this class" ... "The two double roots
-  exhaust all possible zeros" ... "Pure pressureless matter plus a cosmological constant
-  gives zero."
-* `Physics-Briefs.zip / Shafieloo / Shafieloo-Proofs.zip`, `Checks/Expansion.log` line 7:
-  "synthetic redshifts ['0', '.2', '.44', '.728', '1.0736'] coefficients ['2.985984',
-  '-9.427968', '10.897984', '-5.456', '1']".
-* Same zip, `Lean/Extension.lean` (uncompiled draft), `geometric_grid_witness`:
+* The I26 example in the cosmology section of the project's private Physics Applications
+  brief (working notes, not published). It says H(z)^2 is a positive sum of exp(p t), with
+  t = log(1+z) and p = 3(1+w). With W(p) = sum_i b_i exp(p t_i), b_5 = 1, it imposes
+  W(0) = W'(0) = W(3) = W'(3) = 0, and concludes that sum_i b_i H(z_i)^2 >= 0 for every
+  mixture in this class, that the two double roots exhaust all possible zeros, and that pure
+  pressureless matter plus a cosmological constant gives zero.
+* The Shafieloo brief's exact-arithmetic check log (private) lists the synthetic redshifts
+  0, 0.2, 0.44, 0.728, 1.0736 with coefficients 2.985984, -9.427968, 10.897984, -5.456, 1.
+* The same brief's uncompiled draft Lean file states `geometric_grid_witness`:
   `0 <= q^6 - (2*q^6+2*q^3)*x + (q^6+4*q^3+1)*x^2 - (2*q^3+2)*x^3 + x^4`.
 
 Scope: the Lean covers only the fixed second grid, which is geometric with ratio `q = 6/5`:
@@ -46,7 +45,7 @@ noncomputable section
 
 namespace Connections.Track1A
 
-/-- Source `Extension.lean` `geometric_grid_witness`, as an identity: the quartic with the
+/-- The brief's `geometric_grid_witness`, as an identity: the quartic with the
 logged coefficient pattern is the square `((x - 1) (x - q^3))^2`. -/
 theorem geometric_grid_factor (x q : Real) :
     q ^ 6 - (2 * q ^ 6 + 2 * q ^ 3) * x + (q ^ 6 + 4 * q ^ 3 + 1) * x ^ 2
@@ -58,7 +57,7 @@ def gridB : Fin 5 -> Real :=
   ![2985984 / 1000000, -(9427968 / 1000000), 10897984 / 1000000, -(5456 / 1000), 1]
 
 /-- The weights are the pattern of `geometric_grid_factor` at `q = 6/5`; the decimals
-printed in `Expansion.log` line 7 (2.985984, -9.427968, 10.897984, -5.456, 1) are exact. -/
+printed in the brief's check log (2.985984, -9.427968, 10.897984, -5.456, 1) are exact. -/
 theorem gridB_eq_pattern :
     gridB = ![(6 / 5 : Real) ^ 6, -(2 * (6 / 5) ^ 6 + 2 * (6 / 5) ^ 3),
       (6 / 5) ^ 6 + 4 * (6 / 5) ^ 3 + 1, -(2 * (6 / 5) ^ 3 + 2), 1] := by
@@ -141,7 +140,7 @@ theorem gridW_deriv_zero_of_root {p0 : Real} (h0 : gridW p0 = 0) :
   rw [hmin.hasDerivAt_eq_zero hd] at hd
   exact hd
 
-/-- Value and derivative vanish at both roots. Source: "impose W(0) = W'(0) = W(3) = W'(3) = 0".
+/-- Value and derivative vanish at both roots. The brief imposes W(0) = W'(0) = W(3) = W'(3) = 0.
 This states vanishing of `W` and `W'` only; that each root has exact order two (nonzero second
 derivative) holds on paper and is not stated here. -/
 theorem gridW_double_roots :

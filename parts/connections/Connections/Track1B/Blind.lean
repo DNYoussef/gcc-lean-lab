@@ -3,20 +3,12 @@ import Synergetics.PackingE8
 /-!
 # Track 1B, item 1.5: the blind quartic vanishes on all 240 E8 roots
 
-Source: C:\Users\17175\Downloads\math\Geiger.pdf, page 1 (text layer; the
-PDF's subscripts and superscripts are written here in ASCII):
-
-  "F(x) = 9 x1 x2 (x3^2 - x4^2)"
-  "The normalized E8 directions have either two nonzero coordinates or eight
-   coordinates of equal magnitude. In the first case x1x2 forces the other
-   coordinates to vanish whenever it is nonzero. In the second, x3^2 = x4^2.
-   Homogeneity preserves the zero along the entire ray."
-  "(1,1,1,0,0,0,0,0) / sqrt3   50%   73.106%"
-
-The square-root denominator is read from the PDF text layer: pdftotext
--layout renders it "/ 3" with a dropped glyph; pypdf extraction gives the
-square-root character (U+221A) before the 3. Read literally, "/ 3" would give
-quartic value 1/9; "/ sqrt 3" gives exactly 1, which agrees with 73.106%.
+Source: the project's private notes on a blind quartic (not published). They give
+F(x) = 9 x1 x2 (x3^2 - x4^2) and argue that it vanishes on all 240 E8 root directions. The
+normalized directions have either two nonzero coordinates, where x1 x2 nonzero forces the
+other coordinates to vanish, or eight coordinates of equal magnitude, where x3^2 = x4^2.
+Homogeneity carries the zero along the entire ray. The notes also list the direction
+(1,1,1,0,0,0,0,0) / sqrt 3; the normalizer is sqrt 3, which gives quartic value exactly 1.
 
 The root set is the repo's own `Synergetics.Packing.E8.roots`, in doubled
 integer coordinates (all coordinates of one parity, sum divisible by four,

@@ -3,8 +3,8 @@ import Mathlib
 /-!
 # Loss margin (Shang brief, Physics-Briefs.zip)
 
-Source: Physics-Briefs.zip, Shang, Lean/Extension.lean (`loss_margin`, "proposed, not
-compiled"), read against Shang-Proofs/Decoder.md.
+Source: the Shang brief in Physics-Briefs.zip (an uncompiled proposed lemma `loss_margin`),
+read against the brief's decoder notes.
 
 Reading of the letters (from Decoder.md): `b` is `sum |f|` over all line readings of a
 candidate difference `f`; `a` is the mass of the 10 largest readings and `s` the mass of the
