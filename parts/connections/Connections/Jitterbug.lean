@@ -1,4 +1,5 @@
 import Connections.Jitterbug.Motion
+import Connections.Jitterbug.NonOverlap
 
 /-!
 # Jitterbug (plan item 2.6)
@@ -6,4 +7,7 @@ import Connections.Jitterbug.Motion
 * `Motion` (W4): Fuller's jitterbug as an explicit continuous motion of the CrossMath
   cuboctahedral 24-bar frame, all bar lengths constant, through the regular icosahedron
   to the octahedron.
+* `NonOverlap` (W5): the 66 pairwise non-overlap inequalities (balls of diameter equal to the
+  bar length) hold along the path exactly up to and including the icosahedron; the twelve
+  sites stay distinct until the octahedron.
 -/
