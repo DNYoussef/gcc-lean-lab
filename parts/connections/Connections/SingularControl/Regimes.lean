@@ -34,21 +34,24 @@ the infimum of `norm z ^ 2`, which is the source's E; `cost_eq_sq` shows
 
 ## What is proved
 
-* `regime` (one statement for every divergent row of the source's table):
-  assume the leading rank-one law of step 1 in the form
+* `regime` (one scaled-limit statement for the first three rows of the
+  source's table): assume the leading rank-one law of step 1 in the form
   `d^m * minNorm (R d) x -> a * |sigma x|` for every command x, and that
   `R d` is onto for small d > 0. If the command splits as
   `r = R d (w d) + d^j * rho d` with `w` bounded, `rho d -> rho0` and
   `j < m`, then `d^(m-j) * minNorm (R d) r -> a * |sigma rho0|`.
   `regime_cost` is the same limit for the source's E:
   `d^(2(m-j)) * cost (R d) r -> a^2 * (sigma rho0)^2`.
+  These are limits of scaled infima. They say the cost grows like
+  `d^(-2(m-j))` only when the limiting coefficient `a * |sigma rho0|` is
+  positive; when it is 0 they say only that the cost is of smaller order.
 * `first_cancellation` (step 2, j = 1) and `second_cancellation` (step 3,
   j = 2): for `R d = R0 + d T d`, the lifts `R0 z0 = r`, `R0 z1 = -(T0 z0)`
   produce that splitting; the coefficient is `a * |sigma (T0 z0)|`,
   respectively `a * |sigma (tau1 + T0 z1)|` with `tau1` the first-order
-  change of `T d z0`.
-* `bounded_regime`: a bounded family of exact lifts keeps the cost bounded
-  (the source's fourth row).
+  change of `T d z0`. Again scaled limits, not divergence claims.
+* `bounded_regime`: an exact-lift criterion. If a bounded family of exact
+  lifts exists, the cost stays bounded. It does not derive such lifts.
 * `toy_lead`: the leading-law hypothesis is satisfiable (the family
   `z -> d^m z` from Real to one command, a = 1), so `regime` is not vacuous.
 
@@ -57,15 +60,26 @@ j = 0 gives 3888 (sigma r)^2 = 3888 * 9 S^2 = 34992 S^2 d^(-2m);
 j = 1 gives 3888 F^2 d^(-2m+2), F the stress pairing of the first residual;
 j = 2 gives 3888 gamma_k^2 Delta^2 d^(-2m+4).
 
+## The abstract lemmas do not classify by themselves
+
+The hypotheses here (the leading law plus vanishing stress pairings) do not
+force boundedness. Counterexample (from the W2 review):
+`R(d)(x, y) = (x, d^3 x + d^4 y)` on `Real^2`, command `(1, 0)`, `m = 4`,
+`a = 1`, `sigma` the second coordinate. The leading law holds, both residual
+pairings vanish, yet the unique lift is `(1, -1/d)` and its cost diverges.
+The source-frame classification therefore needs the frame's own lifts; it
+is done in `Connections.SingularControl.Frame`, which instantiates these
+lemmas on `CrossMath.Rigidity.rigidity (Observations.Joint.placement k 1 d)
+CrossMath.Struts.bars` with explicit lifts checked in Lean.
+
 ## What is NOT proved
 
 * Step 1 for the 12-joint frame (the 3888 law, the minor
   1528823808 * cubic, rank 29 of R(0)) is the hypothesis `hlead`; proving it
   needs a symbolic 30 x 30 determinant and adjugate limit, not done here.
-* The frame-specific numbers 3888, F, gamma_k and the explicit lifts are the
-  source's SymPy outputs; they are not recomputed in Lean.
-* That a lift `R0 z0 = r` exists exactly when `sigma r = 0` (sigma spanning
-  the left kernel of R0): the theorems take the lift itself as hypothesis.
+* The constant 3888 is part of that hypothesis. F, gamma_k and the lifts
+  are checked in `Connections.SingularControl.Frame`, not in this file.
+* In this file the lifts (`R0 z0 = r`, `R0 z1 = -(T0 z0)`) are hypotheses.
 -/
 
 noncomputable section
@@ -81,10 +95,12 @@ abbrev Rate (V W : Type*) [AddCommGroup V] [Module Real V] [AddCommGroup W] [Mod
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
   [AddCommGroup W] [Module Real W]
 
-/-- Smallest velocity norm that realizes the command `r` (0 if none does). -/
+/-- Infimum of the velocity norms that realize the command `r` (0 if none
+does). Attainment is not proved for a general normed space. -/
 def minNorm (R : Rate V W) (r : W) : Real := sInf (norm '' {z | R z = r})
 
-/-- The source's kinematic cost E: smallest squared velocity norm. -/
+/-- The source's kinematic cost E: infimum of the squared velocity norms that
+realize `r`. Attainment is not proved for a general normed space. -/
 def cost (R : Rate V W) (r : W) : Real := sInf ((fun z => norm z ^ 2) '' {z | R z = r})
 
 theorem minNorm_nonneg (R : Rate V W) (r : W) : 0 <= minNorm R r :=
@@ -183,10 +199,11 @@ theorem minNorm_le_sum {iota : Type*} [Fintype iota] [DecidableEq iota]
 
 variable {iota : Type*} [Fintype iota]
 
-/-- One statement for every divergent row of the source's table. If the
-leading rank-one law holds with exponent `m`, a command that is `j` orders
-of cancellation deep (`r = R d (w d) + d^j rho d`, `w` bounded) has
-`d^(m-j) * minNorm -> a * |sigma rho0|`. -/
+/-- A scaled limit for a command that is `j` orders of cancellation deep. If
+the leading rank-one law holds with exponent `m` and
+`r = R d (w d) + d^j rho d` with `w` bounded, then
+`d^(m-j) * minNorm -> a * |sigma rho0|`. The infimum `minNorm` grows like
+`d^(-(m-j))` only when that coefficient is positive. -/
 theorem regime {R : Real -> Rate V (iota -> Real)} {sigma : Rate (iota -> Real) Real}
     {a : Real} {m j : Nat} (hjm : j < m)
     (hsurj : Filter.Eventually (fun d => Function.Surjective (R d)) (nhdsWithin 0 (Set.Ioi 0)))
@@ -280,8 +297,10 @@ theorem regime_cost {R : Real -> Rate V (iota -> Real)} {sigma : Rate (iota -> R
   rw [cost_eq_sq (hd r), mul_pow, <- pow_mul, mul_comm (m - j) 2]
 
 /-- Step 2 of the source (j = 1): with `R d = R0 + d T d` and a lift
-`R0 z0 = r`, the cost diverges one order slower, with coefficient the
-stress pairing of the first residual `T0 z0`. -/
+`R0 z0 = r`, the scaled infimum `d^(m-1) * minNorm (R d) r` tends to
+`a * |sigma (T0 z0)|`, the stress pairing of the first residual. This is
+divergence one order slower than the leading law only when that pairing is
+nonzero; when it is 0 the theorem says only that the scaled limit is 0. -/
 theorem first_cancellation {R : Real -> Rate V (iota -> Real)}
     {sigma : Rate (iota -> Real) Real} {a : Real} {m : Nat} (hm : 1 < m)
     (hsurj : Filter.Eventually (fun d => Function.Surjective (R d)) (nhdsWithin 0 (Set.Ioi 0)))
@@ -300,8 +319,9 @@ theorem first_cancellation {R : Real -> Rate V (iota -> Real)}
   simpa using h
 
 /-- Step 3 of the source (j = 2): lifts `R0 z0 = r` and `R0 z1 = -(T0 z0)`,
-first-order change `tau1` of `T d z0`. The coefficient is the stress pairing
-of `tau1 + T0 z1` (the source's gamma_k times Delta). -/
+first-order change `tau1` of `T d z0`. The scaled infimum
+`d^(m-2) * minNorm (R d) r` tends to `a * |sigma (tau1 + T0 z1)|` (the
+source's gamma_k times |Delta|); divergence only when that is positive. -/
 theorem second_cancellation {R : Real -> Rate V (iota -> Real)}
     {sigma : Rate (iota -> Real) Real} {a : Real} {m : Nat} (hm : 2 < m)
     (hsurj : Filter.Eventually (fun d => Function.Surjective (R d)) (nhdsWithin 0 (Set.Ioi 0)))
@@ -339,7 +359,10 @@ theorem second_cancellation {R : Real -> Rate V (iota -> Real)}
       module)
   rwa [map_neg, abs_neg] at h
 
-/-- The source's fourth row: exact lifts of bounded norm keep the cost bounded. -/
+/-- Exact-lift criterion: if a bounded family of exact lifts exists, the cost
+stays bounded. It does not derive such lifts from vanishing pairings (see the
+counterexample in the module docstring); for the source frame they are
+constructed in `Connections.SingularControl.Frame.row_bounded`. -/
 theorem bounded_regime {R : Real -> Rate V W} {r : W} {w : Real -> V} {C : Real}
     (hr : Filter.Eventually (fun d => R d (w d) = r) (nhdsWithin 0 (Set.Ioi 0)))
     (hw : Filter.Eventually (fun d => norm (w d) <= C) (nhdsWithin 0 (Set.Ioi 0))) :
