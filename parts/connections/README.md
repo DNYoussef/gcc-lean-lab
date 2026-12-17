@@ -38,10 +38,10 @@ Each file's header gives its source, its references and what it does not prove.
 
 | Module | What is proved |
 |---|---|
-| `Track1A.HendrickxBound`, `HendrickxDeps` | Exact averaging of 240 values in two linear rounds needs at least 31 reads per node: the counting bound, and the dependency count it rests on. |
+| `Track1A.HendrickxBound`, `HendrickxDeps` | Exact averaging of 240 values in two linear rounds needs at least 31 reads per node over the two rounds: the counting bound, and the dependency count it rests on. |
 | `Track1A.RedshiftWitness`, `RedshiftGeneral` | A five-redshift null test that vanishes for matter plus a cosmological constant and is nonnegative for other nonnegative mixtures: one explicit grid, then any five distinct values of log(1 + z). |
 | `Track1A.SpectralCounterexample`, `JaySkolem.JayNorm` | Three moment matrices that pass every fixed-direction test and fail the joint block test, the smallest repair in operator norm (0.03), and a noise radius within which the failure persists. |
-| `JaySkolem.SkolemParity` | A parity argument for the tail of a symmetric linear recurrence. |
+| `JaySkolem.SkolemParity` | For a real symmetric matrix `A`, the steps `k` at which `u . A^k v` is zero eventually repeat with period 1 or 2. |
 | `Track1A.ShellSum` | A tail bound for sums with a shellwise decay inequality. |
 | `Track1B.Blind` | A quartic that vanishes on all 240 E8 roots and is not the zero function. |
 | `Track1B.Endpoint` | Endpoint work under a variation budget. |
