@@ -14,8 +14,11 @@ combination of selected previous states; there is no memory of the original inpu
 first update. Page 2 writes the two stages as matrices with `(V/15)(U/16) = J/240`.
 
 Model used here. Round one is a matrix `Q`, round two is a matrix `P`, both square over the
-node type `n`, with entries in any (non-unital, non-associative) semiring. The final state is
-`P *v (Q *v x)`, so the final value at node `i` is row `i` of `P * Q`. "Reads at most `a`
+node type `n`. The matrix-product support theorems (`rowSupport_mul_witness`,
+`card_rowSupport_mul_le`, `card_le_mul_of_full_row`) need only a non-unital, non-associative
+semiring of entries. Protocol composition is taken over the reals, as in
+`card_le_mul_of_exact_average`: there the final state is `P *v (Q *v x)`, so the final value at
+node `i` is row `i` of `P * Q` (this identification uses associativity of multiplication). "Reads at most `a`
 values" means the row support (indices with a nonzero entry) has at most `a` elements.
 The per-round bound is a uniform bound over all rows, which is the source's "per-round
 maxima even for nonuniform row supports".
