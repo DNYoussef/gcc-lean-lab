@@ -5,7 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 # Euclidean leading law
 
 `leadingLaw_euclidean`: for every `k >= 1` and every command `x`, `d^(k+2)`
-times the least Euclidean speed that realises `x` tends to
+times the infimum of the Euclidean speeds that realize `x` tends to
 `sqrt 3888 * |stress x|` as `d -> 0+`. This is the hypothesis `LeadingLaw` of
 `Connections.SingularControl.Frame`; the three scaled limits follow without it.
 
@@ -13,7 +13,10 @@ Upper bound: an explicit velocity that repairs only the five rows incident to
 joint 0; multiplying by the contact cubic clears its determinant. Lower bound:
 a moving vector perpendicular to all rigid motions. The project's private notes
 (not published) state the matrix limit of `(R R^T)^-1`; that stronger form is
-not proved here, only the limit of the least speed.
+not proved here, only the limit of that infimum; that it is attained is not used.
+
+`k = 0` is left out because the proof takes continuity of the offset from a lemma
+stated for `k >= 1`; the law is neither claimed nor refuted there.
 -/
 
 noncomputable section
@@ -23,7 +26,8 @@ open Filter Topology CrossMath CrossMath.Rigidity CrossMath.Struts Observations.
 
 abbrev Velocity := EuclideanSpace Real (Prod (Fin 12) (Fin 3))
 
-def e : LinearEquiv (RingHom.id Real) Velocity (Sites 12 3) where
+/-- The coordinate identification, so the norm on `Velocity` is the Euclidean one. -/
+def euclideanEquiv : LinearEquiv (RingHom.id Real) Velocity (Sites 12 3) where
   toFun v i j := v (i,j)
   invFun z := WithLp.toLp 2 (fun ij => z ij.1 ij.2)
   left_inv _ := rfl
@@ -61,18 +65,18 @@ private theorem mode_spec (u d p q s r t : Real) :
   fin_cases i <;> simp [rate, Fin.sum_univ_three, shift, bars, mode, rows, A, B, C, D] <;> ring
 
 private def dual (u d : Real) : Velocity :=
-  e.symm ![![0,0,-18], ![0,0,18], ![-9*u,-18*d,-18], ![9*u,18*d,18],
+  euclideanEquiv.symm ![![0,0,-18], ![0,0,18], ![-9*u,-18*d,-18], ![9*u,18*d,18],
     ![0,-18,0], ![0,18,0], ![0,-18,0], ![0,18,0],
     ![-18,0,0], ![-18,0,0], ![18,0,0], ![18,0,0]]
 
 private theorem orthogonal (u d : Real) (q : Fin 6 -> Real) :
-    inner Real (dual u d) (e.symm (spaceMotion (shift u (2*d) d) q)) = 0 := by
-  simp [dual, e, PiLp.inner_apply, Fintype.sum_prod_type, Fin.sum_univ_succ,
+    inner Real (dual u d) (euclideanEquiv.symm (spaceMotion (shift u (2*d) d) q)) = 0 := by
+  simp [dual, euclideanEquiv, PiLp.inner_apply, Fintype.sum_prod_type, Fin.sum_univ_succ,
     spaceMotion, shift, RCLike.inner_apply]
   ring
 
 private theorem dual_sq : norm (dual 0 0) ^ 2 = 3888 := by
-  norm_num [dual, e, EuclideanSpace.norm_sq_eq, Fintype.sum_prod_type, Fin.sum_univ_succ]
+  norm_num [dual, euclideanEquiv, EuclideanSpace.norm_sq_eq, Fintype.sum_prod_type, Fin.sum_univ_succ]
 
 private def P (x : Fin 30 -> Real) := (x 4 - x 0)/4
 private def Q (x : Fin 30 -> Real) := (-x 0 - 3*x 4 - 4*x 16 + 8*x 24)/20
@@ -127,10 +131,10 @@ private theorem correction_spec (u d p q s j l : Real) :
 
 private theorem correction_zero (x : Fin 30 -> Real)
     (h : rows (P x) (Q x) (S x) (J x) (L x) = x) :
-    e.symm (correction 0 0 (P x) (Q x) (S x) (J x) (L x)) =
+    euclideanEquiv.symm (correction 0 0 (P x) (Q x) (S x) (J x) (L x)) =
       HSMul.hSMul (stress x) (dual 0 0) := by
   rw [pairing x h, dual, <- map_smul]
-  apply congrArg e.symm
+  apply congrArg euclideanEquiv.symm
   funext i j
   fin_cases i <;> fin_cases j <;>
     simp [correction, cubic, A, B, C, D, mode] <;> ring
@@ -164,7 +168,7 @@ private theorem correction_cont {u : Real -> Real} {x : Real -> Fin 30 -> Real}
 private theorem dual_cont {u : Real -> Real} (hu : ContinuousAt u 0) :
     ContinuousAt (fun d => dual (u d) d) 0 := by
   unfold dual
-  refine e.symm.toLinearMap.continuous_of_finiteDimensional.continuousAt.comp (f := fun d : Real => _) ?_
+  refine euclideanEquiv.symm.toLinearMap.continuous_of_finiteDimensional.continuousAt.comp (f := fun d : Real => _) ?_
   repeat' first | apply ContinuousAt.matrixVecCons | fun_prop
 
 private def offset (k : Nat) (d : Real) := direction k 1 d * d
@@ -172,43 +176,43 @@ private def offset (k : Nat) (d : Real) := direction k 1 d * d
 -- Start with a lift at a fixed regular placement, then repair the five rows.
 private def lift (k : Nat) (z : Velocity) (d : Real) : Velocity :=
   let u := offset k d
-  let x := residual (e z) u d
+  let x := residual (euclideanEquiv z) u d
   HSMul.hSMul (d^(k+2)) z +
-    e.symm (correction u d (P x) (Q x) (S x) (J x) (L x))
+    euclideanEquiv.symm (correction u d (P x) (Q x) (S x) (J x) (L x))
 
 private theorem lift_spec (k : Nat) (z : Velocity) {d : Real} (hd : 0 < d) :
-    rateMap e k d (lift k z d) = HSMul.hSMul (d^(k+2)) (rateMap e 1 1 z) := by
+    rateMap euclideanEquiv k d (lift k z d) = HSMul.hSMul (d^(k+2)) (rateMap euclideanEquiv 1 1 z) := by
   let u := offset k d
-  let x := residual (e z) u d
+  let x := residual (euclideanEquiv z) u d
   have hm : cubic u (2*d) d = d^(k+2) := by
     simpa [u, offset] using prescribe k zero_le_one hd.le
   unfold lift
   dsimp only
   rw [map_add, map_smul]
-  change HSMul.hSMul (d^(k+2)) (rigidity (shift u (2*d) d) bars (e z)) +
+  change HSMul.hSMul (d^(k+2)) (rigidity (shift u (2*d) d) bars (euclideanEquiv z)) +
     rigidity (shift u (2*d) d) bars
-      (e (e.symm (correction u d (P x) (Q x) (S x) (J x) (L x)))) =
-      HSMul.hSMul (d^(k+2)) (rigidity (placement 1 1 1) bars (e z))
-  rw [e.apply_symm_apply, correction_spec, hm, recover (e z) u d, <- smul_add]
+      (euclideanEquiv (euclideanEquiv.symm (correction u d (P x) (Q x) (S x) (J x) (L x)))) =
+      HSMul.hSMul (d^(k+2)) (rigidity (placement 1 1 1) bars (euclideanEquiv z))
+  rw [euclideanEquiv.apply_symm_apply, correction_spec, hm, recover (euclideanEquiv z) u d, <- smul_add]
   unfold residual
   congr 1
   abel
 
 private theorem lift_zero (k : Nat) (z : Velocity) :
-    lift k z 0 = HSMul.hSMul (stress (rateMap e 1 1 z)) (dual 0 0) := by
+    lift k z 0 = HSMul.hSMul (stress (rateMap euclideanEquiv 1 1 z)) (dual 0 0) := by
   simp only [lift, offset, mul_zero, zero_pow (by omega : k+2 = 0 -> False),
     zero_smul, zero_add]
-  rw [correction_zero _ (recover (e z) 0 0)]
+  rw [correction_zero _ (recover (euclideanEquiv z) 0 0)]
   simp only [residual, mul_zero, origin, map_sub, stress_frame, sub_zero]
   rfl
 
 private theorem lift_cont (k : Nat) (z : Velocity) (hu : ContinuousAt (offset k) 0) :
     ContinuousAt (lift k z) 0 := by
-  have hx : ContinuousAt (fun d => residual (e z) (offset k d) d) 0 := by
+  have hx : ContinuousAt (fun d => residual (euclideanEquiv z) (offset k d) d) 0 := by
     apply continuousAt_const.sub
     apply continuousAt_pi.mpr
     intro i
-    have hc : Continuous (fun p : Sites 12 3 => rigidity p bars (e z) i) := by
+    have hc : Continuous (fun p : Sites 12 3 => rigidity p bars (euclideanEquiv z) i) := by
       simp only [rig_apply, rate, Fin.sum_univ_three]
       fun_prop
     have hs : ContinuousAt (fun d => shift (offset k d) (2*d) d) 0 := by
@@ -217,23 +221,23 @@ private theorem lift_cont (k : Nat) (z : Velocity) (hu : ContinuousAt (offset k)
     exact hc.continuousAt.comp hs
   exact (ContinuousAt.smul (by fun_prop : ContinuousAt (fun d : Real => d^(k+2)) 0)
     continuousAt_const).add
-    (e.symm.toLinearMap.continuous_of_finiteDimensional.continuousAt.comp
+    (euclideanEquiv.symm.toLinearMap.continuous_of_finiteDimensional.continuousAt.comp
       (correction_cont hu hx))
 
 private theorem lower (k : Nat) {d : Real} (hd : 0 < d) (w : Velocity)
     (hn : 0 < norm (dual (offset k d) d)) :
     |inner Real (dual (offset k d) d) w| / norm (dual (offset k d) d) <=
-      minNorm (rateMap e k d) (rateMap e k d w) := by
+      minNorm (rateMap euclideanEquiv k d) (rateMap euclideanEquiv k d w) := by
   apply le_minNorm (Exists.intro w rfl)
   intro v hv
   have hrig : SpaceRigid (placement k 1 d) bars := (branch k zero_le_one hd).mpr one_pos
-  have hker : Membership.mem (LinearMap.ker (rigidity (placement k 1 d) bars)) (e (w - v)) := by
-    change rateMap e k d (w - v) = 0
+  have hker : Membership.mem (LinearMap.ker (rigidity (placement k 1 d) bars)) (euclideanEquiv (w - v)) := by
+    change rateMap euclideanEquiv k d (w - v) = 0
     rw [map_sub, hv, sub_self]
   refine Exists.elim (hrig hker) fun q hq => ?_
   have ho := orthogonal (offset k d) d q
-  change inner Real _ (e.symm (spaceMotion (placement k 1 d) q)) = 0 at ho
-  rw [hq, e.symm_apply_apply, inner_sub_right, sub_eq_zero] at ho
+  change inner Real _ (euclideanEquiv.symm (spaceMotion (placement k 1 d) q)) = 0 at ho
+  rw [hq, euclideanEquiv.symm_apply_apply, inner_sub_right, sub_eq_zero] at ho
   rw [ho]
   field_simp
   simpa [mul_comm] using abs_real_inner_le_norm (dual (offset k d) d) v
@@ -242,9 +246,9 @@ end Euclidean
 open Euclidean
 
 /-- The two bounds agree at zero, including for commands of zero stress. -/
-theorem leadingLaw_euclidean (k : Nat) (hk : 0 < k) : LeadingLaw e k := by
+theorem leadingLaw_euclidean (k : Nat) (hk : 0 < k) : LeadingLaw euclideanEquiv k := by
   intro x
-  refine Exists.elim (rateMap_surjective e 1 one_pos x) fun z hz => ?_
+  refine Exists.elim (rateMap_surjective euclideanEquiv 1 one_pos x) fun z hz => ?_
   subst x
   have hu : ContinuousAt (offset k) 0 :=
     (hasDerivAt_direction hk).continuousAt.mul continuousAt_id
@@ -268,31 +272,31 @@ theorem leadingLaw_euclidean (k : Nat) (hk : 0 < k) : LeadingLaw e k := by
       (hb.norm.eventually (Ioi_mem_nhds hp)).filter_mono nhdsWithin_le_nhds] with d hd hn'
     have hd' : 0 < d := hd
     have h := lower k hd' (lift k z d) hn'
-    rw [lift_spec k z hd', minNorm_smul (rateMap_surjective e k hd')
+    rw [lift_spec k z hd', minNorm_smul (rateMap_surjective euclideanEquiv k hd')
       (pow_ne_zero _ hd'.ne'), abs_of_pos (pow_pos hd' _)] at h
     exact h
   . filter_upwards [self_mem_nhdsWithin] with d hd
     have hd' : 0 < d := hd
     have h := minNorm_le (lift_spec k z hd')
-    rw [minNorm_smul (rateMap_surjective e k hd') (pow_ne_zero _ hd'.ne'),
+    rw [minNorm_smul (rateMap_surjective euclideanEquiv k hd') (pow_ne_zero _ hd'.ne'),
       abs_of_pos (pow_pos hd' _)] at h
     exact h
 
 theorem row_sum_euclidean (k : Nat) (hk : 0 < k) (y : Fin 6 -> Real) :
-    Tendsto (fun d => d ^ (2 * (k + 2)) * cost (rateMap e k d) (cmd y))
+    Tendsto (fun d => d ^ (2 * (k + 2)) * cost (rateMap euclideanEquiv k d) (cmd y))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds (34992 * cmdS y ^ 2)) :=
-  row_sum e k (leadingLaw_euclidean k hk) y
+  row_sum euclideanEquiv k (leadingLaw_euclidean k hk) y
 
 theorem row_first_euclidean (k : Nat) (hk : 0 < k) (y : Fin 6 -> Real)
     (hS : cmdS y = 0) :
-    Tendsto (fun d => d ^ (2 * (k + 1)) * cost (rateMap e k d) (cmd y))
+    Tendsto (fun d => d ^ (2 * (k + 1)) * cost (rateMap euclideanEquiv k d) (cmd y))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds (3888 * cmdF y ^ 2)) :=
-  row_first e k hk (leadingLaw_euclidean k hk) y hS
+  row_first euclideanEquiv k hk (leadingLaw_euclidean k hk) y hS
 
 theorem row_second_euclidean (k : Nat) (hk : 0 < k) (y : Fin 6 -> Real)
     (hS : cmdS y = 0) (hF : cmdF y = 0) :
-    Tendsto (fun d => d ^ (2 * k) * cost (rateMap e k d) (cmd y))
+    Tendsto (fun d => d ^ (2 * k) * cost (rateMap euclideanEquiv k d) (cmd y))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds (3888 * gammaK k ^ 2 * cmdDelta y ^ 2)) :=
-  row_second e k hk (leadingLaw_euclidean k hk) y hS hF
+  row_second euclideanEquiv k hk (leadingLaw_euclidean k hk) y hS hF
 
 end Connections.SingularControl.Frame

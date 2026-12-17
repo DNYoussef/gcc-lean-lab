@@ -85,7 +85,7 @@ CrossMath.Struts.bars` with explicit lifts checked in Lean.
   derives the stronger matrix limit from a pinned maximal minor equal to
   1528823808 times the cubic and from rank 29 of R(0); that derivation is not
   done in Lean.
-* The constant 3888 is part of that hypothesis. F, gamma_k and the lifts
+* The constant 3888 is part of that hypothesis (`Leading` finds it as a squared norm). F, gamma_k and the lifts
   are checked in `Connections.SingularControl.Frame`, not in this file.
 * In this file the lifts (`R0 z0 = r`, `R0 z1 = -(T0 z0)`) are hypotheses.
 -/
