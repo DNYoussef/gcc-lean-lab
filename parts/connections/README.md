@@ -28,6 +28,31 @@ modules in the four new libraries (this part's six included) found only `propext
 of the other parts were run separately and exited 0. Build this
 part with `lake build Connections` from the repository root.
 
+The paragraphs above describe the first five modules. The modules listed next were added on
+2026-12-16. `lake env lean parts/connections/Audit.lean` checks the axioms of every module in
+this part, and CI runs it.
+
+## Modules added on 2026-12-16
+
+Each file's header gives its source, its references and what it does not prove.
+
+| Module | What is proved |
+|---|---|
+| `Track1A.HendrickxBound`, `HendrickxDeps` | Exact averaging of 240 values in two linear rounds needs at least 31 reads per node: the counting bound, and the dependency count it rests on. |
+| `Track1A.RedshiftWitness`, `RedshiftGeneral` | A five-redshift null test that vanishes for matter plus a cosmological constant and is nonnegative for other nonnegative mixtures: one explicit grid, then any five distinct values of log(1 + z). |
+| `Track1A.SpectralCounterexample`, `JaySkolem.JayNorm` | Three moment matrices that pass every fixed-direction test and fail the joint block test, the smallest repair in operator norm (0.03), and a noise radius within which the failure persists. |
+| `JaySkolem.SkolemParity` | A parity argument for the tail of a symmetric linear recurrence. |
+| `Track1A.ShellSum` | A tail bound for sums with a shellwise decay inequality. |
+| `Track1B.Blind` | A quartic that vanishes on all 240 E8 roots and is not the zero function. |
+| `Track1B.Endpoint` | Endpoint work under a variation budget. |
+| `Track1B.RingKick` | Response rates of three phase patterns on a four-oscillator ring after a single kick. |
+| `EntropyPath` | Entropy decay on the three-vertex path at a fixed equilibrium law: two-sided bounds. |
+| `FisherOrientation` | A block decomposition of the restricted Fisher matrix, and a dimension-count lower bound on the number of rotated copies. |
+| `Jitterbug` | The cuboctahedron-to-octahedron motion with all 24 bar lengths fixed. Equal balls at the vertices avoid overlap exactly up to the icosahedron. |
+| `SingularControl` | Four growth classes for the minimum cost of a command near a singular frame, assuming one limit law (`LeadingLaw`) that is not proved here. |
+| `FccTriality` | The mod-3 layer label on the FCC lattice. |
+| `Briefs` | Single steps taken from longer arguments. |
+
 ## What is not claimed
 
 - The exact-chart results are identities in exact real arithmetic. They do not bound

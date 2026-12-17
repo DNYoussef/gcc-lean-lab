@@ -44,9 +44,10 @@ scalar test is over complex unit directions.
    projectors of `K` give a positive matrix measure on `[0,1]` with moments `I, A, C2'`) is a
    paper application of the spectral theorem to `0 < K < I` and is not formalized here.
 
-Not formalized: the noise threshold. The exact sufficient radius on paper is
-`0.03 / (1 + sqrt 5/4)^2`, approximately 0.0123429667; the source's rounded 0.012343 is slightly
-above it (the source calls its value approximate and sufficient).
+Not in this file: the noise threshold. `Connections.JaySkolem.JayNorm` proves that every
+perturbation of size below `0.03 / (1 + sqrt 5/4)^2` is still rejected, and that this radius
+lies strictly between 0.0123429 and 0.012343 (about 0.01234). It does not prove that the
+radius is the largest possible.
 
 References (checked 2026-12-16 at the pages named).
 
