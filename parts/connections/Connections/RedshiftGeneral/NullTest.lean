@@ -360,7 +360,8 @@ theorem null_nonneg (t b : Fin 5 -> Real) (ht : StrictMono t) (hb : 0 < b 4) (hW
     . rw [h3, hW.2.2.1]
     . exact le_of_lt (null_pos t b ht hb hW p h0 h3)
 
-/-- "The two double roots exhaust all possible zeros": `W(p) = 0` iff `p = 0` or `p = 3`. -/
+/-- The zero set is exactly `{0, 3}`, and the null conditions make the first derivative vanish at
+both (source: "The two double roots exhaust all possible zeros"). -/
 theorem null_eq_zero_iff (t b : Fin 5 -> Real) (ht : StrictMono t) (hb : 0 < b 4)
     (hW : NullConds t b) (p : Real) : expSum b t p = 0 <-> p = 0 \/ p = 3 := by
   constructor
