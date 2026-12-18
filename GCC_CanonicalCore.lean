@@ -13,29 +13,101 @@ What is PROVED here (no proof placeholders anywhere):
                       "generated arithmetic" of Grossman–Katz exists for
                       *every* generator. (§2)
   2. THE RAZOR      — The generator is a ring isomorphism between the
-                      generated structure and the base. Conjugation cannot
-                      create content: every generated identity is the image
-                      of a classical one. (§3)
+                      generated structure and the base. Applying
+                      `g.to` to both sides of a generated identity and translating
+                      the parameters gives a base identity, and conversely.
+                      (sect. 3)
   3. DISCRETE FTC   — The fundamental theorem of discrete g-calculus:
                       the g-sum of g-differences telescopes. Proved once,
                       for all generators simultaneously. (§4)
   4. STRAIGHT LINES — A sequence has constant g-derivative iff its image
-                      under g is an arithmetic progression. Instantiated at
-                      g = log this is "geometric sequences are the straight
-                      lines of geometric calculus." (§4)
-  5. φ-DEMOTION     — Kolmogorov–Nagumo direction: re-coordinatizing a
-                      generator by any mean-compatible automorphism leaves
-                      the quasi-arithmetic mean unchanged. Operation-wise
-                      invariance is separately certified by `RingAuto`, so
-                      log-base changes cannot smuggle in multiplication claims.
-                      φ ∈ Γ, not φ = source code. (§5, §5b)
+                      under g is an arithmetic progression. Informally, taking
+                      logarithms sends a positive sequence with constant successive
+                      ratio to an arithmetic progression (no real logarithm
+                      generator is built here). (sect. 4)
+  5. MEAN INVARIANCE - A change of coordinates that preserves the chosen
+                      base mean leaves the generated mean unchanged. A ring
+                      automorphism of the base preserves all the generated ring
+                      operations (`RingAuto`); the two notions are separate, so
+                      a log-base change cannot be assumed to preserve
+                      multiplication. (sect. 5, 5b)
   6. PARETO         — Any minimizer of a positive-weight scalarization is
-                      Pareto-optimal — and the converse fails in general,
-                      which is why MetaSearch must return the frontier, not
-                      an argmin. (§6)
+                      Pareto-optimal; the converse fails in general, so
+                      positive weights alone can miss some Pareto points.
+                      (sect. 6)
 
 What is deliberately NOT claimed: anything analytic (limits, ℝ, measure)
 — that needs Mathlib (`Equiv`, `CommRing`, `deriv`); porting notes at the end.
+
+Idea of the argument, in plain words. Sections 2 and 3 use the two inverse laws
+`g.inv (g.to a) = a` and `g.to (g.inv b) = b` to pull base-ring operations and their
+laws back to the carrier `alpha`. Section 2 defines each generated operation by computing
+in the base and applying `g.inv`; its law proofs use `g.to (g.inv b) = b` to simplify
+nested operations and `g.inv (g.to a) = a` when an input is returned unchanged. Section 3
+shows that applying `g.to` to a generated result recovers the base result. Section 4 uses the
+cancellation identity `shuffle`, `(b - a) + (c - b) = c - a`
+(proved in the ring lemmas before section 2), for the telescoping theorem by induction,
+and turns `g.to (f (n+1)) - g.to (f n) = c` into the recurrence `u (n+1) = u n + c` for
+`u n = g.to (f n)` for the straight-line theorem. Section 5 moves a coordinate change
+through the mean by compatibility, then applies its inverse. Section 6 compares weighted
+sums using inequalities on `Nat`.
+
+Hypotheses worth stating once. `CRing` is only a commutative ring (no division,
+no order), `Gen` is a bijection of types in universe 0, and sequences are indexed
+by `Nat`. Nothing about R, continuity or differentiability is assumed or proved.
+The R examples in comments (`g = log`, `g = id`) are NOT instances of a theorem
+in this file: `log` is a bijection only from the positive reals onto R, and the
+Lean `Gen` and `CRing` instance for R is not built here. Only the `Int` shift
+generator of section 7 is an actual instance.
+
+Known or not (statement). The statement that a bijection transports a ring
+structure, so that the bijection is a ring isomorphism, is standard
+transport of structure; Mathlib has it as `Equiv.commRing` and `Equiv.ringEquiv`
+([MathlibTransfer2026]). The use of a generator to define a derivative and an
+integral is the Grossman-Katz non-Newtonian calculus ([GrossmanKatz1972]); a
+discrete forward difference operator built from a generator, with divided
+differences, appears in [BoruahHazarika2016] (sect. 5; the parts we read record no fundamental
+theorem or telescoping argument).
+The page [WikiQuasiArith2026] defines a quasi-arithmetic mean by averaging after a
+continuous injective generator on an interval and applying the inverse, and states,
+without proof, that an affine change of generator with nonzero slope leaves it unchanged. A
+minimizer of a positive-weight scalarization
+being Pareto-optimal, and a Pareto point missed by every admissible nonzero weight
+vector, are textbook ([BoydVandenberghe2004], sect. 4.7.4). An indefinite product reconstructs a
+positive sequence from its successive ratios once
+the initial value is fixed; [WikiIndefProduct2026] describes it as a discrete version of
+the geometric integral, and the sections read state no telescoping theorem.
+We did not find the exact combination "one telescoping theorem and one
+straight-line iff for every generator over an abstract commutative ring" stated in
+the sources consulted; each step is elementary, so this says little about
+whether it is written down elsewhere.
+
+How the routes compare. Transport (section 2) and the razor (section 3): both
+constructions transport operations along a bijection. Mathlib packages the ring
+structure through injectivity of the forward map and provides a `RingEquiv`; this file
+proves the chosen laws one by one with rewrites. Discrete FTC and straight lines
+(section 4): the notes give no published proof of either exact statement to compare
+with; here `gFTC` uses induction and `shuffle`, and the straight-line result uses the
+one-step recurrence and its converse. Scalarization (section 6): the same argument as
+[BoydVandenberghe2004] (a dominating point gives a strictly smaller weighted value);
+the Lean proof splits on which of the two objectives improves strictly, as `Dominates`
+specifies. Figure 4.9 there illustrates a Pareto point missed by weighted sums; in the
+Lean example, adding the two endpoint inequalities gives a contradiction. The notes record
+no published proof of this three-point example to compare with.
+
+References
+* [GrossmanKatz1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus", ISBN 0912938013
+  (the notes date the consulted online text to 2006; sect. 6.8 gives the general
+  two-generator calculus).
+* [BoruahHazarika2016] Khirod Boruah and Bipan Hazarika, "Some basic properties of G-Calculus and
+  its applications in numerical analysis", arXiv:1607.07749, 2016
+  (the notes record reading sections 2, 4 and 5; the last third was not read verbatim).
+* [BoydVandenberghe2004] Stephen Boyd and Lieven Vandenberghe, "Convex Optimization", Cambridge
+  University Press, 2004, doi:10.1017/CBO9780511804441.
+* [WikiQuasiArith2026] Wikipedia contributors, "Quasi-arithmetic mean", Wikipedia, 2026.
+* [WikiIndefProduct2026] Wikipedia contributors, "Indefinite product", Wikipedia, 2026.
+* [MathlibTransfer2026] Mathlib contributors, file Mathlib/Algebra/Ring/TransferInstance.lean
+  (`Equiv.ringEquiv`, `Equiv.commRing`), Mathlib library, 2026.
 -/
 
 namespace GCC
@@ -44,10 +116,19 @@ namespace GCC
 
 A generator is a bijection `g : α ≃ β` between a carrier `α` (raw
 observations) and a base `β` (the coordinate system where structure lives).
-This is Grossman–Katz's "generator," Jane Grossman's α/β maps, and the
-`g ∈ Γ` of the GCC search loop — one object. -/
+Here `Gen` is one coordinate bijection with an explicit inverse. Grossman and Katz use
+separate input and output coordinates (alpha and beta, sect. 6.8 of [GrossmanKatz1972]);
+the one-to-one real generator of [BoruahHazarika2016] (sect. 2) gives a related
+construction: it is injective, so taking its image as codomain makes it a bijection, though
+section 2 additionally needs a commutative ring structure on the base. In the GCC search loop the
+generators are the family called Gamma. -/
 
-/-- A coordinate generator: a bijection from carrier `α` onto base `β`. -/
+/-- A coordinate generator: a bijection from carrier `alpha` onto base `beta`.
+The fields are the forward map `to`, the backward map `inv`, and the two
+inverse laws `linv` (`inv` undoes `to`) and `rinv` (`to` undoes `inv`). The
+transported ring-law proofs use these laws to expose the base-ring law. It is the same data as an
+`Equiv`; we use a structure so that nothing
+beyond core Lean is needed. -/
 structure Gen (α β : Type) where
   to   : α → β
   inv  : β → α
@@ -56,8 +137,13 @@ structure Gen (α β : Type) where
 
 variable {α β : Type}
 
-/-- Minimal commutative-ring axioms. Core Lean has no algebra hierarchy,
-so we state exactly what we use. (In Mathlib this is `CommRing`.) -/
+/-- Minimal commutative-ring axioms: core `Add`, `Mul` and `Neg` plus the constants and
+laws used here. (In Mathlib this is `CommRing`.)
+The fields `zero` and `one` are the constants; `add_neg` makes `-a` the additive
+inverse; `left_distrib` is the only distributive law, which is enough because
+`mul_comm` gives the other side. A few Mathlib axioms (`add_zero`, `mul_one`,
+`zero_mul`) are absent: they follow from these, and we prove only those that
+are used. -/
 class CRing (β : Type) extends Add β, Mul β, Neg β where
   zero : β
   one  : β
@@ -73,18 +159,24 @@ class CRing (β : Type) extends Add β, Mul β, Neg β where
 section RingLemmas
 variable [CRing β]
 
+/-- Left cancellation by the additive inverse: `-a + a = 0`. It is `add_neg`
+with the two summands swapped by commutativity. -/
 theorem neg_add_cancel (a : β) : -a + a = CRing.zero := by
   rw [CRing.add_comm]; exact CRing.add_neg a
 
+/-- Zero is also a right identity: `a + 0 = a`, from `zero_add` and commutativity. -/
 theorem add_zero' (a : β) : a + CRing.zero = a := by
   rw [CRing.add_comm]; exact CRing.zero_add a
 
 /-- Right cancellation by the additive inverse: `(a+b)-a=b`. -/
 theorem add_right_neg_cancel (a b : β) : (a + b) + -a = b := by
+  -- swap to `(b + a) + -a`, regroup to `b + (a + -a)`, then `a + -a = 0` and `b + 0 = b`
   rw [CRing.add_comm a b, CRing.add_assoc, CRing.add_neg, add_zero']
 
 /-- Telescoping shuffle: `(b - a) + (c - b) = c - a`, spelled with `+ -`. -/
 theorem shuffle (a b c : β) : (b + -a) + (c + -b) = c + -a := by
+  -- Swap the terms in both brackets to get `(-a + b) + (-b + c)`, regroup as
+  -- `-a + ((b + -b) + c)`, cancel `b + -b`, and swap the two remaining terms.
   rw [CRing.add_comm b (-a), CRing.add_assoc,
       CRing.add_comm c (-b), ← CRing.add_assoc b (-b) c,
       CRing.add_neg, CRing.zero_add, CRing.add_comm (-a) c]
@@ -96,31 +188,45 @@ end RingLemmas
 Pull the base operations back through the generator. This is the entire
 mechanical content of "non-Newtonian arithmetic": `x ⊕ y = g⁻¹(g x + g y)`. -/
 
+/-- Generated addition `x (+) y = g^-1(g x + g y)`: add in the base, pull back. -/
 def gadd  (g : Gen α β) [CRing β] (x y : α) : α := g.inv (g.to x + g.to y)
+/-- Generated multiplication `x (*) y = g^-1(g x * g y)`. -/
 def gmul  (g : Gen α β) [CRing β] (x y : α) : α := g.inv (g.to x * g.to y)
+/-- Generated negation `g^-1(-(g x))`. -/
 def gneg  (g : Gen α β) [CRing β] (x : α)   : α := g.inv (-(g.to x))
+/-- Generated subtraction `g^-1(g x + -(g y))`: add the additive inverse in the base. -/
 def gsub  (g : Gen α β) [CRing β] (x y : α) : α := g.inv (g.to x + -(g.to y))
+/-- The generated zero `g^-1(0)`: the element whose coordinate is zero. If the carrier
+already has a zero the two can differ; for the shift by `c` of section 7 it is `-c`. -/
 def gzero (g : Gen α β) [CRing β] : α := g.inv CRing.zero
+/-- The generated one `g^-1(1)`. -/
 def gone  (g : Gen α β) [CRing β] : α := g.inv CRing.one
 
 /-- TRANSPORT: generated addition is commutative … -/
 theorem gadd_comm (g : Gen α β) [CRing β] (x y : α) :
     gadd g x y = gadd g y x := by
+  -- both sides are `g.inv` of a sum; the sums agree by commutativity in `beta`
   unfold gadd; rw [CRing.add_comm]
 
 /-- … and associative … -/
 theorem gadd_assoc (g : Gen α β) [CRing β] (x y z : α) :
     gadd g (gadd g x y) z = gadd g x (gadd g y z) := by
+  -- on each side `rinv` cancels the inner `g.to (g.inv _)`; the two arguments of the
+  -- remaining `g.inv` are two groupings of the same three base coordinates
   unfold gadd; rw [g.rinv, g.rinv, CRing.add_assoc]
 
 /-- … with identity `gzero` … -/
 theorem gzero_add (g : Gen α β) [CRing β] (x : α) :
     gadd g (gzero g) x = x := by
+  -- first `g.to (g.inv 0)` becomes `0`; the base sum reduces to `g.to x`; `linv` turns
+  -- `g.inv (g.to x)` into `x`
   unfold gadd gzero; rw [g.rinv, CRing.zero_add, g.linv]
 
 /-- … and inverses. -/
 theorem gadd_neg (g : Gen α β) [CRing β] (x : α) :
     gadd g x (gneg g x) = gzero g := by
+  -- let `a = g.to x`; by `rinv` the coordinate of `gneg g x` is `-a`; the base sum `a + -a`
+  -- is zero, and mapping it back gives `gzero g`
   unfold gadd gneg gzero; rw [g.rinv, CRing.add_neg]
 
 /-- Generated multiplication is commutative … -/
@@ -136,34 +242,45 @@ theorem gmul_assoc (g : Gen α β) [CRing β] (x y z : α) :
 /-- … unital … -/
 theorem gone_mul (g : Gen α β) [CRing β] (x : α) :
     gmul g (gone g) x = x := by
+  -- same as `gzero_add`: `1 * g.to x = g.to x`, then `linv`
   unfold gmul gone; rw [g.rinv, CRing.one_mul, g.linv]
 
 /-- … and distributes over generated addition. The whole ring transports. -/
 theorem gmul_gadd (g : Gen α β) [CRing β] (x y z : α) :
     gmul g x (gadd g y z) = gadd g (gmul g x y) (gmul g x z) := by
+  -- three `rinv` collapses expose the base distributive law inside the common outer `g.inv`
   unfold gmul gadd; rw [g.rinv, g.rinv, g.rinv, CRing.left_distrib]
 
 /-! ## §3  The Razor
 
 `g.to` is a ring isomorphism from the generated structure to the base.
-Consequence: a statement provable in g-coordinates is provable in base
-coordinates and vice versa. Generator-dependent claims are convention;
-only conjugation-invariants are content. This is the theorem the
-March-2025 φ-papers were missing: it is *why* "predictions" obtained by
-rewriting RG flow in base-φ logarithms were empty. -/
+Consequence: a statement about the ring operations, with its parameters translated
+through `g.to`, holds in generated coordinates exactly when it holds in the base.
+Extra structure such as an order needs its own compatibility condition: under
+`g.to x = -x` on the integers the generated zero is `0` and the generated one is `-1`, so
+the generated zero exceeds the generated one in the usual integer order. Rewriting the same ring
+identity in these coordinates preserves
+its truth. -/
 
+/-- `g.to` turns generated addition into base addition. This is exactly the statement
+that `g.to` preserves `+`; it is `rinv` applied once. -/
 theorem razor_add (g : Gen α β) [CRing β] (x y : α) :
     g.to (gadd g x y) = g.to x + g.to y := by
   unfold gadd; exact g.rinv _
 
+/-- `g.to` turns generated multiplication into base multiplication (`rinv` once). -/
 theorem razor_mul (g : Gen α β) [CRing β] (x y : α) :
     g.to (gmul g x y) = g.to x * g.to y := by
   unfold gmul; exact g.rinv _
 
+/-- `g.to` sends the generated zero to the base zero (`rinv` once). -/
 theorem razor_zero (g : Gen α β) [CRing β] :
     g.to (gzero g) = CRing.zero := by
   unfold gzero; exact g.rinv _
 
+/-- `g.to` sends the generated one to the base one (`rinv` once). Together with the
+three lemmas above and bijectivity, `g.to` is a ring isomorphism. Preservation of
+negation and subtraction follows by unfolding them and applying `rinv`. -/
 theorem razor_one (g : Gen α β) [CRing β] :
     g.to (gone g) = CRing.one := by
   unfold gone; exact g.rinv _
@@ -171,10 +288,11 @@ theorem razor_one (g : Gen α β) [CRing β] :
 /-! ## §4  Discrete non-Newtonian calculus
 
 Sequences `f : Nat → α`. The g-derivative is the generated difference of
-successive terms; the g-integral is the generated running sum. Both are
-conjugations of the classical operators, so the Fundamental Theorem is
-proved once for *all* generators — including every member of Γ that the
-GCC search loop will ever try. -/
+successive terms; the g-integral is the generated running sum. Each is the classical
+operation on the coordinates `g.to (f n)` (forward difference, or sum of the first `n`
+terms from index zero) followed by `g.inv`, so the Fundamental Theorem is
+proved once for *all* generators: it applies to every `Gen` whose base has a
+`CRing` instance. -/
 
 /-- Discrete g-derivative: `Δ_g f n = f(n+1) ⊖_g f(n)`. -/
 def gdiff (g : Gen α β) [CRing β] (f : Nat → α) (n : Nat) : α :=
@@ -185,52 +303,69 @@ def gsum (g : Gen α β) [CRing β] (f : Nat → α) : Nat → α
   | 0     => g.inv CRing.zero
   | n + 1 => gadd g (gsum g f n) (f n)
 
+/-- The empty g-sum is the generated zero. True by definition. -/
 theorem gsum_zero (g : Gen α β) [CRing β] (f : Nat → α) :
     gsum g f 0 = g.inv CRing.zero := rfl
 
+/-- One more term: `gsum f (n+1) = gsum f n (+) f n`. True by definition. -/
 theorem gsum_succ (g : Gen α β) [CRing β] (f : Nat → α) (n : Nat) :
     gsum g f (n + 1) = gadd g (gsum g f n) (f n) := rfl
 
 /-- FUNDAMENTAL THEOREM of discrete g-calculus:
 the g-sum of the g-derivative telescopes to a g-difference of endpoints.
 At `g = id` this is the classical discrete FTC; at `g = log` it is the
-fundamental theorem of geometric (multiplicative) calculus: the product
-of ratios telescopes. One proof, every calculus. -/
+multiplicative analogue of the telescoping sum: on positive reals generated
+addition is multiplication and generated subtraction is division, so the product of the
+first `n` successive ratios is `f n / f 0` (informal; this file builds no real-number
+instance). -/
 theorem gFTC (g : Gen α β) [CRing β] (f : Nat → α) (n : Nat) :
     gsum g (gdiff g f) n = gsub g (f n) (f 0) := by
   induction n with
   | zero =>
+    -- the empty sum is `g.inv 0`; for `a = g.to (f 0)` the endpoint difference is
+    -- `g.inv (a + -a)`, also `g.inv 0`
     show g.inv CRing.zero = gsub g (f 0) (f 0)
     unfold gsub
     rw [CRing.add_neg]
   | succ n ih =>
+    -- by the induction hypothesis the running sum so far is the generated difference from
+    -- `f 0` to `f n`; add the next generated difference, from `f n` to `f (n+1)`
     rw [gsum_succ, ih]
     unfold gadd gdiff gsub
+    -- let `a`, `b`, `c` be the coordinates of `f 0`, `f n`, `f (n+1)`; the two inner inverse
+    -- pairs cancel, the left side is `g.inv ((b - a) + (c - b))`, and `shuffle` makes it
+    -- `g.inv (c - a)`
     rw [g.rinv, g.rinv, shuffle]
 
-/-- Arithmetic progression in the base: `aprog b c n = b + n·c`. -/
+/-- Arithmetic progression in the base: it starts at `b`, and the term at index `n` is `b` with `n`
+copies of `c` added. -/
 def aprog [CRing β] (b c : β) : Nat → β
   | 0     => b
   | n + 1 => aprog b c n + c
 
+/-- One step of the progression adds `c`. True by definition. -/
 theorem aprog_succ [CRing β] (b c : β) (n : Nat) :
     aprog b c (n + 1) = aprog b c n + c := rfl
 
-/-- STRAIGHT LINES: if a sequence has constant g-derivative `c`, then its
-image under `g` is an arithmetic progression with common difference `c`.
+/-- STRAIGHT LINES: if a sequence has constant g-derivative `g.inv c` (that is, every
+`gdiff g f n` equals the generated element `g^-1 c`), then its image under `g` is an
+arithmetic progression with common difference `c`.
 
-Instantiations (comments, since they need ℝ):
-  · g = id  : constant difference  ⇒ arithmetic sequence (classical lines)
-  · g = log : constant *ratio*     ⇒ geometric sequence — "exponentials are
-              the straight lines of geometric calculus," the engine behind
-              log-coordinate law recovery in the GCC harness. -/
+Instantiations (informal):
+  * identity generator on any `CRing` (for example `Int`): `gdiff` is `f (n+1) - f n`, and
+    this is the ordinary constant-difference recurrence;
+  * g = log on positive reals: a coordinate increment `c` is the constant ratio `exp c`,
+    so the sequence is geometric. The real-number case is not built in this file. -/
 theorem const_gdiff (g : Gen α β) [CRing β] (f : Nat → α) (c : β)
     (h : ∀ n, gdiff g f n = g.inv c) :
     ∀ n, g.to (f n) = aprog (g.to (f 0)) c n := by
   intro n
+  -- induction on `n`: `g.to (f 0)` is the start of the progression by definition
   induction n with
   | zero => rfl
   | succ n ih =>
+    -- Step 1: apply `g.to` to the hypothesis at `n`; the `g.to (g.inv _)` collapse gives
+    -- `g.to (f (n+1)) + -(g.to (f n)) = c` in the base
     have key : g.to (f (n + 1)) + -(g.to (f n)) = c := by
       have h2 := congrArg g.to (h n)
       unfold gdiff gsub at h2
@@ -238,7 +373,12 @@ theorem const_gdiff (g : Gen α β) [CRing β] (f : Nat → α) (c : β)
       exact h2
     have h3 : (g.to (f (n + 1)) + -(g.to (f n))) + g.to (f n)
             = c + g.to (f n) := by rw [key]
+    -- Step 2: add `g.to (f n)` to both sides; the left side regroups to
+    -- `g.to (f (n+1)) + (-(g.to (f n)) + g.to (f n))`, which is `g.to (f (n+1))`
     rw [CRing.add_assoc, neg_add_cancel, add_zero'] at h3
+    -- Step 3: expand the next progression term as the current term plus `c`; use `ih` backwards
+    -- to replace the current term by `g.to (f n)`; `h3` replaces the left side by
+    -- `c + g.to (f n)`, and commutativity finishes
     rw [aprog_succ, ← ih, h3, CRing.add_comm]
 
 /-- Converse straight-line theorem: if the image under `g` is an arithmetic
@@ -247,6 +387,8 @@ theorem aprog_const_gdiff (g : Gen α β) [CRing β] (f : Nat → α) (c : β)
     (h : ∀ n, g.to (f n) = aprog (g.to (f 0)) c n) :
     ∀ n, gdiff g f n = g.inv c := by
   intro n
+  -- substitute the two progression terms: if the current coordinate is `p`, the next is
+  -- `p + c`, so the argument of `g.inv` becomes `(p + c) + -p = c` and the difference is `g.inv c`
   unfold gdiff gsub
   rw [h (n + 1), h n, aprog_succ, add_right_neg_cancel]
 
@@ -262,35 +404,48 @@ theorem const_gdiff_iff (g : Gen α β) [CRing β] (f : Nat → α) (c : β) :
 
 /-! ## §5  Quasi-arithmetic means and the φ-demotion theorem
 
-A generated mean is `M_g(x,y) = g⁻¹(m(g x, g y))` for a base mean `m`.
-The Kolmogorov–Nagumo question: when do two generators give the same mean?
-Answer (one direction, proved): whenever they differ by an automorphism of
-the base that commutes with `m`. For the midpoint mean, those automorphisms
-are exactly the affine maps `t ↦ p·t + q` — so an exponential generator's
-base is unobservable: `log_φ` and `log_e` differ by the linear map
-`t ↦ t / ln φ`, hence induce the *same* geometric mean and the same
-generated calculus up to isomorphism. φ demoted, formally. -/
+Generated means and changes of generator. The generated mean `M_g(x,y) = g^-1(m(g x, g y))`
+takes the base mean `m` of the two coordinates and maps the result back. The theorem
+below proves that composing the generator with a bijection that preserves the fixed base
+mean leaves the generated mean unchanged. For the real midpoint, the continuous
+preserving bijections are `t |-> p*t + q` with `p != 0` (midpoint form of Jensen's
+functional equation; background, not proved here, and it needs a regularity hypothesis:
+without one there are non-affine preservers). For a logarithm base `b > 0`, `b != 1`, the
+change of base scales coordinates by `1/log b`; this leaves the geometric mean
+unchanged. A scale other than 1 changes transported multiplication: for example the
+generated product of the natural base with itself changes from `exp 1` to `exp (1/log b)`
+(section 5b). The two generated rings are still isomorphic: send `x` to `h.inv (g.to x)`,
+where `g` is the old generator and `h` the new one; applied termwise this map also carries
+generated differences and running sums to their counterparts. -/
 
-/-- A base mean: idempotent and symmetric. -/
+/-- A base mean: idempotent (`m a a = a`) and symmetric. No monotonicity or
+continuity is required, so this is weaker than a mean in the sense of [WikiQuasiArith2026]. -/
 structure BMean (β : Type) where
   m    : β → β → β
   idem : ∀ a, m a a = a
   comm : ∀ a b, m a b = m b a
 
-/-- Quasi-arithmetic (generated) mean. -/
+/-- Quasi-arithmetic (generated) mean `g^-1(m (g x) (g y))`; see [WikiQuasiArith2026],
+where `m` is the arithmetic average. The standard quasi-arithmetic mean is the case
+where `m` is the real arithmetic midpoint and the coordinate map is continuous and
+injective on an interval; `BMean` is more general (it allows, for example, `min`). -/
 def gmean (g : Gen α β) (M : BMean β) (x y : α) : α :=
   g.inv (M.m (g.to x) (g.to y))
 
+/-- The generated mean of `x` with itself is `x`: idempotence of `m`, then `linv`. -/
 theorem gmean_idem (g : Gen α β) (M : BMean β) (x : α) :
     gmean g M x x = x := by
   unfold gmean; rw [M.idem, g.linv]
 
+/-- The generated mean is symmetric, from symmetry of `m`. -/
 theorem gmean_comm (g : Gen α β) (M : BMean β) (x y : α) :
     gmean g M x y = gmean g M y x := by
   unfold gmean; rw [M.comm]
 
-/-- An automorphism of the base compatible with the mean `M`.
-For `M = midpoint` over ℝ these are exactly the affine maps. -/
+/-- An automorphism of the base compatible with the mean `M`: a bijection `phi` with inverse
+`psi` such that `M.m (phi a) (phi b) = phi (M.m a b)`. For `M = midpoint` over R the continuous
+ones are exactly the maps `t |-> p*t + q` with `p != 0` (background, from Jensen's
+functional equation: not from [WikiQuasiArith2026] and not proved here). -/
 structure MeanAuto (β : Type) (M : BMean β) where
   φ      : β → β
   ψ      : β → β
@@ -298,27 +453,31 @@ structure MeanAuto (β : Type) (M : BMean β) where
   rinv   : ∀ b, φ (ψ b) = b
   compat : ∀ a b, M.m (φ a) (φ b) = φ (M.m a b)
 
-/-- Re-coordinatize a generator by post-composing with an automorphism. -/
+/-- Re-coordinatize a generator by post-composing with an automorphism: the new forward
+map is `phi o g.to` and the new backward map is `g.inv o psi`. -/
 def recoord {M : BMean β} (g : Gen α β) (e : MeanAuto β M) : Gen α β where
   to   := fun a => e.φ (g.to a)
   inv  := fun b => g.inv (e.ψ b)
   linv := by
     intro a
+    -- `psi` undoes `phi`, then `g.inv` undoes `g.to`
     show g.inv (e.ψ (e.φ (g.to a))) = a
     rw [e.linv, g.linv]
   rinv := by
     intro b
+    -- `g.to` undoes `g.inv`, then `phi` undoes `psi`
     show e.φ (g.to (g.inv (e.ψ b))) = b
     rw [g.rinv, e.rinv]
 
-/-- φ-DEMOTION (Kolmogorov–Nagumo direction): mean-compatible
-re-coordinatization of the generator does not change the generated mean.
-The "choice of φ" in any generator family related to another by such an
-automorphism is convention, not content. -/
+/-- phi-DEMOTION (scale-invariance direction): changing coordinates leaves the generated mean
+unchanged whenever applying the coordinate change before the base mean `M` gives the same
+result as applying it afterward (the `compat` field). It says nothing about other
+operations (see `RingAuto`). -/
 theorem gmean_recoord {M : BMean β} (g : Gen α β) (e : MeanAuto β M)
     (x y : α) : gmean (recoord g e) M x y = gmean g M x y := by
   show g.inv (e.ψ (M.m (e.φ (g.to x)) (e.φ (g.to y))))
      = g.inv (M.m (g.to x) (g.to y))
+  -- compatibility moves `phi` outside `m`, and `psi (phi _)` cancels, leaving the right side
   rw [e.compat, e.linv]
 
 /-! ### §5b  Operation-compatible re-coordinatization
@@ -335,9 +494,10 @@ means, but it is not automatically invisible for every transported ring
 operation unless the coordinate change is a ring automorphism of the base.
 -/
 
-/-- An automorphism of the base compatible with the ring operations used by
-`CRing`.  This is stronger than `MeanAuto`: it certifies operation-wise
-invariance of generated arithmetic under re-coordinatization. -/
+/-- A base bijection preserving addition, multiplication, negation, zero and one. These
+conditions give the invariance lemmas below for generated arithmetic. It is not
+comparable to `MeanAuto`: a `MeanAuto` preserves a chosen base mean, and which ring
+automorphisms also preserve that mean depends on the mean. -/
 structure RingAuto (β : Type) [CRing β] where
   φ        : β → β
   ψ        : β → β
@@ -350,7 +510,7 @@ structure RingAuto (β : Type) [CRing β] where
   map_one  : φ CRing.one = CRing.one
 
 /-- Re-coordinate a generator by post-composing with a ring automorphism of the
-base. -/
+base (same construction as `recoord`, with `RingAuto` in place of `MeanAuto`). -/
 def recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) : Gen α β where
   to   := fun a => r.φ (g.to a)
   inv  := fun b => g.inv (r.ψ b)
@@ -367,6 +527,7 @@ def recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) : Gen α β where
 theorem gadd_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) (x y : α) :
     gadd (recoordRing g r) x y = gadd g x y := by
   unfold gadd recoordRing
+  -- `phi` preserves `+`, so `phi a + phi b = phi (a + b)`; then `psi (phi _)` cancels
   change g.inv (r.ψ (r.φ (g.to x) + r.φ (g.to y))) = g.inv (g.to x + g.to y)
   rw [← r.map_add, r.linv]
 
@@ -388,6 +549,8 @@ theorem gneg_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) (x : α) :
 theorem gsub_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) (x y : α) :
     gsub (recoordRing g r) x y = gsub g x y := by
   unfold gsub recoordRing
+  -- preservation of negation and addition puts `phi` around the whole base difference;
+  -- then `psi` cancels `phi`, leaving the original base difference inside `g.inv`
   change g.inv (r.ψ (r.φ (g.to x) + -(r.φ (g.to y)))) = g.inv (g.to x + -(g.to y))
   rw [← r.map_neg, ← r.map_add, r.linv]
 
@@ -395,6 +558,8 @@ theorem gsub_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) (x y : α)
 theorem gzero_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) :
     gzero (recoordRing g r) = gzero g := by
   unfold gzero recoordRing
+  -- write the zero on both sides as `phi 0`; on the left `psi (phi 0)` becomes `0`;
+  -- on the right `phi 0` becomes `0` by `map_zero`
   change g.inv (r.ψ CRing.zero) = g.inv CRing.zero
   rw [← r.map_zero, r.linv, r.map_zero]
 
@@ -407,12 +572,10 @@ theorem gone_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) :
 
 /-! ## §6  Scalarization vs the Pareto frontier
 
-The MetaSearch critique, formalized. Scores in ℕ (think: discretized
-error / complexity / instability). A positive-weight scalar minimum is
-always Pareto-optimal — so scalarization is *sound*. It is not *complete*:
-Pareto points in non-convex regions of the frontier are unreachable by any
-weights. The small three-point counterexample below formalizes
-the incompleteness side. Hence: return the frontier, log the regime choice. -/
+The MetaSearch critique, formalized. Scores are natural numbers (think: discretized
+error / complexity / instability). Every minimizer of a positively weighted sum is
+Pareto-optimal, so scalarization is *sound*. It is not *complete*: the three-point
+example below has a Pareto-optimal point that minimizes no positively weighted sum. -/
 
 variable {σ : Type}
 
@@ -425,13 +588,20 @@ def Dominates (f₁ f₂ : σ → Nat) (y x : σ) : Prop :=
 def scalarize (w₁ w₂ : Nat) (f₁ f₂ : σ → Nat) (x : σ) : Nat :=
   w₁ * f₁ x + w₂ * f₂ x
 
+/-- Multiplying both sides of `a <= b` by `k` keeps the inequality (monotonicity of `*`
+on `Nat`). -/
 theorem mul_le_mul_left' (k : Nat) {a b : Nat} (h : a ≤ b) :
     k * a ≤ k * b :=
   Nat.mul_le_mul (Nat.le_refl k) h
 
+/-- Multiplying both sides of `a < b` by a positive `k` keeps the inequality strict.
+The proof is by hand: `a < b` means `a + 1 <= b`, and `k` times a successor is
+`k * a + k`. -/
 theorem mul_lt_mul_left' {k a b : Nat} (hk : 0 < k) (h : a < b) :
     k * a < k * b := by
   -- a < b is definitionally a + 1 ≤ b over Nat
+  -- multiply `a + 1 <= b` by `k` and expand `k * (a + 1)` to get `h2`; since `k > 0`, `h3` gives
+  -- `k * a < k * a + k`; chain `h3` with `h2`
   have h1 : k * (a + 1) ≤ k * b := Nat.mul_le_mul (Nat.le_refl k) h
   have h2 : k * a + k ≤ k * b := by
     have e : k * (a + 1) = k * a + k := Nat.mul_succ k a
@@ -448,6 +618,9 @@ theorem scalarized_min_is_pareto {f₁ f₂ : σ → Nat} {w₁ w₂ : Nat}
     (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) {x : σ}
     (hmin : ∀ y, scalarize w₁ w₂ f₁ f₂ x ≤ scalarize w₁ w₂ f₁ f₂ y) :
     ¬ ∃ y, Dominates f₁ f₂ y x := by
+  -- Suppose some `y` dominates `x`. Then `x` has a weighted sum at most that of `y`,
+  -- but the dominating `y` has one of the two weighted terms strictly smaller and the
+  -- other no larger, so its weighted sum is strictly smaller: a contradiction.
   intro hex
   cases hex with
   | intro y hdom =>
@@ -456,10 +629,13 @@ theorem scalarized_min_is_pareto {f₁ f₂ : σ → Nat} {w₁ w₂ : Nat}
     have hstrict := hdom.2.2
     have hy := hmin y
     unfold scalarize at hy
+    -- weak inequalities scaled by the (nonnegative) weights
     have c₁ : w₁ * f₁ y ≤ w₁ * f₁ x := mul_le_mul_left' w₁ hle₁
     have c₂ : w₂ * f₂ y ≤ w₂ * f₂ x := mul_le_mul_left' w₂ hle₂
     cases hstrict with
     | inl h =>
+      -- first objective strictly better: first term strictly smaller (weight positive),
+      -- second term not larger; so `y`'s sum is `< x`'s, contradicting `hy`
       have s : w₁ * f₁ y < w₁ * f₁ x := mul_lt_mul_left' hw₁ h
       have t1 : w₁ * f₁ y + w₂ * f₂ y < w₁ * f₁ x + w₂ * f₂ y :=
         Nat.add_lt_add_right s (w₂ * f₂ y)
@@ -478,6 +654,7 @@ theorem scalarized_min_is_pareto {f₁ f₂ : σ → Nat} {w₁ w₂ : Nat}
 
 /-! ### A finite counterexample: Pareto-optimal does not imply scalarized-minimal. -/
 
+/-- A three-element type, the finite example for the counterexample below. -/
 inductive Triad where
   | left
   | middle
@@ -486,11 +663,16 @@ inductive Triad where
 
 open Triad
 
+/-- First objective of the counterexample: `0`, `60`, `100` on `left`, `middle`, `right`. -/
 def bad_f₁ : Triad → Nat
   | left   => 0
   | middle => 60
   | right  => 100
 
+/-- Second objective: `100`, `60`, `0`. Under positive weights the point `(50,50)`, the
+midpoint of the endpoint score pairs `(0,100)` and `(100,0)`, costs less than `(60,60)`;
+its cost is the average of the endpoint costs; since that average is strictly below the cost of
+`middle`, at least one endpoint is strictly cheaper than `middle`. -/
 def bad_f₂ : Triad → Nat
   | left   => 100
   | middle => 60
@@ -502,11 +684,13 @@ theorem middle_pareto : ¬ ∃ y, Dominates bad_f₁ bad_f₂ y middle := by
   intro h
   cases h with
   | intro y hdom =>
+    -- check the three candidates for a dominating point: `left` is worse on the second
+    -- objective (100 > 60), `right` is worse on the first (100 > 60), and `middle` is not
+    -- strictly better than itself; `simp` evaluates these numeric facts
     cases y <;> simp [Dominates, bad_f₁, bad_f₂] at hdom
 
 /-- But no positive-weight linear scalarization can select that middle point.
-This is the formal reason MetaSearch must expose a frontier rather than a
-single weighted argmin. -/
+Thus varying the positive weights cannot recover every Pareto point in this example. -/
 theorem middle_not_scalar_min {w₁ w₂ : Nat}
     (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) :
     ¬ (∀ y, scalarize w₁ w₂ bad_f₁ bad_f₂ middle
@@ -515,18 +699,20 @@ theorem middle_not_scalar_min {w₁ w₂ : Nat}
   have hL := hmin left
   have hR := hmin right
   simp only [scalarize, bad_f₁, bad_f₂] at hL hR
+  -- hL: `60 w1 + 60 w2 <= 100 w2`, hR: `60 w1 + 60 w2 <= 100 w1`. Adding gives
+  -- `120 (w1+w2) <= 100 (w1+w2)`, impossible for `w1 + w2 > 0`; `omega` checks this
   omega
 
 /-! ## §7  Executable demos (sanity, not proof) -/
 
-/-- A shift generator over ℤ: coordinates offset by `c`
-(Celsius/Fahrenheit-style recoordinatization). -/
+/-- An integer coordinate shift: the forward map adds `c`, the inverse subtracts `c`. -/
 def shift (c : Int) : Gen Int Int where
   to   := fun a => a + c
   inv  := fun b => b - c
   linv := by intro a; show a + c - c = a; omega
   rinv := by intro b; show b - c + c = b; omega
 
+/-- The integer ring used in the shift examples. -/
 instance : CRing Int where
   toAdd := inferInstance
   toMul := inferInstance
@@ -547,14 +733,14 @@ instance : CRing Int where
 #eval gzero (shift 5)             -- expected: -5  (the generated zero!)
 #eval gadd (shift 5) 10 (gzero (shift 5))  -- expected: 10 (identity law, live)
 
-/-- Geometric sequence 3·1.5ⁿ for the Float demo. -/
+/-- The recurrence for `3 * (1.5)^n`, evaluated in floating point. The six terms used below are
+represented exactly; large indices can overflow. -/
 def geom : Nat → Float
   | 0     => 3.0
   | n + 1 => geom n * 1.5
 
--- Numerically: the log-generated discrete derivative of a geometric
--- sequence is constant (≈ 1.5 after exponentiating back) — the Float
--- shadow of `const_gdiff` at g = log.
+-- For each of the five pairs, `exp (log v - log u)` approximates `v / u`; the exact real ratio
+-- is 1.5 for every pair. This illustrates the logarithm example of `const_gdiff`; it is not a proof.
 #eval (List.range 5).map fun n =>
   Float.exp (Float.log (geom (n + 1)) - Float.log (geom n))
 
@@ -565,22 +751,29 @@ To upgrade this skeleton in a Mathlib project:
   · `CRing`              ↦ `CommRing` / `Field`
   · §2–§3                ↦ `Equiv.commRing` (transport of structure is
                            one line in Mathlib; the razor is `RingEquiv`)
-  · §4 analytic version  ↦ `deriv` + chain rule: the g-derivative of
-                           Grossman–Katz is `g⁻¹' ∘ deriv (g ∘ f)`; the
-                           continuous FTC transports along `g` exactly as
-                           `gFTC` does discretely.
-  · §5 full KN theorem   ↦ needs continuity/monotonicity on ℝ intervals:
-                           midpoint-compatible automorphisms = affine maps
-                           requires Jensen-equation machinery.
+  * sect. 4 analytic version: let `g.to` be a bijection from the carrier onto the reals and
+    put `u x = g.to (f x)`. Where `u` is differentiable, define the generated derivative as
+    `g.inv (u' x)`, and the generated integral of `h` by integrating `g.to (h x)` and
+    applying `g.inv`. If `u` is continuously differentiable on an open interval containing
+    `[a,b]`, the ordinary FTC gives `g.inv (u b - u a)` for the generated integral of the
+    generated derivative.
+  * sect. 5, real midpoint preservers: classifying the continuous or monotone preserving
+    bijections needs Jensen's functional equation. (The Kolmogorov-Nagumo representation
+    theorem is a different statement, about when a mean has a quasi-arithmetic form.)
   · §5b ring layer       ↦ `RingEquiv` should replace `RingAuto`; operation-wise
                            invariance becomes transport through a ring equivalence.
   · §6 converse failure  ↦ already represented by the three-point frontier
                            counterexample above.
 
+Convention note for the analytic bullet: the two-coordinate convention is described in
+sect. 6.8 of [GrossmanKatz1972]. With input generator alpha = id and output generator
+beta, our `g.to` corresponds to the inverse of beta and `g.inv` to beta.
+
 NON-CLAIMS, recorded so the file cannot be quoted beyond its content:
-no theorem here mentions φ; no theorem asserts any generator is optimal
-for physics; optimality of a generator is an *empirical* property of a
-(system, score) pair — MDL-scored search, outside the prover's remit.
+no theorem here gives an optimality result for the golden ratio or for any other
+generator on a physical system; comparing generator choices for an application needs a
+specified system and score (MDL-scored search), which is outside the prover's remit.
+The theorems are stated for general generators; none singles out the golden ratio.
 -/
 
 end GCC
