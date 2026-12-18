@@ -2,7 +2,62 @@ import Discovery.Green
 import Observations.Contacts
 
 /-! Resistance certificates using only row counts, antipodes, and common
-neighbor counts on any 240-point optimal code in dimension eight. -/
+neighbor counts on any 240-point optimal code in dimension eight.
+
+What is proved, in plain words. Let p be a family of 240 unit vectors in R^8 indexed by I, with all
+distinct inner products at most 1/2 (an optimal kissing configuration; up to isometry this is the
+set of 240 minimal vectors of the E8 lattice, but nothing below uses that). For a value t of the
+inner product (t = 1/2, the contact graph, or t = 0, the orthogonality graph) let `adj p t` be the
+0/1 adjacency matrix of "inner product equals t". The Laplacian of that graph (`Discovery.Green`)
+applied to a "kernel" built from four pieces, the identity, the antipodal map, and the adjacency
+rows of i and of its antipode, depends on the two vertices only through their inner product.
+Its value is determined by the kernel coefficients, the degree, and the common-neighbour counts at
+the five possible inner products.
+* `adj_sym`, `adj_nn`, `degree`: the adjacency is symmetric, nonnegative, and has row sum equal to
+  the number of vectors at inner product t from a given vector (`degree`).
+* `hits`, `hits_contact`, `hits_ortho`: the number of common neighbours of i and k depends only on
+  their inner product s: 56, 27, 12, 1 (and 0 at s = -1) in the contact graph (`tally`), and
+  126 - 72 (1 - s^2), plus 6 when s = 0, in the orthogonality graph (`orthoTally`).
+* `delta_eq`: the identity matrix is the adjacency "inner product equals 1".
+* `kernel_eval`, `drop_eval`: such a kernel is a function `value` of the inner product, and its
+  potential drop between i and k is 2 (value 1 - value (inner product)).
+* `lap_eval`: the Laplacian of the kernel at k equals `action` of the inner product, a function of
+  the five possible values -1, -1/2, 0, 1/2, 1 only.
+To use `Discovery.Green.controls_iff` on these graphs, check that `action` equals 1 - c at inner
+product 1 and -c at the other four values (the point-source equation with background c), bound
+every drop by `drop_eval`, and exhibit a pair attaining the positive bound.
+
+Idea of the argument. Expand the Laplacian of the kernel as the row sum (the degree) times the
+kernel value, minus the sum over neighbours. The antipodal map changes the sign of the inner
+product. The external input is the table of common neighbour counts. The diagonal contact count 56 comes
+from `optimal_distribution` (1, 56, 126, 56
+vectors at inner products -1, -1/2, 0, 1/2). For distinct vertices the contact counts come from
+`Observations.Contacts.table`, which uses further moment identities of the optimal code, and the
+orthogonality counts come separately from `optimal_common`. The
+Laplacian of the kernel is expanded by linearity over its four terms. The two point-mass terms
+select single adjacency entries, and the two adjacency-row terms count common neighbours of k with i
+and with the antipode of i.
+
+Comparison with the literature. The classification of the 240-point configuration as the E8 roots
+is [BannaiSloane1981] (abstract only), and its association scheme from the spherical 7-design
+property, with these inner product classes, is in [DelsarteGoethalsSeidel1977] (Theorem 7.4 and
+Example 8.4). The counts of roots at each inner product with a fixed root (126, 56, 1) are derived
+in [Elkies2019] (equations (2) to (4)), and the degree 56 of the contact graph is Proposition 3.8
+of [BrowneOCathain2026]. We did not locate the common-neighbour table 56, 27, 12, 1 or the kernel
+formulas here in those sources. The contact graph is not distance-regular: non-adjacent pairs at
+inner products 0 and -1/2 are both at graph distance 2 but have 12 and 1 common neighbours, so a
+catalogue of distance-regular graphs is not the place to look. No published proof of these lemmas
+was read, so no route comparison is made.
+
+References
+[BannaiSloane1981] E. Bannai, N. J. A. Sloane, "Uniqueness of Certain Spherical Codes", Canad. J.
+  Math. 33 (1981) 437-449, doi:10.4153/CJM-1981-038-7.
+[DelsarteGoethalsSeidel1977] P. Delsarte, J. M. Goethals, J. J. Seidel, "Spherical codes and
+  designs", 1977, doi:10.1007/BF03187604.
+[Elkies2019] N. D. Elkies, "Math 272y: Rational Lattices and their Theta Functions, October 23:
+  Some applications of the 7-design property for E8", Harvard course notes, 2019.
+[BrowneOCathain2026] P. J. Browne, P. O Cathain, "Cliques in graphs constructed from Strongly
+  Orthogonal Subsets in exceptional root systems", arXiv:2604.02983, 2026. -/
 noncomputable section
 namespace Discovery.Code240
 open Finset Synergetics.RationalTrig Synergetics.RationalTrig.Kissing Observations.Contacts
@@ -11,40 +66,54 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
     (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     (sep : ∀ i j, i ≠ j → p i ⬝ᵥ p j ≤ 1/2) (size : Fintype.card I = 240)
 
+/-- The adjacency "inner product equals t": 1 if p i . p k = t, else 0. -/
 def adj (t : ℝ) (i k : I) : ℝ := if p i ⬝ᵥ p k = t then 1 else 0
 
 omit [Fintype I] [DecidableEq I] in
+/-- The adjacency is symmetric, because the dot product is. -/
 theorem adj_sym (t : ℝ) (i k : I) : adj p t i k = adj p t k i := by
   unfold adj
   rw [dotProduct_comm]
 
 omit [Fintype I] [DecidableEq I] in
+/-- The adjacency entries are 0 or 1, hence nonnegative. -/
 theorem adj_nn (t : ℝ) (i k : I) : 0 ≤ adj p t i k := by
   unfold adj
   split <;> norm_num
 
+/-- The common-neighbour matrix: hits t i k = sum over l of adj t i l * adj t k l. -/
 def hits (t : ℝ) (i k : I) : ℝ := ∑ l, adj p t i l * adj p t k l
 
 omit [DecidableEq I] in
+/-- `hits` counts the vectors l with p i . p l = t and p k . p l = t. -/
 private theorem hits_count (t : ℝ) (i k : I) :
     hits p t i k = ((univ.filter fun l => p i ⬝ᵥ p l = t ∧ p k ⬝ᵥ p l = t).card : ℝ) := by
   simp only [hits,adj,ite_mul,one_mul,zero_mul,← ite_and,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
 
 omit [DecidableEq I] in
+/-- The row sum of the adjacency is the multiplicity of the inner product t at i, that is, the number
+of vectors at inner product t from p i. -/
 theorem degree (t : ℝ) (i : I) :
     (∑ k, adj p t i k) = (Kissing.multiplicity p i t : ℝ) := by
   simp only [adj,← sum_filter,sum_const,nsmul_eq_mul,mul_one,Kissing.multiplicity]
 
+/-- Common contact counts by inner product x: 56 at x = 1 (i = k, the degree), 27 at 1/2, 12 at 0,
+1 at -1/2, and 0 otherwise (in particular at -1). -/
 def tally (x : ℝ) : ℝ :=
   if x = 1 then 56 else if x = 1/2 then 27 else if x = 0 then 12 else
     if x = -1/2 then 1 else 0
 
+/-- Common orthogonal-neighbour counts by inner product x: 126 - 72 (1 - x^2), plus 6 when x = 0.
+This gives 126 at x = +-1, 72 at +-1/2, and 60 at 0. -/
 def orthoTally (x : ℝ) : ℝ :=
   126-72*(1-x^2)+(if x = 0 then 6 else 0)
 
 omit [Fintype I] in
+/-- For an optimal code, the identity is the adjacency "inner product equals 1": distinct vectors
+have inner product at most 1/2 < 1, and p i . p i = 1. -/
 theorem delta_eq (i k : I) (unit : ∀ i, q (p i) = 1)
     (dist : ∀ i j, i ≠ j → p i ⬝ᵥ p j ≤ 1/2) : delta i k = adj p 1 i k := by
+  -- If i = k both sides are 1; otherwise the inner product is at most 1/2, so not 1, and both are 0.
   by_cases e : i = k
   · subst k
     have a : p i ⬝ᵥ p i = 1 := unit i
@@ -54,8 +123,11 @@ theorem delta_eq (i k : I) (unit : ∀ i, q (p i) = 1)
 
 include h sep size in
 omit [DecidableEq I] in
+/-- Common contacts of i and k are counted by `tally` of their inner product. -/
 theorem hits_contact (i k : I) : hits p (1/2) i k = tally (p i ⬝ᵥ p k) := by
   rw [hits_count]
+  -- If i = k the count is the degree 56 (`optimal_distribution`); otherwise the table from
+  -- `Observations.Contacts` gives the four cases of inner product -1, -1/2, 0, 1/2.
   by_cases ne : i = k
   · subst k
     have self : p i ⬝ᵥ p i = 1 := h i
@@ -67,50 +139,71 @@ theorem hits_contact (i k : I) : hits p (1/2) i k = tally (p i ⬝ᵥ p k) := by
 
 include h sep size in
 omit [DecidableEq I] in
+/-- Common orthogonal neighbours of i and k are counted by `orthoTally` of their inner product. -/
 theorem hits_ortho (i k : I) : hits p 0 i k = orthoTally (p i ⬝ᵥ p k) := by
   rw [hits_count]
   exact optimal_common p h sep size i k
 
+/-- Four real coefficients x, y, z, r of a kernel: on the identity, the antipodal map, the adjacency
+row of i and the adjacency row of the antipode of i. -/
 structure Coeff where
   x : ℝ
   y : ℝ
   z : ℝ
   r : ℝ
 
+/-- The kernel K i k = x delta(i, k) + y delta(opp i, k) + z adj t i k + r adj t (opp i) k. The
+evaluation lemmas below assume that opp sends each vector to its antipode. -/
 def kernel (t : ℝ) (c : Coeff) (opp : I → I) (i k : I) : ℝ :=
   c.x*delta i k + c.y*delta (opp i) k + c.z*adj p t i k + c.r*adj p t (opp i) k
 
+/-- The same kernel as a function of the inner product s alone (indicator form of the four terms),
+using that the antipode of a vector with inner product s has inner product -s. -/
 def value (t : ℝ) (c : Coeff) (s : ℝ) : ℝ :=
   c.x*(if s=1 then 1 else 0) + c.y*(if -s=1 then 1 else 0) +
     c.z*(if s=t then 1 else 0) + c.r*(if -s=t then 1 else 0)
 
+/-- The Laplacian of the kernel as a function of the inner product s: d * value s minus the four
+neighbour sums. Here d is the degree and count s is the common-neighbour number at inner product s. -/
 def action (t d : ℝ) (c : Coeff) (count : ℝ → ℝ) (s : ℝ) : ℝ :=
   d*value t c s -
     (c.x*(if s=t then 1 else 0) + c.y*(if -s=t then 1 else 0) + c.z*count s + c.r*count (-s))
 
+-- From here on opp is an antipodal map: p (opp i) = - p i for all i.
 variable (opp : I → I) (neg : ∀ i, p (opp i) = -p i)
 include h sep neg
 
 omit [Fintype I] in
+/-- The kernel only depends on the inner product: kernel i k = value (p i . p k). -/
 theorem kernel_eval (t : ℝ) (c : Coeff) (i k : I) :
     kernel p t c opp i k = value t c (p i ⬝ᵥ p k) := by
+  -- Replace the two delta terms by adjacencies at inner product 1, then use p (opp i) = - p i.
   rw [kernel,delta_eq p i k h sep,delta_eq p (opp i) k h sep]
   simp only [adj,neg,neg_dotProduct,value]
 
 omit [Fintype I] in
+/-- The potential drop of the kernel is 2 (value 1 - value (p i . p k)): the four terms of
+(K i i - K k i) - (K i k - K k k) combine by symmetry of the dot product and p i . p i = 1. -/
 theorem drop_eval (t : ℝ) (c : Coeff) (i k : I) :
     drop (kernel p t c opp) i k = 2*(value t c 1-value t c (p i ⬝ᵥ p k)) := by
+  -- Each diagonal entry is value 1 (unit vectors), and the dot product is symmetric.
   have unit (a : I) : p a ⬝ᵥ p a = 1 := h a
   simp only [drop,kernel_eval p h sep opp neg,unit,dotProduct_comm (p k) (p i)]
   ring
 
+/-- The Laplacian of the kernel. If every row of adj t sums to d and the common-neighbour count is a
+function `count` of the inner product, then (lap (adj t) (kernel i)) k = action t d c count (p i . p k).
+Proof: lap f k = d * f k - sum over l of adj k l * f l; the second sum is expanded by linearity over the
+four terms of the kernel. -/
 theorem lap_eval (t d : ℝ) (c : Coeff) (count : ℝ → ℝ)
     (row : ∀ k, (∑ l, adj p t k l) = d)
     (hit : ∀ i k, hits p t i k = count (p i ⬝ᵥ p k)) (i k : I) :
     lap (adj p t) (kernel p t c opp i) k = action t d c count (p i ⬝ᵥ p k) := by
+  -- Pairing the adjacency row of k with a point mass at j gives adj j k (symmetry of adj).
   have u (j : I) : (∑ l, adj p t k l * delta j l) = adj p t j k := by
     simp only [delta,mul_ite,mul_one,mul_zero,Fintype.sum_ite_eq]
     exact adj_sym p t k j
+  -- Pairing two adjacency rows is a common-neighbour count, a function of the inner product.
   have v (j : I) : (∑ l, adj p t k l * adj p t j l) = count (p j ⬝ᵥ p k) := by
     change hits p t k j = _
     rw [hit,dotProduct_comm]
@@ -123,6 +216,7 @@ theorem lap_eval (t d : ℝ) (c : Coeff) (count : ℝ → ℝ)
         c.z*count (p i ⬝ᵥ p k) + c.r*count (p (opp i) ⬝ᵥ p k) := by
     simp only [kernel,mul_add,sum_add_distrib]
     rw [m _ (delta i),m _ (delta (opp i)),m _ (adj p t i),m _ (adj p t (opp i)),u,u,v,v]
+  -- Assemble lap = d * kernel - neighbour sum, then rewrite everything in the inner product.
   simp only [lap,mul_sub,sum_sub_distrib,← sum_mul,row,out]
   simp only [kernel_eval p h sep opp neg,
     action,adj,neg,neg_dotProduct]
