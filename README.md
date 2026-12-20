@@ -1,67 +1,256 @@
-# gcc-lean-lab: Generator Coordinate Calculus, kernel-checked
+# Generator Coordinate Calculus in Lean
 
-The doctrine, machine-checked: pick a chart; transport the structure; prove
-what is invariant; search empirically for the chart that compresses the
-phenomenon. Anything that depends on the specific generator is convention;
-only conjugation-invariants are content.
+What changes when you change coordinates? What can you still recover when
+a measurement throws information away? This library studies both questions
+using generated calculus, geometry, finite networks and inverse problems.
 
-## Contents
+Here is one distinction you can check immediately. Shift each integer up
+by five, add in the shifted coordinates, then shift the answer back.
+Adding 10 and 20 now gives **35**. The additive identity is **-5**.
+The operation changed, but the identity law survived.
 
-| File | What it is | How to check |
-|---|---|---|
-| `GCC_CanonicalCore.lean` | Zero-imports core: transport, razor, discrete FTC, straight-line iff, mean invariance, Pareto soundness + incompleteness witness. | `lean GCC_CanonicalCore.lean` (Lean >= 4.7.0; checked on 4.28.0) |
-| `GccLeanLab/Capstone.lean` | Mathlib laboratory: charts as `Equiv`, log/logit chart instruments, flows, analytic log-rate theorems. | `lake build` |
-| `GccLeanLab/Tests.lean` | ~45 witness examples: kernel-checked concrete instantiations of every section. | `lake build` |
-| `docs/THEOREM_MAP.md` | Every theorem -> file -> meaning -> toolkit concept. | grep-verified |
-| `docs/` | Verbatim transcripts of the three-model relay that produced this, responses to the first build log, retired artifacts. | - |
-
-## Libraries
-
-Besides the core above, the repository holds five Lean libraries, each a default build target; the first four have their own README:
-
-| Library | Source | Modules | What it is |
-|---|---|---|---|
-| `GrossmanKatz` | [parts/gk](parts/gk) | 55 | Grossman and Katz's generated (non-Newtonian) calculi: generated arithmetic, derivatives, integrals and their fundamental theorems, weighted and meta-calculus, means, least squares, transport under re-encoding, plus related calculi (Jackson, Hilger, Volterra product integral, Maslov dequantization, fractional integrals, Cantor staircase). |
-| `Synergetics` | [parts/synergetics](parts/synergetics) | 156 | Checks of selected mathematical claims from Buckminster Fuller's *Synergetics* 1 and 2 and *A Fuller Explanation*, with related geometry. [ledger/status.tsv](parts/synergetics/ledger/status.tsv) records each claim's status; most ledger entries are not mapped to a Lean result. |
-| `CrossMath` | [parts/crossmath](parts/crossmath) | 59 | A cross-field collection connecting the two parts above to other areas (Maslov limits, rigidity, Conway games, Laws of Form, Clifford algebra, creative telescoping, de Branges spaces, Rule 110), plus finite certificates in `Observations`. |
-| `Connections` | [parts/connections](parts/connections) | 45 | Theorems that join the other parts: the exact chart for a scalar autonomous equation, its standard instances, and bridges between the parts. Also a set of separate small results added on 2026-12-16, listed in its [README](parts/connections/README.md). |
-| `Discovery` | [parts/discovery](parts/discovery) | 32 | Choosing measurements that tell hidden states apart: snapshot and single-pulse experiments on a four-oscillator Kuramoto ring with exact success conditions, calibration invariants of value-slope-curvature jets under unknown gain and time scale, the optimal single-site pulse up to a quarter turn, plus guarantees for wider pulses (`wide_works`), a sharp fault budget for discriminating two positive response profiles under missing and corrupted readings, and its use for a 240-direction contact readout and FCC vacancy detection. Also entropy dissipation (`Discovery.Entropy`): on a finite network with at least two vertices, nonnegative conductances, and a connected graph of positive-conductance edges, the dissipation-to-entropy ratio over normalized experiments with positive entropy has infimum 8/R, with R the resistance diameter; every such experiment has a strictly larger ratio, and a network whose positive-conductance edges do not connect it can reach zero. On every level of the Sierpinski gasket graphs with the renormalized conductances (5/3)^n, the resistance diameter is 2/3 and the sharp infimum is 12 (`Discovery.Gasket`). For the contact and orthogonal unit-conductance graphs of any 240-point unit code in eight dimensions with distinct-pair dot products at most 1/2, the infima are 3248/15 and 53760/107 (`Discovery.Code240`). See [parts/discovery/REFERENCES.md](parts/discovery/REFERENCES.md) for the prior-art search. Bobkov and Tetali give the sharp uniform single-edge bound (J. Theoret. Probab. 2006, Example 3.9). A uniform bound about one-eleventh as large follows from Schlichting and Slowik (Ann. Appl. Probab. 2019) and the standard comparison between log-Sobolev constants. The sources consulted did not state the sharp uniform bound 8/R for general networks or identify it as the infimum over laws. Novelty of the other Discovery results is unassessed here. Build with `lake build Discovery`. |
-
-Two further libraries, `Reconstruction` ([parts/recon](parts/recon)) and `Kuramoto` ([parts/kuramoto](parts/kuramoto), references in [REFERENCES.md](parts/kuramoto/REFERENCES.md)), are not default targets; CI builds and audits both.
-
-The books are cited, not reproduced; the claim is always the Lean statement. The code was written with AI assistance, and the Lean kernel check is the evidence. An axiom audit that imports all 276 library modules of the first four libraries walked 12,726 declarations and found only `propext`, `Classical.choice` and `Quot.sound`. Each part's own audit runs with `lake env lean parts/<part>/Audit.lean` (every library has one, and CI runs them all), and its examples with `lake env lean parts/<part>/Examples.lean` (GrossmanKatz, Synergetics and CrossMath).
-
-## Pinned versions
-
-- Lean `4.28.0` (`lean-toolchain`)
-- Mathlib `v4.28.0` (`lakefile.toml`)
-
-## Build
-
-```bash
-# All six libraries (first build downloads the Mathlib cache)
-lake exe cache get
-lake build
-
-# One library at a time
-lake build GrossmanKatz   # or Synergetics, CrossMath, Connections, Discovery, GccLeanLab
-
-# Zero-imports core, instant verdict
+```sh
 lean GCC_CanonicalCore.lean
 ```
 
-## Relationship to the meta-calculus toolkit
+With [Lean 4.28.0](lean-toolchain) installed, this runs without Mathlib.
+Look for `35`, `-5` and `10` in the output. In the
+[standalone core](GCC_CanonicalCore.lean), `razor_add` proves the
+translation rule for any generator satisfying the stated assumptions.
+The same file proves a discrete fundamental theorem of calculus and
+gives a Pareto optimum that no weighted sum with positive integer
+weights selects.
 
-This repo is the formal spec layer for
-`meta-calculus-toolkit` (Grossman-Katz / Czachor generated calculi in
-production Python). The transported arithmetic here is Czachor's generated
-arithmetic (Eq. 18, *Relativity of Arithmetic*, 2016); `gFTC` is the
-discrete meta-calculus FTC (Grossman 1981). See `docs/THEOREM_MAP.md` for
-the full concept map, and the toolkit's `CITATION_INDEX.md` for the
-code-side equation index.
+[Library map](#library-map) | [Research examples](#research-examples) |
+[Try a proof](#try-a-proof) | [Build and audit](#build-and-audit)
 
-## Release
+## Library map
 
-`v0.1.0-gcc-razor`: first kernel-checked release: transport, razor,
-discrete FTC, quasi-mean invariance, Pareto soundness, log/logit chart lab,
-and witness suite.
+The first six Lake targets build by default. CI also builds the last two.
+Follow a source link for the definitions, hypotheses and proof.
+
+| Lake target | Where to start | What you can use |
+| --- | --- | --- |
+| `GccLeanLab` | [Charts and flows](GccLeanLab/Capstone.lean), [operator layer](GccLeanLab/MetaCalculus.lean), [examples](GccLeanLab/Tests.lean) | Log and logit charts, bigeometric derivatives, and proofs or counterexamples for claims in the Python toolkit. |
+| `GrossmanKatz` | [Calculus guide](parts/gk/README.md), [related calculi](parts/gk/GKRelatives), [research problems](parts/gk/GKResearchLab) | Generated arithmetic, differentiation and integration, weighted means, Jackson and time-scale calculus, Maslov limits and singular clocks. |
+| `Synergetics` | [Geometry guide](parts/synergetics/README.md), [claim ledger](parts/synergetics/ledger/status.tsv) | Selected claims from Fuller's books, rigidity, packing, reflection groups and crystal defects. The ledger distinguishes proofs, partial results, corrections, counterexamples and unmapped claims. |
+| `CrossMath` | [Topic index](parts/crossmath/README.md), [observations](parts/crossmath/docs/Observations.md) | Links between calculus and geometry, finite certificates for measurements, and topics from Clifford algebra to Rule 110. |
+| `Connections` | [Module guide](parts/connections/README.md) | Exact charts for differential equations, spectral counterexamples, redshift tests, control costs and moving frameworks. |
+| `Discovery` | [Measurement protocols](parts/discovery/Discovery), [references](parts/discovery/REFERENCES.md) | Experimental design under unknown calibration, missing data and corruption. Sharp entropy bounds on finite networks. |
+| `Reconstruction` | [Graph recovery](parts/recon/Recon), [geometry and probes](parts/recon/Bridge) | Which counts, compressed readings and probe responses determine a labelled structure. |
+| `Kuramoto` | [Synchronization results](parts/kuramoto/Kur/Frontier.lean), [references](parts/kuramoto/REFERENCES.md) | Energy minima for identical oscillators on weighted graphs, with explicit density and phase restrictions. |
+
+## Research examples
+
+### When does changing coordinates simplify an equation?
+
+For a power law with positive input and coefficient, the slope in log-log
+coordinates is exactly the exponent. See
+[`bgDeriv_scaledPowFlow`](GccLeanLab/MetaCalculus.lean).
+For unit-rate logistic growth strictly between zero and one, the logit
+advances at unit speed. [`isExactChart_logistic`](parts/connections/Connections/ExactChart.lean)
+lets you apply the Euler and fourth-order Runge-Kutta results to any
+nonnegative step over which the solution stays in the domain. The
+increment in the transformed coordinate is exact in real arithmetic.
+Floating-point error is a separate question.
+
+An invertible chart preserves information. The Cantor staircase assigns
+the same value to both ends of a gap, so differentiation in this
+coordinate can miss a jump. Suppose a function has a continuous mass
+derivative at every point of the Cantor set and its gap increments are
+absolutely summable. [Gap recovery](parts/gk/GKResearchLab/GapRecovery.lean)
+recovers the difference between its values at two points of the set by
+adding the intervening gap increments to the integral of the derivative
+against Cantor measure.
+
+### Can five measurements rule out a whole family of models?
+
+The readings `41, 55/9, 1, 55/81, 41/81` decrease and pass every adjacent
+strict log-convexity test. Yet no finite nonnegative mixture of geometric
+sequences with positive bases fits them with less than **10%** relative
+error at every point. At 10%, two terms suffice. The proof uses a squared
+polynomial that gives a necessary inequality for every such mixture.
+See [`passes_local`, `witness_square` and `threshold`](parts/gk/GKResearchLab/MixtureTest.lean).
+
+A related trap occurs in [three matrix observations](parts/connections/Connections/Track1A/SpectralCounterexample.lean).
+Every fixed direction passes the scalar moment test. The joint block
+matrix still fails. The example explains why checking one direction at a
+time can miss an obstruction.
+
+### How much can a single bit tell you?
+
+**Arbitrary graphs.** For each distinct pair of vertices, count common
+neighbors twice. First use ordinary neighborhoods. Then include each
+vertex in its own neighborhood. The count increases by two exactly when
+the pair is adjacent. Apply the same encoding to both counts. These two
+readouts per pair recover every finite labelled simple graph precisely
+when the encoding distinguishes every count from the count two higher.
+Parity fails. The repeating bit pattern `0, 0, 1, 1` works.
+[Universal reconstruction](parts/recon/Recon/Universal.lean) proves both
+directions and classifies all four Boolean encodings that work.
+
+**A constrained geometry.** Take 240 unit vectors in eight dimensions
+with distinct-pair inner products at most one half. Call two vectors
+contacts when equality holds. For each distinct pair, record just
+whether the number of common contacts is divisible by three. Those bits
+determine the whole labelled Gram matrix among such configurations.
+For a general fixed encoding, the decisive counts are 1 and 27.
+See [`classification` and `one_bit`](parts/recon/Bridge/Coarse.lean).
+The Gram matrix gives all pairwise inner products. Absolute orientation
+remains free.
+
+### When can two defects look identical?
+
+In a scale-seven face-centered cubic crystal, two different ways of
+removing a pair of sites give nonisomorphic graphs. Their total walk
+counts agree through length 28. At length 29 they differ by
+**71,850,564,528,600**. The [exact calculation](parts/synergetics/Synergetics/TwistExact.lean)
+and [results guide](parts/synergetics/RESULTS.md) separate this example,
+the general lower bound and the open upper bound.
+
+For one vacancy in a crystal of positive scale, measure the total number
+of walks of each length in the graph left after deletion.
+[The measurement theorem](parts/discovery/Discovery/Crystal.lean) identifies
+the vacancy up to crystal symmetry. With unknown positive gain and zero
+ordinary noise, repeat each measurement from length zero through the
+sharp depth more times than the erasure budget plus twice the corruption
+budget. Length zero fixes the gain. The same [fault model](parts/discovery/Discovery/Faults.lean)
+applies to other profiles because each of two competing explanations can
+discard its own corrupted readings.
+
+### Which oscillator question are you asking?
+
+- **Identify a hidden state.** In the [four-oscillator ring](parts/discovery/Discovery/Snapshots.lean),
+  each trial starts from a fresh copy of one of three specified states.
+  Advance one of two adjacent pairs and read squared coherence immediately.
+  Each candidate explanation uses one constant gain across all trials.
+  A half-turn is optimal. With a positive gain floor, the absolute error
+  must be strictly below one quarter of that floor, and each pair needs
+  more trials than erasures plus twice the corruptions. The
+  [single-site protocol](parts/discovery/Discovery/Optimal.lean) instead
+  reads the value and two time derivatives. [Wider pulses](parts/discovery/Discovery/Wide.lean)
+  have separate guarantees.
+- **Classify an energy minimum.** In [`Kur.sync708`](parts/kuramoto/Kur/Frontier.lean),
+  weights are symmetric and lie between zero and one. Every row sum is
+  at least 0.708 times the number of oscillators. A local minimum with
+  centered offsets within 0.00005 radians of a quarter-turn configuration
+  is synchronized. Global convergence from arbitrary initial conditions
+  remains a different problem.
+
+### How does resistance control entropy dissipation?
+
+Take a finite network with at least two vertices and nonnegative
+conductances. The positive-conductance edges must connect the network.
+Let R be the largest effective resistance between vertices. Vary the
+vertex probability law and a positive density of mean one under that law.
+
+- [Sharp rate](parts/discovery/Discovery/SharpRate.lean) proves that the
+  infimum of dissipation divided by positive entropy is **8/R**. Every
+  individual ratio is strictly larger. The same infimum holds with all
+  vertex weights positive and densities arbitrarily close to equilibrium.
+- [Log-Sobolev inequality](parts/discovery/Discovery/SharpLSI.lean) gives
+  **R/2** as the best coefficient uniform over full-support laws. The
+  entropy of a squared function is at most this coefficient times the
+  energy of the function. Each edge contributes its conductance times
+  the squared difference of its endpoint values to the energy. The file
+  also bounds the rate when edge conductances change.
+- [Finite gasket graphs](parts/discovery/Discovery/GasketSharp.lean)
+  have sharp rate **12** at every level with the specified renormalized
+  conductances. [The 240-vector geometry](parts/discovery/Discovery/Code240.lean)
+  gives **3248/15** for the unit-conductance contact graph and
+  **53760/107** for the orthogonality graph.
+
+These are results for the stated finite models. The
+[prior-art notes](parts/discovery/REFERENCES.md) discuss earlier bounds.
+A formal proof alone cannot establish priority.
+
+## Try a proof
+
+From the repository root, fetch the Mathlib cache and build two modules.
+
+```sh
+lake exe cache get
+lake build +GrossmanKatz.Integral +Recon.Universal
+```
+
+Save the following as `TryLab.lean` in a temporary directory. From the
+repository root, run `lake env lean /path/to/TryLab.lean` with its path.
+
+```lean
+import GrossmanKatz.Integral
+import Recon.Universal
+
+#check GK.secondFTC
+#check Recon.Universal.classification
+
+example : Recon.Universal.solves (Recon.Universal.pattern false false) :=
+  (Recon.Universal.four _).2 rfl
+
+#print axioms Recon.Universal.four
+```
+
+The example uses the Boolean classification to prove that the repeating
+bit pattern above works for every finite labelled simple graph. Change
+`pattern false false` to `pattern true false` to try a second encoding.
+Use `#check` to see a theorem type, `#print GK.HasDOn` to unfold a
+named hypothesis, and `#print axioms` to inspect axiom dependencies.
+
+## Build and audit
+
+[Lean](lean-toolchain) and [Mathlib](lakefile.toml) are pinned to 4.28.0.
+After fetching the cache, run these commands from the repository root.
+The two audit commands below are examples from the full CI workflow.
+
+```sh
+lake build
+lake build Reconstruction Kuramoto
+lake env lean parts/recon/Audit.lean
+lake env lean parts/connections/Audit.lean
+lake build gccvectors
+bash scripts/golden_gate.sh
+```
+
+The [CI workflow](.github/workflows/lean_action_ci.yml) lists all seven
+audit commands. The Connections audit also checks GccLeanLab. The audits
+check for unexpected dependencies beyond `propext`, `Classical.choice`
+and `Quot.sound`. A Lake target can include more modules than its umbrella
+import. For example, [Connections.lean](parts/connections/Connections.lean)
+imports five modules. Import a specific file such as
+`Connections.Jitterbug.NonOverlap` for the
+[equal-ball non-overlap criterion](parts/connections/Connections/Jitterbug/NonOverlap.lean).
+When the ball diameter equals the bar length, the balls avoid overlap
+through the icosahedral configuration along the prescribed motion.
+Six pairs overlap afterward.
+
+## Open questions
+
+- In the [intact crystal](parts/synergetics/RESULTS.md), does the final
+  ordinary site walk count at the optimal depth determine the site up to
+  symmetry? The complete history works. The single-count result covers
+  special cases. This question uses the crystal before any site is removed.
+- For two vacancies, does the proposed depth always suffice? The
+  counterexamples give a lower bound. The results guide lists the scales
+  tested computationally and the cases proved for every scale.
+- Which hypotheses can be weakened in the [oscillator results](parts/kuramoto/Kur/Frontier.lean)?
+  Start with `remaining`, which isolates cases left by the local arguments.
+
+## Using the results in software
+
+The companion meta-calculus toolkit contains numerical code and
+experiments. Its registry links formulas to specific Lean revisions.
+The [theorem map](docs/THEOREM_MAP.md) covers the
+original core and toolkit claims, including the registry work in
+[Lane C3](GccLeanLab/LaneC.lean), [C4](GccLeanLab/LaneC4.lean) and
+[C5](GccLeanLab/LaneC5.lean). For example, the C3 diagonal matrix pair
+refutes a proposed lower bound on the spectral gap of a product.
+
+The [vector generator](GccLeanLab/VectorGen.lean) and [drift check](scripts/golden_gate.sh)
+compare fresh output with [the committed examples](golden_vectors.json).
+Matching examples test agreement on those inputs. When reusing a result,
+pin the commit, import the defining module and check the assumptions
+against the application.
+
+The first release, `v0.1.0-gcc-razor`, covers the original core, chart
+laboratory and witnesses. The [development records](docs/) preserve the
+early transcripts and corrections. This project uses AI assistance.
+The Lean statements specify what the kernel checks.
