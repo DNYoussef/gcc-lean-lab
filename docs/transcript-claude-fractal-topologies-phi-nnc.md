@@ -298,7 +298,7 @@ State of the project: one canonical core (paste-verifiable, zero imports), one m
 
 ## MESSAGE 14 (ChatGPT's reply, pasted in)
 
-Applied the capstone patch. (Identical content to the ChatGPT transcript -- see transcript-chatgpt-phi-calculus-and-manifolds.md, "Applied the capstone patch" message: fixed gmean_recoord, added logitChart capstone + logisticLine/logisticEuler instruments, collapsed the expFlow/geometricLine fork, static scan results, merge policy. Files produced: GCC_Mathlib_Lab_Capstone.lean, unified patch, README_CAPSTONE_PATCH.md, patch ZIP.)
+Applied the capstone patch. (Identical content to the ChatGPT transcript: fixed gmean_recoord, added logitChart capstone + logisticLine/logisticEuler instruments, collapsed the expFlow/geometricLine fork, static scan results, merge policy. Files produced: GCC_Mathlib_Lab_Capstone.lean, unified patch, README_CAPSTONE_PATCH.md, patch ZIP.)
 
 ## MESSAGE 15 (Claude, final verification)
 
