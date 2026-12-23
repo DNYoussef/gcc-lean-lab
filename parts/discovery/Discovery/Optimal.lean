@@ -2,8 +2,8 @@ import Discovery.Calibration
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-! A sharp single-site design criterion for the three specified states.
-The cosine domain 0 ≤ x < 1 corresponds to 0 < u ≤ π/2 for a forward pulse.
-The same criterion applies to any real angle with cosine in this interval.
+On the principal arccos branch, 0 <= x < 1 corresponds to 0 < u <= pi/2.
+The same criterion applies to any real angle u with 0 <= cos u < 1.
 
 What is proved, in plain words. Four Kuramoto oscillators on a ring (`Discovery.Ring`) start in one
 of three hidden states A, B, C. A pulse of angle u is applied to one site. The readout is a jet (a `Jet`, see
@@ -18,17 +18,25 @@ jets of the three states depend on the pulse only through x = cos u (`model`, `p
   pairwise distinguishable exactly when stretch(eps)^4 < margin x, where stretch(eps) =
   (1+eps)/(1-eps) and margin x is the smaller of the two adjacent index ratios up x = (1+x)/(1-x)
   (A over C) and down x = 4(x+3)/(13x+3) (C over B).
-* `best`, `best_spec`, `equal_at_best`, `strict_max`: on 0 <= x < 1, up is increasing and down is
-  decreasing in x, and they cross at best = (3 sqrt 33 - 12)/17, the root in (0, 1) of
-  17 x^2 + 24 x = 9. So on that range margin has a strict maximum at best, with value
-  (1+best)/(1-best).
-* `optimal`: some pulse in the stated range separates the states if and only if the single pulse of
-  angle bestAngle = arccos best does.
-* `best_threshold`, `certified_bracket`: for K > 0 and 0 <= eps < 1 that pulse separates exactly
-  when stretch(eps)^4 < (1+best)/(1-best). In exact rationals, for K > 0 the supremum of tolerable
-  relative errors among pulses with 0 <= cos u < 1 is bracketed by 0.07937 and 0.07938: the best
-  pulse separates at 7937/100000, every pulse in that range fails at 7938/100000, and the supremum
-  itself is not attained (the test is a strict inequality).
+* `best_spec` gives best = (3 sqrt 33 - 12)/17 as a root in (0, 1) of
+  17 x^2 + 24 x = 9. By `equal_at_best` both ratios there equal
+  (1+best)/(1-best). By `strict_max` every other cosine in [0,1)
+  has strictly smaller margin.
+* For K > 0 and 0 <= eps < 1, `optimal` says that some pulse with
+  0 <= cos u < 1 separates the states if and only if the single pulse
+  of angle bestAngle = arccos best does.
+* `best_threshold` gives the exact test for the best pulse when K > 0 and
+  0 <= eps < 1. It separates if and only if stretch(eps)^4 < (1+best)/(1-best).
+* For K > 0, `certified_bracket` proves success of this pulse at 7937/100000
+  and failure of every pulse with 0 <= cos u < 1 at 7938/100000.
+
+An informal consequence for K > 0 and this cosine range concerns the
+supremum of successful tolerances in [0,1). The function stretch(eps)^4 is
+continuous and strictly increasing there. By `optimal` and `best_threshold`,
+failure persists at larger tolerances, and each successful tolerance can be
+increased slightly while the strict test still holds. The supremum is
+therefore between 0.07937 and 0.07938 and is unattained. This deduction
+uses continuity in addition to the two formal tests.
 
 Idea of the argument. For 0 <= eps < 1 let S = stretch(eps). The index is value times second derivative
 over first derivative squared, so a componentwise relative error moves it by a factor between 1/S^2 and S^2.
@@ -40,18 +48,18 @@ ratio rises and the other falls with x, so the best choice is where they are equ
 (`best_spec`). The final bracket bounds best from its quadratic equation (`nlinarith`) and compares
 the two rational values of stretch(eps)^4 with (1+best)/(1-best).
 
-Comparison with the literature. This is a maximin design problem: choose the experimental setting
-(here the pulse angle) so that the worst-case distinguishability of competing models is as large as
-possible. The nearest design-of-experiments literature we opened is [DetteTitoff2009]
-(introduction), on discrimination designs under the T-optimality criterion, which its introduction
-describes as choosing a design that makes a lack-of-fit sum of squares large. Our criterion is
-different: an exact error tolerance for a ratio test with gain and time-scale nuisances. We did
-not find the index formulas, the exact threshold stretch^4 < margin, or the optimal angle stated in
-the sources consulted. No published proof was read, so no route comparison is made.
+The choice of pulse maximizes the smaller of two index ratios.
+[DetteTitoff2009, Section 2, (2.4)] studies a related design problem.
+Their T-optimality criterion fixes one regression model, minimizes the
+integrated squared difference over the rival model's parameters and
+maximizes this minimum over designs. The common feature is the maximin
+choice. The criterion here concerns relative error with unknown gain and
+time scale, and its threshold comes from the two explicit index ratios.
 
 References
 [DetteTitoff2009] H. Dette, S. Titoff, "Optimal discrimination designs", Ann. Statist. 37 (2009)
-  2056-2082, arXiv:0908.1912. -/
+  2056-2082, doi:10.1214/08-AOS635. Section 2, (2.4), p. 4 of
+  arXiv:0908.1912v1. https://arxiv.org/pdf/0908.1912v1 -/
 noncomputable section
 open Real
 namespace Discovery.Ring

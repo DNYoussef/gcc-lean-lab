@@ -37,13 +37,16 @@ them; Mathlib proves it by comparing, for each element, the set of rationals bel
 
 Statement. That the real numbers are the only complete ordered field up to isomorphism, and that
 this isomorphism is unique, is stated on the Wikipedia page [WikiRealNumber2026] (lead and the
-section "Characterizing properties"). The section numbers at the top of the file are inherited
-references to *Non-Newtonian Calculus*; we did not open the arithmetic sections of
-[GrossmanKatz1972]. Transporting a field
+section "Characterizing properties"). [GrossmanKatz1972], Sections 5.2-5.4, pp. 32-36, takes
+the realm to be a subset of the reals. A generator maps the reals bijectively to that realm.
+The operations and order on p. 34 use the same decode, operate, encode construction as here,
+with the book restricting division to a nonzero divisor in the generated arithmetic. Its
+Section 6.1, p. 38, uses two such arithmetics for arguments and values. Lean allows an
+arbitrary carrier equivalent to the reals and totalizes division. Transporting a field
 structure along a bijection is a general method, here supplied by Mathlib's `Equiv.field`.
 
-Route. We did not read a published proof of either part. [WikiRealNumber2026] states the
-uniqueness without proof in the portions read, so the comparison of routes is left open here.
+Route. No published proof of either part was compared. The real-number reference
+identifies the uniqueness statement only.
 
 Scope. Only the field and order structure, completeness and the conversion maps are proved. The
 wrapper does not carry a topology or a derivative; those are in other files.
@@ -51,7 +54,7 @@ wrapper does not carry a topology or a derivative; those are in other files.
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013 (not opened for this file).
+  Massachusetts, 1972. Fourth printing, 1978, ISBN 0912938013.
 * [WikiRealNumber2026] Wikipedia contributors, "Real number", Wikipedia, 2026 (lead, and the
   section "Characterizing properties", read).
 -/

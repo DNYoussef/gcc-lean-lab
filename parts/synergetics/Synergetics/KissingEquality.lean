@@ -5,8 +5,33 @@ import Synergetics.KissingLP
 
 A code attaining 240 has four off-diagonal dot products. The multiplicities
 are forced separately at every vertex. No lattice, transitivity or
-classification hypothesis is used. The proof uses both inequalities of the
-linear program and a perturbation of the weights in one row.
+classification hypothesis is used. After using both inequalities of the
+linear program, the proof changes the weight at one index. Symmetry
+identifies the corresponding row and column sums.
+
+For a 240-point unit code in dimension eight with distinct points having dot product at most one
+half, `optimal_distribution` gives the counts in [BannaiSloane1981], Theorem 5(e), equation (6).
+They first solve for the averages and then use a spherical design and its association scheme to
+reach each point.
+
+Here equality in the polynomial bound forces `optimal_angles` and six zero totals, as in
+[DelsarteEtAl1977], Theorem 4.3. Each total is a quadratic form at the all-ones vector. By the
+principle in [Omar2025], that vector lies in the kernel. Here `Pos.row_zero` proves that a
+row with positive diagonal entry has sum zero. All diagonal entries are positive for these
+six kernels on unit vectors. The row size and the first three vanishing sums determine
+all four counts.
+
+A second consequence is `optimal_reflection`. Every unit direction has dot product greater than
+one half with some code point. If every doubled pairing is integral, the doubled pairing with
+that point must equal two. Thus `optimal_complete` recognizes reflected code points without
+classifying lattices.
+
+References
+[BannaiSloane1981] E. Bannai and N. J. A. Sloane, Uniqueness of Certain Spherical Codes,
+Canadian Journal of Mathematics 33, 437-449, 1981, doi:10.4153/CJM-1981-038-7.
+[DelsarteEtAl1977] P. Delsarte, J. M. Goethals and J. J. Seidel, Spherical codes and designs,
+Geometriae Dedicata 6, 363-388, 1977, doi:10.1007/BF03187604.
+[Omar2025] M. Omar, Mathlib.Analysis.Matrix.Order, Mathlib, file copyright year, 2025.
 -/
 set_option autoImplicit false
 namespace Synergetics.RationalTrig.Kissing
@@ -35,12 +60,15 @@ theorem optimal_angles (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
       rw [q, add_dotProduct, dotProduct_add, dotProduct_add, dotProduct_comm (p b) (p a)] at e
       unfold q at h
       linarith [h a, h b]
+  -- With 240 points the total allowed on the diagonal matches the lower bound exactly.
   have le : (∑ a, ∑ b, gap a b) ≤ 0 := by
     have l := lower p h
     simp [gap, Finset.sum_sub_distrib, size] at l ⊢
     linarith
   have row (a : I) : 0 ≤ ∑ b, gap a b := Finset.sum_nonneg fun b _ => good a b
   have e := le.antisymm (Finset.sum_nonneg fun a _ => row a)
+  -- Both the row sums and the individual gaps are nonnegative, so even a single positive gap
+  -- is impossible.
   have ei := (Finset.sum_eq_zero_iff_of_nonneg (fun a _ => row a)).mp e i (Finset.mem_univ i)
   have ej := (Finset.sum_eq_zero_iff_of_nonneg (fun b _ => good i b)).mp ei j (Finset.mem_univ j)
   simp only [gap, if_neg ne, zero_sub, neg_eq_zero, test, mul_eq_zero,
@@ -52,12 +80,13 @@ theorem optimal_angles (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
   · exact Or.inr (Or.inr (Or.inl h₃))
   · exact Or.inr (Or.inr (Or.inr (by linarith)))
 
+/-- Evaluate the nonnegative quadratic form at constant weight one. -/
 theorem Pos.total {f : I → I → ℝ} (hp : Pos f) : 0 ≤ ∑ i, ∑ j, f i j := by
   simpa only [one_mul] using hp (fun _ => 1)
 
-/-- If the unweighted total is zero, the all-ones vector is in the
-kernel. At row `a` choose a constant weight equal to the diagonal entry
-and subtract the row sum at that one index. -/
+/-- If the unweighted total vanishes, then each row with a positive diagonal entry
+has sum zero. Set every weight to that diagonal entry and subtract the row sum at
+the chosen index. -/
 theorem Pos.row_zero {f : I → I → ℝ} (hp : Pos f) (sy : ∀ i j, f i j = f j i)
     (ht : ∑ i, ∑ j, f i j = 0) (a : I) (hd : 0 < f a a) : ∑ j, f a j = 0 := by
   classical
@@ -75,6 +104,8 @@ theorem Pos.row_zero {f : I → I → ℝ} (hp : Pos f) (sy : ∀ i j, f i j = f
   simp only [prod, Finset.sum_add_distrib, Finset.sum_sub_distrib,
     Finset.sum_ite_irrel, Finset.sum_const_zero, Fintype.sum_ite_eq, ← Finset.mul_sum,
     ht, mul_zero] at e
+  -- Symmetry makes the two linear terms equal. What remains is minus the diagonal entry times
+  -- the squared row sum.
   have col : (∑ i, f i a) = r := Finset.sum_congr rfl fun i _ => sy i a
   rw [col] at e
   change r = 0
@@ -99,6 +130,7 @@ theorem optimal_rows (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     have u := upper p h sep
     simp [Finset.sum_sub_distrib, size] at u ⊢
     linarith
+  -- Each kernel total is nonnegative and has a strictly positive coefficient in the expansion.
   simp only [expansion, Finset.sum_add_distrib, ← Finset.mul_sum] at e
   have diag : p a ⬝ᵥ p a = 1 := h a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -119,8 +151,7 @@ theorem optimal_rows (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
 def multiplicity (p : I → Fin 8 → ℝ) (i : I) (t : ℝ) : ℕ :=
   (Finset.univ.filter fun j => p i ⬝ᵥ p j = t).card
 
-/-- Interpolate any function on the five permitted values, including
-the diagonal. The diagonal contribution occurs exactly once. -/
+/-- Group a row sum by the five possible arguments of g. The diagonal contributes once. -/
 private theorem split_sum (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     (sep : ∀ i j, i ≠ j → p i ⬝ᵥ p j ≤ 1/2) (size : Fintype.card I = 240)
     (i : I) (g : ℝ → ℝ) :
@@ -147,6 +178,7 @@ theorem optimal_distribution (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     (sep : ∀ i j, i ≠ j → p i ⬝ᵥ p j ≤ 1/2) (size : Fintype.card I = 240) (i : I) :
     multiplicity p i (-1) = 1 ∧ multiplicity p i (-1/2) = 56 ∧
     multiplicity p i 0 = 126 ∧ multiplicity p i (1/2) = 56 := by
+  -- Four unknown counts require just the size and the first three row equations.
   obtain ⟨h₁, h₂, h₃, _⟩ := optimal_rows p h sep size i
   have h₀ := split_sum p h sep size i (fun _ => 1)
   simp [size] at h₀
@@ -181,6 +213,7 @@ theorem optimal_saturated (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     (x : Fin 8 → ℝ) (hx : q x = 1) : ∃ i, 1/2 < x ⬝ᵥ p i := by
   classical
   by_contra! no
+  -- A direction separated from the entire code would supply a new index.
   let aug : Option I → Fin 8 → ℝ := fun i => i.elim x p
   have hu : ∀ i, q (aug i) = 1 := by
     rintro (_ | i)
@@ -204,6 +237,7 @@ theorem optimal_complete (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     (hint : ∀ i, ∃ m : ℤ, 2 * (x ⬝ᵥ p i) = m) : ∃ i, x = p i := by
   obtain ⟨i, hi⟩ := optimal_saturated p h sep size x hx
   obtain ⟨m, hm⟩ := hint i
+  -- Nonnegativity of squared distance bounds the doubled pairing above by two.
   have e := q_nonneg (x - p i)
   rw [q_sub, hx, h i, hm] at e
   have lo : (1 : ℝ) < m := by linarith
@@ -227,6 +261,7 @@ theorem optimal_reflection (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
       dotProduct_comm (p j) (p i)]
     ring
   · intro k
+    -- After reflection every doubled pairing is an integer minus the product of two integers.
     obtain ⟨m, hm⟩ := optimal_integral p h sep size i j
     obtain ⟨n, hn⟩ := optimal_integral p h sep size i k
     obtain ⟨r, hr⟩ := optimal_integral p h sep size j k
@@ -235,6 +270,8 @@ theorem optimal_reflection (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
       Int.cast_mul, ← hm, ← hn, ← hr]
     ring
 
+/-- Each code point has its negative in the code. Reflect the point in its own perpendicular
+hyperplane. -/
 theorem optimal_antipodal (p : I → Fin 8 → ℝ) (h : ∀ i, q (p i) = 1)
     (sep : ∀ i j, i ≠ j → p i ⬝ᵥ p j ≤ 1/2) (size : Fintype.card I = 240)
     (i : I) : ∃ j, -p i = p j := by

@@ -24,19 +24,17 @@ Idea of the argument. Sufficiency: if `f 1 != f 27`, choose code `27` (level
 `t = 1/2`) unless `f 12 = f 27`, in which case choose code `1` (level `t = -1/2`).
 The pairs whose recoded count equals the recoded chosen code are then the edges at
 inner product `t`, together with the antipodal pairs if `f 0` equals that recoded
-code (`selected`). The antipode of `i` is then the unique `j`
-whose edge neighbourhood is disjoint from that of `i` (`antipode_criterion`),
-so edges determine the antipode relation and the level-`t` relation
-(`recover_level`), and from these all common-contact counts and the Gram
-matrix (`restore`). Necessity: if `f 1 = f 27`, swapping a vector with its
+code (`selected`). For distinct `i` and `j`, `antipode_criterion` identifies antipodal
+pairs by disjoint edge neighborhoods. An antipode exists by `optimal_antipodal`. Its label
+is unique because two labels carrying the same unit vector would violate the separation
+bound of 1/2. Thus edges determine the antipode and level-`t` relations (`recover_level`),
+then all common-contact counts and the Gram matrix (`restore`). If `f 1 = f 27`, swapping a vector with its
 antipode keeps every recoded count and every square of an inner product, but
 changes the sign of some inner products (`swap_failure`, `blind`).
 
-Route compared with the literature. The classification of which recodings of the two-step contact
-counts determine the Gram matrix: the sources consulted did not provide a statement or proof of
-this exact classification, and we read no published proof to compare the route with. For the E8
-roots, each off-diagonal inner product defines a class of pairs in an association scheme
-([DelsarteGoethalsSeidel1977], Definition 7.2, Theorem 7.4 and Example 8.4). So the number of
+Comparison with the literature. For the E8 roots each off-diagonal inner product defines a
+class of pairs in an association scheme ([DelsarteGoethalsSeidel1977], Definition 7.2,
+p. 378, Theorem 7.4, p. 379, and Example 8.4, pp. 382-383). So the number of
 roots in contact with both members of a pair depends only on the inner product of that pair.
 `Observations.Contacts.table` proves the values 0, 1, 12 and 27 for every optimal 240-vector code
 in dimension eight.

@@ -1,10 +1,10 @@
 import GrossmanKatz.Integral
 
 /-! # The tangent defined by approximation
-In Non-Newtonian Calculus §6.3, the tangent wins every pairwise comparison
-against another uniform function through the point, sufficiently close to
-the point. The neighborhood may depend on the competitor. We prove both
-directions of the equivalence with differentiability.
+Grossman and Katz, Non-Newtonian Calculus, Section 6.3, p. 41, give the
+criterion used here. `TangentSlope` requires a strict comparison
+with each competing slope on a punctured neighborhood that can depend on
+the competitor. The file proves equivalence with differentiability.
 
 ## What this file proves
 
@@ -41,24 +41,25 @@ Statement. That the tangent line is the best linear approximation of a function 
 is stated without proof in the lead of [WikiDerivative2026] and in the section on the
 relation with Taylor polynomials of [SubwikiTangent2026], which also says that any other line
 through the point must cut across the curve (section "Tangent line and crossing the curve", no
-proof). We did not find stated, in the sources consulted, the pairwise form used here (the
-tangent beats every competitor of different slope, with a neighbourhood depending on the
-competitor), nor its version for two generators. The original header above attributes the generated
-tangent to Sect. 6.3 of the book [GrossmanKatz1972]; that section number is secondhand and was
-not checked, the book was not opened, and a 1973 review quoted on its authors' site says it omits
-all proofs. Route: we read no published proof of the
-equivalence, so the verdict is "no published proof read". Our proof uses the ordinary
+proof). [GrossmanKatz1972], Section 6.3, p. 41, gives a precise pairwise criterion
+for best local approximation by a generated line.
+For each competing uniform function of different slope through the point it
+requires the tangent to give strictly smaller vertical error at all sufficiently
+close arguments other than the point itself. The radius may depend on the
+competing slope. The authors state that the tangent exists exactly when the
+derivative exists and that its slope equals the derivative. Their preface,
+p. vi, records the omission of proofs. The Lean proof uses the ordinary
 characterization of the derivative as a limit of difference quotients; `error_eq` followed by
 `closer_iff` reduces the pairwise comparison to exactly that limit, which is `hasD_iff_limit`.
 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, 1972
-  (original publication year), isbn:0912938013 (the authors' web site was read; the book was
-  not opened for this file).
-* [WikiDerivative2026] Wikipedia, "Derivative" (lead: tangent line as best linear approximation;
-  opened 2026-12; the sections after the definition were not read verbatim).
-* [SubwikiTangent2026] Calculus Subwiki, "Tangent line" (sections 2.2 and 2.3; opened 2026-12).
+  (fourth printing, July 1978), ISBN 0912938013.
+* [WikiDerivative2026] Wikipedia, "Derivative", opening paragraph.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1382704127
+* [SubwikiTangent2026] Calculus Subwiki, "Tangent line", Sections 2.2 and 2.3.
+  https://calculus.subwiki.org/wiki/Tangent_line#Notes (live page identifying revision 567).
 -/
 noncomputable section
 open Filter Topology Set

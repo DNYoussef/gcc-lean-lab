@@ -34,16 +34,26 @@ zero, a reward-plus-price term plus the square `(sqrt w - sqrt q)^2`, with
 the squared difference of square roots. The
 rest sums this over a row (`row`), then over rows using the column totals
 (`certificate`). This is a weak-duality bound: any feasible table is bounded by
-a price-dependent budget: `budget - objective >= penalty >= 0`, where the penalty is the
-sum of the squared residuals.
+a price-dependent budget. In `budget - objective >= penalty >= 0`, the penalty is the
+sum of the residuals `(sqrt w - sqrt q)^2`.
 
-Route compared with the literature. The pointwise inequality is a tangent-line
-bound for the logarithm and the sums are bookkeeping. We did not find this
-specific inequality, with its square-root residual, stated in the sources
-consulted. Summed over probability vectors it says that relative entropy bounds the sum of
-squared differences of square roots; we cite no source for that. We did not locate a
-published proof of this table certificate. No outside source is cited for this file and no
-published proof was read to compare. -/
+Comparison with the literature. For probability vectors `w` and `q` with `w` supported
+where `q` is positive, summing `entry` in its rearranged form gives the KL-Hellinger bound
+`D(w || q) >= 2 H^2(w,q)`. Here `D` is relative entropy with natural logarithms and `H^2`
+is half the sum of squared differences of square roots. See [SasonVerdu2016], (16), p. 3,
+and the convention following (53), p. 10. For the pointwise comparison, their Theorem 9,
+(176) and (179), pp. 26-27, specializes at order 1/2 to the ratio of `t log t - t + 1`
+to `(sqrt t - 1)^2` for positive `t` different from one. Its lower bound is one. Taking
+`t = w/q` and multiplying by `q` recovers the scalar estimate for positive entries.
+Equal entries and `w = 0` give equality directly.
+
+The calibrated table in `certificate` allows row masses other than one. The terms `q - w`
+cancel by row calibration, and the column totals absorb the prices. The source comparison
+covers the divergence inequality only.
+
+[SasonVerdu2016] I. Sason and S. Verdu, "f-Divergence Inequalities",
+IEEE Transactions on Information Theory 62 (2016), 5973-6006, doi:10.1109/TIT.2016.2603151.
+Equation and page numbers refer to arXiv:1508.00335v7. -/
 noncomputable section
 namespace Bridge.Entropy
 open Finset Real GK GK.EntropyMixing
@@ -163,7 +173,8 @@ theorem certificate (u s : J → ℝ) (v w : J → I → ℝ) (c x : I → ℝ)
   linarith only [b]
 
 /-- An existential witness may be removed. The positive-part convention is
-preserved. This is conditional only on the stated finite inequality.
+preserved. This uses the calibration and sign hypotheses below and the existence of
+an admissible table satisfying the stated finite inequality.
 
 Suppose the priors are nonnegative, the normalisers positive and calibrated. If some
 admissible weight table `w` has `A <= max 0 (objective u v w)`, then

@@ -8,15 +8,33 @@ permutations. The 24 bars on the eight triangular faces are followed by
 six braces. At t = 1 the braces cross the six squares. At t = φ all 30
 bars are edges of the regular icosahedron.
 
-The six extra velocity equations below fix a rigid motion. Each subsequent
-equation is an explicit combination of two earlier equations. Every
-division is justified by a positive polynomial for x > 0. The search
-for this elimination order is external to the proof.
+Six extra velocity equations fix a rigid motion. Forward elimination from h36 through
+h148 combines pairs of earlier equations and cancels nonzero factors where needed.
+Back substitution uses these rows and the pins. For instance, z34 uses h143, z11 and z29.
+The proof checks the elimination order found by an external search.
+
+For t between one half and one, halving the coordinates gives the nonconvex framework in
+[Izmestiev2017], Example 2.16. The excluded endpoint t equal to one half is Jessen's
+infinitesimally flexible icosahedron. At t equal to one the braced cuboctahedron falls under the
+convex boundary result [IzmestievSchlenker2007], Theorem 1.10.
+
+Here `pinned` uses all thirty bars and six specified zero velocity coordinates. It proves that
+every remaining velocity vanishes for positive x. The argument checks the displayed row
+combinations directly and does not assume convexity. The shorter list `unbraced` omits the six
+braces.
+
+References
+[Izmestiev2017] I. Izmestiev, Statics and kinematics of frameworks in Euclidean and
+non-Euclidean geometry, preprint, 2017, arXiv:1707.02172.
+[IzmestievSchlenker2007] I. Izmestiev and J.-M. Schlenker, On the infinitesimal rigidity of
+polyhedra with vertices in convex position, preprint v1, 2007, arXiv:0711.1981.
 -/
 noncomputable section
 namespace CrossMath.Struts
 open Rigidity LinearMap Module
 
+/-- Place twelve labeled joints at the corners of three cyclically related rectangles.
+At x = -1 each rectangle collapses to a segment. The rigidity theorem assumes x > 0. -/
 def frame (x : ℝ) : Sites 12 3 :=
   ![
     ![0,2,(x+1)], ![0,2,-(x+1)], ![0,-2,(x+1)],
@@ -24,6 +42,7 @@ def frame (x : ℝ) : Sites 12 3 :=
     ![-2,(x+1),0], ![-2,-(x+1),0], ![(x+1),0,2],
     ![(x+1),0,-2], ![-(x+1),0,2], ![-(x+1),0,-2]]
 
+/-- List the twenty-four triangle edges first and then two opposite sides of each rectangle. -/
 def bars : Bars 12 30 :=
   ![
     (0,4), (1,4), (2,5), (3,5), (0,6), (1,6),
@@ -32,10 +51,13 @@ def bars : Bars 12 30 :=
     (2,8), (3,9), (0,10), (1,11), (2,10), (3,11),
     (0,2), (1,3), (4,6), (5,7), (8,9), (10,11)]
 
+/-- Restrict the bar list to its first twenty-four entries. -/
 def unbraced : Bars 12 24 := fun i => bars (Fin.castAdd 6 i)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 6000 in
+/-- At positive x the thirty bar equations and six coordinate pins force the velocity field to
+be zero. -/
 theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     (hu : u ∈ ker (rigidity (frame x) bars))
     (h30 : u 0 0 = 0)
@@ -44,8 +66,11 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     (h33 : u 2 0 = 0)
     (h34 : u 2 2 = 0)
     (h35 : u 1 0 = 0) : u = 0 := by
+  -- Turn kernel membership into one scalar equation per bar.
   rw [flex_iff] at hu
   simp only [rate, Fin.sum_univ_three] at hu
+  -- The rows named r retain endpoint differences. The corresponding h rows collect
+  -- coefficients.
   have r0 : (0 - 2)*(u 0 0 - u 4 0) + (2 - (x+1))*(u 0 1 - u 4 1) + ((x+1) - 0)*(u 0 2 - u 4 2) = 0 := hu 0
   have h0 : (-2)*u 0 0 + (1 - x)*u 0 1 + (x + 1)*u 0 2 + (2)*u 4 0 + (x - 1)*u 4 1 + (-x - 1)*u 4 2 = 0 := by
     linear_combination r0
@@ -118,6 +143,8 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
   have r23 : (0 - -(x+1))*(u 3 0 - u 11 0) + (-2 - 0)*(u 3 1 - u 11 1) + (-(x+1) - -2)*(u 3 2 - u 11 2) = 0 := hu 23
   have h23 : (x + 1)*u 3 0 + (-2)*u 3 1 + (1 - x)*u 3 2 + (-x - 1)*u 11 0 + (2)*u 11 1 + (x - 1)*u 11 2 = 0 := by
     linear_combination r23
+  -- Each brace runs along a coordinate axis. Cancelling its length four equates two velocities
+  -- in that direction.
   have r24 : (0 - 0)*(u 0 0 - u 2 0) + (2 - -2)*(u 0 1 - u 2 1) + ((x+1) - (x+1))*(u 0 2 - u 2 2) = 0 := hu 24
   have h24 : (1)*u 0 1 + (-1)*u 2 1 = 0 := by
     apply mul_left_cancel₀ (show (4 : ℝ) ≠ 0 by positivity)
@@ -148,6 +175,8 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ (show (4 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
     linear_combination r29
+  -- The six pins occupy rows thirty through thirty-five. Use them to eliminate the prescribed
+  -- components from the other rows.
   have h36 : (-2)*u 2 0 + (x - 1)*u 2 1 + (2)*u 5 0 + (1 - x)*u 5 1 + (-x - 1)*u 5 2 = 0 := by
     linear_combination (1) * h2 + (-x - 1) * h34
   have h37 : (2)*u 2 0 + (x - 1)*u 2 1 + (-2)*u 7 0 + (1 - x)*u 7 1 + (-x - 1)*u 7 2 = 0 := by
@@ -188,8 +217,10 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     linear_combination (1) * h50 + (x + 1) * h30
   have h55 : (2)*u 0 1 + (-x - 1)*u 10 0 + (-2)*u 10 1 + (1 - x)*u 10 2 = 0 := by
     linear_combination (1) * h51 + (-x - 1) * h30
+  -- The first brace transfers the pinned second coordinate at joint zero to joint two.
   have h56 : (-1)*u 2 1 = 0 := by
     linear_combination (1) * h24 + (-1) * h31
+  -- With those joints fixed, their incident rows constrain their neighbors directly.
   have h57 : (2)*u 4 0 + (x - 1)*u 4 1 + (-x - 1)*u 4 2 = 0 := by
     linear_combination (1) * h52 + (x - 1) * h31
   have h58 : (-2)*u 6 0 + (x - 1)*u 6 1 + (-x - 1)*u 6 2 = 0 := by
@@ -248,6 +279,7 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     linear_combination (1) * h74 + (x - 1) * h27
   have h85 : (2 - 2*x)*u 7 0 + (2*x + 2)*u 7 1 + (4)*u 7 2 + (-x^2 - 3)*u 10 0 + (-x^2 - 3)*u 10 2 = 0 := by
     linear_combination (-2) * h14 + (-x - 1) * h64
+  -- This two-variable row relates the first and third coordinates at joint ten.
   have h86 : (x + 1)*u 10 0 + (x - 1)*u 10 2 = 0 := by
     apply mul_left_cancel₀ (show (2 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -264,6 +296,8 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     linear_combination (x + 1) * h87 + (x^2 + 4*x - 1) * h86
   have h90 : (2*x - 2)*u 4 0 + (-2*x - 2)*u 4 1 + (4)*u 4 2 + (-x^2 - 4*x + 1)*u 8 0 + (x^2 - 5)*u 9 2 = 0 := by
     linear_combination (-2) * h73 + (x + 1) * h76
+  -- The analogous relation couples the first coordinate at joint eight to the last at joint
+  -- nine.
   have h91 : (-x - 1)*u 8 0 + (x - 1)*u 9 2 = 0 := by
     apply mul_left_cancel₀ (show (2 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -294,6 +328,8 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     linear_combination (-x - 1) * h9 + (-2) * h57
   have h101 : (x + 1)*u 1 2 + (x - 1)*u 3 1 + (-4)*u 4 0 + (2 - 2*x)*u 4 1 = 0 := by
     linear_combination (-1) * h69 + (-1) * h57
+  -- Subtracting earlier rows now expresses the second coordinate at joint four through two
+  -- other components.
   have h102 : (1)*u 4 0 + (-1)*u 4 1 + (-1)*u 9 2 = 0 := by
     apply mul_left_cancel₀ (show (x^2 + 3 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -356,6 +392,7 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ (show (2 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
     linear_combination (-1) * h120 + (-1) * h121
+  -- Eliminate the last velocity at joint one to reduce the remaining system.
   have h128 : (-2*x^4 - 4*x^3 - 8*x^2 - 12*x - 6)*u 3 0 + (-2*x^4 - 12*x^3 - 8*x^2 - 36*x - 6)*u 3 1 + (-2*x^4 - 4*x^2 + 6)*u 3 2 + (-16*x^3 - 48*x^2 - 48*x - 16)*u 9 2 + (x^5 + 5*x^4 - 2*x^3 - 50*x^2 - 79*x - 3)*u 10 2 + (x^5 + 3*x^4 - 14*x^3 - 10*x^2 + 13*x + 7)*u 11 0 + (x^5 + 5*x^4 - 6*x^3 - 30*x^2 - 27*x - 7)*u 11 1 = 0 := by
     linear_combination (-2*x - 2) * h122 + (x^3 + 3*x^2 - 5*x + 1) * h121
   have h129 : (2*x^4 + 12*x^3 + 16*x^2 + 4*x - 2)*u 3 0 + (2*x^4 + 4*x^3 + 32*x^2 + 12*x + 14)*u 3 1 + (2*x^4 + 8*x^3 - 4*x^2 - 8*x + 2)*u 3 2 + (-16*x^3 - 48*x^2 - 48*x - 16)*u 9 2 + (-x^5 - x^4 - 14*x^3 - 54*x^2 - 65*x + 7)*u 10 2 + (-x^5 + x^4 - 10*x^3 - 6*x^2 + 11*x + 5)*u 11 0 + (-x^5 - x^4 + 6*x^3 + 22*x^2 + 27*x + 11)*u 11 1 = 0 := by
@@ -402,6 +439,7 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ (show (2 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
     linear_combination (1) * h138 + (x^4 + 4*x^3 + 22*x^2 - 4*x + 9) * h130
+  -- These rows involve just three components at joints three, nine and eleven.
   have h143 : (-3*x^4 - 14*x^3 - 16*x^2 + 6*x - 5)*u 3 2 + (-2*x^4 + 4*x^3 + 8*x^2 + 44*x + 10)*u 9 2 + (-x^5 - 8*x^4 - 40*x^3 - 66*x^2 - 31*x - 14)*u 11 1 = 0 := by
     apply mul_left_cancel₀ (show (x + 3 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -414,6 +452,7 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ (show (4*x^4 + 24*x^3 + 48*x^2 + 40*x + 12 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
     linear_combination (-x^4 - 6*x^3 - 20*x^2 - 2*x - 3) * h141 + (-x^2 - 6*x - 1) * h142
+  -- Eliminate the second component at joint eleven to obtain two equations in two unknowns.
   have h146 : (-3*x^4 - 20*x^3 - 34*x^2 - 20*x - 3)*u 3 2 + (-2*x^4 + 12*x^2 - 16*x + 6)*u 9 2 = 0 := by
     apply mul_left_cancel₀ (show (2*x^5 + 14*x^4 + 52*x^3 + 44*x^2 + 10*x + 6 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -422,6 +461,8 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ (show (x^4 + 6*x^3 + 20*x^2 + 2*x + 3 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
     linear_combination (-x^5 - 8*x^4 - 40*x^3 - 66*x^2 - 31*x - 14) * h145 + (-x^2 - 6*x - 1) * h143
+  -- The final cancellation uses a polynomial with positive coefficients and no constant term.
+  -- Strict positivity of x matters here.
   have h148 : (-1)*u 3 2 = 0 := by
     apply mul_left_cancel₀ (show (4*x^6 + 32*x^5 + 160*x^4 + 264*x^3 + 124*x^2 + 56*x : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -435,6 +476,7 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ ne
     rw [mul_zero]
     exact h148
+  -- The preceding two-variable relation now determines the third coordinate at joint nine.
   have z29 : u 9 2 = 0 := by
     apply mul_left_cancel₀ (show (2*x^3 + 18*x^2 + 38*x + 6 : ℝ) ≠ 0 by positivity)
     rw [mul_zero]
@@ -446,6 +488,7 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ ne
     rw [mul_zero]
     simpa only [z11, z29, mul_zero, add_zero, zero_add] using h143
+  -- With those components fixed, each earlier pivot determines another coordinate.
   have z9 : u 3 0 = 0 := by
     have ne : (-x^5 - 7*x^4 - 26*x^3 - 22*x^2 - 5*x - 3 : ℝ) ≠ 0 := by
       have hh : (0:ℝ) < x^5 + 7*x^4 + 26*x^3 + 22*x^2 + 5*x + 3 := by positivity
@@ -599,12 +642,14 @@ theorem pinned {x : ℝ} (hx : 0 < x) (u : Sites 12 3)
     apply mul_left_cancel₀ ne
     rw [mul_zero]
     exact h56
+  -- Use the original hypotheses for the remaining pinned components.
   have z1 := h31
   have z0 := h30
   have z2 := h32
   have z3 := h35
   have z6 := h33
   have z8 := h34
+  -- Check all thirty-six coordinates using the solved scalar equations.
   funext i j
   fin_cases i <;> fin_cases j
   · exact z0

@@ -3,19 +3,16 @@ import GrossmanKatz.Base
 /-! # Jane Grossman's two-weight meta-calculus
 
 Jane Grossman, *Meta-Calculus: Differential and Integral*, chapter 2, pp. 11–28.
-Chapter, page and section numbers here and in the docstrings come from this library's own source
-map; the book was not opened and they were not checked against it.
+Page references are to the July 1981 first printing.
 The argument density `u` governs the measure, integral and average. The
 second density `v` weights the classical derivative **at the argument** in
 the change integral. The two weights need not coincide.
 
-We take the integral expressions for change and measure as definitions (the library's source
-map attributes them to the book).
-The companion result `GK.Partitions.tendsto_metaChange` links this expression
-to the original left-endpoint sums. The meta-integral and meta-average are
+We define change and measure by integrals. `GK.Partitions.tendsto_metaChange`
+relates change to left-endpoint sums. The meta-integral and meta-average are
 `u.integral` and `u.average` respectively.
 `HasD` uses the actual punctured limit of meta-gradients and includes a local
-smoothness condition, which the library's source map attributes to the book. `D` is the total
+smoothness condition as in Section 2.8, p. 18. `D` is the total
 formula for computation.
 `hasD_iff` connects them. The interval operators follow Mathlib's conventions
 for oriented integrals, failed integrability and division by zero. For rates on
@@ -47,9 +44,10 @@ divided by `u.mass a b`.
   strictly increasing grid, the segment gradients averaged with their masses give the overall
   gradient; equal segment masses give the ordinary arithmetic mean when there is at least one
   segment (`gradient_partition`, `gradient_equal_mass_partition`).
-* When the path matters: for paths smooth on `[a, b]`, a constant `v` makes the change depend
-  only on the endpoint values; if `v` is not constant there, a path that starts and ends at 0 has strictly
-  positive gradient, and any endpoint values and gradient can be prescribed together
+* When the path matters, for a < b and smooth paths on [a,b], a constant `v` makes
+  the change depend only on the endpoint values. For a second weight nonconstant
+  on [a,b], some path starting and ending at zero has strictly positive gradient,
+  and one can prescribe both endpoint values and the gradient together
   (`gradient_endpoint_iff`, `exists_prescribed_gradient`).
 
 ## Idea of the argument
@@ -67,10 +65,15 @@ The failure of path independence is an explicit computation: the primitive of
 
 ## How the route compares with the literature
 
-Statement. The library's source map attributes these definitions and section numbers to
-[Gro1981], chapter 2. We saw only its catalogue entry on the authors' web site, which does not
-reproduce the definitions or the smoothness condition, so we could not check them or the section
-and page numbers in the docstrings against the book. In classical terms the change
+Statement. [Gro1981], p. 4, uses a continuous ordinary derivative for smoothness.
+Section 2.4, p. 13, weights the increment of the path by `v` at the left argument.
+Section 2.8, pp. 18-19, requires smoothness on a neighborhood, gives the formula
+`v(x) f'(x) / u(x)`, characterizes constant derivative, and gives the exponential
+of a primitive of `u/v` as a fixed point. Section 2.9, pp. 20-22, includes the
+weighted average and its interior mean value. Section 2.10, pp. 23-24, gives the
+Basic Theorem and discrete versions on arithmetic and equal-mass partitions.
+Sections 2.11-2.12, pp. 24-25, recover the change and define the meta-integral as
+mass times average. In classical terms the change
 `integral of v(t) f'(t) dt` is the
 Riemann-Stieltjes integral of `v` with respect to `f` when `f` is continuously differentiable
 ([WikiRiemannStieltjes2026], section on differentiable integrators), and the theorems here are
@@ -97,8 +100,7 @@ not compare them with a written proof.
 
 ## References
 
-* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", 1981, isbn:0977117022
-  (catalogue entry only, on the authors' web site).
+* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", first printing, July 1981.
 * [WikiFTC2026] Wikipedia contributors, "Fundamental theorem of calculus", Wikipedia, 2026.
 * [WikiMVT2026] Wikipedia contributors, "Mean value theorem", Wikipedia, 2026.
 * [WikiRiemannStieltjes2026] Wikipedia contributors, "Riemann-Stieltjes integral", Wikipedia,
@@ -143,7 +145,7 @@ def change (v : Weight) (f : ℝ → ℝ) (a b : ℝ) : ℝ := v.integral (deriv
 def gradient (u v : Weight) (f : ℝ → ℝ) (a b : ℝ) : ℝ :=
   change v f a b / u.mass a b
 
-/-- §2.8. The limit from both sides, including the book's domain restriction. -/
+/-- Two-sided punctured limit and local condition `SmoothAt f a` (Section 2.8, p. 18). -/
 def HasD (u v : Weight) (f : ℝ → ℝ) (d a : ℝ) : Prop :=
   SmoothAt f a ∧ Tendsto (gradient u v f a) (𝓝[≠] a) (𝓝 d)
 
@@ -271,7 +273,8 @@ theorem secondFTC_of_hasD (h : ∀ y ∈ uIcc a b, HasD u v f (g y) y) :
   intro t ht
   exact congrArg (fun y => u t * y) (h t ht).value.symm
 
-/-- §§2.10–11. A pointwise derivative certificate determines the total meta-change. -/
+/-- Sections 2.10-11. If g gives the meta-derivative of f at every point of the closed interval
+between a and b, then the u-average of g equals the overall meta-gradient. -/
 theorem basic_of_hasD (h : ∀ y ∈ uIcc a b, HasD u v f (g y) y) :
     u.average g a b = gradient u v f a b := by
   -- the hypothesis covers the closed interval with endpoints `a` and `b` in either order; divide
@@ -574,9 +577,10 @@ theorem gradient_equal_mass_partition {p : ℕ → ℝ} {n : ℕ} {k : ℝ}
 /-! ### Exactly when does the path matter?
 
 These consequences sharpen the endpoint comparison in §§2.4 and 2.7.
-A constant second weight reduces the change to an endpoint difference.
-For a second weight that is nonconstant on the interval, a primitive of the centered
-weight has the same value at both endpoints yet strictly positive meta-change.
+For a path smooth on the closed interval between the endpoints, a second weight equal
+to k there gives change k times the endpoint difference. For a < b and a second
+weight nonconstant on [a,b], a primitive of the centered weight has the same value
+at both endpoints yet strictly positive meta-change.
 Its change equals the integral of the squared centered weight. No derivative
 of the weight is required.
 -/
@@ -592,12 +596,12 @@ theorem change_of_constant {k : ℝ} (hv : ∀ t ∈ uIcc a b, v t = k)
   intro t ht
   exact congrArg (fun y => y * deriv f t) (hv t ht)
 
-/-- For `v = 1` the numerator is the classical increment. -/
+/-- For `v = 1` and `f` smooth on the interval, the change is the classical increment `f b - f a`. -/
 theorem change_unit (hf : SmoothOn f (uIcc a b)) :
     change Weight.unit f a b = f b - f a := by
   simpa only [one_mul] using change_of_constant Weight.unit (k := 1) (fun _ _ => rfl) hf
 
-/-- For `v = 1` the gradient is the classical increment divided by the mass. -/
+/-- For `v = 1` and `f` smooth on the interval, the gradient is the classical increment divided by the mass. -/
 theorem gradient_unit (hf : SmoothOn f (uIcc a b)) :
     gradient u Weight.unit f a b = (f b - f a) / u.mass a b := by
   rw [gradient, change_unit hf]

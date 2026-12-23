@@ -2,15 +2,18 @@
 
 **Lean 4.28.0 . Mathlib v4.28.0 . part of gcc-lean-lab (`lean_lib GrossmanKatz`, source in `parts/gk`)**
 
-Lean 4 formalization of the generated (non-Newtonian) calculi of M. Grossman and R. Katz,
-Non-Newtonian Calculus (1972), and of the later Grossman and Grossman-Katz monographs (1979,
-1980, 1981, 1983), plus related calculi (Jackson, Hilger, Volterra product integral, Maslov
-dequantization, fractional integrals, Cantor staircase). It covers generated arithmetic,
-derivatives, integrals and their fundamental theorems, weighted and meta-calculus, means, least
-squares, and transport under re-encoding. [docs/SourceMap.md](docs/SourceMap.md) maps book
-sections to Lean names. The books are cited, not reproduced. The claim is the Lean statement;
-prose is commentary. The code was written with AI assistance; the Lean kernel check is the
-evidence.
+This library formalizes Michael Grossman and Robert Katz's *Non-Newtonian Calculus*
+(1972), Michael Grossman's later work on nonlinear and bigeometric calculus, and Jane
+Grossman's *Meta-Calculus* (1981). Jane Grossman, Michael Grossman and Robert Katz
+wrote the books on weighted calculus (1980) and averages (1983).
+[The source map](docs/SourceMap.md) links all six books to Lean declarations.
+
+The proofs cover generated arithmetic, derivatives, integrals, the fundamental
+theorems, means, least squares and changes of coordinates. Related topics include
+Jackson and Hilger calculus, the Volterra product integral, Maslov dequantization,
+fractional integrals and the Cantor staircase. The team used AI assistance in
+the Lean formalization.
+Use the Lean statements to determine exactly what the proofs establish.
 
 ## Read by question
 
@@ -21,6 +24,26 @@ evidence.
 | How is finite graph relaxation controlled by resistance? | [EntropyMixing](GKResearchLab/EntropyMixing.lean) | A network estimate and entropy-decay bounds at every finite gasket level under two specified clocks |
 | How do we restore changes lost in a singular clock? | [GapRecovery](GKResearchLab/GapRecovery.lean) | An exact mixed fundamental theorem for the Cantor set, summability criteria and finite measurement bounds |
 | Can critical growth still have a finite integral? | [CriticalGrowth](GKResearchLab/CriticalGrowth.lean) | A sufficient logarithmic criterion for positive scalar envelopes, including improper integrability |
+| How do measurement errors affect an estimated slope? | [GKResearchBridges](GKResearchBridges.lean) | A sharp least-squares perturbation bound, with estimates for dissipation and elasticity |
+| Does regular ball growth force a limit for normalized connecting length? | [GKLogMetric](GKLogMetric.lean) and [TreeCost](GKResearchLab/TreeCost.lean) | An explicit metric on the interval and a proof that the normalized minimum length has no almost sure limit for independent uniform points |
+
+### Follow the spacing proof
+
+1. [GKLogMetric](GKLogMetric.lean) bounds ball mass by constant multiples of the
+   squared radius. The expected scores separate along two sequences of sample
+   sizes. A uniform bound on scores rules out almost sure convergence under the
+   stated marginal assumptions.
+2. [OrderLaw](GKResearchLab/OrderLaw.lean) sorts a uniform row. For an internal
+   gap, [GapVolume](GKResearchLab/GapVolume.lean) computes the probability that
+   one minus the gap is below or equal to a given threshold.
+3. [GapCDF](GKResearchLab/GapCDF.lean) identifies this distribution from its
+   probabilities on half-lines. [SortedGaps](GKResearchLab/SortedGaps.lean)
+   uses only individual gap distributions. [UniformScore](GKResearchLab/UniformScore.lean)
+   applies the result to successive prefixes of one independent uniform sequence.
+4. [TreeCost](GKResearchLab/TreeCost.lean) proves that joining consecutive points
+   in sorted order attains the least cost. In `GapVolume.iid_minLength` no
+   proposed limit works on a set of probability one. The theorem leaves open
+   the probability of convergence on a smaller set.
 
 The related calculi are under [GKRelatives/](GKRelatives); [GKRelativesGuide.md](GKRelativesGuide.md)
 is the guide written for them (a historical document from the Lean 4.19 release).
@@ -37,9 +60,9 @@ lake env lean parts/gk/Examples.lean
 ```
 
 Import `GrossmanKatz` for the core calculus, `GKRelatives` for the related calculi, or
-`GKResearchLab` for everything in this part. [docs/LabAll.tsv](docs/LabAll.tsv) lists module,
-source line, kind and fully qualified name of every indexed public declaration; `Audit.lean`
-checks each row against the compiled environment.
+`GKResearchLab` for the research modules, including both the core and the relatives.
+[The declaration index](docs/LabAll.tsv) gives a source location for each listed
+public declaration. `Audit.lean` checks each row against the compiled environment.
 
 The index records 1,437 named theorems and lemmas and 435 other entries.
 The line is the one-based line of the name. The audit checks the module,

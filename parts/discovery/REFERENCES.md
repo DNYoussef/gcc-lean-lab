@@ -1,8 +1,8 @@
 # Discovery: references and prior art
 
-What the literature already contains, checked against the sources on 2026-12-16. Each entry says where in
-the source the statement sits and how it relates to the Lean statement here. "Not stated in the sources
-consulted" means exactly that; it is not a proof that the result is absent from the literature.
+The literature search dates from 2026-12-16. The notes below clarify the rate convention
+and the capacity calculation. A statement missing from the sources consulted may still
+appear elsewhere in the literature.
 
 ## Entropy dissipation and resistance (`Discovery.Entropy`, `Discovery.Gasket`)
 
@@ -18,13 +18,17 @@ What is known:
 
 1. Single edge and its sharp uniform constant. S. G. Bobkov and P. Tetali, "Modified logarithmic Sobolev
    inequalities in discrete settings", J. Theoret. Probab. 19 (2006) 289-336,
-   doi:10.1007/s10959-006-0016-3. Example 3.9 (pp. 304-305) gives, for the two-point chain,
-   rho_0 >= (a + b)/2 + sqrt(ab), with equality when a = b (derivation left to the reader). For one edge
-   of conductance w and law (p, q) this reads rate >= w (1/sqrt p + 1/sqrt q)^2 >= 8 w, with equality for
-   the best rate at the balanced law: our theorem for a single edge. The linearization behind
-   our sharpness step is Proposition 3.5: each constant is at most lambda_1, proved by applying the
-   inequality to 1 + f/n and letting n grow. Proposition 3.6 puts the constants in a chain ending in
-   lambda_1. (Proposition numbers as in the author-hosted preprint.)
+   doi:10.1007/s10959-006-0016-3. This item uses the numbering of the
+   [author manuscript](https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf#page=9).
+   In (3.3), setting f = log u gives rho_0 H <= D/2. Thus the best rate (the infimum
+   of D/H for H > 0 at fixed law) is 2 rho_0. Proposition 3.5 (pp. 9-10) applies
+   (3.3) to f/n as n grows. It gives rho_0 <= lambda_1, so the best rate is at most
+   2 lambda_1, as in item 4. Proposition 3.6 gives the chain of comparisons.
+   Example 3.9 (p. 13) states rho_0 >= (a + b)/2 + sqrt(ab), with equality for a = b.
+   For positive masses p, q with p + q = 1, take a = p and b = q. The edge conductance
+   is then p q. Scaling the energy and dissipation by w/(p q) gives, for conductance w > 0,
+   a lower bound of w (1/sqrt p + 1/sqrt q)^2 >= 8 w for the best rate.
+   At p = q the best rate is 8 w.
 2. Classical ingredients of the proof: the sharp two-point log-Sobolev inequality (P. Diaconis and
    L. Saloff-Coste, "Logarithmic Sobolev inequalities for finite Markov chains", Ann. Appl. Probab. 6
    (1996) 695-750; cited as reproduced in Bobkov-Tetali 2006, (3.11) p. 303, not re-read at source); the
@@ -33,12 +37,15 @@ What is known:
    linearization bound above. `Scalar.lean` makes the convexity reduction explicit.
 3. Same quantity, uniform in the law, weaker constant. A. Schlichting and M. Slowik, "Poincare and
    logarithmic Sobolev constants for metastable Markov chains via capacitary inequalities", Ann. Appl.
-   Probab. 29 (2019) 3438-3488, arXiv:1705.05135. Corollaries 2.9 and 2.11 (arXiv v2, pp. 22-24) give
-   capacitary criteria for a mixed standard log-Sobolev inequality with an arbitrary entropy law and fixed
-   conductance energy. Using the capacity bound 1/R in Corollary 2.11 and applying the square-root energy
-   inequality gives a uniform modified log-Sobolev lower bound of 2/[R log(1 + 2e^2)], approximately
-   0.725/R. The sharp bound 8/R is about 11 times as large as this derived bound. The derivation is ours;
-   the paper does not state it.
+   Probab. 29 (2019) 3438-3488. Corollaries 2.9 and 2.11
+   ([arXiv:1705.05135v2](https://arxiv.org/pdf/1705.05135v2#page=22), pp. 22-24) use
+   an arbitrary entropy law and fixed energy. On p. 24, 2.11(ii) prints Ent_nu[f].
+   We use Ent_nu[f^2] as in its proof and (2.13). For nonempty disjoint sets the
+   capacity is at least 1/R by (1.9). For 0 < t <= 1/2, t log(1 + e^2/t) increases
+   to log(1 + 2e^2)/2. Thus we can take C_Ent = R log(1 + 2e^2)/2 in 2.11(i).
+   Combining C_LSI <= 4 C_Ent with D >= 4 E(sqrt u) gives a modified log-Sobolev
+   lower bound of 2/[R log(1 + 2e^2)], about 0.725/R. The sharp bound 8/R is about
+   11 times as large. This calculation is our deduction from the paper.
 4. The standard relations 4 alpha_LSI <= alpha_mod <= 2 lambda and the capacitary characterization are
    quoted in F. Muench, "A counterexample to a conjecture by Salez and Youssef", arXiv:2504.08055 (2025),
    pp. 3-5.

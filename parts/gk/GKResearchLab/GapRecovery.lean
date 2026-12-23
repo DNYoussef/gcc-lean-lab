@@ -16,16 +16,18 @@ within C, skipping points with the same staircase value. The two ends of a gap o
 staircase value, so this derivative cannot see how f changes across a gap. For a <= b in C,
 `summable_gap_recovery` and `gap_recovery` say: f b - f a equals the integral of the mass derivative
 g against the Cantor measure, plus the sum of the gap increments f(sigma u) - f u over the gaps
-whose left end u lies in [a,b). Here sigma u is the infimum of the points of C strictly right of u;
-if sigma u > u it is the right end of the gap starting at u, and otherwise sigma u = u. Hypotheses:
-g is continuous on C, f has mass derivative g at every point of C, and the gap increments are
-absolutely summable (this is automatic when f is monotone on C, `monotone_jumps_summable`).
-truncation error bars (`gap_truncation`, `bounded_slope_truncation`), a form with Hilger's time-scale
-derivative (`mixed_FTC`), and an example (`mixedExample`) whose mass derivative is 1 while the middle
-gap carries an arbitrary signed jump.
+whose left end u lies in [a,b). For u in C below 1, sigma u is the infimum of the points of C
+strictly to its right. At the maximum, sigma 1 = 1 by definition. When sigma u > u, it is the
+right end of the gap starting at u. The identity has the following hypotheses.
+The function g is continuous on C, f has mass derivative g at every point of C, and the gap
+increments are absolutely summable. Monotonicity of f on C suffices for summability by
+`monotone_jumps_summable`. The file also proves truncation bounds (`gap_truncation` and
+`bounded_slope_truncation`) and a form with Hilger's time-scale derivative (`mixed_FTC`).
+The example `mixedExample` has mass derivative one and an arbitrary signed jump in the middle gap.
 
 Idea of the argument. (1) One-sided comparison, `flat_comparison`: assume f has mass derivative 0 on
-C and each gap increment of f is at most that of V, which is nondecreasing and continuous on C. Then
+C. Bound each gap increment of f above by that of V, with V nondecreasing on the real line
+and continuous on C. Then
 f b - f a <= V b - V a. If this fails, let eps be half the excess at b. The points x of C in [a,b]
 with f x <= f a + (V x - V a) + eps * (stair x - stair a) form a closed set containing a, so it has
 a largest point u. Then u < b, because the staircase allowance at b is at most eps. If u is the left
@@ -39,31 +41,35 @@ integral of g from f: the result has mass derivative 0 and the same gap incremen
 takes equal values at both ends of a gap). Apply (2) to it and to its negative; the two opposite
 inequalities give equality (`summable_gap_recovery`).
 
-Comparison with the literature. Derivatives with respect to a nondecreasing left-continuous function
-g, with fundamental theorems, are treated in [Maia2025]; as we read it (Proposition 3.3 there,
-recalled from earlier work), a function that is continuous in the sense of g is constant on each
-interval where g is constant, so gap jumps are excluded there, not recovered; the sections consulted
-did not discuss Cantor derivators. The F^alpha calculus of [Parvate2003] constructs a staircase from
-a mass function and integrates using values of f on the fractal set only; we did not work out how
-its fundamental theorems (Theorems 54 and 55, which assume f continuous) treat a function with
-different values at the two ends of a gap. The cited time-scale overview [WikiTimeScale2026] lists
-the Cantor set as an example. At a point u with sigma u > u where f has a mass derivative,
-`hilger_gap` proves that the Hilger derivative exists and equals the endpoint difference divided by
-the gap width; this quotient follows from the scattered-point theorem in the local Hilger
-development, not from the page. In `mixed_FTC`, multiplying the Hilger derivative by that width
-recovers the gap increment. We did not find the formula 'mass integral plus summable gap
-increments', or the truncation bounds, stated in the sources consulted. Route: no published proof
-read; the supremum argument adapts the zero-derivative comparison in CantorCalculus. Caution: the shape
-of the formula matches the classical decomposition of a monotone or bounded-variation function
-into a continuous part plus a sum of jumps (its saltus function), so the decomposition itself is
-not new; what is checked here is the gap-calculus form of it.
+Comparison with the literature. [Maia2025] considers left-continuous derivators of bounded
+variation, including ones that are not monotone. For the staircase we only need the
+nondecreasing case. Proposition 3.3(3), PDF p. 10, says that a g-continuous function is
+constant on each closed interval where the derivator g is constant. Requiring f to be
+g-continuous with the staircase as g would force f to agree at the two ends of each gap.
+
+[Parvate2003], Theorem 54 (PDF p. 23), differentiates an indefinite fractal integral.
+Theorem 55 (PDF p. 24) recovers the endpoint increment of a continuous primitive with
+a fractal derivative given on the alpha-perfect set F by an F-continuous function.
+It also requires the primitive's set of change to lie in F. By Definition 21
+(PDF p. 13), the primitive is then locally constant on each open gap. Connectedness
+makes it constant on that gap and continuity gives equal values at the endpoints.
+Thus Theorem 55 cannot cover the nonzero gap increments allowed here.
+
+At a point u with sigma u > u where f has a mass
+derivative, `hilger_gap` proves that the Hilger derivative exists and equals the endpoint
+difference divided by the gap width. This uses the local `Hilger.scattered_quotient`.
+In `mixed_FTC`, multiplying the Hilger derivative by that width
+recovers the gap increment. The recovery and truncation proofs use `flat_comparison`
+from this file. Its supremum argument adapts the zero-derivative comparison
+in CantorCalculus. No published proof was compared. The formula
+resembles the decomposition of a function of bounded variation into a continuous part
+and a sum of jumps. The claim here concerns the stated gap increments on C.
 
 References
 [Maia2025] Lamiae Maia, F. Adrian F. Tojo, "The Fundamental Theorem of Calculus for Lebesgue-Stieltjes
-  integrals involving non-monotonic derivators", arXiv preprint, 2025, arXiv:2509.05247.
+  integrals involving non-monotonic derivators", arXiv:2509.05247v3 (2026), Proposition 3.3(3), PDF p. 10.
 [Parvate2003] Abhay Parvate, A. D. Gangal, "Calculus on fractal subsets of real line - I: formulation",
-  arXiv preprint, 2003, arXiv:math-ph/0310047.
-[WikiTimeScale2026] Wikipedia contributors, "Time-scale calculus", Wikipedia, 2026 (page read, no identifier).
+  arXiv preprint, 2003, arXiv:math-ph/0310047v1.
 -/
 
 noncomputable section
@@ -134,8 +140,8 @@ private theorem gapTerm_jump (u v : ↥cantorSet)
   rw [gapJump, gapTerm, gapTerm]
   -- Compare u with v. If u < v the step is on at both ends of the gap at v, so the increment is 0.
   -- If u = v the step switches on across the gap starting at u: the increment is j u (or 0 if u is
-  -- right-dense, where j u = 0 by hypothesis). If u > v then sigma v <= u, since the next point
-  -- after v is no further than u, so the step is off at both ends.
+  -- right-dense, where j u = 0 by hypothesis). If u > v, then u is a Cantor point strictly to
+  -- the right of v. Thus `Hilger.sigma_le` gives sigma v <= u and the step is off at both ends.
   rcases lt_trichotomy (u : ℝ) (v : ℝ) with hlt|he|hgt
   · have hne : u ≠ v := fun h' => hlt.ne (congrArg Subtype.val h')
     simp [hlt, hlt.trans_le (Hilger.le_sigma cantorTime v), hne]
@@ -305,7 +311,8 @@ theorem flat_comparison {V : ℝ → ℝ}
         linarith⟩,hσ⟩
 
 
-/-- The cumulative sum is linear in the table of heights, for summable tables. -/
+/-- For summable tables j and k, the cumulative sum of j - k is the cumulative sum
+of j minus the cumulative sum of k. -/
 private theorem gapSum_sub {k : ↥cantorSet → ℝ} (hj : Summable j) (hk : Summable k) (x : ℝ) :
     gapSum (fun u => j u - k u) x = gapSum j x - gapSum k x := by
   -- Subtract the two series termwise (both are absolutely summable), then check the termwise
@@ -364,7 +371,7 @@ private theorem flat_le_gapSum (hd : ∀ x ∈ cantorSet, HasMassDerivAt f 0 x)
     · exact le_of_eq (sub_sub_cancel _ _)
     · rw [sub_zero]
       exact le_abs_self _
-  -- gapSum is linear, so gapSum m = gapSum j - gapSum k; substituting this into the key estimate
+  -- By `gapSum_sub`, gapSum m = gapSum j - gapSum k. Substitution into the key estimate
   -- gives the claim.
   rw [show gapSum m b = _ from gapSum_sub hj hk b, show gapSum m a = _ from gapSum_sub hj hk a] at hlim
   linarith
@@ -415,7 +422,6 @@ theorem summable_gap_recovery (hg : ContinuousOn g cantorSet)
 
 
 /-- The gap contributions for an oriented interval with a ≤ b.
-The jump at a belongs to the interval, and the jump at b does not.
 When a < b the jump at a is included and the jump at b is excluded; when a = b every contribution is
 0. Concretely, it is the gap increment of f at u if a <= u < b, and 0 otherwise. -/
 def gapOn (f : ℝ → ℝ) (a b : ℝ) (u : ↥cantorSet) : ℝ :=
@@ -449,10 +455,10 @@ theorem gap_recovery (hg : ContinuousOn g cantorSet)
   · simp [gapTerm, h, h.trans_le hab, gapOn, not_le.mpr h]
   · simp [gapTerm, gapOn, h, not_lt.mpr h]
 
-/-- The gap correction needs values only on the active gaps: it is a finite sum if all increments
-outside s vanish, and a finite superset of the nonzero jumps works just as well. Under the mass-
-derivative hypotheses, f b - f a is the mass integral of g plus the sum of the increments indexed by
-s whose left ends lie in [a,b). The set s may include indices where the increment is zero. -/
+/-- Suppose a <= b in the Cantor set, g is continuous on it and f has mass derivative
+g at every point of it. Suppose all gap increments outside the finite set s vanish.
+Then f b - f a equals the mass integral of g plus the sum of the increments in s with
+left ends in [a,b). The set s may include indices with zero increment. -/
 theorem finite_gap_recovery (hg : ContinuousOn g cantorSet)
     (hd : ∀ x ∈ cantorSet, HasMassDerivAt f (g x) x)
     (s : Finset ↥cantorSet) (hs : ∀ u ∉ s, gapJump f u = 0)
@@ -519,9 +525,9 @@ theorem hilger_gap {d : ℝ} (hd : HasMassDerivAt f d x) (h : x < Hilger.sigma c
 
 /-- For a monotone path the disjoint gap increments spend at most the
 total increment. This also controls gap widths by taking the identity.
-Statement: for f nondecreasing on the Cantor set and a finite set s of gaps lying inside [a,b] (left
-end >= a, right end <= b), the increments add up to at most f b - f a. Proof: induction removing the
-rightmost gap. -/
+For a <= b in the Cantor set, take f nondecreasing on that set. A finite collection
+of gaps with left endpoints at least a and right endpoints at most b contributes
+at most f b - f a in total. The induction removes the rightmost gap. -/
 theorem sum_gap_le (hf : MonotoneOn f cantorSet)
     (ha : a ∈ cantorSet) (hb : b ∈ cantorSet) (hab : a ≤ b) (s : Finset ↥cantorSet)
     (hs : ∀ u ∈ s, a ≤ (u : ℝ) ∧ Hilger.sigma cantorTime u ≤ b) :
@@ -566,7 +572,8 @@ theorem gapWidth_nonneg (a b : ℝ) (u : ↥cantorSet) : 0 ≤ gapWidth a b u :=
   · exact Hilger.grain_nonneg _ _
   · exact le_rfl
 
-/-- The total width of finitely many gaps inside the window is at most b - a: this is `sum_gap_le`
+/-- For a <= b in the Cantor set, the total width of finitely many gaps with left ends
+in [a,b) is at most b - a. This is `sum_gap_le`
 applied to the identity function, whose gap increment is the gap width. -/
 theorem gapWidth_sum_le (ha : a ∈ cantorSet) (hb : b ∈ cantorSet) (hab : a ≤ b)
     (s : Finset ↥cantorSet) : ∑ u ∈ s, gapWidth a b u ≤ b - a := by

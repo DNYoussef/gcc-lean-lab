@@ -5,7 +5,7 @@ Non-Newtonian Calculus §§6.4–6.7. All integrals use the oriented interval
 integral in real coordinates. Reversed bounds are allowed, and equal bounds
 give the generated zero. Statements about genuine averages require distinct
 endpoints. The discrete theorem uses n subintervals, hence n + 1 nodes.
-The section range in the first line is an inherited pointer, not checked against the book.
+The corresponding statements appear on pp. 41-44 of [GrossmanKatz1972].
 
 ## What this file proves
 
@@ -60,17 +60,21 @@ interval. The Lean result uses interval integrability in coordinates, allows eit
 orientation, and asks for a two-sided derivative at the endpoints as well as inside, which is
 stronger than continuity at the endpoints plus a derivative inside. `firstFTC_interior` is the
 open-interval statement, while `firstFTC_local` also covers an endpoint under extra local
-hypotheses. The Grossman-Katz book ([GrossmanKatz1972]) was not opened; only the authors' web
-site was read, which quotes a 1973 review saying the book omits proofs, so no published proof
-of the generated version is compared here. The section numbers in the first line of this
-header were not checked against the book. `discrete_basic` is a telescoping sum and we did not
-find it stated in the sources consulted.
+hypotheses.
+
+[GrossmanKatz1972], Sections 6.4-6.7, pp. 41-44, states the uniform-function average,
+both Basic Theorems, the Basic Problem and the two fundamental theorems. The discrete
+theorem on p. 42 averages the successive gradients on a generated partition with n
+nodes. Lean proves the result by telescoping, counts n steps with n+1 nodes, and uses
+total division for degenerate cases. The book takes a continuous generated derivative
+in the Basic Theorem. Sections 6.6 and 6.8, pp. 43-45, relate the definition by extent
+times average to the coordinate integral that Lean uses directly. The preface, p. vi,
+explains the omission of proofs.
 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, 1972
-  (original publication year), isbn:0912938013 (the authors' web site was read; the book was
-  not opened for this file).
+  (fourth printing, 1978), ISBN 0912938013.
 * [Jerison2010] D. Jerison and H. Burgiel, "The Fundamental Theorem and the Mean Value Theorem",
   MIT OpenCourseWare 18.01SC Single Variable Calculus, Fall 2010, session 50b (lecture note, no
   identifier; read in full).
@@ -268,8 +272,8 @@ def HasDOn (α : Scale A) (β : Scale B) (f g : A → B) (a b : A) : Prop :=
 /-- FTC II. If `f` has generated derivative `g` at every point between `a` and `b`, endpoints
 included, and `g` is integrable there, then the integral of `g` from `a` to `b` is the generated
 difference `f b - f a`. Hypotheses are stronger at the endpoints than in the usual real
-statement ([WikiFTC2026], second part), which asks only continuity of `f` on the closed interval and
-the derivative inside. -/
+statement ([WikiFTC2026], second part), which assumes an integrable derivative in the
+Riemann sense and requires only continuity of `f` at the endpoints. -/
 theorem secondFTC (h : HasDOn α β f g a b) (hi : IntegrableOnScale α β g a b) :
     integral α β g a b = sub β (f b) (f a) := by
   -- the hypothesis, read in coordinates: the real function coord f has derivative coord g t at

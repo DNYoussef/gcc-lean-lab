@@ -5,11 +5,12 @@ Kur.Small: exact integer arithmetic that approximates `cos(2*pi*i/q)`, with a pr
 
 What is proved. The table and its certificate use integers scaled by `D = 10^20`, so that Lean's
 kernel can evaluate them exactly (Kur.Checks); the proofs compare those integers with real cosines.
-`seed q i` is an integer approximation of
-`D * cos(x)` for the tiny angle `x = (i * 2*pi/q)/65536`, from the two-term Taylor polynomial.
+For `i < q`, `seed q i` approximates `D * cos(x)` at the small angle `x = (i * 2*pi/q)/65536`
+using the two-term Taylor polynomial.
 `twice` approximates the doubling `D cos 2x = 2 (D cos x)^2 / D - D`. `coeff q i` applies `twice`
 16 times, which multiplies the angle by `2^16 = 65536` and so reaches `D * cos(i * 2*pi/q)`.
-`start`: `seed` is within 1000 of `D cos x` (and `|seed| <= D`). `twiceBound`: if `a` is within `e` of
+For `i < q`, `start` gives both `|seed - D cos x| <= 1000` and `|seed| <= D`.
+The doubling estimate `twiceBound` says that if `a` is within `e` of
 `D cos x` and `|a| <= D`, then `twice a` is within `4 e + 1` of `D cos 2x` and `|twice a| <= D`. `approx`:
 `|coeff q i / D - cos(i * step q)| <= 1/20000000` for `i < q`. `item`, `total`, `valid` then
 state the finite check. For `0 <= l <= 4*10^6`, `valid q l` says (for `q > 0`) that the sum over
@@ -17,12 +18,12 @@ state the finite check. For `0 <= l <= 4*10^6`, `valid q l` says (for `q > 0`) t
 `0.6838764 q`; it is a decidable statement about integers (`l` is a multiplier in millionths).
 
 Idea. Lean's kernel checks the table with integer arithmetic. The proof compares the result with the
-real cosine, starting from a small angle whose scaled Taylor remainder is at most
+real cosine. For `i < q`, the initial angle has scaled Taylor remainder at most
 `10^20 * (5/96) * (10^-4)^4 < 521`, and then doubling with the identity
 `cos 2x = 2 cos^2 x - 1`. Each doubling raises the error bound from `e` to at most `4e + 1`: the
 factor 4 bounds the effect of squaring on `[-D, D]`, and the 1 allows for rounding down. So the
-error after 16 doublings is below `1001 * 4^16 - 1`, about
-`4.3e12`, i.e. relative `4.3e-8 < 5e-8`. Elementary facts only: the Taylor bound for `cos`
+error after 16 doublings is below `1001 * 4^16 - 1`, about `4.3e12`. Dividing by `D`
+gives an absolute error below `5e-8`. The proof uses the Taylor bound for `cos`
 (`|cos x - (1 - x^2/2)| <= (5/96) x^4` for `|x| <= 1`), the double-angle formula, and the
 rounding bound for floor division.
 
@@ -34,7 +35,8 @@ namespace Kur
 set_option maxHeartbeats 1200000
 /-- The integer scale `10^20`: an integer `a` stands for the real number `a / D`. -/
 def D : ℤ := 10^20
-/-- Integer approximation of `D * cos(x)` for `x = (i * 2*pi/q)/65536`:
+/-- For `i < q`, this integer approximates `D * cos(x)` for `x = (i * 2*pi/q)/65536`.
+The formula is
 `D - floor(D * y^2 / 2)` with `y = 2 * 3.1415926535897932 * i / (65536 * q)`. Here
 `3.1415926535897932` is `pi` truncated to 16 decimals (the code writes it as an integer over
 `10^16`). For `i < q`, the pi bounds used in `start` give `0 <= x - y <= 1e-20`. -/
@@ -49,7 +51,7 @@ def twice (a : ℤ) := min D (2*a^2/D-D)
 def iter : ℕ → ℤ → ℤ
  | 0,a => a
  | n+1,a => twice (iter n a)
-/-- The integer approximating `D * cos(i * 2*pi/q)`: sixteen doublings of `seed q i`. -/
+/-- Sixteen doublings of `seed q i`. For `i < q`, the result approximates `D * cos(i * 2*pi/q)`. -/
 def coeff (q i : ℕ) := iter 16 (seed q i)
 /-- One term of the check, in units of `10^46`: `max 0 (10^6 D^2 + l a (D - a))`, which is
 `10^46 * max 0 (1 + r * b(a/D))` for `r = l/10^6` (see `valid_grid`, Kur.Apply). -/

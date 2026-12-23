@@ -72,13 +72,13 @@ The cube argument proves minimality. Any choice of fewer than six extra bars lea
 
 ## 17. One surface count, two dual descriptions
 
-In the triangular lattice a displacement $(h,k)$ has squared length and lattice determinant
+Use two unit vectors at 60 degrees as a triangular lattice basis. For nonnegative integers $h,k$, the displacement $(h,k)$ and its 60-degree rotation $(-k,h+k)$ form two columns. Their determinant equals the squared length of the first vector. When the vector is nonzero, this is the index of the sublattice they span.
 
 $$
 T=h^2+hk+k^2.
 $$
 
-The index is multiplicative under the stated composition rule. Its only possible residues modulo three are zero and one. A separate descent proof excludes $2T$ whenever $T$ is a positive index. At $k=0$ the old FCC shell count is exactly $10T+2$.
+For nonnegative integer pairs $(h,k)$ and $(u,v)$ with $hv\le ku$, `Goldberg.composition` represents the product of their squared lengths by $(h(u+v)+kv,ku-hv)$. Otherwise interchange the two pairs (`Goldberg.multiplicative`). The only possible residues of $T$ modulo three are zero and one. A separate descent proof excludes $2T$ whenever $T$ is a positive index. At $k=0$ and positive frequency $h$, the old FCC shell count is exactly $10T+2$. The shell at frequency zero consists of the origin alone.
 
 For a closed triangular incidence complex with Euler characteristic two, let $d_v$ count incident triangles. The proof counts incidences twice and derives
 
@@ -212,13 +212,13 @@ The explicit window uses heights 1–4 of the closed five-dimensional unit cube.
 
 **Hat.** Three separate calculations are available.
 
-- The four metatile counts use the H, T, P, F convention starting from $(4,1,2,2)$. If $(x_n,y_n)$ are the thick and thin rhomb counts starting from $(1,0)$ under the Penrose substitution $(x,y)\mapsto (2x+y,x+y)$, then $H_n=x_{n+1}^2$ and $T_n=x_n^2$. The first H counts are 4, 25, 169 and 1,156. This is an arithmetic correspondence between the two substitutions.
+- Let $H_n,T_n,P_n,F_n$ count individual Hat tiles in the respective H, T, P and F metatiles after $n$ inflations. The initial counts are $(4,1,2,2)$. If $(x_n,y_n)$ are the thick and thin rhomb counts starting from $(1,0)$ under the Penrose substitution $(x,y)\mapsto (2x+y,x+y)$, then $H_n=x_{n+1}^2$ and $T_n=x_n^2$. The first counts of Hats inside H are 4, 25, 169 and 1,156. This is an arithmetic correspondence between the two substitutions.
 - A geometric step from the Hat paper uses the same quadratic form as the Goldberg calculation. If $a^2+ab+b^2$ is even, both coordinates are even and the norm is divisible by four. Descent rules out a factor of two between two nonzero triangular lattice norms. Lean also proves the strip-balance and linear-map identities that produce the contradiction when the specified chevron and comet period data are given.
 - A general hierarchy lemma rules out a nonzero period if deterministic translation-equivariant marker rules always produce a nonempty set of increasingly separated markers. It states precisely which recognition and separation hypotheses a geometric argument must supply.
 
 Two steps remain to formalize in this package. One is to construct an entire Hat tiling. The other is to show that every admissible tiling forces the needed structure. The published Hat theorem has already settled aperiodicity.
 
-**Proofs.** `Penrose.bounded_window`, `Penrose.aperiodic`, `Penrose.unbounded`, `Inflation.square_population`, `Inflation.hierarchical_aperiodicity`, `Hat.obstruction` and `Hat.no_hat_period`. See [a five-dimensional Penrose construction](https://arxiv.org/abs/0710.3845), [Smith, Myers, Kaplan and Goodman-Strauss, especially Section 3](https://arxiv.org/abs/2303.10798) and [Schirmann and collaborators, supplement equations 1–4](https://www.felixflicker.com/pdf/papers/FLICKER45.pdf).
+**Proofs.** `Penrose.bounded_window`, `Penrose.aperiodic`, `Penrose.unbounded`, `Inflation.square_population`, `Inflation.hierarchical_aperiodicity`, `Hat.obstruction` and `Hat.no_hat_period`. See [a five-dimensional Penrose construction](https://arxiv.org/abs/0710.3845), [Smith, Myers, Kaplan and Goodman-Strauss, especially Section 3](https://arxiv.org/abs/2303.10798) and [Schirmann and collaborators, supplement equations 1-4 and Figure S2](https://www.felixflicker.com/pdf/papers/FLICKER45.pdf).
 
 ## 20. Which folding claims survive?
 

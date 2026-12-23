@@ -1,9 +1,10 @@
 import Recon.Repair
 import Bridge.Carrier
 /-!
-What this file proves, in plain words. This file turns the closed-count identity of `Recon.Repair`
-into statements about measured quantities, for a simple family `S` in which every row has the same
-size `r > 0`. (1) `contrast` is a difference of two interactions of `Bridge.Probes`, one on the
+This file turns the count identity of `Recon.Repair` into statements about measurements.
+Take a simple family `S` on a finite index type with every row of size `r > 0`. Here
+`simple` means that no row contains its own index and the membership relation is symmetric.
+(1) `contrast` is a difference of two interactions of `Bridge.Probes`, one on the
 closed rows and one on the rows themselves. For distinct indices and `q > 1` it equals `2 * log q`
 on edges and `0` on non-edges (`contrast_formula`), so an estimate with absolute error strictly
 below `log q` is above `log q` exactly on edges (`robust`). (2) For the entropy `profile` of
@@ -14,7 +15,7 @@ only on the index type and on `r`, such that the
 two integers `output S z` and `output (close S) w` determine `S` among simple `r`-regular families
 (`two_integers`).
 
-Idea of the argument. For `r`-regular rows and the strengths used in `contrast`, `programmed` of
+For rows of size `r` and the boosts used in `contrast`, `programmed` of
 `Bridge.Probes` gives the interaction `shared S i j * log q`. Closing makes the rows of size `r + 1`
 (`close_regular`), and for distinct indices `jump` says the count grows by 2 exactly on edges, so
 the difference of the two interactions is `2 log q` on edges. For `two_integers`, a prime `p (i, j)`
@@ -23,8 +24,7 @@ of `Bridge.Arithmetic` chooses `z` (for rows of size `r`) and `w` (rows of size 
 exponent of `p (i, j)` in the integer is the count of rows through the pair. Equal integers give
 equal exponents, hence equal counts and equal pulses (`Recon.Repair`), hence equal families.
 
-Route compared with the literature. We did not find these statements in the sources consulted, and
-we read no published proof to compare with; no outside source is cited for this file.
+This file compares no published proof of these deductions.
 -/
 noncomputable section
 namespace Recon
@@ -32,8 +32,8 @@ open Finset Bridge.Probes Bridge.Equivalence Bridge.Arithmetic
 variable {I : Type*} [Fintype I] [DecidableEq I]
 variable {S U : I → Finset I} {r : ℕ}
 
-/-- The interaction of the closed rows (strengths `(r+1) q` and `(r+1)(q^2-1)`) minus the
-interaction of the rows themselves (strengths `r q` and `r (q^2-1)`), for the pair `(i, j)`. -/
+/-- The interaction of the closed rows (boosts `(r+1) q` and `(r+1)(q^2-1)`) minus the
+interaction of the original rows (boosts `r q` and `r (q^2-1)`), for the pair `(i, j)`. -/
 def contrast (S : I → Finset I) (r : ℕ) (q : ℝ) (i j : I) :=
   interaction (close S) i j (((r:ℝ)+1)*q) (((r:ℝ)+1)*(q^2-1)) -
   interaction S i j (r*q) (r*(q^2-1))

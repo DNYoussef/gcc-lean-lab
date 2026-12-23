@@ -33,20 +33,20 @@ quotient of log f, and each tagged product becomes a Riemann sum of log f; exp, 
 continuous inverse log, carries the results back. The integral identities use ordinary interval
 integration, and uniform continuity of log f on [a, b] controls the Riemann-sum error in
 `tagged_limit`. For `reconstruct`, the formula f' = f log r lets us apply the endpoint theorem for
-the linear equation Y' = (log r) Y, imported from `GK.Volterra`.
+the linear equation Y' = (log r) Y, available through the import `GKRelatives.Volterra`.
 
 Known results and routes. The definition, the formula f* = exp(f'/f) for positive f, and the product
-and quotient rules are in [BashirovRiza2011], Sect. 2 (Eq. 1) and Sect. 4 (b), (c); that paper
-says the rules follow directly from the definition. Its chain, power and variable-exponent rules are
-stated only for complex functions, as inclusions of branch values, with a single-valued power rule
-for natural-number exponents. The real formulas used here, including the variable-exponent rule
-(f^u)* = (f*)^u f^(u'), are listed in [FuentesEtAl2024], Proposition 2.3 (item 4 for the variable
-exponent, item 5 for the chain rule, item 6 for the sum rule `HasStarDerivAt.add_real`), which defers
-the proofs to earlier papers. The geometric integral as exp of the integral of log f, the second
-fundamental theorem (the product of f* over [a, b] is f(b)/f(a)) and the integral of a constant
-c, which is c^(b-a), are on [WikiProductIntegral2026] (sections Type II, Geometric integral and
-Basic results); [FuentesEtAl2024] has the same integral formula (Proposition 2.5) and a
-multiplicative integration by parts (Proposition 2.6, item 4). As printed there it reads: the
+and quotient rules are in [BashirovRiza2011], Sect. 2 (Eq. 1) and Sect. 4 (b), (c).
+The complex rules discussed there involve branch values. For the real rules
+used here, see [FuentesEtAl2024], PDF v1, p. 6, Proposition 2.1. Its items
+4, 5 and 6 give the variable-exponent, chain and sum rules respectively.
+The fourth gives (f^u)* = (f*)^u f^(u'). The sixth corresponds to
+`HasStarDerivAt.add_real`. The proposition cites an earlier paper that
+we do not use for proof comparison. For the geometric integral, the second
+fundamental theorem and the integral of a constant, see [WikiProductIntegral2026],
+sections Type II, Geometric integral and Basic results. [FuentesEtAl2024], PDF v1,
+p. 7, gives the exponential of the integral of the logarithm in Proposition 2.3
+and integration by parts in Proposition 2.4, item 4. In the latter identity, the
 star integral of (f*)^phi equals
 f(b)^phi(b)/f(a)^phi(a) times the inverse of the star integral of f^(phi'). With phi = u,
 phi' = v and f* = g that is `by_parts`. The Riemann-style definition by tagged products of powers
@@ -68,8 +68,8 @@ References
 * [BashirovRiza2011] A. Bashirov and M. Riza, "Complex Multiplicative Calculus", 2011,
   arXiv:1103.1462 (HTML version: Sections 1 to 4 and the start of Section 5 read verbatim).
 * [FuentesEtAl2024] E. Fuentes, L. E. Garza and F. Velazquez C., "On multiplicative Jacobi
-  polynomials and function approximation through multiplicative series", 2024, arXiv:2410.01009
-  (Section 2 read).
+  polynomials and function approximation through multiplicative series", arXiv:2410.01009v1,
+  2024, Section 2, pp. 6-7. Proposition numbers refer to the PDF.
 * [WikiProductIntegral2026] Wikipedia contributors, "Product integral", Wikipedia, 2026 (sections on
   the commutative case, Type II geometric integral and Basic results, read).
 * [Slavik2007] A. Slavik, "Product Integration, Its History and Applications", Matfyzpress,
@@ -443,9 +443,9 @@ theorem tagged_limit (hab : a ≤ b) (hf : ContOn classical geometric f a b)
 /-! ## Application to multiplicative growth and rate uncertainty -/
 
 /-- Predicted trajectory from a positive initial level and a time-varying
-multiplicative growth factor. Where log r is continuous, the ordinary relative rate is log r. The value
-at time t is the initial level y times the star integral of r from a to t, that is y * exp (integral of
-log r). -/
+multiplicative growth factor. At time t the value is the initial level y times the
+star integral of r from a to t. If log r is continuous on [a,b], the ordinary
+relative rate at each t strictly between a and b is log r(t). -/
 def trajectory (y : Pos) (r : ℝ → Pos) (a t : ℝ) : Pos :=
   add geometric y (starIntegral r a t)
 

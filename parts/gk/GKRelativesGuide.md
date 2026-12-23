@@ -3,6 +3,10 @@
 **Research guide**
 
 > Historical guide from the Lean 4.19 release. Its archive instructions, driver file names (RelativesExamples.lean, ReleaseAudit.lean) and theorem counts are from that release; those drivers are not in this repository. The current Lean 4.28 build, audit and counts are in [README.md](README.md).
+>
+> Correction to Section 2. When a Grossman-Katz scale induces a quasi-arithmetic mean, its decoder plays the role of the mean generator. A continuous strictly increasing generator on a real interval need only have an interval as its image. The inverse is used there. For the thermal example the image is the positive half-line.
+>
+> Correction to Section 15. On the shared vertex set, the harmonic extension uniquely minimizes the limiting renormalized energy among finite-energy fields with the three prescribed outer values. For data of finite energy, `FiniteEnergy.edge_bound` bounds the **squared** difference across a depth-$n$ edge by $(3/5)^n$ times the limiting energy. Take the square root to bound the absolute difference.
 
 The extension contributes 738 named public theorems. The combined project contains 1,358. The 30 client proofs are separate from that count.
 

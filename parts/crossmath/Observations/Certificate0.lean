@@ -1,5 +1,44 @@
 import Observations.Directions
 
+/-!
+# The common brace response
+
+Give all six additional bars weight one. The paired reading is their sum. Every component of the
+lifted response is 128 times x squared. At x equal to zero the lift itself vanishes. That zero
+table entry should not be used as a witness for the flex of Jessen's frame.
+
+The three rectangles in [Izmestiev2017, Example 2.16] at parameter one half give the placement
+at x equal to zero after scaling by two and relabeling. The coinciding roots in [Goldberg1980,
+p. 37, (2)] concern the same geometry.
+
+The first 24 bar equations define the allowed velocities. The proof of
+`adjoint0` writes the difference of two linear forms, after a common positive
+scaling, as a combination of those equations. The row space principle is in
+[Strang2023, Sec. 3.5]. Compare the transpose identity for elongation rates in
+[PellegrinoCalladine1986, (6)-(7)] with the half squared distance rates here.
+
+The local pairing is the coordinate version of the identity in
+[DupuisMacbeth2021, LinearMap.adjoint_inner_left], with the denominator
+included in the lift. Theorem 3.2 of [Schulze2009] explains why symmetry
+can guide the choice of patterns. Here `base0` and `effect0` verify
+the actual row for every real parameter by direct substitution.
+
+References
+[PellegrinoCalladine1986] S. Pellegrino and C. R. Calladine, Matrix Analysis of Statically and
+Kinematically Indeterminate Frameworks, Int. J. Solids Structures 22, 1986,
+doi:10.1016/0020-7683(86)90014-4.
+[Strang2023] G. Strang, Introduction to Linear Algebra, Sixth edition, Wellesley-Cambridge
+Press, 2023, isbn:9781733146678.
+[DupuisMacbeth2021] F. Dupuis and H. Macbeth, Mathlib.Analysis.InnerProductSpace.Adjoint, Lean
+Mathlib, file copyright, 2021.
+[Schulze2009] B. Schulze, Block-diagonalized rigidity matrices of symmetric frameworks and
+applications, preprint v1, 2009, arXiv:0906.3377v1.
+[Goldberg1980] M. Goldberg, The Stability of Buckled Icosahedral Structures, Structural Topology
+5, 1980.
+[Izmestiev2017] I. Izmestiev, Statics and kinematics of frameworks in Euclidean and
+non-Euclidean geometry, preprint v1, 2017, arXiv:1707.02172v1.
+-/
+
 noncomputable section
 namespace Observations.Spectrum
 open CrossMath CrossMath.Rigidity CrossMath.Struts
@@ -7,11 +46,14 @@ open CrossMath CrossMath.Rigidity CrossMath.Struts
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 6000
 
+/-- On any unbraced flex the velocity pairing with lift 0 equals its tabulated denominator times
+the sum of all six brace rates. -/
 theorem adjoint0 (x : ℝ) (u : Sites 12 3)
     (hu : u ∈ LinearMap.ker (rigidity (frame x) unbraced)) :
     pairing (liftMode x 0) u = den x 0 * ∑ i, pattern 0 i * strain x u i := by
   rw [flex_iff] at hu
   simp only [rate, Fin.sum_univ_three] at hu
+  -- Name all the base equations so the final linear combination can use each one by index.
   have e0 : ((0) - (2))*(u 0 0 - u 4 0) + ((2) - (x + 1))*(u 0 1 - u 4 1) + ((x + 1) - (0))*(u 0 2 - u 4 2) = 0 := hu 0
   have e1 : ((0) - (2))*(u 1 0 - u 4 0) + ((2) - (x + 1))*(u 1 1 - u 4 1) + ((-(x+1)) - (0))*(u 1 2 - u 4 2) = 0 := hu 1
   have e2 : ((0) - (2))*(u 2 0 - u 5 0) + ((-2) - (-(x+1)))*(u 2 1 - u 5 1) + ((x + 1) - (0))*(u 2 2 - u 5 2) = 0 := hu 2
@@ -56,7 +98,10 @@ theorem adjoint0 (x : ℝ) (u : Sites 12 3)
       ((1)*(((2) - (-2))*(u 5 0 - u 7 0) + ((-(x+1)) - (-(x+1)))*(u 5 1 - u 7 1) + ((0) - (0))*(u 5 2 - u 7 2)) +
       ((1)*(((x + 1) - (x + 1))*(u 8 0 - u 9 0) + ((0) - (0))*(u 8 1 - u 9 1) + ((2) - (-2))*(u 8 2 - u 9 2)) +
       ((1)*(((-(x+1)) - (-(x+1)))*(u 10 0 - u 11 0) + ((0) - (0))*(u 10 1 - u 11 1) + ((2) - (-2))*(u 10 2 - u 11 2)))))))))
+  -- The auxiliary factor of x squared plus three is positive for all real x.
   apply mul_left_cancel₀ (by positivity : (x^2+3:ℝ) ≠ 0)
+  -- The same polynomial multiplies every row. Its factor of x squared plus three matches the
+  -- extra common factor used here.
   linear_combination
     ((-(-2*(x - 3)*(x^2 + 3)))*e0 +
       ((-(-2*(x - 3)*(x^2 + 3)))*e1 +
@@ -83,6 +128,7 @@ theorem adjoint0 (x : ℝ) (u : Sites 12 3)
       ((-(-2*(x - 3)*(x^2 + 3)))*e22 +
       ((-(-2*(x - 3)*(x^2 + 3)))*e23))))))))))))))))))))))))
 
+/-- Lift 0 gives zero rate on each of the first 24 bars. -/
 theorem base0 (x : ℝ) : liftMode x 0 ∈ LinearMap.ker (rigidity (frame x) unbraced) := by
   rw [flex_iff]
   intro j
@@ -137,11 +183,13 @@ theorem base0 (x : ℝ) : liftMode x 0 ∈ LinearMap.ker (rigidity (frame x) unb
   · change ((0) - (-(x+1)))*((0) - (-8*x*(x - 3))) + ((-2) - (0))*((-16*x^2) - (0)) + ((-(x+1)) - (-2))*((-8*x*(x - 3)) - (-16*x^2)) = 0
     ring
 
+/-- All six outputs are 128 times x squared, including zero when the lift vanishes. -/
 theorem effect0 (x : ℝ) (i : Fin 6) :
     strain x (liftMode x 0) i = num x 0 * pattern 0 i := by
   change rate (frame x) (liftMode x 0) (bars (Fin.natAdd 24 i)).1
     (bars (Fin.natAdd 24 i)).2 = _
   rw [rate, Fin.sum_univ_three]
+  -- Test the last six bars in order, using labels offset by 24.
   fin_cases i
   · change ((0) - (0))*((0) - (0)) + ((2) - (-2))*((16*x^2) - (-16*x^2)) + ((x + 1) - (x + 1))*((8*x*(x - 3)) - (8*x*(x - 3))) = (128*x^2)*(1)
     ring

@@ -32,23 +32,23 @@ square-state local minimum every edge joins equal phases. Both proofs first excl
 edges by a Hessian test: Lepsveridze and Zhang use
 `i^j` on cluster `j` (on a square this agrees with the complex phase vector up to a common
 rotation, as in our trace test), and O'Keeffe, who credits them, uses group indicators. Then the
-equilibrium equations make the four adjacent edge counts equal to a
-common `m`; rotating one cluster by `t` and its neighbour by `-t` changes the energy by
-`2m sin t (1 - cos t)`, which is negative for small negative `t` unless `m = 0`. After removing
-opposite-cluster edges, the Lean proof shifts one cluster. It obtains another local
+equilibrium equations make all four adjacent edge counts equal to a common `m`. Rotating
+one cluster by `t` and its next neighbor by `-t` changes the energy, counting each undirected
+edge once, by `2m sin t (1 - cos t)`. The ordered-pair sum in Lean for the same symmetric
+adjacency matrix gives twice that change. Both changes are negative for small negative `t`
+unless `m = 0`. Once opposite edges vanish, Lean shifts one cluster and obtains another local
 minimum at the same energy and applies the trace test there, with real weights and no edge
 counts. Confidence: medium, since we read the printed proofs of the two lemmas but did not check
 their remaining lemmas.
 
-Related dynamics. [OKeeffe2026b] (opened, Sections I to IV read) shows for simple graphs whose
-minimum degree d satisfies (d+1)/n >= 0.717 that every unsynchronized flat equilibrium is a
-square state (its Proposition 1, credited to [OKeeffe2026]),
-and that such square states are saddles whose basin of attraction
-has zero volume: the energy falls only at third order along the three neutral directions. That is
-a statement about the flow near a flat square state. `exactSquare` is a statement about local
-minima: it says a local minimum with quarter-turn differences carries no weight between
-different clusters, with weights in [0,1]. Neither implies the other. That paper uses no trace
-test and states no density bound for twisted states.
+Related dynamics. For simple graphs with minimum degree d and (d+1)/n >= 0.717,
+[OKeeffe2026b], Proposition 1, p. 3, identifies every unsynchronized flat equilibrium as
+a square state. Its equation (8), p. 4, gives the energy change in neutral coordinates as
+`4m sin x1 sin x2 sin x3`. A suitable combination of shifts gives cubic descent, as in the
+two-cluster rotation above. Along a coordinate axis the energy stays constant. The separate
+dynamical argument in Sections IV-V, pp. 5-6, shows that the basin of a flat square state
+has zero volume. Here `exactSquare` concerns local minima and the weights joining distinct
+clusters. It makes no assertion about the flow.
 
 References.
 [LepsveridzeZhang2026] S. Lepsveridze and S. Zhang, "Graphs with connectivity 3/4 - epsilon are

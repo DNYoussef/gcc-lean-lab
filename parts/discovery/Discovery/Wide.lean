@@ -9,9 +9,10 @@ the four-oscillator ring (`Discovery.Ring`) is advanced by a pulse angle u and t
 (its value, first and second time derivative, `Discovery.Calibration`) is read up to an unknown
 gain, an unknown time scale and a relative error eps. Writing x = cos u, the jets of the three
 hidden states A, B, C are the closed forms `model K x`. For the principal angle u = arccos x,
-the range 0 <= x < 1 treated in `Optimal` means 0 < u <= pi/2. The range -1 < x <= -3/13
-studied here gives principal angles strictly between pi/2 and pi, where the second
-derivative of state B is nonpositive while those of A and C stay positive.
+the range 0 <= x < 1 treated in `Optimal` means 0 < u <= pi/2.
+For K > 0 and -1 < x <= -3/13, the principal angle lies strictly between
+pi/2 and pi. State B has nonpositive second derivative, while A and C
+have positive second derivatives.
 * `sign_obstruction`: a jet with second derivative <= 0 cannot be read as one with second
   derivative > 0, for any relative error eps < 1, so the sign of the curvature survives
   multiplicative error.
@@ -46,9 +47,10 @@ slope and zero curvature. The slopes and curvatures of B and C all contain a fac
 the remaining factors are bounded for fixed K, so the absolute errors of this record tend to
 zero as x tends to -1.
 
-Comparison with the literature. This is a design question for a specific finite-dimensional
-model with relative error and two nuisance parameters. We did not find the statements
-here in the sources consulted, and no published proof was read. The file uses no outside source.
+These conclusions concern the three specified states and two distinct
+error models. The sign test uses relative error. The additive bound in
+`floor_collision` keeps the value exact and allows a separate absolute
+error in each derivative.
 -/
 noncomputable section
 open Real
@@ -77,9 +79,9 @@ private theorem sign_obstruction {p q : Jet} (le : ε < 1)
   -- From q: second(y) = c d^2 (q.second g.second) > 0, a contradiction.
   exact not_le.mpr (mul_pos (mul_pos hc (sq_pos_of_pos hd)) (mul_pos b gp)) neg
 
-/-- The B curvature is nonpositive. A and C have positive jets in reverse order.
-In this range index(A) < index(C), the reverse of their order for 0 < x < 1.
-Statement: for K > 0, -1 < x <= -3/13 and 0 <= eps < 1, the three states separate exactly when
+/-- For K > 0 and -1 < x <= -3/13 the curvature of B is nonpositive.
+The jets of A and C are positive, with index(A) < index(C), reversing
+their order for 0 < x < 1. For 0 <= eps < 1 the states separate exactly when
 stretch(eps)^4 < (1 - x)/(1 + x). Proof: by `three_tests` only the pairs (B, C), (C, A), (B, A)
 matter; B against C or A is excluded by `sign_obstruction`, and for the positive jets A, C
 `ambiguous_iff` turns the pair into an index inequality, with ratio (1 - x)/(1 + x). -/

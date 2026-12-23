@@ -15,12 +15,12 @@ in coordinates. It is not a statement about numerical accuracy.
 
 What is proved, in plain words. The realm `A` is the type of values taken by the solution.
 The scale `sigma` is a bijection from the reals onto `A`, and `v : A -> Real` supplies the real
-value used in the differential equation. (1) If `y' = f y` holds in the coordinate `v` and the
-inverse scale is the exact chart `z` composed with `v`, then `y` has constant GK derivative `sigma 1`. (2)
-If this holds at
-every real time, `y t = sigma (t + c)` for one constant `c`: the solution is "uniform", a
-straight line in the scale's own coordinates. Both need the solution to stay in the domain
-`D` of the chart.
+value used in the differential equation. Suppose the inverse scale is the chart
+`z` composed with `v`. At a specified time t, `hasD_of_isExactChart` requires
+`v (y t)` to belong to D and the differential equation to hold in this
+coordinate at t. It gives GK derivative `sigma 1` at that time.
+When both conditions hold at every real time, `eq_uniform_of_isExactChart`
+gives `y t = sigma (t + c)` for a single constant c.
 
 Idea of the argument. A GK derivative with classical input and output scale `sigma` is
 defined by differentiating `t -> sigma.symm (y t)` in ordinary real coordinates. When
@@ -41,9 +41,9 @@ of these two theorems.
 
 References.
 
-* [GrossmanKatz1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus", 2006 edition,
-  ISBN 0912938013. Sect. 6.8: general calculus as the classical calculus of `beta^-1 f alpha`,
-  mapped back (section read).
+* [GrossmanKatz1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus",
+  Lee Press, 1972, fourth printing July 1978, ISBN 0912938013.
+  Section 6.8, pp. 44-45, transports the derivative of `beta^-1 f alpha`.
 -/
 
 noncomputable section

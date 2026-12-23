@@ -11,14 +11,11 @@ Two links between the Tsallis part of the GK library and the exact-chart theorem
   So the inverse `decode q` of the GK scale `Tsallis.chart q` is the constant-speed chart of
   that field, and every solution defined for all real time and staying in the realm is
   uniform in that scale.
-* The q-logarithm is the power chart (the Box-Cox transform of exponent `1 - q` up to a
-  constant), so it is an exact chart for `y' = y ^ q`. Box-Cox with exponent `lambda`,
-  the q-logarithm with `q = 1 - lambda`, and the exact chart of `y ^ (1 - lambda)` are
-  one choice, not three.
-
-  Precisely, for `q` not one the q-logarithm is the Box-Cox transform with exponent
-  `1 - q`; the Lean power chart (field `y ^ q`, `k = 1`) equals it plus `1 / (1 - q)`. The
-  constant cancels when two chart values are subtracted.
+* On positive values and for `q` different from one, the q-logarithm
+  equals the Box-Cox transform with exponent `1 - q`. It gives elapsed
+  time along positive solutions of `y' = y ^ q`.
+  The Lean power chart for this field equals the q-logarithm plus
+  `1 / (1 - q)`. That constant cancels in each increment.
 
 What is proved, in plain words. `GK.Tsallis.decode q x` is `log (1 + (1 - q) x) / (1 - q)`
 (and `x` when `q = 1`); it is the inverse of the Tsallis scale `GK.Tsallis.chart q`, whose
@@ -28,8 +25,9 @@ stays in the
 realm is `encode q (t + c)`. (3) For `q` not one, the q-logarithm of `x > 0`
 is `x ^ (1 - q) / (1 - q) - 1 / (1 - q)`: the power chart of `y' = y ^ q` plus the constant
 `-1 / (1 - q)`.
-(4) For `q` not one, along a positive solution of `y' = y ^ q` on `[s, t]`, the q-logarithm
-increases by exactly `t - s`.
+(4) Take `q` different from one and `s <= t`. For a positive function y with
+two-sided derivative `y(r)^q` at every `r` in `[s,t]`, including the endpoints,
+the q-logarithm increases by exactly `t - s`.
 
 Idea of the argument. (1) For `q` not one, the chain rule on `log (1 + (1 - q) x)` gives
 derivative `(1 - q) / (1 + (1 - q) x)`, and dividing by `1 - q` gives
@@ -37,22 +35,21 @@ derivative `(1 - q) / (1 + (1 - q) x)`, and dividing by `1 - q` gives
 (3) is algebra on the
 library formula for the q-logarithm. (4) combines (3) with the power chart increment.
 
-Published formulas. The q-logarithm is the Box-Cox power transform with `lambda = 1 - q`:
-[WikiTsallis2026] states this in its section on Tsallis functions, crediting Box and Cox
-(1964) for the transformation. The q-logarithm formula `(x ^ (1 - q) - 1) / (1 - q)` is also
-Eq. (1) of [BorgesDaCosta2021]. The cited sources identify the q-logarithm with Box-Cox or
-give its formula; splitting the numerator gives the constant shift used in (3). We did not find
-(1), (2) or (4), the reading of the transform as the constant-speed chart of `y' = y ^ q` and
-of `1 + (1 - q) x`, stated in the sources consulted, and we read no published proof of them.
+The formulas in [BoxCox1964, (1)] and [BorgesDaCosta2021, (1)] agree on
+positive inputs when `lambda = 1 - q` is nonzero. Splitting the numerator
+gives the shift in (3). It is `GK.Tsallis.qlog q` that gives unit speed for
+the power field in (4). The affine field in (1) and (2) uses a different
+chart, `GK.Tsallis.decode q`. For example, at q = 0 these functions are
+x - 1 and log(1 + x), respectively, on their common positive domain.
 
-References.
+References
 
-* [WikiTsallis2026] Wikipedia contributors, "Tsallis statistics", Wikipedia, page read
-  2026-12-17 (no identifier). Section on Tsallis functions: the q-logarithm is the Box-Cox
-  transformation with `q = 1 - lambda`.
-* [BorgesDaCosta2021] Ernesto P. Borges and Bruno G. da Costa, "Deformed mathematical objects
-  stemming from the q-logarithm function", arXiv:2105.01549, 2021. Eq. (1), Sect. I:
-  definition of the q-logarithm (section read; Box-Cox is not mentioned in the part read).
+* [BoxCox1964] G. E. P. Box and D. R. Cox, "An Analysis of Transformations",
+  Journal of the Royal Statistical Society, Series B 26 (1964), 211-252.
+  Section 3, equation (1), p. 214. https://www.jstor.org/stable/2984418
+* [BorgesDaCosta2021] E. P. Borges and B. G. da Costa, "Deformed mathematical
+  objects stemming from the q-logarithm function", arXiv:2105.01549v1, 2021.
+  Section I, equation (1), p. 2. https://arxiv.org/pdf/2105.01549v1
 -/
 
 noncomputable section

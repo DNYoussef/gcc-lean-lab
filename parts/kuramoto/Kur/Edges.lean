@@ -9,14 +9,13 @@ value). `edge` bounds the pair contribution `a*J d x y` of Kur.Shear, with `a` t
 in `[0,1]`, `d` the quarter-turn difference and `x, y` the two offsets, by an explicit quadratic
 `R a (cos d)*(x^2 + y^2) + correction (cos d) x y`. The proof is a case split on `cos d`
 (same cluster, adjacent clusters, opposite clusters), using Taylor-type bounds on sin and cos
-for angles of absolute value at most 0.01 (`smallSin`) and the identity `s^2 = 1` for `s = sin d` in the
-adjacent
-case. In `Kur.Square.nearSquare` these coefficients give a negative row score when the
-same-cluster mass is at most 0.255*n, the opposite-cluster mass at least 0.245*n and the row
-sum at least 0.692*n. The test direction adapts the bulk test function of [LepsveridzeZhang2026]
-(Section 4, eq. (14)); the source comparison covers that direction only, and we did not find
-these explicit edge bounds stated in the sources consulted. Kur.FineEdge repeats the file with
-sharper constants.
+for angles of absolute value at most 0.01 (`smallSin`) and the identity `s^2 = 1` for `s = sin d`
+in the adjacent case. In `Kur.Square.nearSquare` the row score is negative if at most
+`0.255*n` vertices share the row vertex's reference cluster, at least `0.245*n` occupy the
+opposite reference cluster and the row's edge weights sum to at least `0.692*n`. Both
+cluster counts are unweighted and the first includes the row vertex itself.
+The test direction adapts the bulk test function of [LepsveridzeZhang2026] (Section 4,
+eq. (14)). This comparison concerns the direction only. Kur.FineEdge uses sharper constants.
 
 References.
 [LepsveridzeZhang2026] S. Lepsveridze and S. Zhang, "Graphs with connectivity 3/4 - epsilon are

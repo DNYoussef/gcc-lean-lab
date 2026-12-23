@@ -10,9 +10,9 @@ What is proved.
 - `eliminate`: a real-variable inequality. If `N > 0`, `p <= 0.65 N` and
   `p (0.712 N - p) - o (N - p - o) <= 0.0002 N^2`, then
   `1.39 N + 3.36 p - 1.38 o < 2.76 * (0.712 N)`.
-- `globalRow`: under the weight, local-minimum, offset and density hypotheses of `narrow`, if `a`
-  has at least two occupied clusters, then `score A a k < 0` for every `k`. The offsets need no
-  centering for this step.
+- `globalRow` assumes the weight, local-minimum, quarter-turn, offset and density conditions
+  of `narrow`. If `a` has at least two occupied clusters, `score A a k < 0` for every `k`.
+  The offsets need no centering for this step.
 - `narrow`: at a local minimum `a + u` (symmetric weights in [0,1], `a` a quarter-turn
   configuration, offsets with sum 0 and `|u i| <= 0.005`, row density at least 0.712) every edge
   of positive weight joins two oscillators with equal phase: `cos ((a+u) i - (a+u) j) = 1`.
@@ -28,8 +28,9 @@ are two clusters) and `flux` (Kur.Flow). With `u = 0` the state is exactly a qua
 configuration, and `exactSquare` (Kur.Exact) says that positive weight can only join equal
 phases. If there is only one cluster, the offsets are small and the sine condition
 `sum A * sin (theta i - theta j) * (u i - u j) = 0` has all terms nonnegative (`t sin t >= 0.999 t^2`
-for small `t`, `smallSin` in Kur.Shear), so `u i = u j` along every positive edge. `balanced` skips
-`eliminate`: the two balance hypotheses make the score negative at once (`nearSquare`, Kur.Square).
+for small `t`, `smallSin` in Kur.Shear), so `u i = u j` along every positive edge. For `balanced`,
+`nearSquare` (Kur.Square) uses both population bounds together with `Dense A 0.692` to get
+a score at most `-0.00122 n`. This bypasses `eliminate`.
 
 Proof of `eliminate`. Assume the conclusion fails; then `3.36 p - 1.38 o >= 0.57512 N`, so
 `o <= d` with `d = 56 p / 23 - 7189 N / 17250`. The function `o -> o (N - p - o)` increases up to
@@ -44,20 +45,19 @@ is positive throughout `[0.3 N, 0.65 N]`: its endpoint values are `0.0009 N^2` a
 and concavity puts its graph above the line joining them. The product `w` of the two interval
 conditions, `(p - 0.3 N)(0.65 N - p) >= 0`, certifies that comparison.
 
-Comparison with the published route. We did not find this elimination, nor `narrow` in this
-form, stated in the sources consulted. [LepsveridzeZhang2026] (Section 4, equation (14)) display the
-vector `i^j (1 + i t)` on the bulk vertices; [OKeeffe2026] (Section V, Theorem 3) treat phases close
-to a square configuration by a trial vector of the form `i^j (1 + l t^2 + i k t)` (with `k = 1.377`)
-and a finite list of exact box checks (6486 boxes, as stated there). In the Lean proof, `big`,
-`flux` and `eliminate` give negative row scores inside the stated offset box, and `collapse` uses
-those scores. The comparison covers only the displayed trial vectors and the documented proof
-steps; later parts of both preprints were not read. Route verdict: variant; confidence: low.
+Comparison with the preprints. [LepsveridzeZhang2026], Section 4, p. 9, (14), uses the
+vector `i^j (1 + i t)` on the bulk vertices. [OKeeffe2026], Section V, pp. 7-8, Theorem 3
+and (11), uses `i^j (1 + l t^2 + i k t)` with `k = 1.377` and describes a check over 6486
+boxes. Here `big`, `flux` and `eliminate` give negative row scores for `narrow` in the case
+with more than one occupied cluster, and `collapse` uses those scores. This comparison covers
+the trial vectors and these proof steps. See Kur.Row, Kur.Shear, Kur.Square and Kur.Sync for
+the other comparisons.
 
 References.
 [LepsveridzeZhang2026] S. Lepsveridze and S. Zhang, "Graphs with connectivity 3/4 - epsilon are
-globally synchronizing", arXiv:2608.20010, 2026 (arXiv preprint).
+globally synchronizing", arXiv:2608.20010 v1, 2026 (arXiv preprint).
 [OKeeffe2026] K. P. O'Keeffe, "Below 3/4: the critical connectivity of Kuramoto networks is at
-most 0.717", arXiv:2611.40684, 2026 (arXiv preprint).
+most 0.717", arXiv:2611.40684 v1, 2026 (arXiv preprint).
 -/
 open Real Finset
 namespace Kur
@@ -174,10 +174,11 @@ theorem narrow {A : Mat n} {a u : Vec n} (ha : UnitBox A) (hs : ∀ i j, A i j=A
 /-- Every edge joins equal phases, under population balance. Assume `n > 0`, symmetric weights in
 [0,1], and a local minimum `a + u` with `a` a quarter-turn configuration, `sum u = 0` and
 `|u i| <= 0.005`. For every oscillator assume its own cluster has size at most `0.255 n`
-(`upper`) and its opposite cluster size at least `0.245 n` (`lower`), and `Dense A 0.692`. Then `0 < A i
-j` implies `cos ((a+u) i - (a+u) j) = 1`. The two
-balance hypotheses make every score negative (`nearSquare`), so `u = 0` and `exactSquare`
-applies. -/
+(`upper`) and its opposite cluster size at least `0.245 n` (`lower`), with `Dense A 0.692`.
+Then `0 < A i j` implies `cos ((a+u) i - (a+u) j) = 1`. The two population bounds and the
+row-density bound make every score negative (`nearSquare`), so `u = 0` and `exactSquare` applies.
+Informally, every two rows must share a positive neighbor by density. All phases would then
+agree, contradicting `upper` for `n > 0`. This rules out such a minimum. -/
 theorem balanced {A : Mat n} {a u : Vec n} (hn : 0 < n) (ha : UnitBox A) (hs : ∀ i j, A i j=A j i)
     (h : IsLocalMin (energy A) (a+u)) (hc : Quarters a)
     (hu : ∑ i, u i=0) (hx : ∀ i, |u i| ≤ 0.005)

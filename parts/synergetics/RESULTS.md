@@ -2,6 +2,8 @@
 
 **Synergetics 0.5.0 · Lean 4.28.0 · Mathlib v4.28.0**
 
+This repository presents the 0.5.0 material on Lean 4.28.0. The original 0.5.0 release ran on Lean 4.19 and included additional modules and adapters.
+
 The most useful dividing line is whether the two vacancy arrangements can be compared by reflections. For the comparable arrangements the sharp worst-case depth is $4m$. Beyond that class, two different holes can hide their relative orientation for longer, even if every local walk count and the full triangle of squared distances to the origin agree.
 
 ## Results at a glance
@@ -9,9 +11,9 @@ The most useful dividing line is whether the two vacancy arrangements can be com
 | Question | Answer | Evidence |
 |---|---|---|
 | Does the whole site history through $D=\lfloor3m/2\rfloor$ classify every site? | Yes, and $D$ is minimal. | Earlier Lean theorem at all positive scales |
-| Does just the **last** ordinary count at $D$ classify every site? | Proved on two central regions and for comparable keys. The unrestricted statement remains open in this project. | Lean at scales 1-5 in this repository (`FCC.finite_range`). Scales 6-11 were checked in Lean in the earlier 0.5.0 release by modules that are not in this repository; the modular search through 250 is separate computational evidence |
+| Does just the **last** ordinary count at $D$ classify every site? | Proved on two central regions and for comparable keys. The unrestricted statement remains open in this project. | Section 3 gives the restricted all-scale results with their hypotheses. The unrestricted check covers scales 1-5 here (`FCC.finite_range`). Scales 6-11 were checked in Lean in the original 0.5.0 release (Lean 4.19) by modules that are not in this repository; the modular search through 250 is separate computational evidence |
 | Do global totals after two deletions through $4m$ classify the missing pair? | **No for every $m\ge7$.** Even the surviving graphs can be nonisomorphic. | Lean counterexample family |
-| Is $D_2=\max(4m,\lfloor(9m-5)/2\rfloor)$ the exact depth for every pair? | The lower bound is proved. The upper bound remains open in this project. | Lean lower bound for every scale. A single global total at $D_2$ distinguished every pair class at scales 1–17 in the computations |
+| Is $D_2=\max(4m,\lfloor(9m-5)/2\rfloor)$ the least depth that distinguishes all inequivalent missing pairs at each positive scale? | At every positive scale some comparison requires at least this depth. Sufficiency for all comparisons remains open. | Lean lower bound (`pair_lower_bound_revised`). A single global total at $D_2$ distinguished every pair class at scales 1-17 in the computations |
 | Do distance and angle resolve the ambiguity? | With matched endpoint classes and an axial anchor, squared distance suffices. In general even the Gram matrix fails. | Lean positive theorem and counterexample |
 | Can we recognize joint symmetry if both coordinates are known? | Yes. One common signed permutation gives an exact test. There is also an equivalent construction with two ordinary counts in a larger intact graph. | Lean at all scales |
 
@@ -143,7 +145,7 @@ Encode the ordered pair by $p+(4m+1)q$ in a larger intact crystal at scale $M=4m
 `Vacancy.joint_reduction` proves an equivalence. At each positive scale, the conjunction of the two requested claims is true exactly when the following three statements hold.
 
 1. **Separate the remaining site keys.** Prove that two incomparable keys satisfying `FCC.FarCrossing` cannot have equal terminal counts.
-2. **Recover the two individual endpoint classes.** Prove `Vacancy.Wave.RecoversEndpoints` at $D_2$. Where one endpoint already matches, `Vacancy.pair_cancellation` forces the first difference between the other endpoints to coincide exactly in time and signed size with the first cross-walk difference.
+2. **Recover the two individual endpoint classes.** Prove `Vacancy.Wave.RecoversEndpoints` at $D_2$. Compare two pairs of distinct sites at positive scale. Suppose the deletion totals agree at every round through $D$, one endpoint class matches and the other differs. Then `Vacancy.pair_cancellation` puts the first difference of the unmatched site counts and the first difference of the cross-walk counts at the same round by $D$, with the same signed size.
 3. **Resolve incomparable orientations.** For matched endpoint classes with neither first-pair site axial, show that equal intact cross counts through $D_2$ imply a common symmetry whenever neither reflection chain exists. This is `Vacancy.NonaxialCross`.
 
 The most targeted next test is the third statement. Fix the two keys, enumerate their relative orientations modulo common signed permutations and endpoint exchange, and remove every pair ordered by a reflection chain. The surviving comparisons include the extremal quarter turns. A general proof needs a bound on the first uncancelled boundary contribution, including ties involving several faces. This is a research direction.
@@ -162,15 +164,15 @@ At scales 14–17 the program counts orbits independently by Burnside's lemma, c
 
 ## 6. Other geometric objectives
 
-| Objective | Proved in this release | Remaining boundary |
+| Objective | Proved in this repository | Remaining boundary |
 |---|---|---|
 | FCC and E₈ packing | Lebesgue fractions covered inside growing balls converge to $\pi/\sqrt{18}$ and $\pi^4/384$ for the exhibited packings, even with moving observation centers. Both are lower bounds for unrestricted optima. A Fourier cosine criterion gives an upper bound for arbitrary separated sets under explicit analytic conditions. | The local E₈ sharp upper bound needs the spectral witness. The local Kepler upper bound also remains outstanding. The two external projects are separately versioned. |
 | Foam | At volume $32r^3$, the minimum area among affine images of the flat Kelvin cell is $r^2(12+24\sqrt3)$. Equality holds exactly for similarities. Six reference tetrahedron edges test equality. The proof covers Lebesgue volume, 14 boundary charts, null face overlaps and tiling transport. | This leaves general equal-volume foams and curved interfaces unresolved. |
-| Hat | For the exact eight-kite Hat on the common kite grid, each tile forces an opposite-handed neighbor among five specified probes. For a finite family of one hand, at least one distinct opposite-handed probe neighbor per eight tiles is forced. Both hands occur infinitely often. | The proof assumes grid alignment. It does not force a hierarchy or prove full geometric aperiodicity. |
+| Hat | In a tiling of the plane by exact eight-kite Hats on the common kite grid, each tile has an opposite-handed neighbor among five specified probes. Any finite selection of $n$ tiles of one hand has at least $n/8$ distinct opposite-handed probe neighbors in that tiling. Both hands occur infinitely often in it. | The proof assumes grid alignment. It does not force a hierarchy or prove full geometric aperiodicity. |
 | Origami | A single jointly continuous sheet map folds the original four-panel A-module net onto the entire boundary of $A_2$. Each panel retains its metric and every panel’s relative interior avoids each other closed panel throughout. | Ideal zero thickness. Boundary contact is allowed. General nets and finite thickness require separate analysis. |
 | Gyrovector spaces | Möbius and Einstein laws, isometric gyrations, scalar multiplication, hyperbolic distance, constant-speed geodesics, the hyperboloid model and Lorentz boost composition for any real inner-product space, including infinite dimensions. | Speed limit one. The hyperbolic metric is an explicit function. Completeness, geodesic uniqueness and variable curvature are outside the claims. |
 
-The separate density proofs are tied to the same definition of upper density. In the 0.5.0 release, under Lean 4.19, the interface was checked against the definitions extracted from both pinned external packing projects, with the corresponding external optimality theorem as an explicit premise. Those adapter files, source inventories and hash reports are not in this repository, and neither external proof tree was kernel-replayed. The global optimality of the FCC and E8 densities is therefore not proved here.
+The separate density proofs are tied to the same definition of upper density. In the original 0.5.0 release (Lean 4.19), the interface was checked against the definitions extracted from both pinned external packing projects, with the corresponding external optimality theorem as an explicit premise. Those adapter files, source inventories and hash reports are not in this repository, and neither external proof tree was kernel-replayed. The global optimality of the FCC and E8 densities is therefore not proved here.
 
 ## Reading and verification
 

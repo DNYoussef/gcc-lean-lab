@@ -1,6 +1,11 @@
 import Synergetics.BoxBase
 
-/-! # A directed recurrence at the first reachable diagonal -/
+/-! # A directed recurrence with a prescribed number of diagonal moves
+
+The caller supplies the length `n` and the number `s` of moves by `(0,1,1)`.
+While a diagonal move remains, the two moves that decrease the first coordinate
+and increase one transverse coordinate are also available. The diagonal moves can
+therefore be interleaved with them. The recurrence does not minimize the length. -/
 set_option autoImplicit false
 namespace Synergetics.Vacancy.Twist
 open Synergetics.FCC

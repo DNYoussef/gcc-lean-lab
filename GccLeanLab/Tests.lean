@@ -1,18 +1,14 @@
 /-
 # Lean tests for the GCC Mathlib lab capstone
 
-Concrete, kernel-checked instantiations of every section of
-`GccLeanLab/Capstone.lean` (= `GCC_Mathlib_Lab_Capstone.lean` from the
-2026-06-11 multi-model relay, with the predicted `MulCommMagma -> CommMagma`
-fix applied).
+Representative kernel-checked examples for the active `GccLeanLab/Capstone.lean`,
+which was derived from the 2026-06-11 relay artifact. The active copy includes
+compile fixes such as the import/header order and the change from `MulCommMagma`
+to `CommMagma`.
 
-Test philosophy, matching the relay's own doctrine:
-* every abstract theorem gets at least one concrete instantiation
-  (if the typeclass assumptions are wrong, these `example`s fail to elaborate);
-* every computable claim gets a kernel-evaluated witness (`by decide`),
-  so the numbers are checked, not asserted;
-* safety theorems (positivity, boundedness) are exercised through their
-  `.property` route to confirm illegal states really are unrepresentable.
+The examples check selected theorems at the stated types. Some examples use kernel
+evaluation (`by decide`), and the subtype examples check their positivity or
+boundedness properties.
 -/
 
 import GccLeanLab.Capstone
@@ -110,7 +106,9 @@ example : gmean (Equiv.refl ℝ) midpointMean 2 4 = 3 := by
 
 /-- The phi-demotion tombstone, concretely: rescaling coordinates (here by 2,
 but `gmean_scale_recoord` holds for any nonzero `c`, e.g. `1 / Real.log phi`)
-changes nothing about the generated midpoint mean. Log base is unobservable. -/
+leaves the generated midpoint mean unchanged. Changing the base of a logarithm chart also
+rescales its coordinates and preserves the midpoint mean. The generated multiplicative identity
+`gone` can depend on the log base. -/
 example (x y : ℝ) :
     gmean (recoord (Equiv.refl ℝ) (scaleMeanAuto 2 (by norm_num))) midpointMean x y
       = gmean (Equiv.refl ℝ) midpointMean x y :=
@@ -131,7 +129,7 @@ example (x y : ℤ) :
 example : scalarize 1 1 bad_f₁ bad_f₂ Triad.middle = 120 := by decide
 example : scalarize 1 1 bad_f₁ bad_f₂ Triad.left = 100 := by decide
 
--- the nonconvexity, witnessed: equal weights strictly prefer an endpoint
+-- Equal weights give the left endpoint a smaller score than the middle point.
 example : scalarize 1 1 bad_f₁ bad_f₂ Triad.left
     < scalarize 1 1 bad_f₁ bad_f₂ Triad.middle := by decide
 
@@ -180,8 +178,8 @@ example (g : PosReal → ℝ) (h : ℝ) (x : PosReal) :
     0 < (multiplicativeEuler g h x).1 :=
   multiplicativeEuler_pos g h x
 
-/-- Closed form of the multiplicative Euler step: it multiplies the state by
-`exp (h * r)` — geometric stepping, as intended. -/
+/-- With the constant rate function `(fun _ => r)`, the multiplicative Euler step
+multiplies the state by `exp (h * r)`. -/
 example (r h : ℝ) (x : PosReal) :
     (multiplicativeEuler (fun _ => r) h x).1 = x.1 * Real.exp (h * r) := by
   simp [multiplicativeEuler, chartEuler, logChart, smul_eq_mul, Real.exp_add,
@@ -247,9 +245,8 @@ example : |(0.5 : ℝ)| < |bgTransform (-0.1) (0.5 : ℝ)| :=
 example : |(3 : ℝ)| < |bgTransform 0.8 (3 : ℝ)| :=
   bgTransform_expands_of_half_lt_k (by norm_num) (by norm_num)
 
--- k(L) structural facts at the production constants: the affine form is
--- antitone, and over [1, 10^12] its range EXITS the safe window (the lower
--- end is negative) - which is why the Python optimizer path clamps k
+-- For these coefficients the examples evaluate k(1) and check a range enclosure
+-- on [1, 10^12] whose lower endpoint is negative.
 example : kOf (-0.0137) 0.1593 1 = 0.1593 := by
   norm_num [kOf]
 example (L : ℝ) (h1 : 1 ≤ L) (h2 : L ≤ (10 : ℝ) ^ (12 : ℝ)) :
@@ -285,7 +282,7 @@ example : f007Deriv (fun _ => 1) id id id (fun x => x + 1) 0 = 0 := by
   rw [f007_meta]
   simp
 
--- meta-derivative linearity with non-constant weights
+-- Meta-derivative additivity with a nonconstant second weight.
 example (f g : Real -> Real) (a : Real)
     (hf : DifferentiableAt Real f a) (hg : DifferentiableAt Real g a) :
     metaDeriv (fun _ => 2) (fun x => x) (fun x => f x + g x) a
@@ -303,7 +300,7 @@ example : bgDeriv (scaledPowFlow (Subtype.mk 5 (by norm_num)) 3) (Subtype.mk 2 (
   bgDeriv_scaledPowFlow _ 3 _
 
 -- the audit tombstone: the corrected odd square root is a genuine chart;
--- both round trips hold by construction (the Python original failed them)
+-- Both round trips follow from the inverse laws of the Lean equivalence.
 example (x : ℝ) : signSqrtChart.symm (signSqrtChart x) = x :=
   signSqrtChart.symm_apply_apply x
 example (y : ℝ) : signSqrtChart (signSqrtChart.symm y) = y :=
@@ -322,12 +319,12 @@ example : metaDeriv (fun _ => 1) (fun _ => 2)
   meta_ftc_I (s := 1) continuous_const (fun _ => one_pos) continuousOn_id
     ⟨by norm_num, by norm_num⟩
 
--- META_FTC_II with non-constant output weight
+-- META_FTC_II with second weight `v(t) = t` evaluated at the argument
 example : metaIntegral (fun _ => 2) (metaDeriv (fun _ => 2) (fun x => x) Real.exp) 0 1
     = metaChange (fun x => x) Real.exp 0 1 :=
   meta_ftc_II 0 1 (fun _ => two_pos)
 
--- LANE_EMDEN_N5_REGULAR at xi = 1, and the regular start
+-- LANE_EMDEN_N5_REGULAR at xi = 1, and the initial value at xi = 0
 example : deriv (deriv laneEmdenN5) 1 + 2 * deriv laneEmdenN5 1 / 1
     + laneEmdenN5 1 ^ 5 = 0 := laneEmdenN5_ode one_ne_zero
 example : laneEmdenN5 0 = 1 := laneEmdenN5_initial.1

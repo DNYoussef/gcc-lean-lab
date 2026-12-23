@@ -32,9 +32,9 @@ What is PROVED here (no proof placeholders anywhere):
                       a log-base change cannot be assumed to preserve
                       multiplication. (sect. 5, 5b)
   6. PARETO         — Any minimizer of a positive-weight scalarization is
-                      Pareto-optimal; the converse fails in general, so
-                      positive weights alone can miss some Pareto points.
-                      (sect. 6)
+                      Pareto-optimal. Positive weights can still miss some
+                      Pareto points. Section 6 uses two natural-number
+                      scores and two positive natural-number weights.
 
 What is deliberately NOT claimed: anything analytic (limits, ℝ, measure)
 — that needs Mathlib (`Equiv`, `CommRing`, `deriv`); porting notes at the end.
@@ -69,23 +69,22 @@ discrete forward difference operator built from a generator, with divided
 differences, appears in [BoruahHazarika2016] (sect. 5; the parts we read record no fundamental
 theorem or telescoping argument).
 The page [WikiQuasiArith2026] defines a quasi-arithmetic mean by averaging after a
-continuous injective generator on an interval and applying the inverse, and states,
-without proof, that an affine change of generator with nonzero slope leaves it unchanged. A
+continuous injective generator on an interval and applying the inverse. Changing
+the generator by an affine map of nonzero slope leaves the mean unchanged. A
 minimizer of a positive-weight scalarization
 being Pareto-optimal, and a Pareto point missed by every admissible nonzero weight
 vector, are textbook ([BoydVandenberghe2004], sect. 4.7.4). An indefinite product reconstructs a
-positive sequence from its successive ratios once
-the initial value is fixed; [WikiIndefProduct2026] describes it as a discrete version of
-the geometric integral, and the sections read state no telescoping theorem.
+positive sequence from its successive ratios once the initial value is fixed.
+[WikiIndefProduct2026] describes the discrete counterpart of the geometric integral.
 We did not find the exact combination "one telescoping theorem and one
 straight-line iff for every generator over an abstract commutative ring" stated in
 the sources consulted; each step is elementary, so this says little about
 whether it is written down elsewhere.
 
 How the routes compare. Transport (section 2) and the razor (section 3): both
-constructions transport operations along a bijection. Mathlib packages the ring
-structure through injectivity of the forward map and provides a `RingEquiv`; this file
-proves the chosen laws one by one with rewrites. Discrete FTC and straight lines
+constructions transport operations along a bijection. For the corresponding
+Mathlib declarations see [MathlibTransfer2026]. Here the chosen laws are proved one by
+one with rewrites. Discrete FTC and straight lines
 (section 4): the notes give no published proof of either exact statement to compare
 with; here `gFTC` uses induction and `shuffle`, and the straight-line result uses the
 one-step recurrence and its converse. Scalarization (section 6): the same argument as
@@ -118,10 +117,11 @@ A generator is a bijection `g : α ≃ β` between a carrier `α` (raw
 observations) and a base `β` (the coordinate system where structure lives).
 Here `Gen` is one coordinate bijection with an explicit inverse. Grossman and Katz use
 separate input and output coordinates (alpha and beta, sect. 6.8 of [GrossmanKatz1972]);
-the one-to-one real generator of [BoruahHazarika2016] (sect. 2) gives a related
-construction: it is injective, so taking its image as codomain makes it a bijection, though
-section 2 additionally needs a commutative ring structure on the base. In the GCC search loop the
-generators are the family called Gamma. -/
+see the one-to-one real generator in [BoruahHazarika2016], sect. 2. Its range B
+becomes the carrier here. Restricting the codomain to B gives a bijection.
+Their encoding of ordinary real coordinates as elements of B corresponds to
+`g.inv`. Its inverse is `g.to`. The ring required in section 2 lives on the
+coordinate side. In the GCC search loop this family is called Gamma. -/
 
 /-- A coordinate generator: a bijection from carrier `alpha` onto base `beta`.
 The fields are the forward map `to`, the backward map `inv`, and the two
@@ -407,10 +407,13 @@ theorem const_gdiff_iff (g : Gen α β) [CRing β] (f : Nat → α) (c : β) :
 Generated means and changes of generator. The generated mean `M_g(x,y) = g^-1(m(g x, g y))`
 takes the base mean `m` of the two coordinates and maps the result back. The theorem
 below proves that composing the generator with a bijection that preserves the fixed base
-mean leaves the generated mean unchanged. For the real midpoint, the continuous
-preserving bijections are `t |-> p*t + q` with `p != 0` (midpoint form of Jensen's
-functional equation; background, not proved here, and it needs a regularity hypothesis:
-without one there are non-affine preservers). For a logarithm base `b > 0`, `b != 1`, the
+mean leaves the generated mean unchanged. An informal real example follows.
+Every continuous bijection preserving midpoints on the real line is affine.
+Subtract its value at zero to obtain h with h(0) = 0. The midpoint identity
+gives h(2x) = 2h(x), hence h(x+y) = h(x) + h(y). It follows that h(q) = q*h(1)
+on the rationals and then on the reals by continuity. Conversely, an affine
+map of nonzero slope is a midpoint-preserving bijection.
+For a logarithm base `b > 0`, `b != 1`, the
 change of base scales coordinates by `1/log b`; this leaves the geometric mean
 unchanged. A scale other than 1 changes transported multiplication: for example the
 generated product of the natural base with itself changes from `exp 1` to `exp (1/log b)`
@@ -488,10 +491,10 @@ negation.  This section makes the precision layer explicit: operation-wise
 invariance is certified only when the re-coordinatization is compatible with
 that operation.
 
-This is the formal version of the log-base caveat: changing log base by a
-nonzero scalar preserves additive-coordinate calculus and midpoint generated
-means, but it is not automatically invisible for every transported ring
-operation unless the coordinate change is a ring automorphism of the base.
+The lemmas below prove invariance under a base ring automorphism. For an
+informal illustration, multiplying log coordinates by a nonzero scalar
+preserves addition and midpoints. It need not preserve multiplication.
+The real logarithm example is outside the formal development.
 -/
 
 /-- A base bijection preserving addition, multiplication, negation, zero and one. These
@@ -572,8 +575,8 @@ theorem gone_recoordRing (g : Gen α β) [CRing β] (r : RingAuto β) :
 
 /-! ## §6  Scalarization vs the Pareto frontier
 
-The MetaSearch critique, formalized. Scores are natural numbers (think: discretized
-error / complexity / instability). Every minimizer of a positively weighted sum is
+The MetaSearch example uses two natural-number scores and two positive
+natural-number weights. Every minimizer of this weighted sum is
 Pareto-optimal, so scalarization is *sound*. It is not *complete*: the three-point
 example below has a Pareto-optimal point that minimizes no positively weighted sum. -/
 
@@ -754,9 +757,9 @@ To upgrade this skeleton in a Mathlib project:
   * sect. 4 analytic version: let `g.to` be a bijection from the carrier onto the reals and
     put `u x = g.to (f x)`. Where `u` is differentiable, define the generated derivative as
     `g.inv (u' x)`, and the generated integral of `h` by integrating `g.to (h x)` and
-    applying `g.inv`. If `u` is continuously differentiable on an open interval containing
-    `[a,b]`, the ordinary FTC gives `g.inv (u b - u a)` for the generated integral of the
-    generated derivative.
+    applying `g.inv`. For `u` continuously differentiable on an open interval containing
+    the closed interval between a and b, the ordinary FTC gives `g.inv (u b - u a)`
+    for the generated integral of the generated derivative.
   * sect. 5, real midpoint preservers: classifying the continuous or monotone preserving
     bijections needs Jensen's functional equation. (The Kolmogorov-Nagumo representation
     theorem is a different statement, about when a mean has a quasi-arithmetic form.)

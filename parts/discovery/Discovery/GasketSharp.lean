@@ -9,11 +9,13 @@ under p. Its entropy is H = `entropy` and its dissipation is D = `dissipation u 
 file `Discovery.Heat` proves 12 H <= D, with equality only when H = 0 (`entropy_twelve`). Here we
 show that 12 cannot be raised, even if we only look at laws with every vertex weight positive and
 densities within any radius rho > 0 of 1:
-* `necessary`: if 8 H <= C D holds for all such experiments, then C >= 2/3 (the resistance diameter
+* `necessary`: for C >= 0, if 8 H <= C D holds for all such experiments, then C >= 2/3
+  (the resistance diameter
   of the gasket graph, `diameter_exact`), so 8/C <= 12.
-* `sharp_rate`: let rho > 0. Over normalized experiments with H > 0 that pass a test admitting
-  every full-support experiment with |u k - 1| <= rho at every vertex k, the infimum of D/H is
-  exactly 12, and every quotient exceeds 12.
+* For `sharp_rate`, take rho > 0. The test must accept every p positive
+  on the level-n vertices and every positive u within rho of 1 at all
+  vertices, even before normalization. Among normalized experiments passing
+  the test with H > 0, the infimum of D/H is 12 and each quotient exceeds 12.
 * `infimum` and `local_infimum`: the infimum is 12 with no restriction, and 12 with the full-support,
   within-rho restriction, at every level n.
 * `counterexample`: for every k > 12 there is a full-support experiment within rho of 1 with
@@ -22,14 +24,15 @@ densities within any radius rho > 0 of 1:
 Idea of the argument. This is the abstract sharpness lemma `rate_lemma` (`Discovery.SharpRate`)
 applied to R = 2/3, since 8/R = 12. Its three inputs are: D >= 0 (a sum of nonnegative terms), the
 strict inequality 12 H < D when H > 0 (`entropy_twelve`), and a necessity statement (`necessary`).
-For necessity, fix a potential f and a pair i, j. For small delta, `spread_on` gives a full-support
-law p putting most of its mass on the pair, so that (1 - delta)(f i - f j)^2 <= 4 variance_p(f).
-`variance_local` then applies the local certificate to probe densities equal to
-1 + t (f - mean_p f) on level n and within delta (at most rho) of 1 at every vertex, for small t:
-their entropy and dissipation are, to leading order, t^2 variance/2 and t^2 energy, so cancelling
-t^2 gives 4 variance_p(f) <= C energy f. Combining,
-(1 - delta)(f i - f j)^2 <= (1 + delta) C energy f, and delta -> 0 (`close_order`) gives
-(f i - f j)^2 <= C energy f for all f, that is, C is at least the resistance diameter 2/3.
+For necessity fix f and vertices i, j. Given 0 < delta < 1, `spread_on`
+chooses a full-support law p with
+(1 - delta) (f i - f j)^2 <= 4 variance_p(f).
+For this law `variance_local` uses probes within the fixed radius rho > 0
+and gives the exact bound 4 variance_p(f) <= C energy f. The tolerance
+delta controls the choice of p independently of rho. Since C energy f
+is nonnegative we may enlarge the right side to (1 + delta) C energy f.
+Then `close_order` removes delta, giving (f i - f j)^2 <= C energy f.
+Now `diameter_exact` gives C >= 2/3.
 
 Comparison with the literature. The conductance (5/3)^n is the standard renormalization of the
 gasket [CucuringuStrichartz2008] (p. 320; the standard energy has renormalization factor 3/5). The
@@ -40,20 +43,21 @@ with nonzero gap to boundary values 0 and 1: R is then the least constant in the
 The value 2/3 for the resistance diameter and the resulting sharp constant 12 over vertex laws
 were not found stated in the sources consulted. On a finite network with at least two vertices,
 nonnegative conductances and positive-conductance paths between every pair, the same method gives
-the sharp rate 8/R of `Discovery.SharpRate`, with R the resistance diameter. Bobkov and Tetali discuss
-fixed two-point laws in
-[BobkovTetali2006] (Example 3.9, and the biased two-point constants are in Example 3.8, formula
-(3.11)). The linearization idea in `necessary` is the one used in [BobkovTetali2006]
-(Proposition 3.5): apply the inequality to small perturbations 1 + f/n of the constant density at
-a fixed law and let n grow. Here we use that linearization for each full-support law in a family
-whose mass concentrates on a chosen pair of vertices, which is what reaches the resistance
-diameter.
+the sharp rate 8/R of `Discovery.SharpRate`, with R the resistance diameter.
+[BobkovTetali2006] treats the biased cube in Example 3.8, (3.11), p. 12,
+and a general two-point kernel in Example 3.9, p. 13. Their Proposition 3.5
+on p. 9 uses a related linearization. The proof on p. 10 tests (3.3)-(3.5)
+on f/n at a fixed law as n grows. Here we obtain a variance bound for
+each full-support law in a family concentrating on a chosen pair.
 
 References
 [BobkovTetali2006] S. G. Bobkov, P. Tetali, "Modified Logarithmic Sobolev Inequalities in Discrete
   Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
+  Numbering follows the authors' manuscript at https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf
 [CucuringuStrichartz2008] M. Cucuringu, R. S. Strichartz, "Infinitesimal resistance metrics on
-  Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917. -/
+  Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917.
+  Pages 319-320, (1.1) and the standard energy normalization.
+  https://www.stats.ox.ac.uk/~cucuring/Infinitesimal_Resistance_Metrics.pdf -/
 noncomputable section
 namespace Discovery.Gasket
 open GK GK.Gasket GK.EntropyMixing
@@ -92,11 +96,13 @@ theorem necessary (n : ℕ) {ρ C : ℝ} (hr : 0 < ρ) (hc : 0 ≤ C)
   rw [energy_eq] at l
   exact ((v f).trans l).trans (le_mul_of_one_le_left y (by linarith))
 
-/-- Fix rho > 0. Among normalized experiments with H > 0 passing a test that admits every
-full-support law and density within rho of 1, the infimum of D/H is exactly 12, and every quotient
-exceeds 12 (`StrictInf`). This is
-`rate_lemma` with R = 2/3: nonnegativity of D, the strict bound 12 H < D from `entropy_twelve`, and
-`necessary` for the matching lower bound on any valid constant. -/
+/-- Fix rho > 0. The hypothesis `incl` requires `test p u` whenever p is
+positive on `graphVertices n` and u is positive with |u k - 1| <= rho for
+every vertex k. The test must accept these inputs even if unnormalized.
+The set `rates` then requires normalization, passage of the test and H > 0.
+Its infimum is 12 and every quotient exceeds 12. The proof uses `rate_lemma`
+with R = 2/3, D >= 0, `entropy_twelve` for strictness and `necessary` for
+the lower bound on every valid constant. -/
 theorem sharp_rate (n : ℕ) {ρ : ℝ} {test : Data → (Vertex → Pos) → Prop}
     (hr : 0 < ρ) (incl : ∀ p u, (∀ i ∈ graphVertices n, 0 < p i) → Near ρ u → test p u) :
     StrictInf (rates n test) 12 := by

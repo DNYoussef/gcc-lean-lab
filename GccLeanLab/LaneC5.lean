@@ -2,30 +2,27 @@
 # Lane C5: the eight owner-resolved registry entries (2026-11-22)
 
 Lean counterparts of the eight entries of meta-calculus-portfolio
-docs/FORMULA_CLAIMS.json that the owner resolution of the Lane C triage
-(private audit notes, not published,
-section "Resolution") moved to PROVABLE_NOW under the rule "classify by the
-narrowest precise statement the entry makes". Only those narrow statements
-are proved here; the broader claim of each entry is recorded as not covered
-in the docstrings and in docs/THEOREM_MAP.md section 7. ASCII only
+docs/FORMULA_CLAIMS.json selected for the Lane C queue by their
+narrowest precise statements. The scope of each result is given in the
+docstrings and in docs/THEOREM_MAP.md section 7. ASCII only
 (repository rule).
 
 What the file proves, in plain words. Eight short results, each a narrow statement
 of a registry entry:
 (1) the horizon-area form of the Bekenstein-Hawking entropy is the same expression
 as the r_s form of LaneC4, and equals A/4 in Planck units (pure algebra);
-(2) the scale-dependent generator F006 is an odd, C1, strictly increasing bijection
-of R, hence a chart in the sense of `Chart`;
-(3) along a flow line, the 1+log lapse equation plus the ADM volume equation give
-`alpha - log gamma` constant;
+(2) for every positive scale `l`, the generator F006 is an odd, C1, strictly
+increasing bijection of R, hence a chart in the sense of `Chart`;
+(3) along a curve satisfying the scalar lapse and volume hypotheses,
+`alpha - log gamma` is constant;
 (4) algebra of the flat Friedmann equations, ending in the deceleration parameter
 `q = (rho_m/2 + rho_r - rho_vac)/(rho_m + rho_r + rho_vac)`;
 (5) finite-matrix facts about row-stochastic matrices: closure under products,
 eigenvalues of modulus at most 1, and the power-law form of eigenmode decay;
 (6) the affine change of variables behind the triangle normalization 18/(L1 L2 L3);
 (7) the Lane-Emden equation from radial hydrostatic equilibrium of a polytrope;
-(8) the Czachor oscillator levels `f^-1(f(alpha) f(beta) (2n+1))` in a transported
-arithmetic, with equal spacing in chart coordinates.
+(8) the algebra of the sequence `f^-1(f(alpha) f(beta) (2n+1))` from Czachor's
+level formula, with constant signed spacing in chart coordinates.
 
 The idea of each argument. The entropy and Friedmann parts (1), (4) rearrange scalar
 expressions. The triangle part (6) evaluates an affine map and its determinants. The oscillator
@@ -45,29 +42,30 @@ and arguments used in this file. For (7) both [Poly2011] and the Lean proof solv
 balance for the enclosed mass and differentiate; [Poly2011] substitutes the polytropic law after
 combining the two equations into one Poisson-type equation, while Lean substitutes it while
 solving for the mass. A variant of order.
-For (3), for the `N = 2` case [Alc2003] integrates to `alpha = h + log gamma`, with `h`
-constant in time and allowed to vary in space; Lean follows one flow line and proves
+For (3), [Alc2003] gives `alpha = h + log gamma` for `N = 2` with the volume measured
+along the normal observers. Lean assumes the scalar lapse and volume laws along a curve and proves
 `alpha(t) - log gamma(t) = alpha(0) - log gamma(0)` for every `t`. For (5) the bound is
 Lemma 12.1(i) of [LPW2017], whose proof the book
 leaves as Exercise 12.1; the hint there (a max-norm bound on `P f`, applied to an
 eigenfunction) is the same argument as ours. For (8) the level formula
-is [Cz2016] Eq. (13). F006 is defined by the project registry; no published proof of its
-strict increase or surjectivity is cited here. Scope statements above (what is not
-formalized) stand.
+is [Cz2016], Sect. 4.6, eq. (13). F006 is defined by the project registry.
 
 References.
 [Alc2003] M. Alcubierre, "Hyperbolic slicings of spacetime: singularity avoidance and
 gauge shocks", Class. Quantum Grav. 20, 607-624, 2003, arXiv:gr-qc/0210050.
-[Poly2011] Lecture notes "Polytropes" (Princeton University astrophysics course A403,
-unsigned), file stamped 2011, www.astro.princeton.edu, course page A403.
-[LPW2017] D. A. Levin, Y. Peres, with E. L. Wilmer, "Markov Chains and Mixing Times",
-2nd edition, American Mathematical Society (year not printed in the text we read), Chapter 12.
+[Poly2011] "Polytropes", Princeton University astrophysics course A403 notes,
+https://www.astro.princeton.edu/~gk/A403/polytrop.pdf.
+[LPW2017] D. A. Levin and Y. Peres, with contributions by E. L. Wilmer,
+"Markov Chains and Mixing Times", second edition, American Mathematical Society, 2017,
+https://darkwing.uoregon.edu/~dlevin/MARKOV/mcmt2e.pdf.
 [Cz2016] M. Czachor, "Relativity of arithmetic as a fundamental symmetry of physics",
-Quantum Studies: Mathematics and Foundations 3, 123-133, 2016, arXiv:1412.8583.
-[WikiBH2026] Wikipedia, "Black hole thermodynamics" (History section).
-[WikiDecel2026] Wikipedia, "Deceleration parameter".
-[WikiFried2026] Wikipedia, "Friedmann equations", Sect. Equations.
-[WikiBary2026] Wikipedia, "Barycentric coordinate system".
+Quantum Studies: Mathematics and Foundations 3, 123-133, 2016, doi:10.1007/s40509-015-0056-4.
+[Hawking1975] S. W. Hawking, "Particle Creation by Black Holes", Communications in
+Mathematical Physics 43, 199-220, 1975, doi:10.1007/BF02345020.
+[AstierPain2012] P. Astier and R. Pain, "Observational evidence of the accelerated expansion
+of the universe", C. R. Physique 13, 521-538, 2012, arXiv:1204.5493.
+[MollerTrumbore1997] T. Moller and B. Trumbore, "Fast, Minimum Storage Ray-Triangle Intersection",
+Journal of Graphics Tools 2(1), 21-28, 1997, doi:10.1080/10867651.1997.10487468.
 -/
 
 import GccLeanLab.LaneC4
@@ -83,12 +81,9 @@ namespace GCC
 Registry: `S_BH = k_B c^3 A / (4 G hbar) = k_B c^3 pi r_s^2 / (G hbar)`.
 Narrow statement: with `A = 4 pi r_s^2` the two forms agree, and in Planck
 units the entropy is `A / 4`. The entropy-area law itself is not formalized.
-The formula `S = k_B A / (4 l_P^2)` is the one printed in [WikiBH2026] (History
-section, attributed there to Bekenstein 1972-73 for the area proportionality and Hawking
-1974 for the factor 1/4); the same page writes `S = A / 4` in geometrized units, in its
-section "Interpretation of the laws". The numeric formula `S = A / 4` uses `k_B = c = G = hbar = 1`,
-exactly the substitution in `bhEntropyArea_natural` below. Each result is a rewriting of one
-fixed expression. -/
+[Hawking1975], p. 199, uses `A / 4` as the black hole's entropy term. Here
+`l_P^2 = G hbar / c^3`, and `bhEntropyArea_natural` substitutes `k_B = c = G = hbar = 1`
+into the area formula. -/
 
 /-- Horizon area `A = 4 pi r_s^2`. -/
 def horizonArea (G M c : Real) : Real := 4 * Real.pi * schwarzschildRadius G M c ^ 2
@@ -354,20 +349,19 @@ theorem f006Chart_apply (l : Real) (hl : 0 < l) (x : Real) : f006Chart l hl x = 
 
 /-! ## 3. NR_1PLUSLOG_SLICING: the scalar gauge and its log-volume relation
 
-Registry: `(d_t - L_beta) alpha = -2 K alpha`. Narrow statement: along one
-flow line of `d_t - L_beta`, parametrized by t, the lapse obeys
-`alpha' = -2 K alpha`; with the ADM volume evolution
-`(log sqrt gamma)' = -alpha K` taken as a hypothesis, `alpha - log gamma`
-is constant, so `alpha = 1 + log gamma` for `alpha = gamma = 1` at t = 0
-(the name "1+log"). The Lie derivative, the 3+1 split and the derivation of
-the volume equation are not formalized.
-Source: in [Alc2003], Sect. II.1, Eq. (10) gives the volume evolution
-`d/dt sqrt(gamma) = -alpha K sqrt(gamma)`, and Eqs. (14)-(16) give the integrated 1+log family:
-for `f = N/alpha` it has `alpha = h + (N/2) log gamma` with `h` constant in time, and the Lean
-hypotheses use `N = 2`. The source describes the Bona-Masso family
-`(d_t - L_beta) alpha = -alpha^2 f(alpha) K`; there the relation holds for zero shift or for
-the volume seen by normal observers. Here we assume `(log sqrt gamma)' = -alpha K` directly along
-one flow line, and the initial values `alpha(0) = gamma(0) = 1` fix the constant: `h = 1`. -/
+Registry: `(d_t - L_beta) alpha = -2 K alpha`. Lean assumes the scalar lapse
+equation `alpha' = -2 K alpha` and the scalar volume equation
+`(log sqrt gamma)' = -alpha K` along a curve. These give constant
+`alpha - log gamma`, hence `alpha = 1 + log gamma` from `alpha = gamma = 1` at t = 0.
+
+In [Alc2003], arXiv v2, Sect. II.A, eqs. (9)-(10) give the ADM volume evolution for
+normal observers. Eq. (14) integrates `f = N/alpha` to `alpha = h + (N/2) log gamma`
+with `h` constant in time. Lean uses `N = 2`. The scalar volume equation applies in
+coordinates with zero shift, carried by the normal observers. For a coordinate determinant
+in a nonzero shift, the weight-one density `sqrt gamma` gives
+`(log sqrt gamma)' = -alpha K + partial_i beta^i` along `dx/dt = -beta`. In these
+coordinates the Lean scalar volume hypothesis requires the shift divergence to vanish
+along the curve. -/
 
 /-- Right-hand side of the 1+log condition. -/
 def onePlusLogRHS (alpha K : Real) : Real := -2 * K * alpha
@@ -425,15 +419,11 @@ matter (w = 0), radiation (w = 1/3) and vacuum (w = -1), energy densities.
 Narrow statement: these algebraic consequences, with both Friedmann
 equations taken as hypotheses at one instant. Deriving the Friedmann
 equations from the Einstein equations is not formalized.
-Source: the Friedmann equation and acceleration equation are [WikiFried2026] Sect.
-Equations; in units with `c = 1` they have the form used here after setting curvature to zero
-and including the vacuum in the total density and pressure; the formula
-`q = (1/2) sum Omega_i (1 + 3 w_i)` and
-the matter, radiation and Lambda cases are [WikiDecel2026]. We did not find the relation
-`Lambda = 8 pi G rho_vac / c^4` written on those pages, though it is the standard textbook
-relation between the cosmological constant and the vacuum energy density; with
-`rho_vac` an energy per unit volume, equate `Lambda c^2 / 3` with `8 pi G rho_vac / (3 c^2)`;
-for `c != 0` this gives the registry's relation. -/
+[AstierPain2012], Sect. 2, eqs. (1)-(2), gives the Friedmann and acceleration equations
+in units with `c = 1` and explains how to include vacuum in the total density and pressure.
+Eq. (4) gives `q = (1/2) sum Omega_i (1 + 3 w_i)`. Here curvature is zero. With `rho_vac`
+an energy per unit volume, equating `Lambda c^2 / 3` with `8 pi G rho_vac / (3 c^2)`
+gives `Lambda = 8 pi G rho_vac / c^4` for `c != 0`. -/
 
 /-- Deceleration parameter `q = -a a'' / a'^2`. -/
 def decelParam (a a1 a2 : Real) : Real := -(a * a2) / a1 ^ 2
@@ -464,7 +454,7 @@ first equation then forces `a'/a`, hence `a'`, to be nonzero. Then
 `q = -(a''/a) / (a'/a)^2 = (rm/2 + rr - rv)/(rm + rr + rv)`: indeed
 `rho + 3p = rm + 2 rr - 2 rv`, and the factors `4 pi G / (3 c^2)` cancel against
 `8 pi G / (3 c^2)`, leaving `(rm + 2 rr - 2 rv) / (2 (rm + rr + rv))`. Compare
-[WikiDecel2026], `q = (1/2) sum Omega_i (1 + 3 w_i)`: in the flat model
+[AstierPain2012], eq. (4), gives `q = (1/2) sum Omega_i (1 + 3 w_i)`. In the flat model
 `Omega_i = rho_i / (rm + rr + rv)` and `w_i = p_i / rho_i` for a nonzero component, and the
 component values `0`, `1/3`, `-1` give `q = Omega_m / 2 + Omega_r - Omega_vac`. -/
 theorem frw_decel {G c a a1 a2 rm rr rv : Real} (hG : Ne G 0) (hc : Ne c 0) (ha : Ne a 0)
@@ -513,21 +503,20 @@ theorem frw_decel_single (r : Real) (hr : Ne r 0) :
 /-! ## 5. DIFFUSION_RG_HEURISTICS: finite Markov and eigenmode formulas
 
 Registry: `P >= 0; sum_j P_ij = 1; X_n = P^n X; gap = 1 - |lambda_2(P)|;
-decay_exponent = -log|lambda| / log 2`, with complex eigenpairs retained and
-fixed modes requiring lambda near +1, not unit modulus alone. Narrow
-statement: these finite-matrix facts. The renormalization-group reading is
-not formalized.
-Source: that every eigenvalue of a finite Markov transition matrix has modulus at most 1
-is [LPW2017] Lemma 12.1(i), and the absolute spectral gap of Sect. 12.2 is the gap below the
-largest modulus among eigenvalues other than 1. Lemma 12.1(iii) states that an irreducible,
-aperiodic chain has no eigenvalue -1. The proof of Lemma 12.1 is left to the reader
-(Exercise 12.1); its hint is the max-norm argument used here. `specGap lam` is the
-single-eigenvalue quantity `1 - |lam|`. To obtain the absolute spectral gap under the cited
-definition, choose an eigenvalue of largest modulus among those different from 1; if 1 is
-simple and another eigenvalue exists, this is the second eigenvalue in modulus order. The code
-does not select an eigenvalue from the spectrum. For a nonzero eigenvector, exact fixedness
-requires `lam = 1`; the relative change in one step is `|lam - 1|`, since
-`P v - v = (lam - 1) v`. -/
+decay_exponent = -log|lambda| / log 2`, with complex eigenpairs retained.
+For a nonzero eigenmode, exact fixedness is equivalent to `lambda = 1`. Nearness to 1 describes
+approximate fixedness through the relative one-step change discussed below.
+The formal results are about finite matrices.
+[LPW2017], Lemma 12.1(i), bounds the eigenvalue modulus. Exercise 12.1(a) uses the same
+maximum-norm argument. Sect. 12.2, eq. (12.6), defines the absolute spectral gap as 1 minus
+the largest modulus among eigenvalues different from 1. If the selection exists and 1 is
+simple, that modulus is second in modulus order. If the
+eigenvalue 1 is repeated, counting with multiplicity can give a different answer. For the
+two-state identity the second eigenvalue is 1 and the gap under that convention is zero.
+This matrix has no eigenvalue different from 1. `IsStochastic.specGap_mem` bounds
+`1 - |lam|` for a supplied eigenpair. Informally, for a nonzero eigenvector `v`, taking norms in
+`P v - v = (lam - 1) v` gives relative one-step change `|lam - 1|`. The formal example
+`flip_unit_modulus_not_fixed` exhibits a unit-modulus eigenvalue with a nonfixed eigenvector. -/
 
 section Markov
 
@@ -740,12 +729,10 @@ determinant, here `1/12`, which gives `18/(L1 L2 L3)`; an oriented differential 
 signed determinant `-1/12`. Lean proves the algebraic identity for all real `x, y` with its division
 convention. Differential forms,
 orientation and the canonical-form theorem are not formalized.
-Source: barycentric coordinates sum to 1 and give a point as a weighted average of the
-vertices, and the conversion described in [WikiBary2026] solves a two-by-two linear system,
-and its conversion discussion gives the determinant of the vertex-based system as twice the
-signed triangle area. Here the columns of the inverse linear map are `V1 - V3` and `V2 - V3`, so its
-determinant is -12, and the forward determinant is its reciprocal, -1/12. The coefficient 18 is
-the registry's normalization. -/
+[MollerTrumbore1997], Sect. 2, eq. (2), uses the affine reconstruction of a triangle
+from barycentric coordinates. Here the columns of the inverse linear map are
+`V1 - V3` and `V2 - V3`, giving determinant -12 and forward determinant -1/12.
+The coefficient 18 is the registry's normalization. -/
 
 /-- `L1 = y - 2x + 2` vanishes on the side through (2, 2) and (0, -2). -/
 def triL1 (x y : Real) : Real := y - 2 * x + 2
@@ -840,10 +827,10 @@ the resulting Lane-Emden equation are in [Poly2011] (eqs. poly.1 to poly.7; the 
 Chandrasekhar 1939 for the theory), there for a real positive index `n` and the boundary
 conditions `theta(0) = 1`, `theta'(0) = 0`. Our version works on an interval `0 < r < R`
 where theta > 0, for any real `n > -1`, with no boundary conditions at the center; it
-applies the same two equilibrium equations. We did not find the range `n > -1` discussed in
-the sources consulted. For the source's `n > 0`, setting `Kc = K rho_c^(1 + 1/n)` gives its
-scale, because `1 + 1/n - 2 = 1/n - 1`. The Lean theorem takes `Kc` as an independent positive
-constant and uses the stated pressure and density laws directly, so it also admits `n = 0`. -/
+applies the same two equilibrium equations. For the source's `n > 0`, setting
+`Kc = K rho_c^(1 + 1/n)` gives its scale, because `1 + 1/n - 2 = 1/n - 1`. The Lean theorem
+takes `Kc` as an independent positive constant and uses the stated pressure and density laws
+directly, so it also admits `n = 0`. -/
 
 /-- Equilibrium gives the ODE in r: `theta'' + 2 theta'/r + 4 pi G rho_c^2 / ((n+1) Kc)
 theta^n = 0` at every `r` with `0 < r < R`. Hypotheses: `G, Kc, rho_c > 0`, `n > -1` (used
@@ -975,19 +962,15 @@ Registry: `E_{n,f} = f^-1(f(alpha) f(beta) (2n + 1))`. Narrow statement: for
 a bijection `f : X ~ R` this is `(alpha (*) beta) (*) ((2_f (*) n_f) (+) 1_f)`
 in Czachor's operations (`m_f = f^-1(m)`), equivalently
 `alpha * beta * (2 * n + 1)` in the transported field `czachorField`
-(LaneC4 section 9); consecutive levels differ by `2_f (*) alpha (*) beta`;
-and for `alpha, beta > 0` and `kap < 1` the registry specialization of the positive power
-chart, `p = 1/(1 - kap)`, gives the level `alpha beta (2n+1)^(1-kap)`. That
-the ordinary oscillator has spectrum `(2n + 1)` (the unbounded eigenproblem)
-is not formalized: the definition uses the normalized factor `2n + 1`, the usual energy
-`hbar omega (n + 1/2)` divided by `hbar omega / 2`.
-Source: the level formula `E_{n,f} = f^-1(f(alpha) f(beta) (2n + 1))` is [Cz2016] Eq. (13)
-(Sect. IV.6), and the power-law example `f(x) = x^q`, `q > 0`, giving a level proportional
-to `(2n+1)^(1/q)` is Eq. (15) there. We did not find equal spacing in chart coordinates
-stated in the paper; it is our reading of Eq. (13). Czachor's `f` is a bijection from a set
-onto a subset of the reals; here `Chart X Real` is the narrower case onto all of R. The last
-two theorems are plain real-number identities and do not build such a bijection for the
-power law. -/
+(LaneC4 section 9). In chart coordinates consecutive terms differ by `2 f(alpha) f(beta)`,
+giving increasing terms exactly when `f(alpha) f(beta) > 0`. For `alpha, beta > 0` and
+`kap < 1`, the registry's positive-base power specialization has `p = 1/(1 - kap)`
+and gives `alpha beta (2n+1)^(1-kap)`. The formula uses the normalized factor `2n + 1`.
+The formalization is algebra on this sequence. The oscillator eigenproblem is outside its scope.
+Source: [Cz2016], Sect. 4.6, eq. (13), gives the transported level formula, and eq. (15)
+gives the power-law example proportional to `(2n+1)^(1/q)` for `q > 0`.
+Czachor considers bijections onto real subsets. Here `Chart X Real` has image all of R.
+The last two theorems give real-power identities for positive bases. -/
 
 section Czachor
 

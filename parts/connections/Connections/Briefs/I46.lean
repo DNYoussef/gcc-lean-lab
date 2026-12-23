@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Minimum number of bases, arithmetic half (ideas ledger I46, Shang)
+# Number of bases, arithmetic bound (ideas ledger I46, Shang)
 
 Ledger row I46: `7 (m - 2) >= 63` forces `m >= 11`. Here `m` is a natural number of bases
 and `-` is truncated subtraction (harmless: a truncated value 0 gives `0 >= 63`, false).
@@ -11,24 +11,21 @@ least-value result checks that 11 itself satisfies the inequality and then appli
 bound.
 
 Idea: `7 (m - 2) >= 63` means `m - 2 >= 9` (divide by 7), so `m >= 11`; for m = 11, `7 * 9 = 63`. Both
-facts are linear arithmetic over the natural numbers. The reference concerns the proposed
-existence argument.
+facts are linear arithmetic over the natural numbers.
 
-NOT proved: the generic-existence half (that some set of `m` bases, argued from 9 mutually
-unbiased bases in dimension 8, actually achieves the property). Two orthonormal bases are mutually
-unbiased if every squared absolute inner product between a vector of one and a vector of the other
-is 1/8 in dimension 8. Nothing here touches quantum
-information; it is the arithmetic inequality only.
+The inequality is a hypothesis. The file gives neither a derivation of that hypothesis
+from a condition on bases nor a construction meeting such a condition. The cited nine
+mutually unbiased bases in dimension eight are background for the proposed existence
+argument. Nine bases fall short of the arithmetic threshold, since `7 * (9 - 2) = 49 < 63`.
+Theorem 3.5 below bounds any mutually unbiased family in complex dimension eight by nine.
+For any pair of the cited bases, squared inner product magnitudes between their vectors are 1/8.
 
 References.
 
 * [Bandyopadhyay2001] S. Bandyopadhyay, P. O. Boykin, V. Roychowdhury, F. Vatan,
-  "A new
-  proof for the existence of mutually unbiased bases", 2001, arXiv:quant-ph/0103162.
-  Theorem 3.5: at most d + 1 mutually unbiased bases exist in any dimension d. Section 4.3
-  uses Theorem 4.4 to reach d + 1 in prime power dimension, and its example for d = 8 gives 9 bases.
-  These bases are context for the unproved existence argument; the theorems in
-  this file are arithmetic only.
+  "A new proof for the existence of mutually unbiased bases", 2001, arXiv:quant-ph/0103162v3.
+  Theorem 3.5 bounds the count by d + 1 in complex dimension d. Sect. 4.3 proves the
+  prime-power construction using Theorem 4.4 and gives an example of 9 bases in dimension 8.
 -/
 
 namespace Connections.Briefs

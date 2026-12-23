@@ -9,6 +9,29 @@ import Mathlib.Data.Fintype.Perm
 The reflection generators of type B₃ permute two adjacent coordinates
 or change the sign of the last one. We exhibit the finite group, its
 action on the round sphere and the canonical representative of each orbit.
+
+Two adjacent swaps and a change of the last sign generate the
+48 signed permutations of three coordinates. [Reading2005], p. 9,
+numbers the same type B generators from the sign-changing end.
+For the sphere and its 48 chambers see [BowdenEtAl2017], Figure 2
+and p. 5.
+
+Sorting absolute values works over a linearly ordered additive
+commutative group. Every orbit has exactly one representative in
+the closed chamber, even on a mirror. For distinct nonzero
+magnitudes `unique_sector` also gives a unique group element.
+On the positive-scale crystal `graph_iff_signed` identifies the same
+partition of sites for both actions. It makes no assertion
+that each graph automorphism is a signed permutation.
+
+References
+[Reading2005] Nathan Reading.
+Cambrian lattices.
+Author preprint, version 2, 2005. arxiv:math/0402086
+
+[BowdenEtAl2017] Laney Bowden, Andrea Haynes, Clayton Shonkwiler and Aaron Shukert.
+Spherical Geometry and the Least Symmetric Triangle.
+Preprint, 2017. arxiv:1708.01559
 -/
 
 set_option autoImplicit false
@@ -23,11 +46,13 @@ instance : DecidableEq Signed := fun g h =>
   decidable_of_iff ((∀ i, g.pick i = h.pick i) ∧ (∀ i, g.flip i = h.flip i))
     ⟨fun e => Signed.ext (Equiv.ext e.1) (funext e.2), by rintro rfl; exact ⟨fun _ => rfl, fun _ => rfl⟩⟩
 
+/-- Encode a signed permutation by one index permutation and three Boolean signs. -/
 private def codes : Signed ≃ Equiv.Perm (Fin 3) × (Fin 3 → Bool) :=
   ⟨fun g => (g.pick, g.flip), fun u => ⟨u.1,u.2⟩, fun _ => rfl, fun _ => rfl⟩
 
 instance : Fintype Signed := Fintype.ofEquiv _ codes.symm
 
+/-- There are six coordinate orders with eight choices of signs each. -/
 theorem signed_card : Fintype.card Signed = 48 := by
   rw [Fintype.card_congr codes, Fintype.card_prod, Fintype.card_perm, Fintype.card_fun,
     Fintype.card_bool, Fintype.card_fin]
@@ -50,17 +75,24 @@ instance : Group Signed where
     refine Signed.ext (Equiv.symm_trans_self _) (funext fun i => ?_)
     exact Bool.xor_self _
 
+/-- Reorder the coordinates without changing signs. -/
 def permute (π : Equiv.Perm (Fin 3)) : Signed := ⟨π, fun _ => false⟩
+/-- Change the indicated signs without reordering the coordinates. -/
 def toggle (b : Fin 3 → Bool) : Signed := ⟨Equiv.refl _, b⟩
 
+/-- Exchange the first two coordinates. -/
 def s₁ : Signed := permute (Equiv.swap 0 1)
+/-- Exchange the last two coordinates. -/
 def s₂ : Signed := permute (Equiv.swap 1 2)
+/-- Negate only the last coordinate. -/
 def s₃ : Signed := toggle (fun i => decide (i = 2))
 
+/-- Each of the three generating reflections has order two. -/
 theorem generator_orders : orderOf s₁ = 2 ∧ orderOf s₂ = 2 ∧ orderOf s₃ = 2 := by
   exact ⟨orderOf_eq_prime (by decide) (by decide),
     orderOf_eq_prime (by decide) (by decide), orderOf_eq_prime (by decide) (by decide)⟩
 
+/-- The two neighboring products have orders three and four. The distant product has order two. -/
 theorem coxeter_orders :
     orderOf (s₁*s₂) = 3 ∧ orderOf (s₂*s₃) = 4 ∧ orderOf (s₁*s₃) = 2 := by
   refine ⟨orderOf_eq_prime (by decide) (by decide), ?_, orderOf_eq_prime (by decide) (by decide)⟩
@@ -70,12 +102,14 @@ theorem coxeter_orders :
   have h : m = 1 ∨ m = 2 ∨ m = 3 := by omega
   rcases h with rfl | rfl | rfl <;> decide
 
+/-- List the six permutation words in the two swaps. -/
 private theorem perm_choices (π : Equiv.Perm (Fin 3)) :
     permute π = 1 ∨ permute π = s₁ ∨ permute π = s₂ ∨ permute π = s₁*s₂ ∨
     permute π = s₂*s₁ ∨ permute π = s₁*s₂*s₁ := by
   revert π
   decide
 
+/-- Move the last-coordinate sign change into each requested position by conjugation. -/
 private theorem toggle_word (b : Fin 3 → Bool) :
     toggle b =
     (if b 0 then (s₁*s₂*s₃*s₂*s₁) else 1) *
@@ -92,6 +126,7 @@ theorem generators : Subgroup.closure ({s₁,s₂,s₃} : Set Signed) = ⊤ := b
   have h₃ : s₃ ∈ G := Subgroup.subset_closure (by simp)
   apply G.eq_top_iff'.mpr
   intro g
+  -- Use the six permutation words to handle the unsigned part.
   have hp : permute g.pick ∈ G := by
     rcases perm_choices g.pick with h|h|h|h|h|h <;> rw [h]
     · exact G.one_mem
@@ -100,6 +135,7 @@ theorem generators : Subgroup.closure ({s₁,s₂,s₃} : Set Signed) = ⊤ := b
     · exact G.mul_mem h₁ h₂
     · exact G.mul_mem h₂ h₁
     · exact G.mul_mem (G.mul_mem h₁ h₂) h₁
+  -- The sign choices are products of conjugated generators.
   have ht : toggle g.flip ∈ G := by
     rw [toggle_word]
     refine G.mul_mem (G.mul_mem ?_ ?_) ?_
@@ -114,11 +150,14 @@ theorem generators : Subgroup.closure ({s₁,s₂,s₃} : Set Signed) = ⊤ := b
     exact Signed.ext (Equiv.refl_trans _) (funext fun i => Bool.xor_false _)
   exact h ▸ G.mul_mem ht hp
 
+/-- Read the selected coordinate and apply its output sign. -/
 def act {R : Type} [Neg R] (g : Signed) (p : Fin 3 → R) (i : Fin 3) : R :=
   if g.flip i then -p (g.pick i) else p (g.pick i)
 
+/-- The identity leaves the vector unchanged. -/
 theorem act_one {R : Type} [Neg R] (p : Fin 3 → R) : act 1 p = p := rfl
 
+/-- The group product acts by applying the right factor first. -/
 theorem act_mul {R : Type} [AddGroup R] (g h : Signed) (p : Fin 3 → R) :
     act (g*h) p = act g (act h p) := by
   funext i
@@ -127,14 +166,17 @@ theorem act_mul {R : Type} [AddGroup R] (g h : Signed) (p : Fin 3 → R) :
   simp only [act]
   cases g.flip i <;> cases h.flip (g.pick i) <;> simp
 
+/-- The inverse action recovers the original vector. -/
 theorem act_inv {R : Type} [AddGroup R] (g : Signed) (p : Fin 3 → R) :
     act g⁻¹ (act g p) = p := by rw [← act_mul, inv_mul_cancel, act_one]
 
 /-- Radial squared length in the raw coordinates used by edgeSq. -/
 def norm2 (p : Point) : ℝ := ∑ i, p i ^ 2
 
+/-- The real unit sphere in the three coordinate model. -/
 def sphere : Set Point := {p | norm2 p = 1}
 
+/-- Signed permutations preserve the sum of squares. -/
 theorem norm2_act (g : Signed) (p : Point) : norm2 (act g p) = norm2 p := by
   unfold norm2
   rw [← Equiv.sum_comp g.pick (fun i => p i ^ 2)]
@@ -143,6 +185,7 @@ theorem norm2_act (g : Signed) (p : Point) : norm2 (act g p) = norm2 p := by
   unfold act
   split <;> simp
 
+/-- Membership in the unit sphere is invariant. -/
 theorem act_sphere (g : Signed) (p : Point) : act g p ∈ sphere ↔ p ∈ sphere := by
   change norm2 (act g p) = 1 ↔ norm2 p = 1
   rw [norm2_act]
@@ -152,8 +195,10 @@ instance : MulAction Signed sphere where
   one_smul _ := rfl
   mul_smul g h p := Subtype.ext (act_mul g h p.1)
 
+/-- The action preserves the scaled squared edge length. -/
 theorem act_distance (g : Signed) (p q : Point) :
     edgeSq (act g p) (act g q) = edgeSq p q := by
+  -- Apply the sum-of-squares identity to the difference vector.
   have d : act g q - act g p = act g (q-p) := by
     funext i
     simp only [Pi.sub_apply,act]
@@ -163,10 +208,12 @@ theorem act_distance (g : Signed) (p q : Point) :
   simp only [norm2, Fin.sum_univ_three, Pi.sub_apply] at e
   exact congrArg (fun r : ℝ => r/2) e
 
+/-- The fixed sets are the two adjacent coordinate equalities and the zero last coordinate. -/
 theorem simple_mirrors (p : Point) :
     (act s₁ p = p ↔ p 0 = p 1) ∧
     (act s₂ p = p ↔ p 1 = p 2) ∧
     (act s₃ p = p ↔ p 2 = 0) := by
+  -- The first swap fixes a vector precisely on its coordinate equality.
   constructor
   · constructor
     · intro h
@@ -177,6 +224,7 @@ theorem simple_mirrors (p : Point) :
       · exact h.symm
       · exact h
       · rfl
+  -- Repeat for the second swap, then test the last sign change.
   constructor
   · constructor
     · intro h
@@ -203,14 +251,19 @@ section
 
 variable {R : Type} [AddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R]
 
+/-- Coordinates are nonnegative and weakly decreasing. -/
 def Closed (p : Fin 3 → R) : Prop := Antitone p ∧ ∀ i, 0 ≤ p i
+/-- Coordinates are positive and strictly decreasing. -/
 def Strict (p : Fin 3 → R) : Prop := StrictAnti p ∧ ∀ i, 0 < p i
+/-- Each coordinate is nonzero and the absolute values are pairwise distinct. -/
 def Regular (p : Fin 3 → R) : Prop := Function.Injective (fun i => |p i|) ∧ ∀ i, p i ≠ 0
 
 omit [IsOrderedAddMonoid R] in
+/-- Strict inequalities imply the weak chamber inequalities. -/
 theorem Strict.closed {p : Fin 3 → R} (h : Strict p) : Closed p :=
   ⟨h.1.antitone, fun i => (h.2 i).le⟩
 
+/-- Strict order and positivity keep the point off all mirrors. -/
 theorem Strict.regular {p : Fin 3 → R} (h : Strict p) : Regular p := by
   constructor
   · intro i j he
@@ -219,12 +272,14 @@ theorem Strict.regular {p : Fin 3 → R} (h : Strict p) : Regular p := by
   · exact fun i => (h.2 i).ne'
 
 omit [IsOrderedAddMonoid R] in
+/-- Taking absolute values removes the chosen signs. -/
 theorem abs_act (g : Signed) (p : Fin 3 → R) (i : Fin 3) :
     |act g p i| = |p (g.pick i)| := by
   unfold act
   split <;> simp
 
 omit [IsOrderedAddMonoid R] in
+/-- Nonzero and distinct magnitudes survive the action. -/
 theorem regular_act (g : Signed) {p : Fin 3 → R} (h : Regular p) : Regular (act g p) := by
   constructor
   · intro i j e
@@ -234,7 +289,9 @@ theorem regular_act (g : Signed) {p : Fin 3 → R} (h : Regular p) : Regular (ac
     unfold act
     split <;> simp [h.2]
 
+/-- Every vector has a signed permutation in the closed chamber. -/
 theorem chamber_exists (p : Fin 3 → R) : ∃ g, Closed (act g p) := by
+  -- Sort absolute values in the reverse order and choose signs to make them nonnegative.
   let f : Fin 3 → Rᵒᵈ := fun i => OrderDual.toDual |p i|
   let π := Tuple.sort f
   let g : Signed := ⟨π, fun i => decide (p (π i) < 0)⟩
@@ -248,8 +305,10 @@ theorem chamber_exists (p : Fin 3 → R) : ∃ g, Closed (act g p) := by
   rw [eq]
   exact ⟨fun _ _ h => Tuple.monotone_sort f h, fun _ => abs_nonneg _⟩
 
+/-- Two closed-chamber representatives of the same orbit coincide. -/
 theorem chamber_unique {p : Fin 3 → R} {g h : Signed}
     (a : Closed (act g p)) (b : Closed (act h p)) : act g p = act h p := by
+  -- Both representatives arrange the same absolute values in decreasing order.
   have form (u : Signed) (c : Closed (act u p)) :
       act u p = (fun i => |p i|) ∘ u.pick := by
     funext i
@@ -260,6 +319,7 @@ theorem chamber_unique {p : Fin 3 → R} {g h : Signed}
   rw [eq₂] at b ⊢
   exact Tuple.unique_antitone a.1 b.1
 
+/-- The closed chamber meets each orbit in exactly one point. -/
 theorem fundamental (p : Fin 3 → R) :
     ∃! q, Closed q ∧ ∃ g, act g p = q := by
   obtain ⟨g,hg⟩ := chamber_exists p
@@ -267,14 +327,17 @@ theorem fundamental (p : Fin 3 → R) :
   rintro _ ⟨h₁,h,rfl⟩
   exact chamber_unique h₁ hg
 
+/-- The image of a regular vector determines the acting group element. -/
 theorem sign_free {p : Fin 3 → R} (hp : Regular p) :
     Function.Injective (fun g => act g p) := by
   intro g h e
+  -- Distinct absolute values recover the index permutation.
   have pick : g.pick = h.pick := by
     apply Equiv.ext
     intro i
     apply hp.1
     exact (abs_act g p i).symm.trans ((congrArg abs (congrFun e i)).trans (abs_act h p i))
+  -- A nonzero coordinate distinguishes its two possible signs.
   refine Signed.ext pick ?_
   funext i
   have ne := hp.2 (h.pick i)
@@ -289,6 +352,7 @@ theorem sign_free {p : Fin 3 → R} (hp : Regular p) :
     · exact (lt_trans lt (neg_pos.mpr lt)).ne a.symm
     · exact (lt_trans (neg_neg_of_pos gt) gt).ne a
 
+/-- A regular vector has exactly one signed permutation carrying it into the strict chamber. -/
 theorem unique_sector {p : Fin 3 → R} (hp : Regular p) : ∃! g, Strict (act g p) := by
   obtain ⟨g,hg⟩ := chamber_exists p
   have a := regular_act g hp
@@ -298,6 +362,7 @@ theorem unique_sector {p : Fin 3 → R} (hp : Regular p) : ∃! g, Strict (act g
 
 end
 
+/-- List the six possible images of the three coordinate indices. -/
 private theorem indices (π : Equiv.Perm (Fin 3)) :
     (π 0 = 0 ∧ π 1 = 1 ∧ π 2 = 2) ∨ (π 0 = 0 ∧ π 1 = 2 ∧ π 2 = 1) ∨
     (π 0 = 1 ∧ π 1 = 0 ∧ π 2 = 2) ∨ (π 0 = 1 ∧ π 1 = 2 ∧ π 2 = 0) ∨
@@ -309,6 +374,7 @@ private theorem indices (π : Equiv.Perm (Fin 3)) :
 in the closed B₃ chamber. -/
 theorem chamber_key (p : FCC.Point) (g : Signed) (h : Closed (act g (FCC.site p))) :
     act g (FCC.site p) = FCC.site (FCC.point (FCC.key p)) := by
+  -- Read the inequalities and recover the selected absolute values.
   let q := act g (FCC.site p)
   have ab : q 1 ≤ q 0 := h.1 (by decide : (0 : Fin 3) ≤ 1)
   have bc : q 2 ≤ q 1 := h.1 (by decide : (1 : Fin 3) ≤ 2)
@@ -321,6 +387,7 @@ theorem chamber_key (p : FCC.Point) (g : Signed) (h : Closed (act g (FCC.site p)
   have f₀ (r : FCC.Point) : FCC.site r 0 = r.1 := rfl
   have f₁ (r : FCC.Point) : FCC.site r 1 = r.2.1 := rfl
   have f₂ (r : FCC.Point) : FCC.site r 2 = r.2.2 := rfl
+  -- In each index order identify the extreme magnitudes and the remaining coordinate.
   apply Lattice.site_ext
   all_goals
     rcases indices g.pick with ⟨u,w,t⟩ | ⟨u,w,t⟩ | ⟨u,w,t⟩ | ⟨u,w,t⟩ | ⟨u,w,t⟩ | ⟨u,w,t⟩ <;>
@@ -328,8 +395,10 @@ theorem chamber_key (p : FCC.Point) (g : Signed) (h : Closed (act g (FCC.site p)
         Int.abs_eq_natAbs] at a b c ⊢ <;>
       omega
 
+/-- Two integer sites have equal keys exactly when a signed permutation maps one to the other. -/
 theorem key_iff_signed (p q : FCC.Point) :
     FCC.key p = FCC.key q ↔ ∃ g, act g (FCC.site p) = FCC.site q := by
+  -- Compare the two representatives in the closed chamber.
   obtain ⟨g,hg⟩ := chamber_exists (FCC.site p)
   obtain ⟨h,hh⟩ := chamber_exists (FCC.site q)
   constructor
@@ -344,8 +413,8 @@ theorem key_iff_signed (p q : FCC.Point) :
     simp only [FCC.point,Prod.mk.injEq,Int.natCast_inj] at ep
     exact Prod.ext ep.1 (Prod.ext ep.2.1 ep.2.2)
 
-/-- At every positive scale the history distinguishes the signed-permutation
-orbits on the truncated octahedron, including points on mirrors. -/
+/-- At positive scale the graph orbits agree with the signed permutation orbits on sites.
+This includes sites with repeated coordinates or a zero coordinate. -/
 theorem graph_iff_signed {m : ℕ} (hm : 0 < m) {p q : FCC.Point}
     (hp : FCC.Inside m p) (hq : FCC.Inside m q) :
     FCC.SameOrbit m p q ↔ ∃ g, act g (FCC.site p) = FCC.site q :=

@@ -4,17 +4,16 @@ import GrossmanKatz.Scales
 /-!
 # The limit in *Non-Newtonian Calculus* §10.7, p. 83
 
-Note: the section and page numbers, and the description of the printed text, come from this
-library's source map; the book was not opened and they were not checked against it. The
-signed-power implementation in `GrossmanKatz.Scales` uses `-((-x)^(n+1))` for negative `x`
+The signed-power implementation in `GrossmanKatz.Scales` uses `-((-x)^(n+1))` for negative `x`
 instead of the identity; at `n = 0` the two coincide.
 
-The printed generator is the identity on the negative half-line and a
-positive integer power on the nonnegative half-line. Its negative branch
-differs from the signed powers in *Averages*. We index the sequence by
-`n = 0,1,...`, using exponent `n+1`. On positive data its averages converge
-to the geometric average. Constant functions already disprove the analogous
-claims for derivatives and integrals.
+The generator in [GrossmanKatz1972], Section 10.7, is the identity on the negative
+half-line and a positive integer power on the nonnegative half-line.
+We index this family by `n = 0,1,...`, using exponent `n+1`. Its averages
+converge to the geometric average for the positive data under consideration.
+The authors also state that the analogous derivative and integral limits fail.
+The Lean proofs give explicit constant-function witnesses and characterize when
+the integral limit holds under the hypotheses below.
 
 The underlying limit holds for real mean orders approaching zero from either
 side, and for any positive continuous density.
@@ -31,8 +30,8 @@ continuous on [a, b].
 * `beta n` is the generator that is the identity on negative numbers and `x |-> x^(n+1)` on
   nonnegative ones. `beta_average` computes its average as the power mean of order 1/(n+1), and
   `tendsto_beta_average` shows that these averages tend to the geometric average as n tends to
-  infinity. `tendsto_signed_power_average` says the same for the signed-power generators of
-  *Averages*, because on positive data the two conventions agree.
+  infinity. `tendsto_signed_power_average` gives the same conclusion for the signed-power
+  generators implemented in `GrossmanKatz.Scales`. On positive data the two conventions agree.
 * The analogous statements for the other two operators fail. For a positive constant the beta
   derivative is 0 for every n while the geometric derivative is 1 (`constant_derivatives`,
   `not_tendsto_beta_derivative`). The beta integral of the constant 1 over [0, 2] is 2^(n+1),
@@ -51,8 +50,9 @@ have G(q) > 0 by continuity, so M(q) = G(q)^(1/q) = exp((log G(q) - log G(0))/q)
 of the slope of log G between 0 and q. The slope tends to the derivative of log G at 0,
 which is G'(0)/G(0) = average of log f. The one analytic step is that G is differentiable at 0
 with derivative the average of log f, that is, differentiation under the integral sign.
-`exp_quotient_error` gives it directly: on a compact interval, the quotient (exp(g q) - 1)/q
-differs from g by at most M^2 |q| uniformly in t (here g = log f and M bounds |g| on [a, b]),
+On a compact interval write g = log f and let M bound |g|. For q != 0 with M |q| <= 1,
+`exp_quotient_error` bounds the difference between (exp(g(t) q) - 1)/q and g(t)
+by M^2 |q| uniformly in t,
 so the integrals differ by at most a constant times |q|. The sequence statement follows by
 taking q = 1/(n+1). The two counterexamples are direct computations with the constant function.
 
@@ -64,14 +64,14 @@ find the version with an integral and a continuous positive weight stated in the
 consulted (the generalized-mean source gives the finite weighted limit, and we did not identify a source for
 the continuous weighted version; in the integral setting, normalise `u(t) dt` to total mass one
 and put `X = log f`, so `G(q)` is the average of `exp(q X)` and the derivative of `log G` at 0 is
-the average of `X`). The description of
-the printed generator and of the book's counterclaims in Sect. 10.7 (p. 83) of
-[GrossmanKatz1972] rests on this library's own source map, which cites that section: we did not
-open the book, and neither page of the authors' web site that we opened (the home page and
-Appendix 1) mentions Sect. 10.7 or this generator. So we could not check the book's wording
-against these statements. The signed-power convention is the one implemented in
-`GrossmanKatz.Scales`, which attributes it to *Averages*; the evidence for
-[GrossmanGrossmanKatz1983] available here is a catalogue entry.
+the average of `X`).
+
+[GrossmanKatz1972], Section 10.7, p. 83, gives the integer sequence, its average limit
+for a positive continuous function and the failure of the two analogues. It indexes
+from 1, so its nth exponent corresponds to `beta (n-1)` here. The signed-power
+convention in [GrossmanGrossmanKatz1983], Section 3.8, p. 30, differs on negative
+arguments for exponents greater than one, except at -1. The two-sided limit in
+real orders with a continuous positive weight below extends the stated sequence result.
 
 Route. [WikiGeneralizedMean2026] proves the discrete limit by normalising the weights, writing
 the mean as exp of (log of the weighted sum of x^p) / p and applying l'Hopital's rule at p = 0.
@@ -79,7 +79,7 @@ Both proofs use the exponential of a logarithmic quotient. Here G(0) = 1, so log
 difference quotient of log G at 0, and the Lean proof computes that derivative directly
 instead of invoking l'Hopital's rule: a variant of the published proof. For the integral version
 the derivative of G at 0 is differentiation under the integral sign. The fixed-limits proof
-recorded for [WikiLeibniz2026], section 5.1, assumes continuity of the integrand and of its
+in [WikiLeibniz2026], Section 5.1, assumes continuity of the integrand and of its
 parameter derivative on a compact rectangle and uses uniform continuity and Fubini's theorem.
 For our integrand `u(t) exp(q g(t))`, continuity of `u` and `g` gives both continuities. The Lean
 proof instead uses the explicit exponential remainder to bound the integrated error directly,
@@ -89,13 +89,13 @@ so it is a variant. The two counterexamples and the factorisation
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013 (the authors' web site was
-  read; the book was not opened for this file, the section and page attribution comes from the
-  library's source map, and the edition behind it was not verified).
+  Massachusetts, 1972, fourth printing 1978, ISBN 0912938013.
 * [GrossmanGrossmanKatz1983] J. Grossman, M. Grossman and R. Katz, "Averages: A New Approach",
-  Archimedes Foundation, 1983 (catalogue entry only).
-* [WikiGeneralizedMean2026] Wikipedia contributors, "Generalized mean", Wikipedia, 2026.
-* [WikiLeibniz2026] Wikipedia contributors, "Leibniz integral rule", Wikipedia, 2026.
+  Archimedes Foundation, first printing, 1983.
+* [WikiGeneralizedMean2026] Wikipedia, "Generalized mean", Special cases.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1387417049#Special_cases
+* [WikiLeibniz2026] Wikipedia, "Leibniz integral rule", Proof of basic form.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1391616892#Proof_of_basic_form
 -/
 noncomputable section
 open MeasureTheory Set Filter Topology
@@ -255,7 +255,7 @@ theorem halfPower_inverse {p : ℝ} (hp : p ≠ 0) :
   · rw [halfPower_nonneg hx, halfPower_nonneg (Real.rpow_nonneg hx p),
       Real.rpow_rpow_inv hx hp]
 
-/-- Generator β of §10.7 with integer exponent `n+1`. -/
+/-- Generator of Section 10.7 with integer exponent `n+1`. -/
 def beta (n : ℕ) : Scale ℝ where
   toFun := halfPower ((n : ℝ) + 1)
   invFun := halfPower ((n : ℝ) + 1)⁻¹
@@ -300,7 +300,7 @@ theorem beta_average (n : ℕ) (hab : a < b) (f : ℝ → Pos) :
   exact halfPower_nonneg (div_nonneg (intervalIntegral.integral_nonneg hab.le
     (fun t _ => Real.rpow_nonneg (f t).property.le _)) (sub_nonneg.mpr hab.le)) _
 
-/-- The integer-indexed sequence attributed by the library's source map to section 10.7 (`n`
+/-- The integer-indexed sequence of Section 10.7 (`n`
 starting at zero, exponent `n+1`), read as a limit in the ordinary real numbers. For `a < b` and
 a positive `f` whose values are continuous on `[a, b]`, the averages under `beta n` tend, as
 `n -> infinity`, to the value of the geometric average of `f`. -/
@@ -356,7 +356,7 @@ theorem not_tendsto_beta_derivative (c : Pos) (x : ℝ) :
       atTop (𝓝 0) := tendsto_const_nhds.congr (fun n => (constant_derivatives n c x).1.symm)
   exact zero_ne_one ((tendsto_nhds_unique hz h).trans (constant_derivatives 0 c x).2)
 
-/-- The integral of the constant one is `(b-a)^(n+1)` under β. -/
+/-- For a <= b, the beta integral of one is `(b-a)^(n+1)`. -/
 theorem beta_integral_one (n : ℕ) (hab : a ≤ b) :
     integral classical (beta n) (fun _ => 1) a b = (b-a) ^ (n+1) := by
   -- for `a <= b`: the constant 1 decodes to 1, its ordinary integral is the length `b-a >= 0`,

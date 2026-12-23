@@ -15,8 +15,9 @@ there, for every nonnegative step on whose time interval the solution exists and
 `D`. These are identities in exact real arithmetic. They say
 nothing about floating-point error, and they do not compare solvers.
 
-If `f` is continuous and nonzero on an interval, integrating `1 / f` gives an exact chart
-there. The theorems below do not need this: they take the chart as a hypothesis.
+On an open interval where `f` is continuous and nonzero, integrating `1 / f`
+from a fixed point of the interval gives an exact chart there. The results
+below start with a chart satisfying the two-sided derivative condition.
 
 The six instances give a chart and a domain on which its derivative is certified; the
 domains need not be maximal.
@@ -26,9 +27,11 @@ What is proved, in plain words. A chart `z` with `z' = 1 / f` turns the equation
 theorem, `z (y t) - z (y s) = t - s` on any time interval where the solution stays in
 `D`. (2) Hence one Euler step, `w + h * 1`, and one classical RK4 step, whose four slopes
 are all `1`, reproduce `z (y (s + h))` exactly, for any step `h >= 0` (the solution must
-stay in `D` on `[s, s + h]`). (3) Two charts for the same field differ by a constant on each interval
-contained in the
-domain, and scaling the field by a nonzero `k` gives the chart `z / k` on the same domain.
+stay in `D` on `[s, s + h]`). In both (1) and (2), Lean requires the two-sided
+derivative of `y` to equal `f (y r)` at every time `r` in the closed interval,
+including its endpoints. (3) Two charts for the same field differ by a constant on
+each interval in the domain. Scaling the field by a nonzero `k` gives the chart
+`z / k` on the same domain.
 The step-size statement concerns the chart value `z (y t)`, not `y t` itself; recovering
 `y` from its chart value requires an inverse of `z` on the branch containing the solution.
 
@@ -57,13 +60,13 @@ is two lines of arithmetic.
 References.
 
 * [Walcher2019] Sebastian Walcher, "Symmetries of Ordinary Differential Equations: A Short
-  Introduction", arXiv:1911.01053, 2019. Theorem 1.4.5 (straightening theorem) and its
-  proof from the flow, Remark 1.4.6 (section read, first part of the text).
+  Introduction", arXiv:1911.01053v1, 2019. Theorem 1.4.5 and Remark 1.4.6,
+  printed pp. 6-7 (PDF pages 8-9), on straightening via a local flow.
 * [Teschl2012] Gerald Teschl, "Ordinary Differential Equations and Dynamical Systems",
-  Graduate Studies in Mathematics 140, American Mathematical Society, 2012 (Section 1.3 read in
-  the author's preliminary version).
+  Graduate Studies in Mathematics 140, American Mathematical Society, 2012.
+  See the author's preliminary version, Section 1.3, p. 9, equations (1.20)-(1.22).
 * [Cieslinski2009] Jan L. Cieslinski, "On the exact discretization of the classical harmonic
-  oscillator equation", arXiv:0911.3672, 2009 (Section 1 read).
+  oscillator equation", arXiv:0911.3672v1, 2009. Section 1, p. 2.
 * [WikiStraightening2026] Wikipedia contributors, "Straightening theorem for vector
   fields", Wikipedia, page read 2026-12-17 (no identifier). Statement and flow-based proof.
 * [WikiSepVar2026] Wikipedia contributors, "Separation of variables", Wikipedia, page read

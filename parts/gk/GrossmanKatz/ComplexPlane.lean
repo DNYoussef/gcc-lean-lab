@@ -21,8 +21,8 @@ numbers and its generated modulus with the encoded Euclidean norm.
   multiplication in decoded coordinates, re-encoded.
 * The generated modulus (`modulus`) is the encoded Euclidean norm of the decoded complex number:
   `modulus_formula`, `modulus_distance`, `modulus_sub`, `modulus_mul` (multiplicative),
-  `modulus_triangle` (triangle inequality, stated on decoded values since the output arithmetic
-  carries no built-in order) and `modulus_eq_zero_iff`.
+  `modulus_triangle` (triangle inequality in the non-strict generated order, written on decoded
+  values) and `modulus_eq_zero_iff`.
 * Concrete formulas for the exponential-type pair (`classical` real axis, `geometric` imaginary
   axis) and the bigeometric pair (both axes geometric).
 
@@ -42,22 +42,26 @@ generated norm. Write the stored pair as (alpha a, beta b) with real coordinates
 For pairs with coordinates (a,b) and (c,d), the product has stored components
 (alpha(ac - bd), beta(ad + bc)). The first pair has norm beta(sqrt(a^2 + b^2)).
 These are the formulas of `mul_re`, `mul_im`, `modulus_formula` and `modulus_mul`.
-The paper attributes the field to Tekin and Basar. The opening locators for
-Non-Newtonian Calculus [GrossmanKatz1972], The First Nonlinear System and Bigeometric
-Calculus are inherited references. We did not consult those passages directly.
+The paper attributes the field to Tekin and Basar. [GrossmanKatz1972], Note 7 to p. 78,
+p. 88, already gives the two-scale pair operations, the embedded real axis and the square
+of the imaginary unit, and leaves the choice of modulus open. [Grossman1979], Sect. 9.3,
+p. 77, and [Grossman1983], Sect. 9.2, pp. 89-90, give the exponential and bigeometric
+specializations, respectively. Both use generated distance to the origin as the modulus.
 
-Route. We read no published proof of the field axioms or of the norm properties. The route is the
-general one: define the structure on the pair type by transport along the bijection with `C`, so
-that the axioms are inherited rather than checked one by one.
+Route. The book passages state the field operations. Lean transports the structure along the
+bijection with `C` and proves the modulus laws from the ordinary complex norm.
 
-Scope. The order on the output arithmetic is not used; the triangle inequality is stated through
-`beta.symm`, i.e. on decoded values. Nothing here concerns analysis on the plane.
+Scope. The triangle inequality expresses the non-strict generated order through `beta.symm`
+using the real order on decoded coordinates. The file concerns field and modulus properties.
 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013 (the authors' web site was
-  read; the book was not opened for this file).
+  Massachusetts, 1972. Fourth printing, July 1978, ISBN 0912938013.
+* [Grossman1979] M. Grossman, "The First Nonlinear System of Differential and Integral Calculus",
+  Mathco, Rockport, Massachusetts, first printing, December 1979.
+* [Grossman1983] M. Grossman, "Bigeometric Calculus: A System with a Scale-Free Derivative",
+  Archimedes Foundation, first printing, 1983.
 * [Degirmen2021] N. Degirmen, "Non-Newtonian Approach to C*-Algebras", arXiv, 2021,
   arXiv:2107.07010 (Section 1, definitions of the complex field and its norm, read in the HTML
   version).

@@ -17,11 +17,12 @@ relative entropy and D its dissipation (the rate at which heat flow loses entrop
   weak heat equation (`HeatAt`) at every time, the entropy obeys
   H(u b) <= exp(-12 (b - a)) H(u a), in the renormalized clock. `decay_twelve` is the full level-n
   case, where only normalization at time a is assumed (the heat equation preserves it).
-* `variation_twelve`: under the same hypotheses as `decay_twelve`, the squared total variation
-  (half the weighted sum of |u i - 1|) at time b obeys the same bound.
+* Under the hypotheses of `decay_twelve`, `variation_twelve` bounds the
+  square of half the p-weighted sum of |u b i - 1| by exp(-12 (b - a))
+  times the entropy at time a.
 * `physical_decay`: with a <= b, initial normalization at a on the full level-n graph and the
   physical weak heat equation (`PhysicalAt`) throughout, the rate is 2 / 5^n, that is
-  H(u b) <= exp(-2 (b - a) / 5^n) H(u a), and the same for squared variation.
+  both H(u b) and the squared variation at b are at most exp(-2 (b - a) / 5^n) H(u a).
 
 Idea of the argument. (1) The edge inequality 4 (sqrt y - sqrt x)^2 <= (y - x)(log y - log x) gives
 D >= 4 E, where E is the level-n energy of sqrt u (`gasket_dissipation`). (2) Twice the entropy is
@@ -39,7 +40,7 @@ rate 12 into 12 / (6 * 5^n) = 2 / 5^n. The earlier `physical_mixing` in
 Comparison with the literature. Step (3) is the standard route from a modified logarithmic Sobolev
 inequality to exponential entropy decay: differentiate the relative entropy along the semigroup
 (derivative minus the entropy-production form), apply the inequality, integrate. [BobkovTetali2006]
-do this in Lemma 2.3 and Theorem 2.4 (Section 2) for finite Markov chains and obtain
+do this in Lemma 2.3 and Theorem 2.4 (Section 2, p. 5) for finite Markov chains and obtain
 D(mu_t || pi) <= D(mu_0 || pi) exp(-2 rho_0 t), where rho_0 is the modified log-Sobolev constant of
 their inequality (1.5). Both arguments differentiate the entropy and bound its derivative; the
 Lean proof then shows that exp(12 t) H(t) is nonincreasing. Both derive exponential decay from an
@@ -56,8 +57,11 @@ standard one (p. 320 there). We did not find the value 2/3 of the resistance dia
 References
 [BobkovTetali2006] S. G. Bobkov, P. Tetali, "Modified Logarithmic Sobolev Inequalities in Discrete
   Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
+  Numbering follows the authors' manuscript at https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf
 [CucuringuStrichartz2008] M. Cucuringu, R. S. Strichartz, "Infinitesimal resistance metrics on
-  Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917. -/
+  Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917.
+  Pages 319-320, (1.1) and the standard energy normalization.
+  https://www.stats.ox.ac.uk/~cucuring/Infinitesimal_Resistance_Metrics.pdf -/
 noncomputable section
 namespace Discovery.Gasket
 open Finset Real GK GK.Gasket GK.EntropyMixing

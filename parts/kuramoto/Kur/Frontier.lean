@@ -15,8 +15,10 @@ row sum is at least `mu * n`.
   and offsets `u` with `theta = a + u`, `sum_i u i = 0` and `|u i| <= 0.00005`.
 - `sync692`: `n > 0`, `theta = a + u`, `sum_i u i = 0`, `|u i| <= 0.005`, row density at least
   0.692, and for every oscillator its own cluster has size at most 0.255 n (`upper`) and its
-  opposite cluster has size at least 0.245 n (`lower`).
-- `sync686`: the same hypotheses with offset bound 0.00005 and row density at least 0.686.
+  opposite cluster has size at least 0.245 n (`lower`). Informally this excludes such minima.
+  Synchrony in the box forces `sameMass = n`, contradicting `upper` for `n > 0`.
+- `sync686` has the same hypotheses with offset bound 0.00005 and row density at least 0.686.
+  The same contradiction with `upper` excludes these balanced local minima too.
 - `remaining`: what is still possible for a local minimum that is not synchronized at density
   at least 0.708: it is outside the 0.00005 box (and outside the 0.005 box when the density is at
   least 0.712), and for every grid labelling with `q >= 2`, `q /= 4` the density is bounded as in
@@ -30,30 +32,29 @@ finishes: each row has more than n/2 positive entries (its sum exceeds n/2 and e
 most 1), so any two row supports share an index, possibly one of the two oscillators, through
 which their phases agree modulo `2 pi`.
 
-Comparison with the published route. The synchronization statements are conditional and local,
-and we did not find them stated in the sources consulted. Theorem 1 of [OKeeffe2026] gives the
-global bound at augmented connectivity 0.717 for simple graphs, and its Theorem 3 treats the
-near-square region; the weighted results with the offset and population hypotheses used here are
-not stated there. See the references below.
+Comparison with the preprints. Theorem 1 of [OKeeffe2026] gives the global static bound
+at augmented connectivity 0.717 for simple graphs. Its Theorem 3 (p. 7) treats a near-square
+region defined by the fourth harmonic. The weighted theorems here assume explicit offset
+bounds. The two lower density cutoffs also require population balance.
 
-References. The reported interval 0.6929077... <= mu_c <= 0.717, for simple graphs with
-augmented connectivity (minimum degree + 1)/n in the upper bound, comes from
-K. P. O'Keeffe, arXiv:2610.21271 and arXiv:2611.40684 (2026 arXiv
-preprints; abstract pages checked 2026-12-16). `sync708` is a local,
-conditional result below 0.717 (see Kur.Sync). `sync692` and `sync686` also
-assume the population balance hypotheses `upper` and `lower`. They
-require row density at least 0.692 and 0.686, respectively. Entry 1 of
-parts/kuramoto/REFERENCES.md explains why those population balance
-hypotheses exclude the S7 split states used for the preprint's lower bound.
-None of these theorems moves either reported bound.
+[OKeeffeBeyond2026], Theorem 1 and (3)-(5), p. 2, reports the interval
+0.6929077... <= mu_c <= 0.717 for simple graphs. The lower bound comes from strictly stable
+nonsynchronous states on arbitrarily large graphs. The following population comparison is
+informal. In the small-splitting limit of S7(s) (Section III.A, pp. 4-5, Table II), the two
+halves Am and Ap of corner A each have mass fraction `a = 1/(7+q)`. The same holds for B
+and C. At `q` approaching `q* = 0.6505691669...`, one split corner therefore has fraction
+`2a = 0.261418...` and W has `1 - 6a = 0.215744...`.
+
+For sufficiently small splitting the phases of Am and Ap are separated by `2s`, tending
+to zero. Any assignment to distinct reference corners would require a circular distance of
+at least `pi/2 - 0.01`, even in the wider box. Thus they must share a reference corner in
+either admissible box. Their combined fraction already exceeds 0.255 near the limit, so
+`upper` fails. This comparison concerns the limiting family. The Lean statements leave the
+reported interval unchanged.
+
+References.
 [OKeeffeBeyond2026] K. P. O'Keeffe, "Beyond 11/16: dense Kuramoto networks that resist synchrony",
-arXiv:2610.21271, 2026 (arXiv preprint). Theorem 1 (Section I) gives, for every eps > 0,
-arbitrarily large simple
-graphs whose reported connectivity is above 0.6929077063 - eps with a strictly stable non-synchronous
-state; in Section
-III.1 each split corner group holds
-about 0.261 n of the oscillators and the remaining cluster about 0.216 n (our computation from the
-masses stated there).
+arXiv:2610.21271, 2026 (arXiv preprint).
 [OKeeffe2026] K. P. O'Keeffe, "Below 3/4: the critical connectivity of Kuramoto networks is at
 most 0.717", arXiv:2611.40684, 2026 (arXiv preprint).
 -/
@@ -74,8 +75,10 @@ theorem sync708 {A : Mat n} {θ : Vec n} (ha : UnitBox A) (hs : ∀ i j, A i j=A
 /-- Synchronization at density 0.692 under population balance. Symmetric weights in [0,1], a local
 minimum `a + u` with `a` a quarter-turn configuration, `sum u = 0`, `|u i| <= 0.005`, every cluster
 of size at most `0.255 n` (`upper`), every opposite cluster of size at least `0.245 n` (`lower`),
-`n > 0` and `Dense A 0.692`: then `a + u` is synchronized. `balanced` puts every positive edge
-between equal phases and `common` finishes. -/
+`n > 0` and `Dense A 0.692` imply `Sync (a+u)` by `balanced` and `common`. Informally this rules
+out such a minimum. Under synchrony each reference difference is within 0.01 of a full-turn
+multiple. Its cosine is positive, hence 1 by `Quarters`. Then `sameMass` is `n`, contradicting
+`upper` for `n > 0`. -/
 theorem sync692 {A : Mat n} {a u : Vec n} (hn : 0 < n) (ha : UnitBox A) (hs : ∀ i j, A i j=A j i)
     (h : IsLocalMin (energy A) (a+u)) (hc : Quarters a)
     (hu : ∑ i, u i=0) (hx : ∀ i, |u i| ≤ 0.005)
@@ -84,8 +87,10 @@ theorem sync692 {A : Mat n} {a u : Vec n} (hn : 0 < n) (ha : UnitBox A) (hs : �
   common ha hd (by norm_num) (balanced hn ha hs h hc hu hx upper lower hd)
 
 /-- Synchronization at density 0.686 under population balance, with smaller offsets. As `sync692`,
-but `|u i| <= 0.00005` and `Dense A 0.686`; the finer constants of Kur.FineEdge (`Fine.balanced`)
-lower the density needed. -/
+but `|u i| <= 0.00005` and `Dense A 0.686`. The conclusion is again `Sync (a+u)`, now by
+`Fine.balanced` and `common`. Informally, reference differences would be within 0.0001 of
+full-turn multiples. Again `Quarters` forces `sameMass = n`, contradicting `upper` for
+`n > 0` and excluding such a minimum. -/
 theorem sync686 {A : Mat n} {a u : Vec n} (hn : 0 < n) (ha : UnitBox A) (hs : ∀ i j, A i j=A j i)
     (h : IsLocalMin (energy A) (a+u)) (hc : Quarters a)
     (hu : ∑ i, u i=0) (hx : ∀ i, |u i| ≤ 0.00005)
@@ -94,7 +99,8 @@ theorem sync686 {A : Mat n} {a u : Vec n} (hn : 0 < n) (ha : UnitBox A) (hs : �
   common ha hd (by norm_num) (Fine.balanced hn ha hs h hc hu hx upper lower hd)
 
 /-- Density is monotone: if every row sum is at least `mu * n` and `r <= mu`, every row sum is at
-least `r * n` (since `n >= 0`). It lets the theorems above be applied at a lower density. -/
+least `r * n` (since `n >= 0`). A theorem requiring density `r` applies whenever the available
+density guarantee is at least `r`. -/
 theorem dense_mono {A : Mat n} {μ r : ℝ} (h : Dense A μ) (le : r ≤ μ) : Dense A r :=
   fun i => (mul_le_mul_of_nonneg_right le (by positivity)).trans (h i)
 

@@ -3,15 +3,13 @@ import GrossmanKatz.Base
 /-!
 # Geometry, centroids and least squares
 
-Non-Newtonian Calculus §§10.2–10.5, Bigeometric Calculus and The First
-Nonlinear System, chapters 6–8. Both axes have their own scale. Distances are
+Each axis has its own scale. Distances are
 encoded on the second axis. Losses are the sums of *decoded* squared residuals.
 Since the square root is strictly increasing on nonnegative reals, the strict order of
 these losses is the strict order of the generated deviations (`deviation`, the encoded
 square root of the total loss; it decodes to the square root of the loss).
 A scale is a bijection from the real numbers to the values on an axis; `alpha.symm` and
-`beta.symm` read real coordinates. The book pointers in the first lines are inherited and were
-not checked against the books.
+`beta.symm` read real coordinates.
 
 The sample is indexed by any finite type. Repeated abscissas are allowed.
 Two distinct abscissas suffice for uniqueness of the fitted curve within the family of generated
@@ -63,10 +61,15 @@ every sample.
 
 ## How the route compares with the literature
 
-Statement. The book source of this file ([GrossmanKatz1972]) was not opened: only the authors'
-web site was read, which quotes a 1973 review saying the book omits proofs. The section and
-chapter numbers in the first lines of this header were not checked against the books. The
-mathematics inside the file is classical. `scatter_identity` is the discrete form of
+Statement. [GrossmanKatz1972], Section 10.2, pp. 75-78, defines distance by encoding
+the Euclidean distance in decoded coordinates. Section 10.4, pp. 79-80, gives the best
+fit in an arbitrary family by decoding the data and family, fitting and encoding.
+Compare `isBest_iff_coord`. The point of means lies on the fitted line. Specific
+minimization statements for centroids appear in Section 7.2 of [Grossman1979],
+pp. 67-68, and [Grossman1983], p. 80. Their Sections 8.3-8.4, pp. 72-74 and 86-88
+respectively, give the exponential and power fits. Both take logs of the outputs.
+Only the power fit also takes logs of the inputs.
+The result `scatter_identity` is the discrete form of
 the parallel axis theorem (Huygens-Steiner) as stated in [WikiParallelAxis2026], which gives it for
 a continuous body and in matrix form for particles; the proof is the same: expand the square
 about the centroid and note that the cross term is a multiple of a sum of deviations from the
@@ -79,21 +82,25 @@ about the fitted line and kills the two cross terms with the two normal equation
 the scalar counterpart of the matrix completion of the square, so we call it a variant of the
 published route, not a new one.
 
-The weighted-average statement for the slope has a published relative. [Ding2024], Theorem 2.1
-(posed as a homework problem without a proof in the passage consulted; the remark there credits
-Wu (1986) and Gelman and Park (2009)), writes the least squares slope as a weighted average over
-ALL pairs of observations of the pairwise slopes, with weights proportional to the squared
-distance of the two inputs. On a grid with nonzero step, the slope between points p < q is the
+[GrossmanKatz1972], Section 10.5, p. 81, asks for a trend giving the least-squares
+slope on equally spaced data. Under the grid conditions above, `slope_eq_weighted_trend`
+gives one using position-dependent weights. On four unit-spaced points,
+`no_symmetric_trend` rules out a rule for all outputs invariant under interchange
+of the first two adjacent slopes.
+
+Compare [Ding2024], Theorem 2.1 in Problem 2.2. For at least two observations with
+pairwise distinct inputs the fitted slope averages all pairwise slopes with weights
+proportional to squared input differences. With ties but positive input spread one can omit
+pairs with equal inputs. They contribute zero to both the sum of cross products of
+differences and the sum of squared input differences.
+On a grid with nonzero step, the slope between points p < q is the
 mean of the q - p adjacent slopes between them, so its squared-distance weight contributes to
 each of those slopes in proportion to q - p. For gap i, summing over p <= i < q gives
 (i + 1)(n - i)(n + 1) / 2, and the common factor (n + 1) / 2 cancels when the weights are
-normalised, leaving the weights used here (our computation, checked numerically for n up to 6,
-not taken from [Ding2024]). That compares the two statements only:
-[Ding2024] gives no proof to compare with, and our proof starts from the normal equations and
-sums by parts. We did not find the form with adjacent differences stated in the sources
-consulted. Caution: that the least-squares slope is a weighted average of the slopes between
-pairs of points, and so of adjacent differences, is a known fact in the regression literature,
-so we do not claim this form as new.
+normalized, leaving the weights used here. This last step is our calculation.
+The cited exercise asks for a proof. Here the proof starts from the normal equations
+and sums by parts. For this grid the fitted slope is thus a weighted average of
+adjacent slopes. We make no priority claim for the identity.
 In the passages consulted, [Kostinski2025] gives the slope as a combination of the
 output values with coefficients linear in position; `gapWeight_sum` shows how linear
 coefficients arise here, by subtracting the weights on the two sides of each point.
@@ -102,11 +109,14 @@ like `no_symmetric_trend` in the sources consulted.
 
 ## References
 
-* [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, 1972
-  (original publication year), isbn:0912938013 (the authors' web site was read; the book was
-  not opened for this file).
-* [Ding2024] P. Ding, "Linear Model and Extensions", arXiv:2401.00649 (2024), Theorem 2.1
-  in the homework problems of chapter 2 (pairwise slopes; stated without proof).
+* [GrossmanKatz1972] M. Grossman and R. Katz, Non-Newtonian Calculus, Lee Press, 1972,
+  fourth printing, 1978, ISBN 0912938013.
+* [Grossman1979] Michael Grossman, The First Nonlinear System of Differential and Integral
+  Calculus, Mathco, first printing, 1979.
+* [Grossman1983] Michael Grossman, Bigeometric Calculus: A System with a Scale-Free Derivative,
+  Archimedes Foundation, first printing, 1983.
+* [Ding2024] P. Ding, "Linear Model and Extensions", arXiv:2401.00649v2 (2025),
+  Section 2.3, Problem 2.2, Theorem 2.1, printed p. 10 (pairwise slopes).
 * [Kostinski2025] A. Kostinski, G. Ierley and S. Kostinski, "Least Squares as Random Walks",
   arXiv:2503.20965 (2025), equations 7 to 12 (slope for equally spaced inputs from a walk).
 * [WikiParallelAxis2026] Wikipedia, "Parallel axis theorem" (sections on polar moment of inertia and
@@ -294,8 +304,7 @@ def scatter (x : ι → A) (y : ι → B) (p : A × B) : ℝ :=
 
 variable [Nonempty ι]
 
-/-- The mean times the count is the sum. This needs a nonempty index type, so that the count is
-not zero and the division in `mean` can be undone. -/
+/-- The mean times the count is the sum. This proof uses nonemptiness to cancel the count. -/
 theorem mean_mul_card (z : ι → ℝ) : mean z * Fintype.card ι = ∑ i, z i :=
   div_mul_cancel₀ _ (Nat.cast_pos.mpr Fintype.card_pos).ne'
 

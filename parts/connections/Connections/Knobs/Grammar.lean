@@ -6,19 +6,19 @@ import GccLeanLab.LaneC5
 /-!
 # How a shared chart fits into a larger frame
 
-We model a frame by the functions it uses, not by a list of expressions. Today's grammar
-uses one scalar chart b for every component and a new time s = a(t) with a'(t) > 0 on an
-open interval. Copy b to every component, and take the clock rate dt/ds = 1/a'(t).
-Then the frame's velocity is exactly the old transformed field
-b'(y) f(t, y) / a'(t) (shared_field, which holds by unfolding the definitions
-and decoding the encoded state). A path solves the original equation exactly when
-its encoded path solves the frame equation in new time
-(shared_equation, by the chain rule both ways). Identity choices give back the original
-equation (plain_equation). This covers every grammar chart that is a differentiable
-bijection between open sets with nonzero slope; we check this only for the scale-dependent
-chart of LaneC5, and for time we check shifted Box-Cox time to the right of the anchor and
-integrated positive weights. The grammar's own chart family is not formalized.
-Containment is proved only for charts meeting the stated regularity conditions.
+We study a frame that uses the same scalar chart b for every component
+and a common change of time s = a(t) with a'(t) > 0 on an open interval.
+Its clock rate is dt/ds = 1/a'(t). At a state in the chart domain,
+shared_field gives the transformed velocity b'(y) f(t, y) / a'(t).
+
+At any time in the clock domain, assume the components stay in the
+chart domain throughout a neighborhood of that time. Then shared_equation
+relates the two differential equations at the corresponding times in both
+directions. Identity choices recover the original equation in plain_equation.
+The scalar chart must be a differentiable bijection of open sets with
+nonzero slope. The examples cover the scale chart of LaneC5, shifted
+Box-Cox time to the right of the anchor and integrated positive weights.
+The file makes no assertion about an external grammar of expressions.
 
 The frame records one chart per component and a rate depending on time alone.
 It contains no linear part. LinearPart handles that separately by a change of variable.
@@ -128,8 +128,10 @@ theorem shared_field (C : Charts Unit) (T : TimeChange)
   simp only [Frame.remainder, e]
   simp [shared, div_eq_mul_inv, mul_comm]
 
-/-- On the old clock interval, applying the shared chart and inverse time change
-takes exactly the original solutions to solutions with the frame velocity. -/
+/-- At a time `t` in the clock domain, suppose that each component of `y`
+stays in the chart domain throughout a neighborhood of `t`. Then `y` solves
+the original equation at `t` exactly when its encoded path, read through
+the inverse time change, solves the frame equation at `T.time t`. -/
 theorem shared_equation (C : Charts Unit) (T : TimeChange)
     (f : Real -> (I -> Real) -> I -> Real) {t : Real} (ht : Membership.mem T.domain t)
     (y : Real -> I -> Real)

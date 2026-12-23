@@ -18,17 +18,20 @@ identity on the interval, e.g. `Subtype.val` or `positivePart` below.
 
 ## What this file proves
 
-An "average" of a real function f over an interval [a, b] is the integral of f divided by the
-length b - a. With a scale alpha on the input and beta on the output, the generated average is
-`average alpha beta f a b`: decode to real coordinates, average there, encode back. The
-file proves, for these generated averages and for finite weighted samples:
+For an interval-integrable real function on [a,b] with a < b the ordinary average
+is its integral divided by b - a. For `average alpha beta f a b`, decode, average in
+coordinates, then encode. This interpretation requires distinct endpoints and an
+interval-integrable coordinate function. A nonintegrable coordinate function gives
+`beta 0` by totalization of the interval integral. The file proves the following.
 
 * Finite samples (`weighted`, `mean`): the weighted center is the unique value with vanishing
   weighted residual (`weighted_iff_balance`) and the unique minimizer of the weighted sum of
   squared distances in coordinates (`weighted_iff_minimizes`, via the exact decomposition
-  `squaredLoss_decomposition`). It respects constants, scaling of the weights, sums and bounds
+  `squaredLoss_decomposition`). It respects constants, multiplication of all weights by
+  a common nonzero factor, sums and bounds
   (`weighted_const`, `weighted_scale`, `weighted_add`, `weighted_mem_Icc`).
-* Geometric scale: the weighted geometric mean is the product of powers
+* For positive data the weighted geometric mean is the product of the powers
+  `x_i ^ w_i`, raised to the reciprocal of the total weight
   (`weighted_geometric_eq_prod`), is at most the weighted arithmetic mean
   (`weighted_geometric_le_arithmetic`), and is the limit of the power means as the power tends
   to zero (`tendsto_weighted_power_zero`, `tendsto_power_mean`).
@@ -38,10 +41,11 @@ file proves, for these generated averages and for finite weighted samples:
   order (`average_exists`); `average_exists_original` gives an ordinary-order version under
   continuity of the two decoded maps on the original interval and order and topology assumptions.
 * Two-input means, for distinct inputs: the classical star mean of distinct reals is (x + y)/2
-  and the bigeometric star mean of distinct positive reals is sqrt(x y); the two mixed-scale
-  averages give the logarithmic mean (y - x)/(log y - log x) and the identric mean
-  exp((y log y - x log x)/(y - x) - 1). The mixed-scale maps keep the underlying real value on
-  the interval (`arithmetic_pair`, `bigeometric_pair`, `logarithmic_pair`, `identric_pair`).
+  and the bigeometric star mean of distinct positive reals is sqrt(x y).
+  For distinct positive inputs the two mixed-scale averages give the logarithmic
+  mean (y - x)/(log y - log x) and the identric mean exp((y log y - x log x)/(y - x) - 1).
+  The mixed-scale maps keep the underlying real value on that positive interval
+  (`arithmetic_pair`, `bigeometric_pair`, `logarithmic_pair`, `identric_pair`).
 * Characterization (`IsAverage`): for a fixed positive additive interval mass, the three laws
   (constants, pointwise order on continuous functions, splitting over adjacent intervals with
   that mass) determine at most one value for each continuous function on a < b
@@ -68,38 +72,39 @@ means for increasing exponent. The logarithmic mean (x - y)/(ln x - ln y) and it
 the geometric and arithmetic means are in [WikiLogMean2026] (Definition and Inequalities
 sections) and [JamesonMercer2019]. The identric mean is the exponential of the average of ln over
 the interval ([QiZhangLi2013], Eq. (1.14)). `starMean_same` gives the two-input quasi-arithmetic
-mean of [WikiQuasiArith2026] when alpha.symm is a continuous injective real generator on the
-interval of observations. That the average of a continuous function over an interval is a value of
+mean of [WikiQuasiArith2026] for distinct observations when alpha.symm is a continuous
+injective real generator on their interval. That the average of a continuous function
+over an interval is a value of
 the function at an interior point is the first mean value theorem for integrals
-([WikiMeanValue2026], section on mean value theorems for definite integrals; the proof there
-was read only in summary). The book [GrossmanGrossmanKatz1983] is the source named for the
-section numbers in the first lines; we saw only a catalogue entry and a review notice for
-it, so we did not check those section numbers against the book (the same applies to every
-section number of *Averages* quoted below).
+([WikiMeanValue2026], section on mean value theorems for definite integrals).
 
-Route. The limit of the power means is proved in [WikiGeneralizedMean2026] by writing the mean as
-exp(log(sum of w x^p)/p) and applying L'Hopital's rule to the exponent, after normalising the
-weights to sum to 1. Lean takes a variant: `tendsto_weighted_power_zero` identifies the exponent
-as a difference quotient of log (sum w x^p / sum w) at p = 0, where the inside equals 1, and
-uses the definition of the derivative in place of L'Hopital's rule. It divides by the total
-weight inside the logarithm, so the supplied weights need only have a nonzero sum. The
-interior-point result `average_exists` is the ordinary mean value theorem applied to the running
-integral of the coordinate function. The summary of [WikiMeanValue2026] we saw mentions bounding
-the average by the minimum and maximum and applying the intermediate value theorem; the full
-proof was unavailable for comparison. For
-the characterization by constants, monotonicity and splitting (`IsAverage`) we did not find this
-stated or proved in the sources consulted; the closest source opened, [Merkle2015], assumes
-linearity, the value c on a constant c, and a strengthened positivity condition for a functional
-on a family of functions, and proves a mean value theorem, not that constants,
-monotonicity and splitting determine the integral, and [WikiQuasiArith2026] lists properties of
-f-means of finite samples without this statement. No comparison of routes is made for it. Caution:
-determining the integral by normalisation on constants, monotonicity and additivity over
-adjacent intervals is a standard axiomatic description of the integral in textbook treatments,
-and Grossman and Katz build their averages from laws of this kind; the uniqueness proved here
-should be read as a formal check of that classical idea.
+[GrossmanGrossmanKatz1983] states the three laws and uniqueness for interval averages.
+See Sections 1.2 and 1.5, pp. 3-4 and 7-9, for weighted averages and Sections 4.2 and 4.5,
+pp. 36-37 and 40-41, for generated averages. The weights for two adjacent intervals
+are their masses. Section 6.3, p. 54, gives symmetry, strict internality for distinct
+positive inputs and the matching-generator formula. The table in Section 6.4,
+pp. 55-56, includes the four two-input formulas above.
+With endpoints increasing in the input scale's order, `starMean_strict` assumes
+continuity of the coordinate form of the identity on the closed coordinate interval.
+For real a < b, `starMean_mem_Ioo` uses continuity of both decoding maps on [a,b].
+
+Proof comparison. For positive observations, `tendsto_weighted_power_zero` uses the
+difference quotient at p = 0 of log (sum w x^p / sum w). The argument of the logarithm is
+one at zero, and the proof divides by the nonzero total weight inside that logarithm.
+For `average_exists` the ordinary mean value theorem applies to the running integral
+of the coordinate function. No comparison with a specific published proof is documented
+here for either result.
+
+For a related mean value theorem see [Merkle2015], which studies a functional under
+linearity, normalization on constants and a positivity condition. Here `IsAverage`
+imposes the constant rule, monotonicity and the rule for joining adjacent intervals.
+The proof uses bisection to obtain uniqueness on continuous functions for each fixed
+positive additive interval mass. We have not compared a published proof of that claim.
 
 Scope. The constant and balance laws need a nonzero total weight; the minimization and bounds
 results need a positive total weight, and the bounds also need nonnegative individual weights.
+Weighted AM-GM needs nonnegative weights and a positive total. The weighted power-mean limit
+needs a nonzero total and its equal-weight version needs a nonempty sample.
 Several algebraic identities hold even at zero total weight because Lean totalizes division.
 Star means are intended for distinct endpoints; at equal endpoints the definition returns
 `beta 0`, because the decoded integral and interval length are both zero and Lean sets 0/0 to
@@ -109,16 +114,19 @@ zero. The characterization compares operators only on a < b and on functions con
 ## References
 
 * [GrossmanGrossmanKatz1983] J. Grossman, M. Grossman and R. Katz, "Averages: A New Approach",
-  Archimedes Foundation, 1983 (HathiTrust record 000368451, catalogue entry only; a review
-  notice appeared in The Mathematical Gazette 68 (1984) 70-71).
-* [WikiGeneralizedMean2026] Wikipedia contributors, "Generalized mean", Wikipedia, 2026.
-* [WikiLogMean2026] Wikipedia contributors, "Logarithmic mean", Wikipedia, 2026.
-* [WikiQuasiArith2026] Wikipedia contributors, "Quasi-arithmetic mean", Wikipedia, 2026.
-* [WikiMeanValue2026] Wikipedia contributors, "Mean value theorem", Wikipedia, 2026.
+  Archimedes Foundation, first printing, 1983.
+* [WikiGeneralizedMean2026] Wikipedia, "Generalized mean", special cases and inequality.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1387417049
+* [WikiLogMean2026] Wikipedia, "Logarithmic mean", definition and inequalities.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1392617727
+* [WikiQuasiArith2026] Wikipedia, "Quasi-arithmetic mean", definition.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1390976123
+* [WikiMeanValue2026] Wikipedia, "Mean value theorem", first mean value theorem for definite integrals.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1381690119
 * [JamesonMercer2019] G. Jameson and P. R. Mercer, "The Logarithmic Mean Revisited", American
   Mathematical Monthly, 2019, doi:10.1080/00029890.2019.1605799.
 * [QiZhangLi2013] F. Qi, X.-J. Zhang and W.-H. Li, "Integral representations of the weighted
-  geometric mean and the logarithmic mean", arXiv:1303.3122 (2013).
+  geometric mean and the logarithmic mean", arXiv:1303.3122v1 (2013), p. 3.
 * [Merkle2015] M. Merkle, "An axiomatic integral and a multivariate mean value theorem",
   arXiv:1506.05551 (2015).
 -/
@@ -517,7 +525,7 @@ theorem starMean_strict (hab : lt α a b)
   rw [he]
   exact ⟨ha, hb⟩
 
-/-- An ordinary-order mean value theorem for distinct input and output types. Let a < b in a
+/-- An ordinary-order mean value theorem for input and output types that may differ. Let a < b in a
 densely ordered, conditionally complete linear order A with its order topology. If alpha.symm
 and gamma.symm composed with f are continuous on [a, b], the average equals f(c) for some c
 strictly between a and b in the *ordinary* order of A,
@@ -668,13 +676,12 @@ end Pairs
 
 /-! ## Characterization by constants, monotonicity and concatenation
 
-The three postulates in §§1.2, 1.5, 4.2 and 4.5 determine the average.
+The three laws used here determine the average under the hypotheses below.
 In coordinates, the proof works for any positive additive interval mass.
 Uniform continuity compares two candidates on short intervals. Bisection
 then transfers that bound back to an arbitrary interval. No linearity or
-regularity of the candidates is assumed. The section numbers above were recorded when the file
-was written; we did not check them against the book. The uniqueness proved below is for a fixed
-positive additive mass, on continuous functions and intervals a < b.
+regularity of the candidates is assumed. The uniqueness below concerns continuous
+functions and positively oriented intervals.
 -/
 
 section Characterization
@@ -846,10 +853,10 @@ from A to B arises as such a lift, since lifting its coordinate function recover
 def decodeOperator (α : Scale A) (β : Scale B) (T : (A → B) → A → A → B) : Operator :=
   fun g r s => β.symm (T (lift α β g) (α r) (α s))
 
-/-- The generated average is the only rule T whose decoded version satisfies the three laws with
-mass b - a, on a positively oriented coordinate interval: T g r s = average alpha beta g r s
-whenever r < s in the order of alpha and the decoded function is continuous on the coordinate
-interval. The laws leave the value at equal endpoints free. -/
+/-- Suppose the decoded operator satisfies the three laws with interval mass b - a.
+Then T agrees with the generated average for r < s in the order of alpha if the decoded
+function is continuous on the coordinate interval. This proves the uniqueness implication.
+The laws impose no value at equal endpoints. -/
 theorem generated_average_unique (α : Scale A) (β : Scale B)
     (T : (A → B) → A → A → B)
     (hT : IsAverage (fun r s => s - r) (decodeOperator α β T))

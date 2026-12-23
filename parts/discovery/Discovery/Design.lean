@@ -12,37 +12,34 @@ e + 2t slots.
 Write r_i = x i / z i for the ratio at slot i.
 * `ratio_iff`: for positive signals and 0 <= eps < 1, the two hypotheses are confusable iff
   (1-eps)^2 r_i <= (1+eps)^2 r_j for every pair of slots i, j. The unknown gain drops out.
-* `band`, `collision_iff_band`: a collision occurs if the whole schedule fits within the trim
-  budget, or if all but at most e + 2t slots have ratios inside one window whose top end is the
-  ratio of some slot k. There is at most one candidate window per slot (ties can give the same
-  window), not one per choice of discarded set.
-* `keep_top`: after any b deletions, every surviving value is dominated by a surviving one among
-  the b+1 largest (or all, if fewer), so a surviving maximum is kept whenever anything survives
-  (ties allowed).
-* `compress_pair`, `compress_robust`: keeping the b+1 largest and the b+1 smallest ratios gives at
-  most 2(b+1) slots on which the verdict is the same as on the whole schedule, for every noise
-  level eps in [0,1), every deletion pattern of size at most b, and every e, t with e + 2t <= b.
+* `collision_iff_band` assumes positive signals and 0 <= eps < 1. A collision
+  occurs exactly when the whole schedule fits the trim budget or all but at
+  most e + 2t slots have ratios in the band of one slot k. That band extends
+  from r_k ((1-eps)/(1+eps))^2 to r_k. There is at most one candidate per slot.
+* `keep_top` keeps the b+1 largest values or all values when fewer exist.
+  After at most b deletions it retains a surviving maximum if any slot survives.
+* `compress_pair` keeps the b+1 largest and b+1 smallest ratios, or all slots
+  when fewer are available. This gives at most 2(b+1) slots. For positive
+  signals and every eps in [0,1), the full and reduced schedules agree on
+  clean confusability after applying the same fixed mask of at most b slots.
+* `compress_robust` uses that subset to preserve collision on the unmasked
+  schedules for every eps in [0,1) and fault budget e + 2t <= b. The budget
+  includes the deletions used in the trim test.
 
 Idea of the argument. At each slot the error intervals around x_i and c z_i must overlap, which
 needs (1-eps) x_i <= (1+eps) c z_i and (1-eps) c z_i <= (1+eps) x_i. Solving gives that c lies in
-[(1-eps) x_i / ((1+eps) z_i), (1+eps) x_i / ((1-eps) z_i)]. A finite family of closed intervals on
-a line has a common point iff every two of them meet (the one-dimensional case of Helly's theorem,
-[WikiHelly2026]); so the gain is feasible exactly when each lower endpoint is at most each upper
-endpoint. Cross-multiplying the positive denominators turns that into (1-eps)^2 r_i <= (1+eps)^2 r_j,
+[(1-eps) x_i / ((1+eps) z_i), (1+eps) x_i / ((1-eps) z_i)]. For a nonempty
+finite family of closed intervals, a common point exists exactly when the
+largest lower endpoint does not exceed the smallest upper one. This is the
+one-dimensional case of Helly's theorem and follows by taking the largest
+lower endpoint as the common point. Clearing the positive denominators
+gives (1-eps)^2 r_i <= (1+eps)^2 r_j,
 the test of `ratio_iff`. For the empty schedule gain 1 works. The test uses only the largest and
-smallest surviving ratios. Among the b+1 largest original slots at least one survives and realizes the
-surviving maximum; the b+1 smallest give the same guarantee for the minimum. Hence 2(b+1) slots
-suffice.
-
-Comparison with the literature. The pairwise test for unknown-gain comparison with relative
-errors, and the compression to 2(b+1) slots, were not found stated in the sources consulted. The
-one-dimensional Helly fact is classical; [WikiHelly2026] states Helly's theorem for convex sets
-in R^d (section "Statement"), and the case d = 1 is the line case used here (the page does not
-spell out d = 1). No published proof of the compression statement was read, so no route
-comparison is made. Sharpness of the constant 2(b+1) is `Discovery.compression_sharp`.
-
-References
-[WikiHelly2026] Wikipedia contributors, "Helly's theorem", Wikipedia, page read in 2026. -/
+smallest surviving ratios. Thus for every fixed mask of size at most b,
+the kept extremes suffice. For collisions, apply this result to the
+discarded set in `collision_iff_trim`. For the sharpness of 2(b+1)
+in the worst case, see `Discovery.compression_sharp` in `Discovery.Levels`,
+taking b = e + 2t. -/
 noncomputable section
 open Finset GK.ShapeTest
 namespace Discovery
@@ -181,10 +178,9 @@ theorem keep_top (s : Finset ι) (f : ι → ℝ) (b : ℕ) :
     · rw [not_nonempty_iff_eq_empty.mp h]
       exact ⟨∅,by simp⟩
 
-/-- One subschedule works for every admissible relative noise and every
-allocation of the budget. It even preserves the answer for each fixed mask. Precisely: some subset
-a of s with at most 2(b+1) slots satisfies, for every eps in [0,1) and every set d of at most b
-deleted slots, that the two signals are confusable on a \ d iff they are confusable on s \ d. -/
+/-- For positive signals, one subset of at most 2(b+1) slots preserves
+confusability for every eps in [0,1) and every fixed deletion mask d
+with at most b slots. Apply d to both the full and reduced schedules. -/
 theorem compress_pair (s : Finset ι) (b : ℕ)
     (hx : ∀ i ∈ s, 0 < x i) (hz : ∀ i ∈ s, 0 < z i) :
     ∃ a ⊆ s, a.card ≤ 2*(b+1) ∧

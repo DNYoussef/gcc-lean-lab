@@ -1,5 +1,40 @@
 import Observations.Directions
 
+/-!
+# A difference inside the middle brace pair
+
+Use the difference between braces two and three. Their ends are sites four and six, then five
+and seven. The other four entries have zero weight. The lift gives zero rate on those four bars
+and opposite rates on the selected pair.
+
+The active coefficient is 96 times the square of the sum of x and one. At x equal to minus one
+the lift and its rates vanish. No nonzero response is inferred from the positivity of its
+denominator alone.
+
+The first 24 bar equations define the allowed velocities. The proof of
+`adjoint4` writes the difference of two linear forms, after a common positive
+scaling, as a combination of those equations. The row space principle is in
+[Strang2023, Sec. 3.5]. Compare the transpose identity for elongation rates in
+[PellegrinoCalladine1986, (6)-(7)] with the half squared distance rates here.
+
+The local pairing is the coordinate version of the identity in
+[DupuisMacbeth2021, LinearMap.adjoint_inner_left], with the denominator
+included in the lift. Theorem 3.2 of [Schulze2009] explains why symmetry
+can guide the choice of patterns. Here `base4` and `effect4` verify
+the actual row for every real parameter by direct substitution.
+
+References
+[PellegrinoCalladine1986] S. Pellegrino and C. R. Calladine, Matrix Analysis of Statically and
+Kinematically Indeterminate Frameworks, Int. J. Solids Structures 22, 1986,
+doi:10.1016/0020-7683(86)90014-4.
+[Strang2023] G. Strang, Introduction to Linear Algebra, Sixth edition, Wellesley-Cambridge
+Press, 2023, isbn:9781733146678.
+[DupuisMacbeth2021] F. Dupuis and H. Macbeth, Mathlib.Analysis.InnerProductSpace.Adjoint, Lean
+Mathlib, file copyright, 2021.
+[Schulze2009] B. Schulze, Block-diagonalized rigidity matrices of symmetric frameworks and
+applications, preprint v1, 2009, arXiv:0906.3377v1.
+-/
+
 noncomputable section
 namespace Observations.Spectrum
 open CrossMath CrossMath.Rigidity CrossMath.Struts
@@ -7,11 +42,14 @@ open CrossMath CrossMath.Rigidity CrossMath.Struts
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 6000
 
+/-- On any unbraced flex, pairing with lift 4 gives its denominator
+times the difference of brace rates (two minus three). -/
 theorem adjoint4 (x : ℝ) (u : Sites 12 3)
     (hu : u ∈ LinearMap.ker (rigidity (frame x) unbraced)) :
     pairing (liftMode x 4) u = den x 4 * ∑ i, pattern 4 i * strain x u i := by
   rw [flex_iff] at hu
   simp only [rate, Fin.sum_univ_three] at hu
+  -- Name all the base equations so the final linear combination can use each one by index.
   have e0 : ((0) - (2))*(u 0 0 - u 4 0) + ((2) - (x + 1))*(u 0 1 - u 4 1) + ((x + 1) - (0))*(u 0 2 - u 4 2) = 0 := hu 0
   have e1 : ((0) - (2))*(u 1 0 - u 4 0) + ((2) - (x + 1))*(u 1 1 - u 4 1) + ((-(x+1)) - (0))*(u 1 2 - u 4 2) = 0 := hu 1
   have e2 : ((0) - (2))*(u 2 0 - u 5 0) + ((-2) - (-(x+1)))*(u 2 1 - u 5 1) + ((x + 1) - (0))*(u 2 2 - u 5 2) = 0 := hu 2
@@ -56,7 +94,10 @@ theorem adjoint4 (x : ℝ) (u : Sites 12 3)
       ((-1)*(((2) - (-2))*(u 5 0 - u 7 0) + ((-(x+1)) - (-(x+1)))*(u 5 1 - u 7 1) + ((0) - (0))*(u 5 2 - u 7 2)) +
       ((0)*(((x + 1) - (x + 1))*(u 8 0 - u 9 0) + ((0) - (0))*(u 8 1 - u 9 1) + ((2) - (-2))*(u 8 2 - u 9 2)) +
       ((0)*(((-(x+1)) - (-(x+1)))*(u 10 0 - u 11 0) + ((0) - (0))*(u 10 1 - u 11 1) + ((2) - (-2))*(u 10 2 - u 11 2)))))))))
+  -- The auxiliary factor of x squared plus three is positive for all real x.
   apply mul_left_cancel₀ (by positivity : (x^2+3:ℝ) ≠ 0)
+  -- The middle group of eight multipliers contains the factor x minus one, so this whole group
+  -- drops out at x equal to one.
   linear_combination
     ((-(2*(x + 1)*(x^2 - 2*x + 13)))*e0 +
       ((-(2*(x + 1)*(x^2 - 2*x + 13)))*e1 +
@@ -83,6 +124,7 @@ theorem adjoint4 (x : ℝ) (u : Sites 12 3)
       ((-(2*(x - 5)*(x - 1)*(x + 1)))*e22 +
       ((-(2*(x - 5)*(x - 1)*(x + 1)))*e23))))))))))))))))))))))))
 
+/-- Lift 4 gives zero rate on each of the first 24 bars. -/
 theorem base4 (x : ℝ) : liftMode x 4 ∈ LinearMap.ker (rigidity (frame x) unbraced) := by
   rw [flex_iff]
   intro j
@@ -137,11 +179,14 @@ theorem base4 (x : ℝ) : liftMode x 4 ∈ LinearMap.ker (rigidity (frame x) unb
   · change ((0) - (-(x+1)))*((0) - (0)) + ((-2) - (0))*((4*(x - 1)*(x + 1)) - (-8*(x - 1)*(x + 1))) + ((-(x+1)) - (-2))*((-24*(x + 1)) - (0)) = 0
     ring
 
+/-- Only the middle pair can have nonzero rate. The rate on brace
+three is the negative of the rate on brace two. -/
 theorem effect4 (x : ℝ) (i : Fin 6) :
     strain x (liftMode x 4) i = num x 4 * pattern 4 i := by
   change rate (frame x) (liftMode x 4) (bars (Fin.natAdd 24 i)).1
     (bars (Fin.natAdd 24 i)).2 = _
   rw [rate, Fin.sum_univ_three]
+  -- Test the last six bars in order, using labels offset by 24.
   fin_cases i
   · change ((0) - (0))*((0) - (0)) + ((2) - (-2))*((4*(x - 1)*(x + 1)) - (4*(x - 1)*(x + 1))) + ((x + 1) - (x + 1))*((-24*(x + 1)) - (24*(x + 1))) = (96*(x + 1)^2)*(0)
     ring

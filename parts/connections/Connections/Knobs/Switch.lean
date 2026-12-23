@@ -6,13 +6,18 @@ import Mathlib.Data.Real.Sqrt
 /-!
 # Changing charts in the middle of a solution
 
-Solve in one chart up to time m, convert the state at m into a second chart, and continue
-there. If both charts are valid at the converted state (one regular chart per component,
-as in Chart.lean) and each piece has two-sided derivatives on its closed interval, the
-decoded pieces join into one solution of the original equation; the two slopes agree at m
-because both equal the original field there. If the original initial value problem has
-only one solution, the joined path is that solution. Without uniqueness this can fail:
-y' = 2 sqrt|y| from y = 0 has the solutions 0 and t^2.
+Use one chart on [a,m] and a second on [m,c]. On each closed interval,
+assume the transformed equation holds with two-sided derivatives, including
+at its endpoints. Around each time in that interval every encoded component
+must stay in its chart target. At m the first decoded state must lie in
+the second chart's domain and re-encode to the second state. The decoded
+pieces then join into a solution of the original equation. Both slopes
+at m equal the original field there.
+
+The comparison with other solutions assumes uniqueness for every initial
+value at a. Any two solutions on [a,c] that agree at a must agree throughout
+[a,c]. Gluing itself needs no uniqueness. On [0,1] the equation
+y' = 2 sqrt|y| has solutions zero and t^2 that agree at zero and differ at one.
 Example: for y != 0 the Riccati equation y' = a + b y + c y^2 becomes
 u' = -(a u^2 + b u + c) under u = 1/y. The new field is a polynomial, so it is regular at
 u = 0. But u = 0 is not the image of any real y in this chart.
@@ -52,8 +57,9 @@ def Charts.Solves (C : Charts I) (f : Real -> (I -> Real) -> I -> Real)
     (forall i, Filter.Eventually (fun s => Membership.mem (C.R i) (z s i)) (nhds t)) /\
     HasDerivAt z (fun i => C.d i (C.decode (z t) i) * f t (C.decode (z t)) i) t
 
-/-- Convert at m by decoding in C and encoding in B. The joined path solves the
-original equation and equals any solution with the same start if uniqueness holds. -/
+/-- At m, decode in C and encode in B. The joined path solves the original
+equation. If solutions on [a,c] are unique for every initial value at a,
+it agrees throughout [a,c] with any solution starting at the same value. -/
 theorem chart_switch {C B : Charts I} {a m c : Real} (ha : a <= m) (hc : m <= c)
     {f : Real -> (I -> Real) -> I -> Real} {z w : Real -> I -> Real}
     (hz : C.Solves f z (Icc a m)) (hw : B.Solves f w (Icc m c))

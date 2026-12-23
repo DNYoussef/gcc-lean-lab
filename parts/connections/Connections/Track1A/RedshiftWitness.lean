@@ -7,8 +7,11 @@ Sources.
 
 * The I26 example in the cosmology section of the project's private Physics Applications
   brief (working notes, not published). It models the squared Hubble rate H(z)^2 at redshift z as
-  a positive sum of exp(p t) terms with t = log(1+z); a component with constant equation-of-state
-  parameter w (pressure over energy density) has exponent p = 3(1+w).
+  a positive sum of exp(p t) terms with t = log(1+z). In this model, a
+  separately conserved component with constant equation-of-state parameter
+  w (pressure over energy density) contributes an exponent p = 3(1+w).
+  See [ProkopecWoodard2003, (12)-(13)] and [SahniEtAl2008, (6)].
+  The Lean statements take the exponents as inputs.
   With W(p) = sum_i b_i exp(p t_i), b_5 = 1, it imposes W(0) = W'(0) = W(3) = W'(3) = 0,
   and concludes that sum_i b_i H(z_i)^2 >= 0 for every mixture in this
   class, that the two double roots exhaust all possible zeros, and that pure
@@ -18,9 +21,12 @@ Sources.
 * The same brief's uncompiled draft Lean file states `geometric_grid_witness`:
   `0 <= q^6 - (2*q^6+2*q^3)*x + (q^6+4*q^3+1)*x^2 - (2*q^3+2)*x^3 + x^4`.
 
-Scope: the Lean covers only the fixed second grid, which is geometric with ratio `q = 6/5`:
-`1 + z_i = (6/5)^i` for `i = 0..4`, so `t_i = i * log (6/5)` and `W(p)` is the quartic
-`P(y) = sum_i b_i y^i` evaluated at `y = (6/5)^p`. The source's argument for any five strictly
+`geometric_grid_factor` holds for all real x and q. The redshift witness
+and mixture theorems use the second grid with q = 6/5. Use zero-based indices
+`i = 0..4` with `1 + z_i = (6/5)^i`, `t_i = i * log (6/5)` and weights
+`gridB i = b_(i+1)` from the brief. Then `W(p)` is the quartic
+`P(y) = sum_{i=0}^4 b_(i+1) y^i` evaluated at `y = (6/5)^p`.
+The source's argument for any five strictly
 increasing log-redshifts (zero count for exponential sums, invertibility of the weight system)
 is not formalized here. For this grid we prove, with the exact rational weights:
 `P(y) = (y - 1)^2 (y - (6/5)^3)^2`; the logged decimals are exact; `W >= 0`; `W(p) = 0` exactly
@@ -31,9 +37,11 @@ amplitudes.
 
 In plain words: take five values of `H^2` on the fixed grid and form their weighted sum. For an
 exact finite mixture of `exp(p_k t)` terms with nonnegative coefficients `c_k`, the result is
-`sum_k c_k W(p_k)`, where `W` is a perfect square. It is positive exactly when some term of positive
-weight has exponent other than 0 or 3. In particular a model made only of pressureless matter
-(`p = 3`) and a cosmological constant (`p = 0`) gives exactly zero, for any real amplitudes.
+`sum_k c_k W(p_k)`. The proof of `grid_statistic_nonneg` exchanges the sums.
+On paper, `gridW_nonneg` and `gridW_eq_zero_iff` give a further consequence.
+The sum is positive exactly when some positive-weight term has exponent
+outside {0, 3}. Lean states nonnegativity for the mixture and proves separately
+that matter and a cosmological constant give zero for any real amplitudes.
 
 Idea of the argument.
 1. The grid is geometric, `t_i = i log q` with `q = 6/5`, so `exp(p t_i) = y^i` with
@@ -51,14 +59,12 @@ Idea of the argument.
 4. For a mixture, exchange the two finite sums to get `sum_k c_k W(p_k)`. Each term is nonnegative
    because `c_k >= 0` and `W(p_k) >= 0`.
 
-Known or not, and the route. Null tests for a cosmological constant exist: the Om diagnostic
-proposed in [SahniEtAl2008] (abstract only) is a combination of the Hubble rate and redshift that is
-constant in the spatially flat matter-plus-Lambda model, and a consistency test independent of the
-matter and curvature densities is given in [ZunckelClarkson2008] (abstract only).
-We did not compare the five-value weighted statistic with either, and we did not find a
-published statement of this five-redshift weighted statistic in the sources consulted
-(searches on exponential sums with double roots, null tests of Lambda, and
-Descartes-type root counts). For the root count, the
+Related tests. In [SahniEtAl2008], the Om diagnostic uses the normalized
+Hubble rate and redshift. In the spatially flat matter-plus-Lambda model,
+Om equals the present matter fraction wherever the quotient is defined.
+[ZunckelClarkson2008] combines expansion and distance data in a consistency
+test independent of the matter and curvature densities. Neither cited
+formula is the five-point weighted sum above. For the root count, the
 sign pattern of the weights (`+ - + - +`) has four sign changes, so Descartes' rule of signs allows
 at most four positive roots of `P` counted with multiplicity [WikiDescartes2026]; the two double
 roots found here use all four. That rule is stated in the cited page for ordinary polynomials,
@@ -68,11 +74,16 @@ read, since it is a direct identity checked by `ring`.
 
 References.
 
+* [ProkopecWoodard2003] T. Prokopec and R. Woodard, "Vacuum polarization and
+  photon mass in inflation", arXiv:astro-ph/0303358v1. See p. 2, (12)-(13)
+  and the text before (19). https://arxiv.org/pdf/astro-ph/0303358v1
+
 * [SahniEtAl2008] V. Sahni, A. Shafieloo, A. A. Starobinsky, "Two new diagnostics of dark energy",
-  Phys. Rev. D 78 (2008) 103502, arXiv:0807.3548, doi:10.1103/PhysRevD.78.103502 (the Om
-  diagnostic; abstract page only).
+  Phys. Rev. D 78 (2008) 103502, doi:10.1103/PhysRevD.78.103502.
+  See arXiv:0807.3548v1, pp. 3-4, (5)-(8). https://arxiv.org/pdf/0807.3548v1
 * [ZunckelClarkson2008] C. Zunckel, C. Clarkson, "A litmus test for Lambda", Phys. Rev. Lett. 101
-  (2008) 181301, arXiv:0807.4304, doi:10.1103/PhysRevLett.101.181301 (abstract page only).
+  (2008) 181301, doi:10.1103/PhysRevLett.101.181301.
+  See arXiv:0807.4304v1, p. 4, (7)-(8). https://arxiv.org/pdf/0807.4304v1
 * [WikiDescartes2026] Wikipedia contributors, "Descartes' rule of signs", Wikipedia, 2026,
   en.wikipedia.org/wiki/Descartes%27_rule_of_signs (positive roots, counted with
   multiplicity, at most the number of sign changes).
@@ -114,7 +125,7 @@ theorem gridZ_values :
   ext i
   fin_cases i <;> norm_num [gridZ]
 
-/-- `t_i = log (1 + z_i)`, the source's time variable. -/
+/-- The log-redshift coordinate `t_i = log (1 + z_i)`. -/
 noncomputable def gridT (i : Fin 5) : Real := Real.log (1 + gridZ i)
 
 /-- The response to a single exponential of exponent `p`: `W(p) = sum_i b_i exp(p t_i)`. -/

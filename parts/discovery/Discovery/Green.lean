@@ -19,10 +19,12 @@ of the exact resistance diameter, with no search over potentials:
   potential drop `drop G i j` is at most R for all pairs and equal to R > 0 for some pair, then the
   statement "(h i - h j)^2 <= r * energy h for all potentials h and all pairs i, j" holds exactly
   when R <= r. So R is the resistance diameter.
-* `rate_of_controls`: for nonnegative conductances and R > 0, if that criterion holds and the test
-  admits every full-support experiment within some radius rho > 0 of the constant density 1, then
-  over normalized experiments passing the test with H > 0 the infimum of dissipation over entropy is
-  exactly 8/R and every such quotient exceeds it.
+* `rate_of_controls` assumes nonnegative conductances, R > 0 and this
+  criterion for all real r. For some rho > 0 the test must accept every
+  strictly positive weight function p and every positive u within rho
+  of 1 everywhere, even before normalization. Over normalized experiments
+  passing the test with H > 0, the infimum of D/H is 8/R and each
+  quotient exceeds it.
 
 Idea of the argument. Subtracting two solutions G i and G j of the point-source equation removes the
 constant c, leaving a solution of the unit current equation from i to j. By `dual` the form of f
@@ -30,14 +32,14 @@ against that solution reads off f i - f j, so Cauchy-Schwarz bounds (f i - f j)^
 the solution times the energy of f; the energy of the solution is its drop. For a positive drop d,
 taking f = g gives d^2 <= r d for any valid constant r, so r must be at least d.
 
-Comparison with the literature. That the effective resistance between two nodes is the potential
-drop of the unit current potential, that this equals the energy of the unit current flow, and that it
-can be written with the Green operator (the pseudoinverse of the Laplacian) are stated in
-[EricsonEtAl2014] (Sections 5.2 and 5.5, around equation (5.1) and Remark 5.8; the energy of a
-potential v is v^T L v there). The variational side, the minimum energy of functions that equal 0 at
-one node and 1 at the other is the reciprocal 1/R_eff, is in Section 6.1 of [EricsonEtAl2014]
-(equation (6.1) and Proposition 6.1), and appears for the gasket as the definition of the resistance
-metric in [CucuringuStrichartz2008]. The inequality (f i - f j)^2 <= R_eff energy f, with R_eff
+For a unit current on a connected graph, [EricsonEtAl2014] identifies
+effective resistance with the potential difference in (5.1), p. 11, and
+with flow energy and the quadratic form of the Laplacian in Remark 5.8,
+p. 17. Section 5.5.7, pp. 18-19, expresses it using the Green operator.
+For two distinct vertices the minimum energy at boundary values 0 and 1
+is the reciprocal of the resistance by Section 6.1, (6.1) and Proposition
+6.1, pp. 19-20. See also [CucuringuStrichartz2008], (1.1), p. 319.
+The inequality (f i - f j)^2 <= R_eff energy f, with R_eff
 the least such constant, is that variational statement: for distinct points with positive finite
 resistance, rescale a potential with nonzero gap to boundary values 0 and 1, and the minimum energy
 then identifies the least constant in the squared-gap bound. Our route to it is a variant:
@@ -49,9 +51,12 @@ were not found stated in the sources consulted.
 
 References
 [EricsonEtAl2014] J. Ericson, P. Poggi-Corradini, H. Zhang, "Effective resistance on graphs and the
-  Epidemic quasimetric", Involve 7 (2014) 97-124, arXiv:1210.1460.
+  Epidemic quasimetric", Involve 7 (2014) 97-124, doi:10.2140/involve.2014.7.97.
+  Locators use arXiv:1210.1460v3, 2013. https://arxiv.org/pdf/1210.1460v3
 [CucuringuStrichartz2008] M. Cucuringu, R. S. Strichartz, "Infinitesimal resistance metrics on
-  Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917. -/
+  Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917.
+  Pages 319-320, (1.1) and the standard energy normalization.
+  https://www.stats.ox.ac.uk/~cucuring/Infinitesimal_Resistance_Metrics.pdf -/
 noncomputable section
 namespace Discovery.Green
 open Finset Real GK GK.EntropyMixing
@@ -132,11 +137,10 @@ theorem dual (sym : ∀ i j, A i j = A j i) {i j : I} {g : I → ℝ}
   rw [parts sym]
   simp only [eq,delta,mul_sub,sum_sub_distrib,mul_ite,mul_one,mul_zero,Fintype.sum_ite_eq]
 
-/-- A potential solving the unit current equation has drop equal to the
-sharp two-vertex resistance. Precisely: for symmetric nonnegative A and such g,
-(f i - f j)^2 <= (g i - g j) * energy f for every f (`PairControl`), and the energy of g equals
-g i - g j. For a positive drop d, taking f = g gives d^2 <= r d for any valid constant r, so r must
-be at least d. -/
+/-- For symmetric nonnegative A, a solution g of the unit current equation
+has energy equal to its drop d = g i - g j. The drop controls the pair,
+so (f i - f j)^2 <= d * energy f for every f. When d > 0 it is the least
+real constant that works. Taking f = g gives d^2 <= r d for any valid r. -/
 theorem drop_control (sym : ∀ i j, A i j = A j i) (nn : ∀ i j, 0 ≤ A i j)
     {i j : I} {g : I → ℝ} (eq : ∀ k, lap A g k = delta i k - delta j k) :
     PairControl Prod.fst Prod.snd (weight A) i j (g i-g j) ∧
@@ -196,12 +200,12 @@ theorem controls_iff (sym : ∀ i j, A i j = A j i) (nn : ∀ i j, 0 ≤ A i j)
         (Discovery.Entropy.energy_nonneg _ _ (weight_nn nn) f))
 
 omit [DecidableEq I] in
-/-- Entropy-rate sharpness from a resistance certificate. Assume nonnegative conductances, R > 0, and
-that r controls the network exactly when R <= r. If the test admits every full-support experiment
-within some radius rho > 0 of the constant density 1, then over normalized experiments passing the
-test with H > 0 the infimum of D/H (dissipation over entropy) is exactly 8/R and no quotient attains
-it. The proof feeds the diameter statement into the abstract sharpness lemma
-`rate_lemma`. -/
+/-- Assume nonnegative conductances, R > 0 and that r controls the network
+exactly when R <= r. Fix rho > 0. The hypothesis `incl` requires `test p u`
+for every strictly positive weight function p and every positive u within
+rho of 1 at every vertex, even on unnormalized inputs. The set `rates`
+separately imposes normalization and H > 0 in addition to the test.
+Its infimum is 8/R and every quotient exceeds 8/R by `rate_lemma`. -/
 theorem rate_of_controls (nn : ∀ i j, 0 ≤ A i j) {R ρ : ℝ} (rp : 0 < R)
     (crit : ∀ r, Controls Prod.fst Prod.snd (weight A) r ↔ R ≤ r)
     {test : (I → ℝ) → (I → Pos) → Prop} (hr : 0 < ρ)

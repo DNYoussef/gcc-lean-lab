@@ -29,8 +29,9 @@ of the other parts were run separately and exited 0. Build this
 part with `lake build Connections` from the repository root.
 
 The paragraphs above describe the first five modules. The modules listed next were added on
-2026-12-16. `lake env lean parts/connections/Audit.lean` checks the axioms of every module in
-this part, and CI runs it.
+2026-12-16. The audit also loads the base library. From the repository root, run
+`lake build Connections GccLeanLab` before `lake env lean parts/connections/Audit.lean`.
+This audit checks the axioms of every module in this part, and CI runs it.
 
 ## Modules added on 2026-12-16
 
@@ -38,8 +39,8 @@ Each file's header gives its source, its references and what it does not prove.
 
 | Module | What is proved |
 |---|---|
-| `Track1A.HendrickxBound`, `HendrickxDeps` | Exact averaging of 240 values in two linear rounds needs at least 31 reads per node over the two rounds: the counting bound, and the dependency count it rests on. |
-| `Track1A.RedshiftWitness`, `RedshiftGeneral` | A five-redshift null test that vanishes for matter plus a cosmological constant and is nonnegative for other nonnegative mixtures: one explicit grid, then any five distinct values of log(1 + z). |
+| `Track1A.HendrickxBound`, `HendrickxDeps` | Suppose two linear rounds give every node the exact mean for every vector of 240 real inputs. If every row has at most `a` nonzero coefficients in round one and at most `b` in round two, then `a * b >= 240` and `a + b >= 31`. A node's own previous value counts as a read when its coefficient is nonzero. |
+| `Track1A.RedshiftWitness`, `RedshiftGeneral` | The test weights five samples of the squared Hubble rate `H(z)^2`. With `t = log(1 + z)`, the weighted sum is nonnegative for every finite mixture of terms `c * exp(p * t)` with `c >= 0` and real `p`. It vanishes for matter plus a cosmological constant (exponents 3 and 0). The first module gives weights for `z_i = (6/5)^i - 1` with `i = 0,...,4`. The second constructs weights for any five strictly increasing values of `t`. |
 | `Track1A.SpectralCounterexample`, `JaySkolem.JayNorm` | Three moment matrices that pass every fixed-direction test and fail the joint block test, the smallest repair in operator norm (0.03), and a noise radius within which the failure persists. |
 | `JaySkolem.SkolemParity` | For a real symmetric matrix `A`, the steps `k` at which `u . A^k v` is zero eventually repeat with period 1 or 2. |
 | `Track1A.ShellSum` | A tail bound for sums with a shellwise decay inequality. |
@@ -48,7 +49,7 @@ Each file's header gives its source, its references and what it does not prove.
 | `Track1B.RingKick` | Response rates of three phase patterns on a four-oscillator ring after a single kick. |
 | `EntropyPath` | Entropy decay on the three-vertex path at a fixed equilibrium law: two-sided bounds. |
 | `FisherOrientation` | A block decomposition of the restricted Fisher matrix, and a dimension-count lower bound on the number of rotated copies. |
-| `Jitterbug` | The cuboctahedron-to-octahedron motion with all 24 bar lengths fixed. Equal balls at the vertices avoid overlap exactly up to the icosahedron. |
+| `Jitterbug` | For `0 <= t <= 1`, the cuboctahedron moves continuously to an octahedron with all 24 bars of length `sqrt 2`. Balls of radius `sqrt 2 / 2` at the twelve labelled sites have pairwise disjoint interiors exactly up to and including the icosahedral stage `t = 1 - sqrt 2 / 2`. |
 | `SingularControl` | Four growth classes for the minimum cost of a command near a singular frame, from one limit law (`LeadingLaw`), proved in `Leading` for the Euclidean norm and every `k >= 1`; for other norms it stays an assumption. |
 | `FccTriality` | The mod-3 layer label on the FCC lattice. |
 | `Briefs` | Single steps taken from longer arguments. |
@@ -64,10 +65,9 @@ Each file's header gives its source, its references and what it does not prove.
 
 ## ExactChart (Mathlib only)
 
-`IsExactChart f z D` says: on the domain `D` the field `f` is nonzero and `z` has
-derivative `1 / f`. In the usual setting `f` is continuous and nonzero on an open
-interval and `z` is an antiderivative of `1 / f` there; continuity is only needed for
-such a `z` to exist, so the theorems take `z` as given.
+`IsExactChart f z D` says that on `D` the field `f` is nonzero and `z` has derivative `1 / f`.
+On an open interval where `f` is continuous and nonzero, integrating `1 / f` gives such a
+chart. The theorems take `z` as given.
 
 | Lean name | Statement |
 |---|---|
@@ -99,7 +99,7 @@ an exact chart for `1 - y^2` on `-1 < y < 1` (at `y = 1/2` the two derivatives a
 
 | Lean name | Statement |
 |---|---|
-| `hasD_of_isExactChart` | If the inverse of a GK scale `sigma` is an exact chart for `f`, every solution of `y' = f y` has GK derivative `sigma 1` (classical input, `sigma` output): a generated calculus is ordinary calculus in coordinates. |
+| `hasD_of_isExactChart` | Suppose `z` is an exact chart for `f` on `D` and `sigma.symm a = z (v a)` for every `a`. Put `x(s) = v (y s)`. If `x(t)` lies in `D` and `x` has derivative `f (x(t))` at `t`, then `y` has GK derivative `sigma 1` at `t` (classical input, `sigma` output). |
 | `eq_uniform_of_isExactChart` | A global solution that stays in the domain is GK-uniform, `y t = sigma (t + c)`. |
 
 ## Tsallis (links ExactChart and GKRelatives)

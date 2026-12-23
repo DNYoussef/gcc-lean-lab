@@ -1,8 +1,8 @@
 import GrossmanKatz.Geometric
 
 /-! # Exponential and power-law applications
-The First Nonlinear System §§2.5, 9.2, Bigeometric Calculus §§2.5, 2.10,
-and Non-Newtonian Calculus, Note 1. The percentage convention gives
+The examples below use [GrossmanKatz1972], [Grossman1979] and [Grossman1983].
+For percentage changes we report
 fractional growth, so 0.5 represents 50 percent.
 
 ## What this file proves
@@ -41,24 +41,25 @@ fundamental theorem of calculus.
 
 ## How the route compares with the literature
 
-Statement. The geometric derivative exp(f'/f) and the bigeometric derivative exp(x f'/f) are
-stated in [GrossmanKatz1972] (Sect. 2.3 and 4.3; the page numbers 12 and 26-27 come from an
-earlier reading and were not rechecked by us). That a power x^n has a constant bigeometric
-derivative is stated, for positive integer n, in the examples of Sect. 5.1 of
-[BoruahHazarika2016a]. We did not find the characterisation proved here (all real exponents,
-and the exponential case for the geometric derivative) stated in the sources consulted, nor the
-Gaussian, the double exponential or the numerical example. The comparison here is limited to the
-direct calculation for positive integer powers in the portions of [BoruahHazarika2016a]
-recorded. The section numbers for the applications named in the first lines were recorded
-when the file was written; we did not open those sections of the 1979 and 1983 books.
+Statement. In the July 1978 fourth printing of [GrossmanKatz1972], Sections 2.3 and
+4.3, pp. 12 and 26-27, the geometric derivative is exp(f'/f) and the bigeometric
+derivative is exp(x f'/f). Note 1, pp. 84-85, gives the example of growth from
+64 to 216 over three years. See also [Grossman1979], Section 9.2, pp. 75-77.
 
-Route. [BoruahHazarika2016a] compute the bigeometric derivative of x^n, for positive integer n,
-directly from the defining limit. Lean proves that implication and its converse for all real
-exponents, by taking logarithms of input and output and characterising functions of constant
-slope (`const_derivative_iff`). We read no published proof of the other results. According to the
-authors' web site, [GrossmanKatz1972] prints no proofs (we did not read the book itself). The
-constant-rate results use `const_derivative_iff`, and the integral uses `secondFTC`; the
-exponential and Gaussian derivatives reduce directly to classical derivative rules in
+[Grossman1979], Section 2.5, p. 21, states the exponential characterization, the
+double exponential example and the Gaussian's second geometric derivative.
+The first geometric derivative of the Gaussian follows by substitution.
+[Grossman1983], Section 2.5, p. 25, gives the power-law characterization and
+the exponential fixed point. Section 2.10, pp. 33-34, evaluates the corresponding
+integral. For the relation to ordinary coordinates used to derive `exp_fixed`,
+see [GrossmanKatz1972], Section 6.8, pp. 44-45.
+
+Proof comparison. [BoruahHazarika2016a], Section 5.1, computes the bigeometric
+derivative of x^n for positive integer n from the defining limit.
+For every real m, `constant_bigeometric_iff` shows that a positive function on
+the positive reals has constant bigeometric derivative exp(m) exactly when it has
+the form C x^m for some C > 0. The proof uses `const_derivative_iff` in logarithmic
+coordinates. The integral uses `secondFTC`. The other examples use derivative rules in
 real coordinates.
 
 Scope. The relative derivative is defined as a limit over punctured neighbourhoods of a, so it
@@ -70,6 +71,10 @@ existence and value; the Gaussian calculation uses those certificates to evaluat
 
 ## References
 
+* [Grossman1979] Michael Grossman, The First Nonlinear System of Differential and Integral
+  Calculus, Mathco, 1979.
+* [Grossman1983] Michael Grossman, Bigeometric Calculus: A System with a Scale-Free Derivative,
+  Archimedes Foundation, 1983.
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
   Massachusetts, 1972 (original publication year), isbn:0912938013.
 * [BoruahHazarika2016a] K. Boruah and B. Hazarika, "Bigeometric Calculus and its applications",

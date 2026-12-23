@@ -29,19 +29,23 @@ has inner product -1, -1/2, 0 or 1/2, with 0, 1, 12 or 27 common neighbours resp
 two vectors differ only on the symmetric difference of the two neighbour sets, which has r =
 56 - m elements on each side (both sets have 56 elements). On one side the ratio of the two
 readings is 3, on the other 1/3, and elsewhere 1. `Discovery.three_ratios` decides collisions for
-exactly such a three-ratio pair, and `pair_iff` feeds it these sets. Reason for the breakpoints:
-at least 240 - 2r >= 2r slots have ratio 1, and the surviving ratios fit together when their
-largest-to-smallest ratio is at most ((1+eps)/(1-eps))^2. Below 3 both extreme classes must be
-removed (size 2r); from 3 up to 9 removing one extreme class suffices and is necessary (size r);
-from 9 on all three classes fit. Solving the two equalities gives eps = 2 - sqrt 3 and eps = 1/2.
+exactly such a three-ratio pair, and `pair_iff` feeds it these sets.
+For 0 <= eps < 1, let L = ((1+eps)/(1-eps))^2. Nonempty surviving
+ratios fit together when their maximum divided by their minimum is at most L.
+For L < 3, at most one class can survive. The ratio-1 class is largest
+since 240 - 2r >= 2r. Keeping it and dropping both extremes minimizes
+deletions, at cost 2r. For 3 <= L < 9, the two extremes cannot coexist
+but one fits with the middle, giving cost r. For L >= 9 all three fit.
+The breakpoints in eps are 2 - sqrt 3 and 1/2.
 
 Comparison with the literature. The counts of directions at each inner product with a fixed
 one (1, 56, 126, 56, 1) are in [Elkies2019] (equations (2) to (4)) for E8 roots of squared length
 2, with inner products 2, 1, 0, -1, -2; scaling the roots to unit length halves the inner products
 and keeps the counts. Regularity of degree 56
-for the graph joining roots at inner product 1 is [BrowneOCathain2026] (Proposition 3.8). Neither
-source read states the numbers of common neighbours used here (the table is proved in
-`Observations.Contacts`). The trade-off between faults e + 2t and a distance is the classical
+for the graph joining E8 roots at inner product 1 follows from
+[BrowneOCathain2026, Proposition 3.8 and Table 1]. The common-neighbour
+table used here is proved in `Observations.Contacts`. The trade-off between
+faults e + 2t and a distance is the classical
 error-and-erasure arithmetic: a code of minimum distance d corrects e erasures together with t
 errors when e + 2t < d, [Blaum2019] (Problem 1.1.3, Section 1.1). The unknown-gain, relative
 noise setting and the threshold curve `distance` were not found stated in the sources consulted. No
@@ -50,9 +54,13 @@ published proof of `pair_iff` was read, so no route comparison is made.
 References
 [Elkies2019] N. D. Elkies, "Math 272y: Rational Lattices and their Theta Functions, October 23:
   Some applications of the 7-design property for E8", Harvard course notes, 2019.
+  Equations (2)-(4), pp. 1-2. https://abel.math.harvard.edu/~elkies/E8.pdf
 [BrowneOCathain2026] P. J. Browne, P. O Cathain, "Cliques in graphs constructed from Strongly
-  Orthogonal Subsets in exceptional root systems", arXiv:2604.02983, 2026.
-[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes", arXiv:1908.09903, 2019. -/
+  Orthogonal Subsets in exceptional root systems", arXiv:2604.02983v1, 2026.
+  Proposition 3.8 and Table 1, pp. 6 and 8. https://arxiv.org/pdf/2604.02983v1
+[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes",
+  arXiv:1908.09903v1, 2019. Section 1.1, Problem 1.1.3 and its solution,
+  PDF pp. 5-6. https://arxiv.org/pdf/1908.09903v1 -/
 noncomputable section
 open Finset Observations.Contacts
 open Synergetics.RationalTrig Synergetics.RationalTrig.Kissing

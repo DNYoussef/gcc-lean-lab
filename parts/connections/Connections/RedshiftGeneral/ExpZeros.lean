@@ -25,27 +25,27 @@ strictly increasing zeros of the shorter sum, so by induction all its coefficien
 each `i > 0`, `c i * (lam i - lam 0) = 0` then gives `c i = 0`, since the exponents are
 distinct. At an original zero the remaining term is `c 0 * exp(x lam_0)`, so `c 0 = 0` too.
 
-Comparison with the literature. A nonzero exponential sum with `n` distinct real exponents has
-at most `n - 1` distinct real zeros; this is a Descartes-type bound. We opened [AlbouyFu2014],
-which bounds the positive roots of a real power sum `sum a_i x^(alpha_i)` (real exponents) by
-the number of sign variations of its coefficients, once equal exponents are combined, zero
-coefficients are dropped and the terms are ordered by exponent (Proposition 1; proof in its
-Section 2). Its proof normalizes by a factor that preserves zeros, differentiates, and compares
-the root counts of a function and its derivative. The substitution `x = exp(y)` is a bijection
-from the real line to the positive reals and sends `x^alpha` to `exp(alpha y)`; with `m`
-nonzero coefficients there are at most `m - 1` sign variations, so the "number of terms minus
-one" bound follows. The proof here is a variant: it uses the same ingredients (normalize by
-`exp(-x lam_0)`, differentiate, Rolle), but inducts on the number of terms and needs only one
-derivative zero per gap, since the term count drops by one; the published proof tracks sign
-variations, which can stay unchanged when a term is dropped. We did not find, in the sources
-consulted, a page that states the exponential-sum count itself in this form, but the count is
-classical (it is the usual first example of a Chebyshev system), so we claim nothing new about it.
-We cite the paper
-for its sign-variation theorem and for the normalize-and-differentiate method.
+Comparison with the literature. For real powers ordered by exponent,
+[AlbouyFu2014, Proposition 1] bounds the positive roots by the number of
+coefficient sign changes. Combine equal exponents and drop zero coefficients
+first. If no terms remain, the sum is identically zero. Otherwise the m
+remaining terms have at most m - 1 sign changes. Substituting x = exp(y)
+gives the same bound on real zeros of this nonzero exponential sum.
+Their proof in Section 2 differentiates after normalizing by a power.
+
+[Li2026, Lemma 2.1] states the exponential result directly, counting
+multiplicities. The induction there also handles polynomial coefficients.
+Here `coeff_zero_of_zeros` counts distinct locations and
+`dropped_zero_of_double` handles one simultaneous function and derivative
+zero. See NullTest for the application to the four weight equations.
 
 References
-* [AlbouyFu2014] Alain Albouy, Yanning Fu, "Some remarks about Descartes' rule of signs",
-  Elemente der Mathematik 69, 2014, arXiv:1307.6842 (Proposition 1 and Section 2, full text).
+
+* [AlbouyFu2014] A. Albouy and Y. Fu, "Some remarks about Descartes' rule of
+  signs", Elemente der Mathematik 69, 2014. See arXiv:1307.6842v1,
+  Proposition 1 and Section 2, pp. 2-3.
+* [Li2026] R. Li, "Certified minimax normal-scale mixtures for the logistic-normal
+  integral", arXiv:2611.32270v3, 2026. Section 2.1, Lemma 2.1, p. 5.
 -/
 
 open Finset

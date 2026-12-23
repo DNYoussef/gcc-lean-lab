@@ -61,7 +61,8 @@ example (x : ℝ) :
   apply Weighted.quadraticWeight.hasD_of_hasDerivAt
   simpa using (hasDerivAt_id' x).pow 2
 
-/-- The second meta-weight determines whether equal endpoints force equal gradients. -/
+/-- With quadratic second weight and any first weight, every real meta-gradient
+occurs for some smooth function vanishing at both endpoints of [0,1]. -/
 example (u : Weight) (r : ℝ) :
     ∃ f, GK.Meta.SmoothOn f (uIcc 0 1) ∧ f 0 = 0 ∧ f 1 = 0 ∧
       GK.Meta.gradient u Weighted.quadraticWeight f 0 1 = r := by

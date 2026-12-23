@@ -2,8 +2,7 @@
 # Lane C4: registry entries proved (2026-11-22)
 
 Lean counterparts of entries in meta-calculus-portfolio docs/FORMULA_CLAIMS.json,
-taken from the agreed PROVABLE_NOW queue of the Lane C triage
-(private audit notes, not published).
+taken from the PROVABLE_NOW queue of the Lane C triage.
 Where an entry is only a definition, the theorems state the defining
 properties the registry or its authority record asserts. Scope differences
 from the registry wording are stated in the docstrings and in
@@ -14,7 +13,8 @@ What the file proves, in plain words (section numbers are those of the headings 
       arithmetic they induce is ordinary arithmetic, or `x * y`, `x ^ log y`, log-sum-exp.
 3-4.  A star-derivative: with a chart `a` on the argument and `b` on the value, the limit of the
       b-quotient is `L` exactly when `b o f o a^-1` has ordinary derivative `b L`. Identity charts give
-      the usual derivative, (identity, log) the geometric one, (log, log) the bigeometric one.
+      the usual derivative, and (log, log) gives the bigeometric one. For positive-valued `f` whose
+      underlying real function is differentiable at the point, (identity, log) gives the geometric one.
 5.    The bigeometric derivative of positive `f` (equal to a differentiable `F`) is `exp (x F'(x) / F(x))`.
 6-8.  Weight functions (continuous and positive), the meta-measure `int u`, the meta-change.
 9.    A bijection onto R turns its source set into a field (Mathlib `Equiv.field`).
@@ -22,10 +22,11 @@ What the file proves, in plain words (section numbers are those of the headings 
 12.   Shannon entropy is nonnegative, zero at a certain outcome, `log N` at the uniform distribution,
       and at most `log N`; for probability vectors with N > 1 the normalized entropy lies in [0, 1].
 13.   The thermal kernel `sech^2 (E / 2kT) / 4kT` is minus the derivative of the Fermi function.
-14.   The four-particle form `ds/s - dt/t` restricted to `s + t = C` has coefficient `1/s + 1/t`.
+14.   On `0 < s < C`, the derivative of `log s - log (C - s)` is `1/s + 1/(C - s)`, the
+      pullback coefficient of the four-particle form.
 15-17. Black-hole entropy and its first law; the mass history `(M0^3 - 3 K t)^(1/3)` of blackbody
       evaporation and the evaporation time; a Gamma-function integral.
-18-20. The angle between rays, spectral functions on an orthonormal eigenbasis, stationary states.
+18-20. The angle between rays, spectral functions on a finite orthonormal eigenbasis, stationary states.
 21-22. Von Neumann entropy as `-Tr (rho log rho)`; stationarity and the diffusion-distance identity.
 23-24. The real block embedding of complex matrices; a spinor sign rule.
 
@@ -38,79 +39,86 @@ concave function `-x log x` (entropy bound), the spectral theorem for Hermitian 
 block-matrix multiplication.
 
 Known results and how the routes compare.
-* Star-calculus. [GrossmanKatz1972] introduces the bigeometric derivative, which the authors' web site
-  calls scale free and closely related to elasticity. The form `exp (x f'(x) / f(x))`, the statement
-  that a general calculus is the classical calculus of `beta^-1 o f o alpha` mapped back, and the
-  section and page numbers (Sect. 4.3, 6.8) come from an earlier recorded reading and were not
-  rechecked. The site has no table of contents, so the section numbers in the headings (5.3, 6.1,
-  6.3) are the registry's and were not checked. We did not find a proof of these statements in the
-  sources consulted, so we make no route claim for sections 3-5. The meta-calculus of sections 6-8
-  is the registry's formulas; [Gro1981] was a catalogue entry only.
-* Transported arithmetic. [Czachor2016] (Sect. II) defines the four operations from a bijection onto
-  a subset of R and says associativity, commutativity and distributivity are easily verified (details
-  deferred to an earlier preprint). Route: variant. The bijection here is onto R, so Mathlib's
-  `Equiv.field` gives the whole field by transport.
-* Shannon entropy. [Shannon1948] Sect. 6 lists, after Theorem 2, that H = 0 only for a certain
-  outcome and that H is largest, `log n`, when all probabilities are equal, with an intuitive remark
-  and no proof in the text we read; [WikiEntropy2026] states the same bound without a proof. We found
-  no published proof to compare with; ours is Jensen's inequality for `negMulLog`.
+* Star-calculus. [GrossmanKatz1972], Sect. 6.1, pp. 38-39, gives the isomorphism between
+  generated arithmetics. Sects. 6.3 and 6.8 give the star-derivative and its relation to the
+  classical derivative of `beta^-1 o f o alpha`. Sect. 4.3, pp. 26-27, gives the bigeometric
+  derivative `exp (x f'(x) / f(x))` and identifies the exponent as elasticity.
+* Meta-calculus. [Gro1981], Sects. 2.2-2.4, gives positive continuous weights, the meta-measure,
+  and the meta-change of a smooth function with the weight evaluated at the argument.
+* Transported arithmetic. [Czachor2016], Sect. 2, gives four formulas for a bijection onto a
+  real subset. Each formula requires its real result to lie in that subset, with a nonzero
+  divisor for division. Here the chart is onto R, so Mathlib's `Equiv.field` transports the field.
+* Shannon entropy. [Shannon1948], Sect. 6, Theorem 2 and properties 1-2, gives the entropy formula,
+  zero at a certain outcome and the maximum at the uniform distribution. We take the constant
+  to be 1 with natural logarithms and prove the bound by Jensen's inequality for `negMulLog`.
 * Fermi kernel. The logistic function has derivative `(1/4) sech^2 (x/2)` [WikiLogistic2026]; the
   Fermi occupation is the logistic function of `-E / kT`. Route: variant; ours differentiates
-  `1 / (1 + exp (E/kT))` by the reciprocal rule and rewrites `cosh` in exponentials. The Zandvliet
-  2022 source named in the heading was not located, so it is not cited.
+  `1 / (1 + exp (E/kT))` by the reciprocal rule and rewrites `cosh` in exponentials.
 * Four-point form. [ArkaniHamed2017] (Introduction) pulls `ds/s - dt/t` back to `s + t = c` and gets
   `ds (1/s + 1/t)`. Route: same one-line pullback, stated here as a derivative of `log s - log (C - s)`.
-* Black holes. [WikiHawking2026] gives the temperature, the photon power and the lifetime; [WikiBHT2026]
-  gives `S = k_B A / (4 l_P^2)`. They give formulas, not derivations, so there is no route to compare.
-  For the first law, our algebra differentiates `4 pi k_B G M^2 / (hbar c)`.
-* Gamma integral. [WikiGamma2026] (Sect. 2.1) has the integral definition and `Gamma n = (n - 1)!`.
+* Black holes. [Hawking1975] gives the temperature and the area normalization. We derive the
+  first-law identity from the prescribed entropy and temperature. The radiation and evaporation
+  calculations use ideal blackbody formulas.
+* Gamma integral. [DLMFGamma] gives the integral definition and `Gamma n = (n - 1)!`
+  for positive integers `n`.
 * Angle between rays. [WikiFS2026] gives the Fubini-Study distance as an arccosine of the overlap.
-  [Braunstein1994] was read as an abstract only and is cited for the statistical distance, nothing more.
-* Stationary states and spectral functions. [Tokmakoff2014] (Sect. 1.4 of the edition we opened) has
-  the phase evolution of an eigenstate and that a function of an operator acts on its eigenstates by
-  the function of the eigenvalue.
-* Von Neumann entropy. [Almheiri2021] (eq. (4.1)) and [WikiVN2026] give the trace form, the eigenvalue
-  form and the bounds. Ours diagonalises with the spectral theorem and uses the cyclic trace.
+  [Braunstein1994] is a reference for quantum statistical distance.
+* Stationary states and spectral functions. [Tokmakoff2014], Sect. 1.2, eqs. (1.14)-(1.15), gives
+  the action of a function of an operator on an eigenstate and the phase evolution of an energy
+  eigenstate.
+* Von Neumann entropy. [Almheiri2021], eq. (4.1), gives the trace definition. Our eigenvalue
+  formula uses the spectral theorem and cyclic trace. `vonNeumann_bounds` treats positive
+  semidefinite, trace-one matrices.
 * Diffusion distance. [Coifman2006] Proposition 1 and Appendix A (eq. A.1), see section 22. Route:
   variant: theirs expands in an orthonormal basis of a weighted space for a symmetric kernel; ours is
   a purely algebraic identity for a pi-orthonormal eigenbasis.
-* Real embedding. [Hoffreumon2025] eq. (2) is the block map on Hermitian matrices. The matrix-product
-  statements proved here were not found in the text we read.
+* Real embedding. [Hoffreumon2025], eq. (2), maps Hermitian matrices onto its structured
+  real-symmetric image. Appendix B, eq. (B19), gives the trace-pairing normalization.
 * Spinor crossing. [Dixon2013] Sect. 5.2; see section 24.
 
 References
 * [GrossmanKatz1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus", Lee Press, 1972,
   ISBN 0912938013.
-* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", 1981, ISBN 0977117022
-  (catalogue entry only).
-* [WikiElasticity2026] Wikipedia contributors, "Elasticity of a function", Wikipedia, 2026.
+* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", Archimedes Foundation, 1981,
+  ISBN 0977117022.
+* [WikiElasticity2026] Wikipedia contributors, "Elasticity of a function", Wikipedia,
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1390779493.
 * [Czachor2016] Marek Czachor, "Relativity of arithmetic as a fundamental symmetry of physics",
-  Quantum Studies: Mathematics and Foundations 3, 123-133, 2016, arXiv:1412.8583.
+  Quantum Studies: Mathematics and Foundations 3, 123-133, 2016, doi:10.1007/s40509-015-0056-4.
 * [Shannon1948] Claude E. Shannon, "A Mathematical Theory of Communication", Bell System Technical
-  Journal, 1948 (full text opened; no identifier seen).
-* [WikiEntropy2026] Wikipedia contributors, "Entropy (information theory)", Wikipedia, 2026.
-* [WikiLogistic2026] Wikipedia contributors, "Logistic function", Wikipedia, 2026.
+  Journal 27, 379-423 and 623-656, 1948, doi:10.1002/j.1538-7305.1948.tb01338.x
+  and doi:10.1002/j.1538-7305.1948.tb00917.x.
+* [WikiLogistic2026] Wikipedia contributors, "Logistic function", Wikipedia,
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1385413298.
 * [ArkaniHamed2017] Nima Arkani-Hamed, Yuntao Bai, Song He and Gongwang Yan, "Scattering Forms and the
   Positive Geometry of Kinematics, Color and the Worldsheet", JHEP 05 (2018) 096, arXiv:1711.09102.
-* [WikiHawking2026] Wikipedia contributors, "Hawking radiation", Wikipedia, 2026.
-* [WikiBHT2026] Wikipedia contributors, "Black hole thermodynamics", Wikipedia, 2026.
-* [WikiSepVar2026] Wikipedia contributors, "Separation of variables", Wikipedia, 2026.
-* [WikiGamma2026] Wikipedia contributors, "Gamma function", Wikipedia, 2026.
-* [WikiFS2026] Wikipedia contributors, "Fubini-Study metric", Wikipedia, 2026.
+* [WikiHawking2026] Wikipedia contributors, "Hawking radiation", Wikipedia,
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1391268480.
+* [Hawking1975] Stephen W. Hawking, "Particle Creation by Black Holes", Communications in
+  Mathematical Physics 43, 199-220, 1975, doi:10.1007/BF02345020.
+* [Deeg2006] Dorothea Deeg, "Quantum Aspects of Black Holes", dissertation,
+  Ludwig Maximilian University of Munich, 2006, https://edoc.ub.uni-muenchen.de/6024/.
+* [WikiSepVar2026] Wikipedia contributors, "Separation of variables", Wikipedia,
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1341677656.
+* [DLMFGamma] NIST Digital Library of Mathematical Functions, Chapter 5,
+  https://dlmf.nist.gov/5.2.E1 and https://dlmf.nist.gov/5.4.E1.
+* [WikiFS2026] Wikipedia contributors, "Fubini-Study metric", Wikipedia,
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1391539247.
 * [Braunstein1994] Samuel L. Braunstein and Carlton M. Caves, "Statistical distance and the geometry of
-  quantum states", Physical Review Letters 72, 3439-3442, 1994 (abstract only; no identifier seen).
-* [Tokmakoff2014] Andrei Tokmakoff, "Time Dependent Quantum Mechanics and Spectroscopy", lecture notes,
-  2014 edition on Chemistry LibreTexts (no identifier seen).
+  quantum states", Physical Review Letters 72, 3439-3443, 1994, doi:10.1103/PhysRevLett.72.3439.
+* [Tokmakoff2014] Andrei Tokmakoff, "Time-Dependent Quantum Mechanics and Spectroscopy", lecture
+  notes, 2014, https://knowledge.uchicago.edu/records/r8ppr-b8326.
 * [Almheiri2021] Ahmed Almheiri, Thomas Hartman, Juan Maldacena, Edgar Shaghoulian and Amirhossein
   Tajdini, "The entropy of Hawking radiation", Reviews of Modern Physics 93, 035002, 2021,
   arXiv:2006.06872.
-* [WikiVN2026] Wikipedia contributors, "Von Neumann entropy", Wikipedia, 2026.
+* [WikiVN2026] Wikipedia contributors, "Von Neumann entropy", Wikipedia,
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1392779210.
 * [Coifman2006] Ronald R. Coifman and Stephane Lafon, "Diffusion maps", Applied and Computational
   Harmonic Analysis 21, 5-30, 2006, doi:10.1016/j.acha.2006.04.006.
 * [Hoffreumon2025] Timothee Hoffreumon and Mischa P. Woods, "The Locality of Quantum Theory Does Not
-  Require Complex Numbers", arXiv:2504.02808, 2025.
-* [Dixon2013] Lance J. Dixon, "A brief introduction to modern amplitude methods", CERN-2014-008,
-  pp. 31-67, 2013, arXiv:1310.5353.
+  Require Complex Numbers", arXiv:2504.02808v3, 20 November 2026.
+* [Dixon2013] Lance J. Dixon, "A brief introduction to modern amplitude methods",
+  arXiv:1310.5353v1, 2013. Proceedings edition in CERN-2014-008 (2014), pp. 31-67.
 -/
 
 import GccLeanLab.LaneC
@@ -139,8 +147,7 @@ theorem idGen_apply (x : Real) : idGen x = x := rfl
 /-- The inverse of the identity chart is the identity; true by definition. -/
 theorem idGen_symm_apply (y : Real) : idGen.symm y = y := rfl
 
-/-- Python `Identity.derivative` returns 1: the identity has derivative 1 at every point (Mathlib's
-`hasDerivAt_id'`). -/
+/-- The identity chart has derivative 1 at every point by Mathlib's `hasDerivAt_id'`. -/
 theorem idGen_hasDerivAt (x : Real) : HasDerivAt (fun t => idGen t) 1 x :=
   hasDerivAt_id' x
 
@@ -165,12 +172,12 @@ theorem expGen_apply (x : Real) : (expGen x).1 = Real.exp x := rfl
 /-- The inverse of the exponential generator is the logarithm. -/
 theorem expGen_symm_apply (y : PosReal) : expGen.symm y = Real.log y.1 := rfl
 
-/-- Python `Exponential.derivative` returns `exp(x)`. -/
+/-- The exponential generator has derivative `exp(x)` at `x`. -/
 theorem expGen_hasDerivAt (x : Real) :
     HasDerivAt (fun t => (expGen t).1) (Real.exp x) x :=
   Real.hasDerivAt_exp x
 
-/-- The range is exactly (0, inf), Mathlib's `Real.range_exp`; Python's inverse returns NaN off it. -/
+/-- The range is exactly (0, inf), Mathlib's `Real.range_exp`. -/
 theorem range_expGen : Set.range (fun x => (expGen x).1) = Set.Ioi 0 :=
   Real.range_exp
 
@@ -187,8 +194,7 @@ theorem gmul_logChart (x y : PosReal) :
     (gmul logChart x y).1 = x.1 ^ Real.log y.1 := by
   -- Unfold the exp-chart product: it is `exp (log x * log y)`.
   change Real.exp (Real.log x.1 * Real.log y.1) = x.1 ^ Real.log y.1
-  -- For `x > 0`, Mathlib defines the real power `x ^ s` as `exp (log x * s)`; this is exactly that
-  -- form.
+  -- For `x > 0`, Mathlib's `Real.rpow_def_of_pos` gives `x ^ s = exp (log x * s)`.
   rw [Real.rpow_def_of_pos x.2]
 
 /-- The zero of exp-generated arithmetic is `exp 0 = 1`. -/
@@ -204,8 +210,7 @@ theorem logGen_apply (x : PosReal) : logGen x = Real.log x.1 := rfl
 /-- The inverse of the logarithmic generator is `exp`; true by definition. -/
 theorem logGen_symm_apply (y : Real) : (logGen.symm y).1 = Real.exp y := rfl
 
-/-- Python `Log.derivative` returns `1/x` for `x > 0`: Mathlib's `Real.hasDerivAt_log` for `x /= 0`,
-rewritten as `1 / x`. -/
+/-- The logarithmic generator has derivative `1 / x` for `x > 0`, by `Real.hasDerivAt_log`. -/
 theorem logGen_hasDerivAt {x : Real} (hx : 0 < x) :
     HasDerivAt Real.log (1 / x) x := by
   rw [one_div]
@@ -227,9 +232,10 @@ theorem gmul_logGen_symm (x y : Real) : gmul logGen.symm x y = x + y := by
 
 /-! ## 2. NNC_GENERATOR (Grossman-Katz 1972, section 5.3)
 
-A generator is a one-to-one map `alpha : R -> R`. It is an equivalence of R onto its range A, and
-alpha-arithmetic on A is: pull the two numbers back by alpha^-1, add or multiply, push forward
-by alpha. The section number is the registry's; see [GrossmanKatz1972] in the header. -/
+Here `nncGen` takes a one-to-one map `alpha : R -> R` and makes it an equivalence onto its
+range A. Section 1 uses the logarithm as a chart with domain the positive reals.
+In alpha-arithmetic, pull the two numbers back by alpha^-1, add or multiply, and push forward
+by alpha. See [GrossmanKatz1972], Sect. 5.3, pp. 33-34. -/
 
 /-- NNC_GENERATOR: a one-to-one `alpha : R -> R` is an equivalence of R onto its
 range A, the realm of alpha-arithmetic. -/
@@ -281,9 +287,8 @@ theorem sqrtAbs_not_isGenerator :
 
 Charts are the inverses of generators: `a = alpha^-1 : A -> R`,
 `b = beta^-1 : B -> R`. The star-isomorphism `iota = beta o alpha^-1 : A -> B` carries
-alpha-arithmetic to beta-arithmetic. Each identity below is proved the same way: two elements
-of B are equal when their b-images are (`b` is injective), and the b-image of each side
-simplifies to a real-number expression. Section number as in the registry. -/
+alpha-arithmetic to beta-arithmetic. In `iota_gadd` through `iota_gone`, injectivity of `b`
+reduces each equality to a real-number identity in the b-images. See [GrossmanKatz1972], Sect. 6.1, p. 39. -/
 
 variable {X Y : Type*}
 
@@ -375,11 +380,12 @@ theorem iota_lt_iff (a : Chart X Real) (b : Chart Y Real) (x y : X) :
 /-! ## 4. NNC_STAR_DERIVATIVE (Grossman-Katz 1972, section 6.3)
 
 The star-derivative of `f : A -> B` at `x0` is the limit, in the topologies carried over by the
-charts, of the b-quotient of the b-change of `f` over the b-change of the argument. Main fact
+charts, of the b-quotient of the b-change of `f` over the b-change of `iota` applied to the
+argument. The map `iota` sends the argument from A to B. Main fact
 (`starTendsto_quot_iff`): that limit is `L` exactly when the coordinate representative
-`b o f o a^-1 : R -> R` has the ordinary derivative `b L`. So the star-calculus is the ordinary
-calculus read through two charts; [GrossmanKatz1972] describes the general calculus this way (an
-earlier reading, not rechecked; see the header). Section number as in the registry. -/
+`b o f o a^-1 : R -> R` has the ordinary derivative `b L`. [GrossmanKatz1972], Sect. 6.3,
+pp. 40-41, defines the star-derivative. Sect. 6.8, pp. 44-45, gives the classical coordinate
+representative and maps its derivative back through the value generator. -/
 
 /-- The beta-quotient of beta-changes
 `[f(x) -_beta f(x0)] /_beta [iota(x) -_beta iota(x0)]`. -/
@@ -515,10 +521,8 @@ theorem starDeriv_bigeometric (f : PosReal -> PosReal) (x : PosReal) :
 The bigeometric derivative uses the log chart on both argument and value. Let `f` map positive reals
 to positive reals and agree there with a real function `F` differentiable at `x > 0`. Then it equals
 `exp (x F'(x) / F(x))`, the exponential of the elasticity
-(the derivative of `log F` with respect to `log x`, see [WikiElasticity2026]). [GrossmanKatz1972]
-has the form `exp (x f'(x) / f(x))`, from an earlier reading that was not rechecked (header). Section
-number as in the
-registry. -/
+(the derivative of `log F` with respect to `log x`, see [WikiElasticity2026]).
+[GrossmanKatz1972], Sect. 4.3, pp. 26-27, gives this formula. -/
 
 /-- For positive `x`, `x0` and positive values of `f`, the bigeometric quotient has the form
 `(f(x)/f(x0))^(1/(ln x - ln x0))` (positivity is carried by `PosReal`). The Lean equality also holds at
@@ -596,9 +600,9 @@ theorem bgDerivMul_eq_exp_elasticity (f : PosReal -> PosReal) (F : Real -> Real)
 
 A weight is a continuous positive function on R. With input weight `u` and output weight `v`,
 the meta-derivative multiplies `deriv f` by `v / u` (`metaDeriv`, imported) and the meta-integral
-(`metaIntegral`, in LaneC.lean) weights the integrand by `u`. These
-are the registry's formulas. [Gro1981] was available to us as a catalogue entry only (header), so
-we do not say what the book states. -/
+(`metaIntegral`, in LaneC.lean) weights the integrand by `u`. [Gro1981] defines weights in
+Sect. 2.2, p. 11, the meta-derivative in Sect. 2.8, p. 18, and the meta-integral in
+Sect. 2.12, pp. 25-26. The source assumes smoothness for its derivative definition. -/
 
 /-- META_WEIGHT_DOMAIN: a weight function is continuous and positive on R. -/
 def IsWeight (w : Real -> Real) : Prop := Continuous w /\ forall x, 0 < w x
@@ -659,8 +663,9 @@ theorem meta_ftc_I_of_weight {u v f : Real -> Real} {r s x : Real}
 
 /-! ## 7. META_MEASURE_ARGUMENT (Grossman 1981, section 2.3)
 
-The registry takes the meta-measure of `[r, s]` as the integral of the weight over it. The limit over
-arithmetic partitions is not formalized (docs/THEOREM_MAP.md, section 6). -/
+[Gro1981], Sect. 2.3, p. 12, defines the meta-measure by a limit over arithmetic partitions
+and identifies it with the integral of the weight. Lean uses the integral directly
+(docs/THEOREM_MAP.md, section 6). -/
 
 /-- META_MEASURE_ARGUMENT: the meta-measure of [r, s] is `int_r^s u`. -/
 def metaMeasure (u : Real -> Real) (r s : Real) : Real :=
@@ -695,7 +700,9 @@ theorem metaMeasure_exp (r s : Real) :
 
 /-! ## 8. META_CHANGE_ARGUMENT (Grossman 1981, section 2.4)
 
-`metaChange v f r s = int_r^s v(x) f'(x) dx` is defined in LaneC.lean. -/
+[Gro1981], Sect. 2.4, p. 13, weights increments of a smooth function at the left argument of each
+subinterval and gives the integral of `v(x) f'(x)`. LaneC.lean defines `metaChange` by this integral
+with Mathlib's `deriv`. -/
 
 /-- Unfolding the definition: `metaChange v f r s` is the integral of `v x * f'(x)` from `r` to `s`. -/
 theorem metaChange_def (v f : Real -> Real) (r s : Real) :
@@ -706,8 +713,8 @@ theorem metaChange_def (v f : Real -> Real) (r s : Real) :
 theorem metaChange_eq_metaIntegral (v f : Real -> Real) (r s : Real) :
     metaChange v f r s = metaIntegral v (deriv f) r s := rfl
 
-/-- The rejected reading: `v` evaluated at the function value, with integrand `v (f x) * f'(x)`
-instead of `v x * f'(x)`. -/
+/-- Alternative convention for comparison: evaluate `v` at the function value, with integrand
+`v (f x) * f'(x)`. [Gro1981] evaluates the weight at the argument. -/
 def metaChangeAtValue (v f : Real -> Real) (r s : Real) : Real :=
   intervalIntegral (fun x => v (f x) * deriv f x) r s volume
 
@@ -739,14 +746,15 @@ theorem metaChange_ne_atValue :
   -- needs the product of `he` with itself.
   nlinarith
 
-/-! ## 9. CZACHOR_TRANSPORTED_ARITHMETIC (Czachor 2016, section II)
+/-! ## 9. CZACHOR_TRANSPORTED_ARITHMETIC (Czachor 2016, section 2)
 
 `gadd f x y = f^-1 (f x + f y)` and `gmul f x y = f^-1 (f x * f y)` are
 defined in Capstone.lean, which also transports commutativity,
 associativity, identities, inverses and distributivity. Here the whole field
-structure is transported at once. [Czachor2016] (Sect. II) defines the four operations from a
-bijection onto a subset of R and states associativity, commutativity and distributivity; here the
-bijection is onto all of R, so inverses exist too and the whole field comes by transport. -/
+structure is transported at once. [Czachor2016], Sect. 2, gives four formulas using `f^-1`
+on real results in the image of `f`. Closure requires those results to stay in the image, and the
+source quotient requires `f y` nonzero. Here the chart is onto R, and division by the generated
+zero returns the generated zero by Lean's real division convention. -/
 
 /-- A bijection `f : X -> R` makes X a field (Mathlib `Equiv.field`). -/
 abbrev czachorField (f : Chart X Real) : Field X := f.field
@@ -817,7 +825,7 @@ def bhEntropyStar (kB SBH0 : Real) (hk : 0 < kB) : Chart Real PosReal :=
 theorem bhEntropyStar_apply (kB SBH0 : Real) (hk : 0 < kB) (S : Real) :
     (bhEntropyStar kB SBH0 hk S).1 = Real.exp (S / max kB SBH0) := rfl
 
-/-- Entropy order is preserved: the chart adds no dynamics. -/
+/-- The chart is strictly increasing, so entropy order is preserved. -/
 theorem bhEntropyChart_strictMono (Sref : Real) (h : 0 < Sref) :
     StrictMono (fun S => (bhEntropyChart Sref h S).1) := by
   intro S T hST
@@ -894,10 +902,9 @@ theorem schwarzschild_factor_eq_zero_iff (G M c : Real) {r : Real} (hr : Ne r 0)
 /-! ## 12. SHANNON_NORMALIZED_ENTROPY (Shannon 1948, Theorem 2)
 
 Mathlib's `Real.negMulLog x = -x * log x` with `log 0 = 0` carries the
-convention `0 * log 0 = 0`. In [Shannon1948], Theorem 2 gives the form of H; the properties proved
-here (H = 0 at a certain outcome, maximum `log n` at equal probabilities) are listed in Sect. 6 after
-it, with an intuitive remark and no proof in the text we read. The bound `H <= log N` is proved below
-by Jensen's inequality for the concave function `negMulLog` with equal weights `1/N`. -/
+convention `0 * log 0 = 0`. In [Shannon1948], Sect. 6, Theorem 2 gives the form of H.
+Properties 1-2 give the certain-outcome zero and the uniform maximum (`log n` here, in nats).
+We prove `H <= log N` by Jensen's inequality for `negMulLog` with equal weights `1/N`. -/
 
 variable {I : Type*} [Fintype I]
 
@@ -1022,12 +1029,11 @@ theorem shannonNorm_card_one (hN : Fintype.card I = 1) (p : I -> Real) :
     shannonNorm p = 0 := by
   simp [shannonNorm, hN]
 
-/-! ## 13. STM_FERMI_DERIVATIVE (Zandvliet 2022, eq. B2)
+/-! ## 13. STM_FERMI_DERIVATIVE
 
-The Fermi occupation `1 / (1 + exp (E / kT))` is the logistic function of `-E / kT`; the logistic function
-has derivative `(1/4) sech^2 (x/2)` [WikiLogistic2026], which gives the kernel below by the chain
-rule. The equation number in the heading is the registry's: we did not locate that paper in the
-sources consulted, so it was not checked. -/
+The Fermi occupation `1 / (1 + exp (E / kT))` is the logistic function of `-E / kT`. The logistic
+function has derivative `(1/4) sech^2 (x/2)` [WikiLogistic2026], which gives the kernel below by
+the chain rule. -/
 
 /-- Fermi-Dirac occupation `1 / (1 + exp(E / kT))`, E measured from the Fermi
 level, `kT = k_B T`. -/
@@ -1152,9 +1158,9 @@ theorem fourPoint_residue {C : Real} (hC : 0 < C) :
 
 The Bekenstein-Hawking entropy (registry BEKENSTEIN_HAWKING_ENTROPY, r_s form)
 and the Hawking temperature (HAWKING_TEMPERATURE) enter as definitions; the
-physics behind them is not formalized. For comparison, [WikiBHT2026] gives the entropy as
-`k_B A / (4 l_P^2)` with horizon area `A` and Planck length `l_P`, and [WikiHawking2026] gives the
-temperature `hbar c^3 / (8 pi G M k_B)`. -/
+physics behind them is outside the formalization. [Hawking1975] gives the area normalization
+in the abstract and the Schwarzschild temperature in Sect. 2. The formulas here keep `k_B`,
+`c`, `G` and `hbar` explicit. -/
 
 /-- `S_BH = k_B c^3 pi r_s^2 / (G hbar)`. -/
 def bhEntropy (kB c G hbar M : Real) : Real :=
@@ -1200,10 +1206,10 @@ theorem bhEntropy_hasDerivAt {kB c G hbar M : Real} (hk : Ne kB 0) (hc : Ne c 0)
   field_simp
   ring
 
-/-- `S_rad = (4/3) (S_BH(M0) - S_BH(M))`. -/
+/-- Prescribed blackbody entropy `S_rad = (4/3) (S_BH(M0) - S_BH(M))`. -/
 def radEntropy (S0 S : Real) : Real := 4 / 3 * (S0 - S)
 
-/-- `S_closure = -(1/3) (S_BH(M0) - S_BH(M))`. -/
+/-- Bookkeeping term `S_closure = -(1/3) (S_BH(M0) - S_BH(M))`. -/
 def closureEntropy (S0 S : Real) : Real := -(1 / 3) * (S0 - S)
 
 /-- Bookkeeping: radiation plus closure equals the entropy the hole lost. -/
@@ -1242,9 +1248,9 @@ theorem radEntropy_nonneg {kB c G hbar M M0 : Real} (hk : 0 <= kB) (hc : 0 < c)
   unfold radEntropy closureEntropy
   constructor <;> linarith
 
-/-- Blackbody emission model: radiation carries entropy `4 / (3 T_H)` times its energy, so
-`dS_rad = (4/3) dE_rad / T` with `dE_rad = -c^2 dM` at `T = T_H`; by the first law this is
-`dS_rad = -(4/3) dS_BH`. -/
+/-- Differentiate the prescribed `radEntropy`. In the ideal blackbody model,
+`dS_rad = (4/3) dE_rad / T_H` for an increment of emitted energy ([Deeg2006], eq. (2.24)).
+Using `dE_rad = -c^2 dM` and the first-law identity gives `dS_rad = -(4/3) dS_BH`. -/
 theorem radEntropy_hasDerivAt {kB c G hbar M M0 : Real} (hk : Ne kB 0) (hc : Ne c 0)
     (hG : Ne G 0) (hh : Ne hbar 0) (hM : Ne M 0) :
     HasDerivAt (fun M => radEntropy (bhEntropy kB c G hbar M0) (bhEntropy kB c G hbar M))
@@ -1260,12 +1266,12 @@ theorem radEntropy_hasDerivAt {kB c G hbar M M0 : Real} (hk : Ne kB 0) (hc : Ne 
 
 /-! ## 16. BH_BLACKBODY_EVAPORATION
 
-Blackbody power `P = 4 pi r_s^2 sigma T_H^4` and mass loss `dM/dt = -P / c^2`. With the registry's
-formulas this is `dM/dt = -K / M^2` (`bhPower_div`), a separable equation ([WikiSepVar2026]), and we
-check by differentiation that `M(t) = (M0^3 - 3 K t)^(1/3)` solves it where `M0^3 - 3 K t > 0`.
-[WikiHawking2026] gives the
-power `hbar c^6 / (15360 pi G^2 M^2)` (pure photon emission from the horizon) and the lifetime
-`5120 pi G^2 M^3 / (hbar c^4)`, with no derivation to compare with. -/
+Blackbody power `P = 4 pi r_s^2 sigma T_H^4` gives mass loss `dM/dt = -P / c^2`. For nonzero
+`kB`, `hbar`, `c`, `G` and `M`, `bhPower_div` reduces this to `dM/dt = -K / M^2`. This equation
+is separable ([WikiSepVar2026]). Differentiation verifies the solution `M(t) = (M0^3 - 3 K t)^(1/3)`
+where `M0^3 - 3 K t > 0`.
+The idealized photon blackbody power is `hbar c^6 / (15360 pi G^2 M^2)` and its model lifetime
+is `5120 pi G^2 M^3 / (hbar c^4)` [WikiHawking2026]. -/
 
 /-- `sigma = pi^2 k_B^4 / (60 hbar^3 c^2)`. -/
 def stefanBoltzmann (kB hbar c : Real) : Real :=
@@ -1370,9 +1376,9 @@ theorem evapMass_solves {kB hbar c G M0 t : Real} (hk : Ne kB 0) (hh : Ne hbar 0
 /-! ## 17. COSMOLOGY_REGULATED_VACUUM
 
 For `E_c > 0`, substituting `t = E / E_c` turns the integral, before the factor `1 / (4 pi^2)`, into
-`E_c^4 * Gamma 4` with `Gamma 4 = 3! = 6`; the
-integral definition and `Gamma n = (n - 1)!` are in [WikiGamma2026] (Sect. 2.1). Mathlib supplies the
-Gamma integral as `Real.integral_rpow_mul_exp_neg_mul_Ioi`. -/
+`E_c^4 * Gamma 4` with `Gamma 4 = 3! = 6`. [DLMFGamma], eq. (5.2.1), gives the integral for
+positive real arguments, and eq. (5.4.1) gives `Gamma n = (n - 1)!` for positive integers `n`.
+Mathlib supplies the Gamma integral as `Real.integral_rpow_mul_exp_neg_mul_Ioi`. -/
 
 /-- Phase-space prefactor `(1/2) 4 pi / (2 pi)^3 = 1 / (4 pi^2)`. -/
 theorem vacuum_prefactor :
@@ -1421,12 +1427,11 @@ theorem regulated_vacuum {Ec : Real} (hE : 0 < Ec) :
   field_simp
   ring
 
-/-! ## 18. QUANTUM_PROJECTIVE_ANGLE (Braunstein-Caves 1994)
+/-! ## 18. QUANTUM_PROJECTIVE_ANGLE
 
-The angle `arccos (|<psi|phi>| / (|psi| |phi|))` between two rays is the Fubini-Study distance on
-projective space [WikiFS2026] (section "In bra-ket coordinate notation"), with values in [0, pi/2].
-[Braunstein1994] (abstract only) introduces a statistical distance between quantum states; we did
-not read its body and do not say that it contains this formula. -/
+The angle `arccos (|<psi|phi>| / (|psi| |phi|))` between two rays is the Fubini-Study distance in
+the normalization used here [WikiFS2026], with values in [0, pi/2]. For the quantum statistical
+distance, see [Braunstein1994]. -/
 
 section Hilbert
 
@@ -1494,16 +1499,16 @@ theorem projAngle_of_inner_eq_zero {psi phi : E} (h : inner Complex psi phi = 0)
     projAngle psi phi = Real.pi / 2 := by
   simp [projAngle, h, Real.arccos_zero]
 
-/-! ## 20. QUANTUM_SPECTRAL_FUNCTION (Tokmakoff 2007, after eq. 1.15)
+/-! ## 20. QUANTUM_SPECTRAL_FUNCTION (Tokmakoff 2014, eq. 1.14)
 
-For an orthonormal eigenbasis, a function of an operator is defined by the spectral sum below.
-[Tokmakoff2014] (Sect. 1.4 of the edition we opened) states that an eigenstate of an operator is an
-eigenstate of any function of it. The year and equation number in the heading are the registry's;
-the equation labels of the edition we opened differ, so they were not matched. -/
+Given a finite orthonormal basis and assigned real energies, `specFun` gives the action of
+a function of the corresponding diagonal operator by a finite sum.
+[Tokmakoff2014], Sect. 1.2, eq. (1.14), gives the action on an eigenstate, with eigenvalue
+`f(E_n)` for an energy `E_n`. -/
 
 variable {J : Type*} [Fintype J]
 
-/-- `f(H) v = sum_n f(E_n) <n|v> |n>` for an orthonormal eigenbasis b with
+/-- `f(H) v = sum_n f(E_n) <n|v> |n>` for a finite orthonormal basis b with
 real energies e. -/
 def specFun (b : OrthonormalBasis J Complex E) (e : J -> Real) (f : Real -> Complex)
     (v : E) : E :=
@@ -1546,20 +1551,19 @@ theorem specFun_mul (b : OrthonormalBasis J Complex E) (e : J -> Real)
   -- Both sides are sums over the basis; compare them term by term.
   unfold specFun
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  -- The coefficient of `b i` in `specFun b e g v` is `g (e i) * <b i|v>` (by `inner_basis_sum`), so the
+  -- The coefficient of `b i` in `specFun b e g v` is `g (e i) * <b i|v>` (by `inner_basis_sum`).
   -- The coefficient of `b i` on the left is `f (e i) * (g (e i) * <b i|v>)`, which is
   -- `(f g) (e i) * <b i|v>` after regrouping.
   simp only [inner_basis_sum, mul_assoc]
 
 end Hilbert
 
-/-! ## 19. QUANTUM_STATIONARY_STATE (Tokmakoff 2007, eqs. 1.8-1.9)
+/-! ## 19. QUANTUM_STATIONARY_STATE (Tokmakoff 2014, eq. 1.15)
 
 An eigenvector of a time-independent Hamiltonian evolves by the phase `exp (-i E_n t / hbar)`:
-[Tokmakoff2014] (Sect. 1.4 of the edition we opened) has `exp (-i H t / hbar) |n> =
-exp (-i E_n t / hbar) |n>`. The equation numbers in the heading are the registry's and were not
-matched to that edition. Here we check, for nonzero `hbar`, that this path solves the Schroedinger
-equation; the norm identity holds for every `hbar`. -/
+[Tokmakoff2014], Sect. 1.2, eq. (1.15), gives `exp (-i H t / hbar) |n> =
+exp (-i E_n t / hbar) |n>`. Here we check, for nonzero `hbar`, that this path solves the
+Schroedinger equation. The norm identity holds for every `hbar`. -/
 
 section Stationary
 
@@ -1640,10 +1644,10 @@ end Stationary
 
 /-! ## 21. BH_STATE_ENTROPY (Almheiri et al. 2021, eq. 4.1)
 
-[Almheiri2021] (Sect. 4, eq. (4.1)) defines the fine-grained entropy `S_vN = -Tr[rho log rho]`;
-[WikiVN2026] gives its eigenvalue form `-sum p log p` and the bounds `0 <= S <= ln N` for dimension N.
-Here the logarithm is applied to each eigenvalue in an orthonormal eigenbasis (zero is assigned at a zero
-eigenvalue), and the trace is computed with the spectral theorem. -/
+[Almheiri2021], Sect. IV, eq. (4.1), defines the fine-grained entropy `S_vN = -Tr[rho log rho]`.
+The equivalent eigenvalue form is `-sum p log p` [WikiVN2026]. Lean applies the logarithm to the
+eigenvalues in an orthonormal eigenbasis, assigning zero at a zero eigenvalue. `vonNeumann_bounds`
+gives `0 <= S <= log N` for positive semidefinite, trace-one matrices of dimension N. -/
 
 section Matrices
 
@@ -1737,10 +1741,10 @@ theorem vonNeumann_bounds {rho : Matrix n n Complex} (hpsd : rho.PosSemidef)
 
 /-! ## 22. MULTIMETRIC_DIFFUSION_COORDINATES (Coifman-Lafon 2006, Prop. 1)
 
-[Coifman2006] (Sect. 2) builds a Markov chain `P = D^-1 W` from a symmetric kernel `W`, notes that
-its stationary distribution is `d / sum d` and that it is reversible; Proposition 1 says the
-diffusion map (coordinates `lam_l^t psi_l`) embeds the data so that Euclidean distance equals
-diffusion distance up to a stated relative accuracy, and Appendix A (eq. A.1) gives the full
+[Coifman2006] (Sect. 2) builds a Markov chain `P = D^-1 W` from a symmetric, entrywise nonnegative
+kernel `W` with positive row sums `d`. It gives the stationary distribution `d / sum d` and notes
+reversibility. In Proposition 1, the diffusion map uses Euclidean coordinates `lam_l^t psi_l` whose
+distance approximates diffusion distance to a stated relative accuracy. Appendix A (eq. A.1) gives the full
 spectral expansion behind it, with the weight `1/pi`. Here we prove the matrix identity for all N
 modes from an assumed pi-orthonormal right eigenbasis. The stationarity proof uses the symmetry of
 `W`; Coifman and Lafon obtain an orthonormal basis by symmetrizing the kernel, while here that weighted
@@ -1859,16 +1863,15 @@ theorem diffusion_distance (P Psi : Matrix n n Real) (lam piw : n -> Real)
   rw [hl, hq]
   simp only [dotProduct, sq, ha]
 
-/-! ## 23. QUANTUM_REAL_MATRIX_EMBEDDING (Hoffreumon-Woods 2025, eqs. 4-5)
+/-! ## 23. QUANTUM_REAL_MATRIX_EMBEDDING (Hoffreumon-Woods, eq. 2)
 
-[Hoffreumon2025] (Sect. III, eq. (2)) maps a complex Hermitian matrix `H = H^Sy + i H^An` to the real
-block matrix `[[H^Sy, -H^An], [H^An, H^Sy]]`, with `J = [[0, -1], [1, 0]]` standing for `i`, and
-states it is a real-linear bijection preserving the inner product and positivity (the proof is in
-their supplement, not read). Their eqs. (4) and (5) are the rule for combining subsystems, which is
-not formalized here. We define the block map for every complex square matrix and prove it is
-additive, multiplicative, unital and injective, sends `i` to `J`, commutes with `J`, and turns the
-adjoint into the transpose. The passage we read identifies `J` with `i`; it does not establish the
-product identity for arbitrary complex matrices. -/
+[Hoffreumon2025], Sect. III, eq. (2), maps a complex Hermitian matrix `H = A + i B` to
+`[[A, -B], [B, A]]`, where `A` is symmetric and `B` is skew-symmetric. The real-linear
+bijection is onto the subspace of real symmetric matrices of this block form. For Hermitian
+inputs the trace pairing is preserved when the real side uses half its ordinary trace pairing
+(Appendix B, eq. (B19)). Lean defines the block map for all complex square matrices and proves
+it additive, multiplicative, unital and injective. It sends `i` to `J`, commutes with `J`
+and turns the adjoint into the transpose. -/
 
 /-- `Gamma(X) = [[Re X, -Im X], [Im X, Re X]]`. -/
 def realEmbed (X : Matrix n n Complex) : Matrix (Sum n n) (Sum n n) Real :=
@@ -1994,11 +1997,11 @@ end Matrices
 
 /-! ## 24. AMPLITUDE_BCFW_CROSSING (Dixon 2013, eq. 5.13)
 
-In [Dixon2013] (Sect. 5.2) eq. (5.13) is the three-point amplitude `A3(1+, 2+, -K-)`, and the text
-after it notes that reversing the sign of `K` in the spinor products brings two factors of `i`. In
-the passages we checked we did not find a displayed rule `lambda(-P) = i lambda(P)`; the registry's
-rule is what is proved below. Multiplying both spinors by `i` multiplies their outer product by -1, and
-negating just one spinor also gives `-P`. -/
+In the 2013 arXiv preprint [Dixon2013], Sect. 5.2, eq. (5.13), p. 26, gives the
+three-point amplitude `A3(1+, 2+, -K-)`. The
+text after it uses a convention in which reversing the sign of `K` brings two factors of `i`
+into the spinor products. Multiplying both spinors by `i` multiplies their outer product by
+-1. Negating just one spinor also gives `-P`. -/
 
 /-- A momentum bispinor `p_{a adot} = lambda_a tilde_lambda_adot`. -/
 def spinorMomentum (lam lamt : Fin 2 -> Complex) : Matrix (Fin 2) (Fin 2) Complex :=

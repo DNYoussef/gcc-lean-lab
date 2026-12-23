@@ -29,26 +29,25 @@ amount gives the converse.
 ## How the route compares with the published one
 
 Statements. In coordinates this library's general calculus is the classical calculus of
-`beta^-1 f alpha` mapped back, which is what makes `transport` a relabelling. The authors' site
-gives the general construction of a calculus from two generators in its Appendix 1; the book
-[GrossmanKatz1972] was not opened, and its section numbers named in the first lines are
-secondhand and unchecked. Conjugation of a map by a homeomorphism, which carries iterates,
-orbits and dynamics across, is the analogy in [WikiTopConj2026] (sections Definition and
-Discussion; it treats self-maps and flows, and takes derivatives only in a separate section on
-smooth equivalence). We did not find the statements about generated derivatives, integrals and
-averages stated in the sources consulted.
-Caution: generated derivatives, integrals and their rules are the subject of [GrossmanKatz1972],
-which was not opened, so this only reports the sources read and should not be read as a claim
-that the statements are new. No published proof of the transport or shift theorems
-was read, so the routes are "no published proof read".
+`beta^-1 f alpha` mapped back. [GrossmanKatz1972], Sections 6.8-6.9,
+pp. 44-47, describes this representation and the two arithmetic isomorphisms
+that re-encode a function. On p. 47 the authors give the corresponding gradient,
+derivative, average and integral identities. They take increasing endpoints
+for the gradient and generated continuity for the average and integral.
+Section 9.2, pp. 67-68, states invariance of the gradient and derivative under
+generated translations of arguments and values. These are distinct from
+a change of generators. Section 10.3, p. 78, also gives the two-axis translation.
+Conjugation by a homeomorphism is an analogy in [WikiTopConj2026] (sections
+Definition and Discussion, treating self-maps and flows, with derivatives in a section on
+smooth equivalence). The Lean proofs of the transport and shift identities use
+coordinate maps. The book omits proofs (preface, p. vi).
 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, 1972
-  (original publication year), isbn:0912938013 (the authors' web site was read; the book was
-  not opened for this file).
-* [WikiTopConj2026] Wikipedia, "Topological conjugacy" (sections Definition and Discussion;
-  opened 2026-12).
+  (fourth printing, July 1978), ISBN 0912938013.
+* [WikiTopConj2026] Wikipedia, "Topological conjugacy", Definition, Discussion,
+  and Smooth and orbital equivalence. https://en.wikipedia.org/wiki/Special:PermanentLink/1378937584
 -/
 noncomputable section
 open Filter Topology Set
@@ -151,8 +150,8 @@ variable {A B : Type*} {α : Scale A} {β : Scale B} {f : A → B} {a b : A} {d 
 /-- The graph (x,y) moves to (x ⊕ p, y ⊕ q). In log coordinates these
 translations are independent positive rescalings of x and y. Here `(+)` is the generated sum of the
 respective arithmetic. As a formula: `shift p q f x = f (x (-) p) (+) q`, with `(-)` the generated
-difference. In coordinates it is `t |-> F (t - p') + q'`. The remark on log coordinates refers to
-exponential scales, where adding `p'`, `q'` multiplies the variables by `exp p'`, `exp q'`. -/
+difference. In coordinates it is `t |-> F (t - p') + q'`. For exponential scales, translating
+log coordinates by p' and q' multiplies the corresponding positive values by exp p' and exp q'. -/
 def shift (α : Scale A) (β : Scale B) (p : A) (q : B) (f : A → B) (x : A) : B :=
   add β (f (sub α x p)) q
 

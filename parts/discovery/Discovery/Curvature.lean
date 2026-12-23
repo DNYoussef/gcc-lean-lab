@@ -9,8 +9,8 @@ What is proved, in plain words. Four phase oscillators with angles a, b, c, d si
 (a-b-c-d-a). Each one moves with velocity K (sin(left neighbour - self) + sin(right neighbour -
 self)) (`Discovery.Ring.vel`). Let X and Y be the sums of the cosines and of the sines of the four
 angles, and Q = (X^2 + Y^2)/16, the squared Kuramoto order parameter r^2, where r e^{i psi} is the
-mean of the e^{i theta_j} ([WikiKuramoto2026], section "Transformation"). `Discovery.Ring` gives
-the first derivative `slope` of Q along a solution. Here:
+mean of the e^{i theta_j} [RodriguesEtAl2016, (2)]. `Discovery.Ring` gives
+the first derivative `slope` of Q along a solution.
 * `curvature_eq`, `second_derivative`: `curvature_eq` uses the equations of motion at a single
   time s (`FlowAt`) to differentiate `slope`, with the explicit result `curvature`.
   `second_derivative` assumes those equations on a neighbourhood of s. This makes `slope` equal
@@ -32,14 +32,16 @@ a finite calculation: substitute the angles (multiples of pi/2 and u), expand wi
 cosine addition formulas, and finish each of the nine identities (three states times value, slope,
 curvature) with `ring` or `linear_combination` (eight of them use sin^2 u + cos^2 u = 1).
 
-Comparison with the literature. The order parameter r is standard ([WikiKuramoto2026], same
-section), and the file works with its square Q = r^2. We did not find a published statement or
-proof of the four-cycle formula for the second time derivative of r^2, or of the three pulse
-jets, in the sources consulted (the Wikipedia passage gives only the order parameter). No route
-comparison is made.
+For four phases, taking the squared magnitude of the mean in
+[RodriguesEtAl2016, (2)] gives Q since the real and imaginary parts
+are X/4 and Y/4. The local calculations differentiate Q along the
+four-cycle dynamics and evaluate its derivatives after the pulse.
 
 References
-[WikiKuramoto2026] Wikipedia contributors, "Kuramoto model", Wikipedia, page read in 2026. -/
+
+[RodriguesEtAl2016] F. A. Rodrigues, T. K. D. M. Peron, P. Ji and J. Kurths,
+  "The Kuramoto model in complex networks", Physics Reports 610 (2016), 1-98.
+  See arXiv:1511.07139v1, equation (2), p. 8. https://arxiv.org/pdf/1511.07139v1 -/
 noncomputable section
 open Real Filter Topology
 namespace Discovery.Ring
@@ -140,9 +142,9 @@ def jet (K a b c d : ℝ) : Jet :=
 
 open State
 
-/-- The jet after advancing the first site to the angle u in state A, B or C. A is the twisted
-state (u, pi/2, pi, 3pi/2), B the alternating state (u, pi, 0, pi), and C the adjacent-pairs state
-(u, 0, pi, pi). -/
+/-- Advance the first site by u from the twisted state A, alternating
+state B or adjacent-pairs state C. The resulting angles are respectively
+`(u, pi/2, pi, 3pi/2)`, `(u, pi, 0, pi)` and `(u, 0, pi, pi)`. -/
 def pulse (K u : ℝ) : State → Jet
   | A => jet K u (π/2) π (π+π/2)
   | B => jet K u π 0 π

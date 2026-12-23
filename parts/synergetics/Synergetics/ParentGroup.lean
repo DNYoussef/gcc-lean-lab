@@ -7,9 +7,29 @@ import Synergetics.VacancyDistance
 The per-site walk histories determine the squared radius of every
 vertex. After aligning six reference sites, the squared length of each
 bar is a linear inner-product constraint on the unknown next vertex.
-Three independent such constraints from nearer sites determine that
-vertex. We prove every graph automorphism is a single signed permutation
-on the entire cluster, and identify the resulting pair-orbit relation.
+After the small cases, three independent constraints from nearer
+sites determine each new vertex. At even scale, `first_root` uses two
+axial anchors and the squared radius for (1,1,0). We prove every graph
+automorphism is a single signed coordinate permutation on the entire
+cluster and identify the resulting pair-orbit relation.
+
+The finite crystal has a graph with a vertex at each site
+and an edge for each nearest neighbor. Here rigidity concerns
+automorphisms of that graph. In `global_signed_unique` the
+scale must be positive. The conclusion fixes one signed
+coordinate permutation on the whole vertex set. Values of
+the supplied map outside the crystal play no role.
+
+The six axial sites form a scaled cross polytope. Its signed
+permutation symmetries are standard [BodiEtAl2011], pp. 7-8.
+The extra step is `rigid`. After fixing the axes and the small sites,
+inner products with nearer sites force successive shells to be fixed.
+Thus `pair_iff_signed` uses one common symmetry for the pair.
+
+References
+[BodiEtAl2011] Richard Bodi, Katrin Herr and Michael Joswig.
+Algorithms for Highly Symmetric Linear and Integer Programs.
+Preprint, version 2, 2011. arxiv:1012.4941
 -/
 
 set_option autoImplicit false
@@ -30,6 +50,8 @@ private theorem three_bars {a b c : ℤ} (ha : 0 < a+b+c-2) {p : FCC.Point}
   simp only [inner] at xy xz yz
   have hy : y = b+(x-a) := by linarith only [xz,yz]
   have hz : z = c+(x-a) := by linarith only [xy,yz]
+  -- Subtracting the bar equations gave a common coordinate error. The remaining equation forces it to
+  -- vanish.
   have k : (a+b+c-2)*(x-a) = 0 := by
     rw [hy,hz] at xy
     linarith only [xy]
@@ -55,6 +77,8 @@ private theorem plane_bars {a b : ℤ} (ha : 1 < a) {p : FCC.Point}
   simp only [Prod.mk.injEq]
   omega
 
+/-- At axial radius two the two positive frame sites and the squared norm fix the first off-axis site.
+-/
 private theorem first_root (hd : Core m 2) (hf : Preserves m f) (fix : Fixed f 2)
     (hp : Inside m (1,1,0)) : f (1,1,0) = (1,1,0) := by
   have x := hf.fixed_bar hp (core_inside hd 0 (.inl rfl)) (by decide) (fix 0 _ (.inl rfl))
@@ -70,6 +94,7 @@ private theorem first_root (hd : Core m 2) (hf : Preserves m f) (fix : Fixed f 2
   have hc : c = 0 := by rw [ha,hb] at h; nlinarith
   exact Prod.ext ha (Prod.ext hb hc)
 
+/-- Check the origin, the first axis point and the first off-axis point in the ordered chamber. -/
 private theorem small_vertex (hd : Core m d) (hf : Preserves m f) (fix : Fixed f d)
     {a b : ℤ} (ha : a ≤ 1) (hb : b ≤ a) (hz : 0 ≤ b) (hp : Inside m (a,b,0)) :
     f (a,b,0) = (a,b,0) := by
@@ -101,6 +126,8 @@ private theorem chamber_step (hd : Core m d) (hf : Preserves m f) (fix : Fixed f
   have bar (q : FCC.Point) (hq : Inside m q) (lt : radial q < radial (a,b,c))
       (e : quadrance (a,b,c) q = 2) :
       inner (f (a,b,c)) q = inner (a,b,c) q := hf.fixed_bar hp hq e (ih q hq lt)
+  -- When c is zero and a exceeds one, use one anchor in the plane
+  -- and two on opposite sides. The small sites have their own proof.
   by_cases cz : c = 0
   · subst c
     by_cases small : a ≤ 1
@@ -129,6 +156,7 @@ then use the three-bar rigidity step. -/
 private theorem shell_step (hd : Core m d) (hf : Preserves m f) (fix : Fixed f d)
     (p : FCC.Point) (hp : Inside m p)
     (ih : ∀ q, Inside m q → radial q < radial p → f q = q) : f p = p := by
+  -- Conjugate into the ordered chamber so the smaller-radius hypothesis applies in these coordinates.
   obtain ⟨s,h⟩ := chamber_exists (site p)
   let F := operate s ∘ f ∘ operate s⁻¹
   have keep : Preserves m F :=
@@ -146,6 +174,7 @@ private theorem shell_step (hd : Core m d) (hf : Preserves m f) (fix : Fixed f d
     chamber_step hd keep ref ba cb pos ((inside_operate s m p).mpr hp) near
   simpa only [F,Function.comp_apply,operate_inv] using congrArg (operate s⁻¹) fixed
 
+/-- A preserving map fixing the six frame sites fixes every site, by induction on squared radius. -/
 theorem rigid (hd : Core m d) (hf : Preserves m f) (fix : Fixed f d)
     (p : FCC.Point) (hp : Inside m p) : f p = p := by
   suffices aux : ∀ n : ℕ, ∀ q, Inside m q → (radial q).toNat = n → f q = q from
@@ -164,6 +193,7 @@ theorem faithful (hd : Core m d) (s t : Signed)
     (e : ∀ i : Fin 3, act s (site (axis i d)) = act t (site (axis i d))) :
     s = t := by
   have nz : d ≠ 0 := by unfold Core at hd; omega
+  -- Test on each positive frame site to recover the coordinate picked in each row.
   have pe : s.pick = t.pick := by
     apply Equiv.ext
     intro j
@@ -185,6 +215,7 @@ theorem global_signed {m : ℕ} (hm : 0 < m) {f g : FCC.Point → FCC.Point} (hf
     ∃ s : Signed, ∀ p, Inside m p → act s (site p) = site (f p) := by
   have preserve := Frame.preserves_of_action hm hf
   obtain ⟨d,hd⟩ := Frame.core_exists hm
+  -- Remove the frame action, apply shell induction, then restore the signed permutation.
   obtain ⟨s,fix⟩ := Frame.axes_rigid hd preserve
   refine ⟨s,fun p hp => ?_⟩
   have e := Frame.rigid hd ((Frame.preserves_operate s⁻¹).comp preserve) fix p hp
@@ -192,6 +223,7 @@ theorem global_signed {m : ℕ} (hm : 0 < m) {f g : FCC.Point → FCC.Point} (hf
     simpa only [Function.comp_apply,operate_cancel] using congrArg (operate s) e.symm
   rw [← site_operate,j]
 
+/-- The action on the positive frame sites determines the signed permutation uniquely. -/
 theorem global_signed_unique {m : ℕ} (hm : 0 < m) {f g : FCC.Point → FCC.Point}
     (hf : IsAction m f g) : ∃! s : Signed, ∀ p, Inside m p → act s (site p) = site (f p) := by
   obtain ⟨s,hs⟩ := global_signed hm hf

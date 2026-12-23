@@ -4,13 +4,12 @@ import GrossmanKatz.Scales
 /-!
 # The power rows of the table of two-input means
 
-*Averages*, §6.4, printed pages 55–56. The four elementary cases and the
-strict internality theorem are in `Averages`. This file proves the other
-seven rows for nonzero parameters, allowing negative exponents on
-positive data. Here `p` is the power used to **decode** observations.
-In the two-parameter row, the table's `s` equals `p + q`.
-The section and page numbers come from this library's own source map; the book was not opened
-and they were not checked against it.
+In [GrossmanGrossmanKatz1983], Section 6.4, pp. 55-56, four rows of the table
+appear in `GrossmanKatz.Averages` and the remaining seven are treated here.
+For nonzero p the generator h_p raises a positive input to 1/p. This is
+`rootScale p` here, the inverse of `power p`. Thus p is the exponent used to
+decode observations. In the two-power row the book's s is p + q.
+Negative powers in these interval formulas act on positive data.
 
 ## What this file proves
 
@@ -31,10 +30,12 @@ formulas concern `mean`.
 * Logarithm on one side: `log_power_pair` (logarithmic input, power output, for a < b in the
   positive reals) gives ((b^p - a^p)/(p (log b - log a)))^(1/p); `power_log_pair` (power
   input, logarithmic output) gives exp((y^p log y - x^p log x)/(y^p - x^p) - 1/p).
-* Two powers (`power_power_pair`): ((y^(p+q) - x^(p+q))/(y^p - x^p) * p/(p+q))^(1/q), for p, q
-  and p + q nonzero. Special cases: `linear_power_pair` (p = 1), `power_linear_pair` (q = 1),
-  and `opposite_power_pair` (q = -p, where the formula degenerates and a logarithm appears).
-* The last row (`harmonic_linear_pair`): x y (log y - log x)/(y - x), for reciprocal input and
+* For 0 < x < y, take p and q nonzero. If p + q is also nonzero, then
+  `power_power_pair` gives ((y^(p+q) - x^(p+q))/(y^p - x^p) * p/(p+q))^(1/q).
+  Special cases are `linear_power_pair` (p = 1) and `power_linear_pair`
+  (q = 1). The excluded case q = -p is proved separately in `opposite_power_pair`, where
+  a logarithm appears.
+* For 0 < x < y the last row (`harmonic_linear_pair`) gives x y (log y - log x)/(y - x) for reciprocal input and
   ordinary output.
 
 ## Idea of the argument
@@ -58,14 +59,14 @@ of the decoded endpoints.
 Statement. Classically these rows are Stolarsky means, also called extended means, a
 two-parameter family of means of two positive numbers. [WikiStolarsky2026] (sections on the
 definition and special cases) gives the one-parameter form ((x^p - y^p)/(p (x - y)))^(1/(p-1)),
-lists the logarithmic mean as the limit p -> 0 and the identric mean as the limit p -> 1, and
-describes a two-parameter form whose exponent is 1/(a - b) for indices a and b. Our
-`power_power_pair` has exponent 1/q and we read it as the case a = p + q, b = p of that family;
-a separate source check recorded the prefactor of the page's two-parameter form as b/a; for
-a = p + q, b = p that is p/(p+q), as in `power_power_pair`. The page credits the family to a 1975 paper
-of Stolarsky, which we could not
-open. In the two-index notation write D(r) = (y^r - x^r)/r, with D(0) = log y - log x; the mean
-with indices a and b has (a - b)-th power D(a)/D(b). Then `log_power_pair` and
+and lists the logarithmic and identric limits as p tends to 0 and 1, respectively.
+The two-parameter definition comes from [QiZhangLi2013], Section 1.2, p. 2,
+Eqs. (1.5)-(1.8). Their first index is b and their second is a in the following
+comparison. For distinct positive x,y, write D(r) = (y^r - x^r)/r for r nonzero and
+D(0) = log y - log x. The two-index expression has (a - b)-th power D(a)/D(b)
+when a differs from b. Substituting a = p + q and b = p for nonzero p, q and
+p + q yields exponent 1/q and the factor p/(p+q) inside the power in
+`power_power_pair`. This comparison follows by substitution alone. Then `log_power_pair` and
 `opposite_power_pair` are the cases with indices p and 0, in either order, and `power_log_pair`
 is the diagonal case with both indices p; for distinct positive endpoints in either order its
 logarithm is the derivative at p of log |D(r)|, namely
@@ -73,34 +74,38 @@ logarithm is the derivative at p of log |D(r)|, namely
 At p = 1 it is the identric mean, which the page obtains with f = x log x. For f(s) = s log s,
 solving f'(c) = (f(y) - f(x))/(y - x) gives c = exp((y log y - x log x)/(y - x) - 1), and the
 `Averages` module proves this closed form by evaluating the integral representation recorded
-in [QiZhangLi2013], Eq. (1.14). The
-power-mean identities for `mean_power`, `mean_quadratic` and `mean_harmonic` (exponents 1, 2 and
--1 are the arithmetic, quadratic and harmonic means) are in [WikiGeneralizedMean2026] (table of
-special cases).
+in [QiZhangLi2013], Eq. (1.14).
+Compare the arithmetic, quadratic and harmonic cases of [WikiGeneralizedMean2026]
+for nonempty samples, with positive observations for negative powers. The results
+`mean_power`, `mean_quadratic` and `mean_harmonic` also use Lean's totalized division.
+Values on empty samples and reciprocals of zero follow the Lean conventions.
 
-Route. [WikiStolarsky2026] (section on the derivation) obtains the mean from the ordinary mean
-value theorem: the secant slope of f(x) = x^p equals f'(xi) for some xi between x and y, and xi
-is the mean; the logarithmic and identric means come from f = log and f = x log x. We obtain it
-differently, as an average of the identity function in coordinates plus the power rule for
-integrals. In the case corresponding to Lean's p = 1 the page applies the ordinary mean value
-theorem to s^(q+1), while Lean integrates s^q and takes the q-th root; the two calculations are
-related by the fundamental theorem of calculus. For general p, substituting t = s^p in Lean's
-integral and cancelling the common factor p gives the quotient (F(y) - F(x))/(G(y) - G(x))
+Route. For 0 < x < y, [WikiStolarsky2026] derives a one-parameter mean by the
+mean value theorem. With p = 1 and q different from 0 and -1, it applies the
+theorem to s^(q+1), while Lean integrates s^q and takes the q-th root.
+The limiting means use log s and s log s.
+
+For nonzero p, q and p + q, substituting t = s^p in the coordinate integral
+and cancelling p gives (F(y) - F(x))/(G(y) - G(x))
 with F(s) = s^(p+q)/(p+q) and G(s) = s^p/p. Cauchy's mean value theorem ([WikiMVT2026],
 section on Cauchy's theorem) identifies it with F'(c)/G'(c) = c^q for some c between x and y,
-since G'(c) = c^(p-1) > 0. We call the route a variant: same family, but the proof we read is
-for the one-parameter form, and we did not read a published proof of the two-parameter
+since G'(c) = c^(p-1) > 0. For nonzero p with q = -p, use F(s) = log s.
+At p = 1 this is the logarithmic mean. We compared a published derivation
+only for the one-parameter family. We used Eq. (1.5) for the two-parameter
 formula.
 
 ## References
 
 * [GrossmanGrossmanKatz1983] J. Grossman, M. Grossman and R. Katz, "Averages: A New Approach",
-  Archimedes Foundation, 1983 (catalogue entry only; the book was not read).
-* [WikiStolarsky2026] Wikipedia contributors, "Stolarsky mean", Wikipedia, 2026.
-* [WikiGeneralizedMean2026] Wikipedia contributors, "Generalized mean", Wikipedia, 2026.
-* [WikiMVT2026] Wikipedia contributors, "Mean value theorem", Wikipedia, 2026.
+  Archimedes Foundation, first printing, 1983.
+* [WikiStolarsky2026] Wikipedia, "Stolarsky mean", Derivation and Special cases.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1392613964
+* [WikiGeneralizedMean2026] Wikipedia, "Generalized mean", Special cases.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1387417049
+* [WikiMVT2026] Wikipedia, "Mean value theorem", Cauchy's mean value theorem.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1381690119
 * [QiZhangLi2013] F. Qi, X.-J. Zhang and W.-H. Li, "Integral representations of the weighted
-  geometric mean and the logarithmic mean", arXiv:1303.3122 (2013).
+  geometric mean and the logarithmic mean", arXiv:1303.3122v1 (2013), pp. 2-3.
 -/
 noncomputable section
 open Set MeasureTheory
@@ -108,7 +113,7 @@ namespace GK.Means
 
 variable {p q x y : ℝ}
 
-/-- The library's source map labels this generator h with subscript p on page 55 of *Averages*. It is the
+/-- This is h_p on page 55 of *Averages*, the
 inverse of `power p hp`, so it decodes by the signed power p and encodes by the signed power 1/p. -/
 def rootScale (p : ℝ) (hp : p ≠ 0) : Scale ℝ := (power p hp).symm
 
@@ -266,10 +271,8 @@ theorem power_log_pair (hp : p ≠ 0) (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) 
   -- The decoded endpoints x^p and y^p differ, because decoding is injective and x != y.
   have hn := (rootScale p hp).symm.injective.ne hxy.symm
   rw [rootScale_decode hp hx.le, rootScale_decode hp hy.le] at hn
-  -- Injectivity gave y^p - x^p != 0 above; `field_simp` uses it and p != 0 to clear denominators, and
-  -- `ring` finishes the identity (1/p)(p y^p log y - y^p - p x^p log x + x^p)/(y^p - x^p) = (y^p log y -
-  -- x^p log x)/(y^p - x^p) - 1/p. Hence the signed difference y^p - x^p of the decoded endpoints is
-  -- nonzero, which `field_simp` below needs.
+  -- Injectivity of decoding gives y^p != x^p, so the signed difference y^p - x^p is
+  -- nonzero. The call to `field_simp` below uses this fact.
   have hd := sub_ne_zero.mpr hn
   -- Unfold the average and replace the coordinate function by (1/p) log t on the interval.
   -- Pull out the constant 1/p, integrate the logarithm (`integral_log` gives t log t - t), and

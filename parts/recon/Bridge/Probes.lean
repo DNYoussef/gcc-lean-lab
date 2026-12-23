@@ -1,16 +1,16 @@
 import GKRelatives.Maslov
 import CrossMath.Maslov
 
-/-! The positive temperature probe is a sum of the actual Maslov operators
-from the two libraries. The same row family must be used in all four readings. -/
+/-! The probe takes a second difference of four sums of row readings for the same row
+family. Each row uses one temperature-1 soft maximum, shared by the two libraries. -/
 
 /-!
 What this file supplies. A "probe" of a family of finite sets (called rows) of positions, at
 two positions `i` and `j`. Every position starts with strength 1. For nonnegative boosts `a`
 and `b`, position `i` gets an extra strength `a` and position `j` an extra strength `b`.
-Each row is read by the soft maximum at temperature 1 of the logs of the strengths; when all
-strengths are positive this is `log (sum of the strengths in the row)`. The readings are
-added over the rows to give a total `R(a,b)`. The probe `interaction` is the second
+For a nonempty row the temperature-1 soft maximum of the log strengths is the logarithm
+of the sum of strengths in that row. Lean assigns an empty row zero. Adding the row
+readings gives `R(a,b)`. The probe `interaction` is the second
 difference `R(a,0) + R(0,b) - R(a,b) - R(0,0)`.
 
 What it proves, in plain words. A row that contains neither `i` nor `j`, or only one of
@@ -18,7 +18,7 @@ them, contributes 0 to the second difference, because the single-position terms 
 nonnegative boosts, a row of size `d` that contains both contributes `gap d a b`
 (`weighted_interaction`). So for rows of equal size `d` the interaction is the number of
 rows holding both positions times `gap d a b` (`interaction_eq`). Choosing, for `d > 0` and
-`q > 1`, the strengths `d*q` and `d*(q^2-1)` makes the gap exactly `log q` (`program`), so
+`q > 1`, the boosts `d*q` and `d*(q^2-1)` makes the gap exactly `log q` (`program`), so
 the interaction becomes (number of rows holding both `i` and `j`) times `log q`
 (`programmed`). This turns an incidence count into a real number that can be read off. Files
 that use it: `Bridge.Geometry`, `Bridge.Readout`, `Recon.Counts`.
@@ -30,24 +30,20 @@ reads 0 under Lean's convention `Real.log 0 = 0`. The second difference then can
 everything except the term where both marks sit in the same row. The remaining algebra is
 the identity `(d+dq)(d+d(q^2-1)) / ((d+dq+d(q^2-1)) d) = q`.
 
-Route compared with the literature. [Litvinov2005] gives the binary Maslov addition at
-positive temperature `h`, which tends to the maximum as `h` goes to 0. Iterating it gives
-the finite log-sum-exp formula, and the probe uses it at `h = 1`. [Blanchard2019] gives the
-temperature-1 bounds `M <= log sum exp <= M + log n` for log-sum-exp (section 4, equations
-(22) and (23)); applying them to the inputs divided by `h` and multiplying by `h > 0` bounds
-the soft maximum between `M` and `M + h * log n`. The imported theorem
-`GK.Maslov.finite_bounds` proves this scaled statement. `same_soft_max` equates the two
-library definitions, and `generated` takes the logarithm of the power-scale sum. We did not
-find the use of a second difference of log-sum-exp readings to count rows containing two
-given positions stated in the sources consulted, and we read no published proof of that step
-to compare with.
+Comparison with the literature. [Litvinov2005], section 2, p. 3, gives the binary Maslov
+addition at positive temperature `h`. For a nonempty row of `n` inputs with maximum `M`,
+iteration gives the finite log-sum-exp formula. [Blanchard2019], section 4, p. 8, (4.2),
+bounds the temperature-1 value between `M` and `M + log n`. Apply this to the inputs
+divided by `h > 0` and multiply by `h` to get the bounds `M` and `M + h * log n` of
+`GK.Maslov.finite_bounds`. Here `same_soft_max` equates the library definitions and
+`generated` takes the logarithm of the power-scale sum. The second difference then
+isolates the contribution from rows containing both positions.
 
 References.
 [Litvinov2005] G. L. Litvinov, "The Maslov Dequantization, Idempotent and Tropical
-Mathematics: a Very Brief Introduction", arXiv:math/0501038, 2005 (section 2, full text
-read).
+Mathematics: a Very Brief Introduction", arXiv:math/0501038 v4, 2006 (first submitted 2005).
 [Blanchard2019] P. Blanchard, D. J. Higham and N. J. Higham, "Accurate Computation of the
-Log-Sum-Exp and Softmax Functions", arXiv:1909.03469, 2019 (section 4).
+Log-Sum-Exp and Softmax Functions", arXiv:1909.03469 v1, 2019.
 -/
 noncomputable section
 namespace Bridge.Probes
@@ -126,12 +122,12 @@ theorem gap_pos {d a b : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
   -- the difference of the two sides is `a b`, which is positive by `mul_pos`
   nlinarith [mul_pos ha hb]
 
-/-- For positive `d` and real `q > 1`, strengths `d*q` and `d*(q^2-1)` give gap `log q`.
+/-- For positive `d` and real `q > 1`, boosts `d*q` and `d*(q^2-1)` give gap `log q`.
 Indeed `d+dq = d(1+q)`, `d+d(q^2-1) = d q^2` and `d+dq+d(q^2-1) = d q (1+q)`, so the ratio of
 `gap_eq` is `d(1+q) d q^2 / (d q (1+q) d) = q`. -/
 theorem program {d q : ℝ} (hd : 0 < d) (hq : 1 < q) :
     gap d (d*q) (d*(q^2-1)) = log q := by
-  -- `q > 1` makes `q^2 - 1` positive, so both strengths are nonnegative
+  -- `q > 1` makes `q^2 - 1` positive, so both boosts are nonnegative
   have h : 0 < q^2-1 := by nlinarith
   rw [gap_eq hd (by positivity) (by positivity)]
   -- it remains to show the ratio equals `q`
@@ -184,13 +180,13 @@ theorem interaction_eq (S : J → Finset I) {d : ℕ} (reg : ∀ r, (S r).card =
   rw [weighted_interaction S i j ha hb]
   simp only [reg,← sum_filter,sum_const,nsmul_eq_mul,shared]
 
-/-- The programmed probe: for rows of equal positive size `d` and `q > 1`, with strengths
+/-- The programmed probe. For rows of equal positive size `d` and `q > 1`, with boosts
 `d*q` and `d*(q^2-1)` the interaction is `shared S i j * log q`. It combines `interaction_eq`
 with `program`; this is the tool that reads an incidence count as a multiple of `log q`. -/
 theorem programmed (S : J → Finset I) {d : ℕ} (hd : 0 < d) (reg : ∀ r, (S r).card = d)
     (i j : I) {q : ℝ} (hq : 1 < q) :
     interaction S i j (d*q) (d*(q^2-1)) = (shared S i j : ℝ)*log q := by
-  -- `q > 1` makes `q^2 - 1` positive, so both strengths are nonnegative
+  -- The condition q > 1 makes both boosts positive.
   have h : 0 < q^2-1 := by nlinarith
   rw [interaction_eq S reg i j (by positivity) (by positivity),program (by positivity) hq]
 

@@ -17,8 +17,9 @@ What is proved here, with no oracle:
 
 1. `powSum_dichotomy`: a real power sum `j -> sum_i d i * mu i ^ j` with all `mu i >= 0` is
    either eventually zero or eventually nonzero.
-2. `symm_powSum`: for a real symmetric matrix `A` and real vectors `u, v`,
-   `u . A^k v = sum_i c i * lam i ^ k` (spectral theorem; `lam` are the eigenvalues).
+2. `symm_powSum` gives real coefficients and bases satisfying
+   `u . A^k v = sum_i c i * lam i ^ k` for real symmetric A and real u, v.
+   The proof chooses the eigenvalues as bases.
 3. `symm_eventually_period_two`: hence there is `N` with `f k = 0 <-> f (k+2) = 0` for all
    `k >= N`, where `f k = u . A^k v`: the zero set is eventually periodic with period dividing 2.
 4. `symm_zero_pattern`: the exact form the oracle asks for, for this one sequence: there is
@@ -49,8 +50,8 @@ parity on which the tail vanishes (zero, one or two progressions).
 
 Comparison with the literature. The statement that the zero set of a linear recurrence over
 a field of characteristic 0 is a finite set plus finitely many arithmetic progressions is the
-Skolem-Mahler-Lech theorem ([Derksen2005], Theorem 1.1 in the introduction; [WikiSML2026],
-section "Theorem statement"). Our sequence `u . A^k v` satisfies a linear recurrence (by
+Skolem-Mahler-Lech theorem [Derksen2005, Theorem 1.1].
+Our sequence `u . A^k v` satisfies a linear recurrence (by
 Cayley-Hamilton), so the finite-set-plus-progressions shape is an instance of that theorem.
 What is stated here in addition is that, for symmetric `A`, every progression can be taken
 with period 2. We did not find that sharper statement in the sources consulted. As for the
@@ -61,9 +62,8 @@ proof of the symmetric case, so we do not classify our route against one.
 
 References
 * [Derksen2005] Harm Derksen, "A Skolem-Mahler-Lech Theorem in Positive Characteristic and
-  Finite Automata", arXiv:math/0510583, 2005 (introduction only: statement and attribution).
-* [WikiSML2026] Wikipedia contributors, "Skolem-Mahler-Lech theorem", Wikipedia, 2026
-  (statement of the theorem only; no identifier).
+  Finite Automata", arXiv:math/0510583v1, 2005. See Theorem 1.1 and the
+  following historical discussion on p. 2.
 -/
 
 open Matrix Filter
@@ -193,10 +193,10 @@ theorem powSum_eventually_step {iota : Type*} [Fintype iota] (g : Nat -> Real)
     rw [hg, hg]
     exact iff_of_false (h.choose_spec j hj) (h.choose_spec (j + 1) (by omega))
 
-/-- Spectral form: for a real symmetric matrix, `u . A^k v` is a real power sum whose bases are
-the eigenvalues of `A`. Reason: `A = U diag(lam) U^T` with `U` orthogonal (spectral theorem), so
-`A^k = U diag(lam^k) U^T`, and expanding `u^T U diag(lam^k) U^T v` gives
-`sum_i (u^T U)_i (U^T v)_i lam_i^k`. -/
+/-- For real symmetric A, there exist real coefficients and bases giving
+`u . A^k v` as a power sum for every natural k. The proof takes the eigenvalues
+as the bases using an orthogonal diagonalization of A. The statement records
+the power sum identity alone. -/
 theorem symm_powSum {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n Real)
     (hA : A.IsSymm) (u v : n -> Real) :
     exists c lam : n -> Real, forall k : Nat,

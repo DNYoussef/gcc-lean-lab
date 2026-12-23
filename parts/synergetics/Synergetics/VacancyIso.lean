@@ -9,6 +9,24 @@ and reflecting adjacency. The map has no condition at the missing site.
 
 For every positive scale, card isomorphism is equivalent to belonging
 to the same automorphism orbit in the intact FCC crystal.
+
+Deleting one site leaves a graph called its card. In an arbitrary
+graph two isomorphic cards need not come from the same orbit.
+See [FuhlbruckEtAl2024], Figure 1(a) and Section 2.2, for the
+Harary-Palmer tree and the relation to rooted walk counts.
+
+In a fixed positive-scale crystal `cards_iff_orbit` rules out
+this ambiguity. An isomorphism preserves surviving totals.
+The finite deletion test then gives a symmetry of the intact
+graph. Conversely such a symmetry restricts to the cards.
+Thus `cards_iff_totals` tests card isomorphism using counts only
+through the site threshold. It doesn't reconstruct an unknown
+parent graph from its cards.
+
+References
+[FuhlbruckEtAl2024] Frank Fuhlbruck, Johannes Kobler, Oleg Verbitsky and Maksim Zhukovskii.
+Gathering Information about a Graph by Counting Walks from a Single Vertex.
+Preprint, version 2, 2024. arxiv:2409.03690
 -/
 set_option autoImplicit false
 
@@ -27,6 +45,7 @@ def CardsIso (a b : α) : Prop :=
     ∀ x ∈ G.sites.erase a, ∀ y ∈ G.sites.erase a,
       (y ∈ G.adj x ↔ f y ∈ G.adj (f x))
 
+/-- A walk starting at the removed site cannot avoid it, even at length zero. -/
 private theorem avoid_self (a : α) (n : Nat) : G.avoid a n a = 0 := by
   cases n <;> simp [avoid]
 
@@ -34,6 +53,7 @@ private theorem avoid_self (a : α) (n : Nat) : G.avoid a n a = 0 := by
 theorem card_totals {a b : α} (h : G.CardsIso a b) (n : Nat) :
     G.remaining a n = G.remaining b n := by
   obtain ⟨f,⟨maps,inj,surj⟩,edges⟩ := h
+  -- Compare avoiding walks first at corresponding surviving starting sites.
   have localEq (t : Nat) (x : α) (hx : x ∈ G.sites.erase a) :
       G.avoid a t x = G.avoid b t (f x) := by
     induction t generalizing x with
@@ -60,6 +80,7 @@ theorem card_totals {a b : α} (h : G.CardsIso a b) (n : Nat) :
       · intro y hy
         exact ih _ (live y hy)
   unfold remaining
+  -- Sum the local equalities over the bijection of surviving sites.
   rw [← sum_erase G.sites (G.avoid_self a n),← sum_erase G.sites (G.avoid_self b n)]
   refine sum_bij (fun x _ => f x) (fun _ hx => maps hx)
     (fun _ hx _ hy e => inj hx hy e) ?_ (localEq n)
@@ -77,10 +98,12 @@ variable {m : Nat} {p q : FCC.Point}
 theorem cards_of_orbit (hp : Inside m p)
     (h : SameOrbit m p q) : (crystal m).CardsIso p q := by
   obtain ⟨f,g,hf,hg,fp,_⟩ := h
+  -- The inverse action gives injectivity before restricting to the surviving sites.
   have inj {x y : FCC.Point} (hx : Inside m x) (hy : Inside m y) (e : f x = f y) : x = y :=
     (hf _ hx).2.1.symm.trans ((congrArg g e).trans (hf _ hy).2.1)
   have live {x : FCC.Point} (hx : x ∈ (crystal m).sites.erase p) : Inside m x :=
     (mem_crystal m x).mp (mem_erase.mp hx).2
+  -- Check the restriction on vertices in both directions and then on their edges.
   refine ⟨f,⟨?_,?_,?_⟩,?_⟩
   · intro x hx
     refine mem_erase.mpr ⟨?_,(mem_crystal m _).mpr (hf _ (live hx)).1⟩
@@ -112,6 +135,8 @@ theorem cards_iff_orbit (hm : 0 < m) (hp : Inside m p) (hq : Inside m q) :
       (fun t _ => (crystal m).card_totals h t),
     cards_of_orbit hp⟩
 
+/-- Within a positive-scale crystal, two cards are isomorphic exactly when the deleted sites have equal
+keys. -/
 theorem cards_iff_key (hm : 0 < m) (hp : Inside m p) (hq : Inside m q) :
     (crystal m).CardsIso p q ↔ key p = key q :=
   (cards_iff_orbit hm hp hq).trans (orbit_iff_key_all hm hp hq)

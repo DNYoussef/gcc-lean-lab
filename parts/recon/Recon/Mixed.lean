@@ -2,15 +2,15 @@ import Recon.Repair
 
 /-! Sensors that can split the zero-inner-product class.
 
-What this file proves, in plain words. `Recon.Counts.recoding` assumes a fixed table giving
+The theorem `Recon.recoding` in module `Recon.Counts` assumes a fixed table giving
 the count at each off-diagonal level. Here the label `label f G i j = f (count G i j)` is
 still `f` of the common-contact count, but different level-0 pairs (`G i j = 0`) can receive
 different labels, subject to the `Stable` condition: label `p` on every level-1 pair, label
 `m` on every level `-1` pair, and, on a level-0 pair `(i, j)`, the label does not change
-when `i` is replaced by its opposite `k`. The main theorem `criterion` says: among signed
-matrices on the same indices with the same `d`, `f`, `p`, `m`, a stable signed matrix `G` is
-identified by its labels on distinct pairs iff `p != m` and every stable comparison matrix
-with the same labels has the same opposite pairs.
+when `i` is replaced by its opposite `k`. The theorem `criterion` compares stable signed
+matrices on the same indices with the same `d`, `f`, `p` and `m`. Within this class, the
+off-diagonal labels identify `G` exactly when `p != m` and every comparison matrix with
+the same labels has the same opposite pairs.
 
 Idea of the argument. If `p = m`, swapping an index with its opposite keeps all off-diagonal
 labels and changes a level-1 entry to -1 (`swap`). If `p != m`, take distinct, non-opposite
@@ -20,9 +20,8 @@ labels are equal, so they cannot be `p` and `m` (`recover`, inner step `pos`). S
 level-1 pairs are determined once the opposite pairs are, and `restore` finishes
 (`unique_antipodes`).
 
-Route compared with the literature. We did not find this classification stated in the sources
-consulted, and we read no published proof to compare with; no outside source is cited for this
-file. -/
+The argument above uses the local lemmas `swap`, `recover` and `unique_antipodes`.
+No published proof is compared here. -/
 noncomputable section
 namespace Recon.Mixed
 open Finset
@@ -156,10 +155,10 @@ theorem swap (g : Signed G d) (a : Stable G d f p m) (loss : p = m) :
     have w := congrFun (congrFun eq i) k
     norm_num [permute,σ,Equiv.swap_apply_of_ne_of_ne ki kj,e,ik] at w
 
-/-- Among signed matrices on the same indices with the same `d`, `f`, `p` and `m`, the off-diagonal
-labels of a stable matrix `G` identify it exactly when `p != m` and every stable comparison matrix
-with those labels has the same opposite pairs. If `p = m` identification fails by `swap`; if `p !=
-m`, `unique_antipodes` turns identification into determination of the opposite pairs. -/
+/-- Among stable signed matrices on the same indices with the same `d`, `f`, `p` and `m`,
+the off-diagonal labels identify `G` exactly when `p != m` and every matrix in that class
+with those labels has the same opposite pairs. If `p = m`, identification fails by `swap`.
+If `p != m`, `unique_antipodes` reduces identification to determining opposite pairs. -/
 theorem criterion (g : Signed G d) (a : Stable G d f p m) :
     (∀ H, Signed H d → Stable H d f p m → same f G H → G = H) ↔
     p ≠ m ∧ (∀ H, Signed H d → Stable H d f p m → same f G H →

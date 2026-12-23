@@ -27,13 +27,16 @@ scalar multiple `a * M` (written without the bullet symbol to keep the file ASCI
 What is proved:
 * `cov_eq_fisher_of_offset`: if every row of `X` is the corresponding row of `W` plus one
   common offset vector, then `Cov_p(X) = W^T (diag p - p p^T) W` (needs only `sum p = 1`).
-* `readout_eq_add_offset`: the finite-step log-softmax readout has exactly that form, for any
-  nonzero per-direction steps `t k` (directions are the basis vectors, as in the source's
-  baseline and eight basis perturbations).
+* `readout_eq_add_offset` uses `logSoftmax z i`, defined as the logit z i
+  minus the log of the sum of exponentials. Each column uses a nonzero step
+  in the corresponding basis direction. The offset is independent of i.
+  Informally, positivity of the exponential and the finite normalizer lets
+  us take the log of their ratio to recover the expanded formula. The Lean
+  proof starts with that expansion.
 * `cov_total_decomp`: the law of total covariance `Cov_p(X) = a C_S + b C_R + ab dd^T` for any
   real `p` with `sum p = 1`, `a <> 0`, `b <> 0`.
-* `cov_sub_cond_posSemidef`: `Cov_p(X) - a C_S` is positive semidefinite when `p >= 0`,
-  `a > 0`, `b > 0` (Loewner order `G >= a C_S`).
+* `cov_sub_cond_posSemidef` shows that `Cov_p(X) - a C_S` is positive semidefinite
+  for nonnegative weights summing to one and positive masses a and b.
 * `fisher_softmax_decomp`, `fisher_softmax_ge`: the same facts for
   `G = W^T (diag p - p p^T) W` with `p = softmax c` and `X` the finite-step readout.
 
@@ -77,8 +80,8 @@ References.
   en.wikipedia.org/wiki/Law_of_total_covariance (accessed 2026-12-17; scalar statement
   and its proof read; no matrix version on the page).
 * [ManentiAlippi2025] A. Manenti, C. Alippi, "Beyond Softmax: A Natural Parameterization for
-  Categorical Random Variables", arXiv:2509.24728, 2025 (Fisher matrix of the softmax stated
-  in Section 4.1, Proposition 4.1; appendix proof read).
+  Categorical Random Variables", arXiv:2509.24728v1, 2025.
+  Proposition 4.1 on p. 4 and Appendix A, equations (17)-(21) on p. 14.
 -/
 
 open Matrix Finset
@@ -313,12 +316,15 @@ theorem mass_softmax_pos (c : I -> Real) {S : Finset I} (hS : S.Nonempty) :
   exact div_pos (Real.exp_pos _)
     (Finset.sum_pos (fun j _ => Real.exp_pos _) Finset.univ_nonempty)
 
-/-- Both parts of the brief in one statement: with `p = softmax c`, `X` the finite-step readout
+/-- Covariance in the coordinate directions and the two-group decomposition.
+Take `p = softmax c`, `X` the finite-step readout
 (any nonzero per-direction steps) and any `S` such that both `S` and its complement are nonempty,
 `G = W^T (diag p - p p^T) W = Cov_p(X) = a C_S + b C_R + ab delta delta^T`, where
 `delta = mean_S - mean_R`. The common row offset cancels when the readout is centered. Both
 groups have positive softmax mass, which supplies the nonzero-mass hypotheses of
-`cov_total_decomp`. -/
+`cov_total_decomp`. The Loewner bound is `fisher_softmax_ge`. On paper, replacing
+`W` by the two-column matrix `[W v, W u]` gives the covariance for arbitrary
+directions `v`, `u` in the off-diagonal entry. No separate theorem states it. -/
 theorem fisher_softmax_decomp  [DecidableEq I] (c : I -> Real) (W : Matrix I K Real)
     (t : K -> Real) (ht : forall k, Ne (t k) 0) (S : Finset I) (hS : S.Nonempty)
     (hR : (compl S).Nonempty) :

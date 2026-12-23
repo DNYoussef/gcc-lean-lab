@@ -2,6 +2,22 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# The distribution of an internal spacing
+
+Fix two consecutive coordinates in a sorted sample of size n. For t in the
+unit interval the gap is at least 1 - t exactly when subtracting 1 - t
+from all later coordinates still leaves an ordered sample between 0 and t.
+This translation preserves volume. Scaling all n coordinates accounts for
+the factor t^n. The proof of `gap_cdf` compares volumes, so the value of
+the constant density cancels.
+
+Compare A. DasGupta, Finite Sample Theory of Order Statistics and Extremes,
+Theorem 6.6(b), PDF p. 13, https://www.stat.purdue.edu/~dasgupta/orderstats.pdf
+The joint simplex law in that theorem includes the left end spacing.
+Here we need only the marginal of each internal spacing.
+-/
+
 open MeasureTheory MeasureTheory.Measure Set
 open scoped Pointwise
 
@@ -11,9 +27,11 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 variable {n : Nat}
 
+/-- Nondecreasing real rows with every entry between zero and t, endpoints included. -/
 def ordered (n : Nat) (t : Real) : Set (Fin n -> Real) :=
   {x | And (Monotone x) (forall i, And (0 <= x i) (x i <= t))}
 
+/-- A nonnegative dilation gives the ordered region, including the collapse at zero. -/
 theorem scale {t : Real} (ht : 0 <= t) :
     ordered n t = HSMul.hSMul t (ordered n 1) := by
   ext x
@@ -45,8 +63,10 @@ theorem scale {t : Real} (ht : 0 <= t) :
         (fun i => And.intro (mul_nonneg ht (hy.1.2 i).1)
           (by simpa only [mul_one] using mul_le_mul_of_nonneg_left (hy.1.2 i).2 ht))
 
+/-- Translate only the coordinates strictly after position i. -/
 def offset (i : Fin n) (t : Real) (k : Fin n) : Real := if k <= i then 0 else t-1
 
+/-- The shift removes the required minimum gap between consecutive indices i and j. -/
 theorem shift {t : Real} (ht : t <= 1) (i j : Fin n) (adj : j.val = i.val + 1)
     (x : Fin n -> Real) :
     Iff (And (ordered n 1 x) (1 - (x j - x i) <= t))
@@ -100,6 +120,7 @@ theorem shift {t : Real} (ht : t <= 1) (i j : Fin n) (adj : j.val = i.val + 1)
       simp only [if_pos le_rfl, if_neg ij] at g
       linarith
 
+/-- The gap constraint retains a fraction t^n of the ordered region. -/
 theorem gap_volume {t : Real} (ht : 0 <= t) (hu : t <= 1)
     (i j : Fin n) (adj : j.val = i.val + 1) :
     volume {x | And (ordered n 1 x) (1 - (x j - x i) <= t)} =

@@ -6,11 +6,11 @@ import Mathlib.Tactic.Positivity
 /-! Exact calibration theory of positive second-order jets.
 A gain a and time scaling b act by the weights (a, ab, ab^2).
 
-What is proved, in plain words. A `Jet` (from `Discovery.Curvature`) is a triple of reals
-representing a signal's value, slope and second derivative at one instant; the calibration
-theorems apply to triples directly. Replacing a signal Q(t) by a Q(b t), with an unknown gain
-a > 0 and an unknown time scale b > 0, sends (val, first, second) to (a val, a b first,
-a b^2 second) by the chain rule (`scale`).
+A `Jet` from `Discovery.Curvature` records a value, a first derivative and
+a second derivative. At time t, the chain rule for a twice differentiable
+signal a Q(b t) uses the jet of Q at b t and multiplies its entries by
+a, a b and a b^2. This motivates `scale`, which defines the action
+directly on triples. Here the gain a and time scale b are both positive.
 The index val * second / first^2 does not change under either, for positive a and b
 (`scale_index`).
 * `orbit`: for positive jets, equal index holds exactly when one jet is a rescaling of the
@@ -20,9 +20,11 @@ The index val * second / first^2 does not change under either, for positive a an
   [1 - eps, 1 + eps] (`Box`) and some gain and time scale carry x f to y (`Fits`). For
   positive x this holds if and only if y is positive and the indices of x and y are within
   a factor s^2 of each other.
-* `ambiguous_iff`: two positive model jets x, z with index x <= index z can be explained by a
-  common observed jet (`Ambiguous`) if and only if index z <= s^4 index x. Equal tolerance on
-  every component therefore separates models exactly when their indices differ by more than s^4.
+* `ambiguous_iff` concerns two positive model jets x and z with index x <= index z
+  and 0 <= eps < 1. They can both explain the same observed jet exactly when
+  index z <= s^4 times index x. Each model may use its own gain, time scale and
+  errors. Thus the models are distinguishable exactly when the larger index
+  exceeds s^4 times the smaller one.
 
 Idea of the argument. Reduce three numbers to one: the index is invariant under the two
 nuisances (`scale_index`), multiplicative under the componentwise error (`mul_index`), and a
@@ -31,20 +33,20 @@ between (`realize`). Completeness of the index (`orbit`) then turns "explained b
 rescaling" into an interval condition on the index. For `ambiguous_iff` the two intervals
 [index/s^2, index s^2] of x and z overlap exactly when the stated inequality holds.
 
-Comparison with the literature. That one dimensionless combination survives rescaling is the
-usual dimensional-analysis picture: the Buckingham pi theorem counts n - k dimensionless
-groups for n quantities, with k the rank of the dimensional matrix; here n = 3 and k = 2,
-giving one group ([WikiBuckingham2026], section Statement; scaling invariance is discussed
-under Proof). The exponent matrix of `scale` has rank 2; an invariant monomial with
-exponents (r, s, t) on (val, first, second) needs r + s + t = 0 and s + 2 t = 0, so the
-exponents are multiples of (1, -2, 1), giving one independent dimensionless ratio,
-val * second / first^2. The sources consulted did not provide the exact tolerance thresholds
-(`fits_iff`, `ambiguous_iff`) with the factors s^2 and s^4. No published proof of these two
-statements was read.
+An elementary count explains the invariant. On positive triples, a monomial
+with exponents (r, s, t) is unchanged by all positive gains and time
+scales precisely if r + s + t = 0 and s + 2 t = 0. Thus (r, s, t) is a
+multiple of (1, -2, 1). This is the n - k count of [Buckingham1914]
+with three quantities and two independent scales. The calculation
+identifies a ratio. The orbit and tolerance statements above need the
+additional arguments in this file.
 
 References
-[WikiBuckingham2026] Wikipedia contributors, "Buckingham pi theorem", Wikipedia, 2026
-  (secondary source, consulted for the statement and the subsection on rescaling units). -/
+
+[Buckingham1914] E. Buckingham, "On Physically Similar Systems",
+  Physical Review 4, no. 4 (1914), doi:10.1103/PhysRev.4.345.
+  See pp. 347-348, between equations (10) and (11).
+  https://pdodds.w3.uvm.edu/files/papers/others/1914/buckingham1914a_scanned.pdf#page=4 -/
 noncomputable section
 open Real
 namespace Discovery.Ring.Jet

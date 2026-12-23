@@ -2,7 +2,9 @@
 
 # Can one walk count identify a site in a crystal?
 
-> Historical review for release 0.2.0. See [the current results](HISTORY.md) for the all-scale history proof, vacancy theorems and scalar progress.
+> Historical review for release 0.2.0. See [the 0.3.0 follow-up](HISTORY.md) for the all-scale history proof, vacancy theorems and scalar progress at that stage.
+>
+> Correction to Section 4. A terminal collision in the proposed subcase would refute the conjecture. A separation proof for that subcase would settle only those comparisons. By `conjecture_iff_crossing`, the full result needs separation of every incomparable key pair at every positive scale.
 
 **Synergetics in Lean · Research review · 14 December 2026**
 

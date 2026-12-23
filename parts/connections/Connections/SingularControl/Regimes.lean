@@ -13,27 +13,33 @@ exact symbolic check of the finite algebra. The source defines
 
   E(d,y) = min { |z|^2 | R(d) z = (0_24, y) }
 
-for the 30 x 36 rate matrix R(d) of CrossMath.Struts.frame with joint 0
-moved by (d xi, 2d, d), xi^2 = (90 + 45d + d^k)/(34 + 45d), m = k + 2, and
-argues in three steps:
-  1. lim d^(2m) G(d)^-1 = 3888 sigma sigma^T  (G = R R^T, sigma the stress of
-     R(0), 2 on the first 24 rows and -3 on the last six);
-  2. for S = 0 take a lift R0 z0 = r; with R(d) = R0 + d T(xi) the residual
-     is -d T(xi) z0, and a bounded extra lift moves the minimum norm by at
-     most its own norm, so the leading growth of the residual survives;
-  3. on q, solve R0 z1 = -T(s) z0; the residual after the lift z0 + d z1,
-     divided by d^2, has stress pairing gamma_k. (In the notation of this file the residual is
-     -((T d z0 - T0 z0) / d + T d z1); its limiting stress pairing is the coefficient of the second
-     cancellation.)
+for the 30 x 36 rate matrix of CrossMath.Struts.frame with joint 0 displaced
+by (d xi, 2d, d). For k >= 1 and d > 0, use the positive branch
+`xi = direction k 1 d = sqrt ((90 + 45d + d^k)/(34 + 45d))`. Write m = k + 2,
+r = (0_24, y), R0 = R(0), R(d) = R0 + d T d and T0 for the limit of T d.
+In Connections.SingularControl.Frame, S, F, Delta and gamma_k are
+`cmdS y`, `cmdF y`, `cmdDelta y` and `gammaK k`. The three steps are as follows.
+
+1. For G = R R^T, the limit of d^(2m) G(d)^-1 is 3888 sigma sigma^T.
+   The stress sigma of R(0) has entries 2 on the first 24 rows and -3 on the last six.
+2. When S = 0 take a base lift R0 z0 = r. The residual is -d T d z0.
+   Adding or removing a bounded lift changes the minimum norm by at most
+   the norm of that lift.
+3. When S = F = 0, use the lifts in `row_second` satisfying R0 z0 = r and
+   R0 z1 = -(T0 z0). After subtracting R(d)(z0 + d z1) from r and dividing
+   by d^2 the residual is -((T d z0 - T0 z0) / d + T d z1). The square
+   of its limiting stress pairing is gamma_k^2 Delta^2.
 
 ## Model formalized here
 
 Velocity space `V`: any real normed space (the source: R^36, Euclidean
 norm). Command space `iota -> Real` with `iota` finite (the source: the 30
 bar rates). A family `R : Real -> Rate V (iota -> Real)` of linear rate maps.
-`minNorm R r` is the infimum of `norm z` over lifts `R z = r`; `cost R r` is
-the infimum of `norm z ^ 2`, which is the source's E; `cost_eq_sq` shows
-`cost = minNorm ^ 2` for every reachable command.
+`minNorm R r` takes the infimum of `norm z` over lifts `R z = r`, and
+`cost R r` takes the infimum of their squared norms. For a reachable
+command, `cost_eq_sq` gives `cost = minNorm ^ 2`. For the source's onto
+Euclidean matrix at d > 0, the least-norm formula below shows that
+the infima are attained and `cost` equals the minimum E.
 
 ## What is proved
 
@@ -59,16 +65,20 @@ the infimum of `norm z ^ 2`, which is the source's E; `cost_eq_sq` shows
 * `toy_lead`: the leading-law hypothesis is satisfiable (the family
   `z -> d^m z` from Real to one command, a = 1), so `regime` is not vacuous.
 
-Reading against the source (sigma as above, a^2 = 3888, m = k + 2). Here S is the sum of the last
-six command entries (the first 24 are zero), so sigma r = -3 S; the source's labels are -F for the
-stress pairing of the first residual and gamma_k Delta for that of the second.
-j = 0: coefficient 3888 (sigma r)^2 = 3888 * 9 S^2 = 34992 S^2, with
-  leading term 34992 S^2 d^(-2m);
-j = 1: coefficient 3888 F^2 (the first residual pairs to -F), leading term
-  3888 F^2 d^(-2m+2);
-j = 2: coefficient 3888 gamma_k^2 Delta^2, leading term
-  3888 gamma_k^2 Delta^2 d^(-2m+4).
-Each leading term is claimed only when its coefficient is positive.
+For the Euclidean brace commands with k >= 1, S is the sum of the six
+brace rates. Thus sigma r = -3 S. Each row gives a scaled cost limit.
+
+* j = 0 for all y. The limit of d^(2m) E is 34992 S^2.
+* j = 1 requires S = 0. The limit of d^(2m-2) E is 3888 F^2.
+* j = 2 requires S = F = 0. The limit of d^(2m-4) E is
+  3888 gamma_k^2 Delta^2.
+
+Only a positive limit gives the exact order of growth at that scale.
+
+The fourth case uses an exact lift. If S = F = Delta = 0, then
+`Connections.SingularControl.Frame.row_bounded` bounds the cost by the
+squared norm of a single lift independent of d. This holds for every
+natural k and every real d, without the leading law.
 
 ## The abstract lemmas do not classify by themselves
 
@@ -80,19 +90,22 @@ force boundedness. Counterexample (from the W2 review):
 `(1, 0)` the trial lift `(1, 0)` leaves the residual `(0, -d^3)`; dividing it by `d` or by `d^2` gives
 a vector tending to 0, so both residual pairings vanish. Yet the unique lift is `(1, -1/d)` and its
 cost diverges.
-The source-frame classification therefore needs the frame's own lifts; it
-is done in `Connections.SingularControl.Frame`, which instantiates these
-lemmas on `CrossMath.Rigidity.rigidity (Observations.Joint.placement k 1 d)
-CrossMath.Struts.bars` with explicit lifts checked in Lean.
+For the 12-joint framework, `Connections.SingularControl.Frame` supplies
+explicit lifts, the three limits conditional on the leading law, and the
+bounded row. `Connections.SingularControl.Leading` proves the leading law
+for the Euclidean norm and `k >= 1`. The two modules use the rate map
+`CrossMath.Rigidity.rigidity (Observations.Joint.placement k 1 d)
+CrossMath.Struts.bars` in velocity coordinates.
 
 ## What is NOT proved
 
 * Step 1 for the 12-joint frame is the hypothesis `hlead`, which contains
   only the norm limit. `Connections.SingularControl.Leading` proves it for the
-  Euclidean norm and `k >= 1` by an explicit lift and a dual vector. The source
-  derives the stronger matrix limit from a pinned maximal minor equal to
-  1528823808 times the cubic and from rank 29 of R(0); that derivation is not
-  done in Lean.
+  Euclidean norm and `k >= 1` by an explicit lift and a dual vector. On paper,
+  the matrix limit is equivalent in this case. The least-norm formula below
+  gives the quadratic form of the scaled inverse, and polarization recovers
+  its entries. Lean does not formalize the matrix statement or the private
+  notes' derivation from a pinned minor and rank 29 at zero.
 * The constant 3888 is part of that hypothesis (`Leading` finds it as a squared norm). F, gamma_k and the lifts
   are checked in `Connections.SingularControl.Frame`, not in this file.
 * In this file the lifts (`R0 z0 = r`, `R0 z1 = -(T0 z0)`) are hypotheses.
@@ -121,24 +134,18 @@ the splitting by linear algebra and verify the boundedness and convergence hypot
 
 ## Known or not, and the route
 
-The shortest-solution reading is standard: for a consistent finite-dimensional Euclidean system the
-pseudoinverse gives the shortest lift `R^+ r`, and its norm is `minNorm R r`
-[WikiPseudoinverse2026]. We did not find the scaled-limit statement of `regime` stated in the
-sources consulted (searches on minimum-norm solutions,
-pseudoinverse perturbation near a rank drop, and rigidity frameworks near singular placements;
-the page opened was the pseudoinverse article only). No published proof of it was read, so we do
-not claim a comparison of routes. What can be said is the difference from the source's own route
-(its notes, step 1 above): the notes obtain the Euclidean leading law from the matrix limit. For an
-onto matrix `R` the shortest Euclidean lift of `x` is `R^T (R R^T)^-1 x`, whose squared norm is
-`x^T (R R^T)^-1 x`. This file instead takes the scalar leading law as a hypothesis and uses it to
-treat commands with cancellation.
+For an onto real matrix R, the shortest Euclidean lift of x is
+`R^T (R R^T)^-1 x`. It is perpendicular to the kernel, so adding any
+nonzero kernel vector increases its norm [Boyd2007, slides 8-4 to 8-6].
+Its squared norm is `x^T (R R^T)^-1 x`. That explains the link between
+the matrix and scalar limits above. Here `regime` starts with the scalar
+law in a normed space and handles the cancellation of leading terms.
+The least-norm calculation alone gives no such asymptotic law.
 
-References.
+References
 
-* [WikiPseudoinverse2026] Wikipedia contributors, "Moore-Penrose inverse", Wikipedia, 2026,
-  en.wikipedia.org/wiki/Moore%E2%80%93Penrose_inverse (sections 3.5 and 3.6 read directly,
-  section 7.3 consulted through a summary; it records the least-norm characterization for
-  consistent Euclidean systems).
+* [Boyd2007] S. Boyd, EE263, lecture 8, Stanford University, Autumn 2007-08.
+  Slides 8-4 to 8-6. https://see.stanford.edu/materials/lsoeldsee263/08-min-norm.pdf
 -/
 
 noncomputable section
@@ -272,10 +279,10 @@ theorem minNorm_neg (x : W) : minNorm R (-x) = minNorm R x := by
 
 end Surjective
 
-/-- Subadditive bound through the coordinate commands `Pi.single i 1`: every command is the sum
-of its coordinates times the standard basis commands, so `minNorm x` is at most
-`sum_i |x_i| minNorm (e_i)`. This is what lets the leading law, assumed only on fixed commands,
-pass to commands that move with `d`. -/
+/-- If `R` is onto, each coordinate command `e_i = Pi.single i 1` has a
+lift. Expanding `x` in these commands and using subadditivity and homogeneity
+bounds `minNorm R x` by `sum_i |x_i| minNorm R e_i`. This allows the leading
+law for fixed commands to extend to commands that vary with `d`. -/
 theorem minNorm_le_sum {iota : Type*} [Fintype iota] [DecidableEq iota]
     {R : Rate V (iota -> Real)} (hR : Function.Surjective R) (x : iota -> Real) :
     minNorm R x <= Finset.univ.sum fun i => |x i| * minNorm R (Pi.single i 1) := by

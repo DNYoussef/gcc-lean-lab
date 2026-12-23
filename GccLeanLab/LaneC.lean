@@ -1,9 +1,9 @@
 /-
 # Lane C3: registry entries proved or refuted
 
-Lean counterparts of five entries in meta-calculus-portfolio
-docs/FORMULA_CLAIMS.json (and the Kramers-Wannier entry of
-docs/HONEST-STATUS.md section 8):
+The short labels follow the companion meta-calculus-portfolio registry,
+docs/FORMULA_CLAIMS.json. That registry and docs/HONEST-STATUS.md are
+external project records. We state the mathematical claims here.
 
 * F008: the proposed spectral-gap bound `gap(P_mix) >= min(gap_i)` is FALSE.
   Stated for two symmetric 2x2 factors with a symmetric product (inside the
@@ -54,9 +54,8 @@ Idea of each argument.
 Known results and how the routes compare.
 * The closed form for n = 5 is classical [Mach2012], who attributes it to Schuster and Emden, and it is
   also derived on [WikiLE2026]. [Mach2012] discusses it in Sect. 2 (item 4, the case C = 0) and refers
-  to Chandrasekhar (1939) for the derivation; [Mach2012] shows no substitution check. We made no
-  step-by-step comparison with the derivation on [WikiLE2026], so we make no route claim beyond the
-  statement.
+  to Chandrasekhar (1939) for the derivation. Our proof checks the formula by substitution.
+  We compare statements only.
 * The duality relation `sinh(2K) sinh(2K*) = 1` and the self-dual coupling
   `K_c = log(1 + sqrt 2)/2` are in the standard Ising treatment [MITOCW2014, Sect. VI.D] and [WikiKW2026].
   Route: variant. [MITOCW2014] defines `K* = -(1/2) log tanh K`, gets the sinh relation by a
@@ -77,6 +76,8 @@ Known results and how the routes compare.
   computation with diagonal matrices.
 
 References
+[LevinPeres2017] D. Levin and Y. Peres, with contributions by E. Wilmer, Markov Chains and
+  Mixing Times, second edition, Section 12.2, p. 163, (12.6)-(12.7).
 [Mach2012] P. Mach, "All solutions of the n = 5 Lane-Emden equation", arXiv:1205.3480, 2012,
   Eq. (3) and Sect. 2 (read in the arXiv HTML rendering).
 [WikiLE2026] Wikipedia contributors, "Lane-Emden equation", Wikipedia, 2026, section Exact solutions,
@@ -107,9 +108,10 @@ first. For a symmetric 2x2 matrix the eigenvalues have the closed form
 `det_sub_eigLo` check that both are roots of the characteristic polynomial,
 so `gap2` is that function on 2x2 inputs. A symmetric product of two symmetric matrices means the two
 matrices commute, since `(P2 P1)^T = P1 P2`. The formulas need symmetry. `gap2` is the spacing of the
-two eigenvalue magnitudes; for a symmetric two-state stochastic matrix this equals `1 - |lambda|`, with
-lambda the second eigenvalue, the usual Markov gap. The factors below have row sums 1 and 2 in some
-order, so they are not stochastic and do not test a bound restricted to Markov operators. -/
+two eigenvalue magnitudes. For an irreducible symmetric two-state stochastic matrix this
+equals the absolute spectral gap, one minus the magnitude of the second eigenvalue
+[LevinPeres2017]. The factors below have row sums 1 and 2 in some order. They do
+not test a claim restricted to Markov operators. -/
 
 /-- Symmetric 2x2 real matrix. -/
 def Sym2 (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop := A 0 1 = A 1 0
@@ -118,10 +120,10 @@ def Sym2 (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop := A 0 1 = A 1 0
 def eigDisc (A : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
   Real.sqrt ((A 0 0 - A 1 1) ^ 2 + 4 * A 0 1 ^ 2)
 
-/-- Larger eigenvalue (closed form). -/
+/-- Larger eigenvalue when A is symmetric (closed form). -/
 def eigHi (A : Matrix (Fin 2) (Fin 2) ℝ) : ℝ := (A 0 0 + A 1 1 + eigDisc A) / 2
 
-/-- Smaller eigenvalue (closed form). -/
+/-- Smaller eigenvalue when A is symmetric (closed form). -/
 def eigLo (A : Matrix (Fin 2) (Fin 2) ℝ) : ℝ := (A 0 0 + A 1 1 - eigDisc A) / 2
 
 /-- The square of the discriminant root is the discriminant `(a - d)^2 + 4 b^2` itself, because the
@@ -167,7 +169,7 @@ def F008Claim : Prop :=
   ∀ P₁ P₂ : Matrix (Fin 2) (Fin 2) ℝ, Sym2 P₁ → Sym2 P₂ → Sym2 (P₂ * P₁) →
     min (gap2 P₁) (gap2 P₂) ≤ gap2 (P₂ * P₁)
 
-/-- The historical F008 claim: the mixed gap exceeds the largest component. Stronger than
+/-- A stronger F008 variant asks that the mixed gap exceed the largest component. This strengthens
 `F008Claim` (strict, and with `max` in place of `min`), same scope. -/
 def F008HistoricalClaim : Prop :=
   ∀ P₁ P₂ : Matrix (Fin 2) (Fin 2) ℝ, Sym2 P₁ → Sym2 P₂ → Sym2 (P₂ * P₁) →
@@ -216,7 +218,7 @@ theorem f008_refuted : ¬ F008Claim := by
   -- min 1 1 = 1, and 1 <= 0 is false, which closes the goal
   norm_num at this
 
-/-- The historical claim falls with it: the same pair gives `max 1 1 < 0`, which is false. -/
+/-- The same pair refutes the stronger variant since max 1 1 < 0 is false. -/
 theorem f008_historical_refuted : ¬ F008HistoricalClaim := by
   intro h
   have := h f008P1 f008P2 f008_sym.1 f008_sym.2.1 f008_sym.2.2
@@ -403,9 +405,8 @@ theorem laneEmdenN5_initial : laneEmdenN5 0 = 1 ∧ deriv laneEmdenN5 0 = 0 := b
 
 /-! ## 4. F005: the reciprocal generator alpha(x) = 1/x
 
-The Python `Reciprocal` returns NaN at 0, derivative `-(1/x)^2`, and is its
-own inverse. In Lean `0⁻¹ = 0`, so the honest object is the chart on the
-nonzero reals; there the chart is a bijection whose inverse is the reciprocal itself, and for
+The Lean chart has domain `NonzeroReal`. On this domain the reciprocal is a
+bijection and its own inverse. Its derivative is `-(1/x)^2`. For
 positive x the log coordinate turns it into negation. The facts are elementary (`1/(1/x) = x` for
 x /= 0, the derivative of `1/t`, and `log (1/x) = - log x` for x > 0); no outside source is needed. -/
 
@@ -435,7 +436,7 @@ theorem recip_injOn : InjOn (fun x : ℝ => 1 / x) {x | x ≠ 0} := by
   intro a _ b _ h
   simpa using h
 
-/-- The Python `Reciprocal.derivative`: `-(1/x) * (1/x)` for x /= 0. Mathlib's derivative of `x^-1` is
+/-- On nonzero input the formula is `-(1/x) * (1/x)`. Mathlib's derivative of `x^-1` is
 `-(x^2)^-1`; the two agree by field arithmetic when x /= 0. -/
 theorem recip_hasDerivAt {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun t : ℝ => 1 / t) (-(1 / x) * (1 / x)) x := by
@@ -455,9 +456,9 @@ theorem logChart_recip (x : PosReal) :
 `sinh(2K) sinh(2K*) = 1`. For K > 0, K* is the unique positive solution; on the positive reals the dual
 map is an involution whose only fixed point is `K_c = log(1 + sqrt 2)/2`. (Lean's `kwDual` is defined
 on all reals and is odd, so it also fixes 0 and `-K_c`; the theorems characterizing self-duality for a
-variable K are stated for K > 0.) The
-Onsager free-energy duality itself stays a numerical check (HONEST-STATUS
-section 8).
+variable K are stated for K > 0.) The proof concerns the duality map.
+The separate numerical check in section 8 of the companion project's
+HONEST-STATUS concerns a free-energy relation.
 
 The relation and the self-dual point are the standard Kramers-Wannier results for the square-lattice
 Ising model [MITOCW2014, Sect. VI.D], [WikiKW2026]. This section proves only the algebra of the relation.
@@ -531,9 +532,11 @@ theorem kwDual_eq_self_iff {K : ℝ} (hK : 0 < K) :
     -- sinh(2K) = 1 makes K its own partner, so uniqueness gives K = K*
     exact (kwDual_unique hK (by rw [h1]; norm_num)).symm
 
-/-- The self-dual coupling `log(1 + sqrt 2)/2`, the Kramers-Wannier value of the square-lattice Ising
-critical coupling [MITOCW2014, Sect. VI.D]. Here it is only defined as this number;
-`kwDual_eq_self_iff_critical` shows that it is the unique self-dual positive coupling. -/
+/-- Self-dual coupling `log(1 + sqrt 2)/2`. For the square-lattice Ising model
+with uniform isotropic nearest-neighbor ferromagnetic interactions and zero field,
+the critical coupling in the thermodynamic limit has this value [MITOCW2014,
+Sect. VI.D]. The result `kwDual_eq_self_iff_critical` proves uniqueness of the
+positive fixed point of the scalar duality map. -/
 def kwCritical : ℝ := Real.log (1 + Real.sqrt 2) / 2
 
 /-- The self-dual coupling is positive. -/

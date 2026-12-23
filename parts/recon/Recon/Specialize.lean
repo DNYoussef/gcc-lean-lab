@@ -8,7 +8,7 @@ inner product at most 1/2 ("admissible"). Doubling the inner products, `scale P`
 with `d = 2` (`code`): the diagonal is 2, the off-diagonal entries are `-2, -1, 0, 1`, every
 vector has an antipode, and any two vectors at distinct, non-antipodal indices have a common
 contact. The common-contact counts at the levels `1, -1, 0` are `27, 1, 12`
-(`counts`, the table `table8`), and every row has 56 elements (`deg`). Hence the counts recoded by
+(`counts`, the table `table8`), and each contact row has 56 elements (`deg`). Hence counts recoded by
 `f` identify `scale P` among signed matrices on the same indices with `d = 2`, table `table8` and
 row size 56, iff `f 27 != f 1` (`recover`), the E8 form of `recoding`.
 
@@ -18,22 +18,26 @@ and the count table) are the repo's classification (`optimal_angles`, `optimal_a
 that they say what `Signed`, `hasTable` and `regular` ask, after doubling the inner products so that
 the contact level becomes 1; then `recoding` applies.
 
-Route compared with the literature. The valency 56 of the graph on the 240 roots of E8 with
-adjacency at inner product 1 is stated in [BrowneOCathain2026] (Table 1, Section 3.3, row k = 1,
-full text read); that paper does not state the common-neighbour counts. The 27 is classical. At a
-root x, seen as a vertex of the 4_21 polytope, the vertices of the 3_21 vertex figure correspond
-to the 56 contacts of x [Wikipedia421]. The two-dimensional faces of 4_21 are triangles, so two
-vertices of the figure are joined exactly when their roots are in contact. The vertices and edges
-of 3_21 form the Gosset graph, in which every vertex has degree 27 [MathWorldGosset], so a contact
-y of x has 27 common contacts with x. We did not find `1, 12, 0` stated in the sources consulted;
-the Lean proof of `counts` uses the repo's lemma `table` and doubles the inner-product levels.
+Comparison with the literature. For E8 roots of squared length 2, [BrowneOCathain2026],
+Definition 3.1, p. 4, joins two roots when their difference is a root. Proposition 3.8,
+pp. 6-7, identifies this with inner product 1, and Table 1, p. 8, gives degree 56.
+
+A contact pair is an edge of the root polytope and a triangular face gives a mutually
+contacting triple ([WinterVanLuijk2021], Proposition 2, p. 1971). Conversely, if `x,y,z`
+have pairwise inner product 1, the linear functional given by dot product with `x+y+z`
+is 4 at each of them and at most 3 at every other root. It therefore exposes their
+triangle as a face. The polytope has 6720 edges and 60480 triangles, and the Weyl group
+acts transitively on edges (Corollary 1, p. 1972, and Proposition 4, p. 1973).
+Thus each edge lies in `3 * 60480 / 6720 = 27` triangles, one per common contact.
+See Bridge.Geometry for the other counts in the classical system. For any admissible
+family in this file, `counts` applies `Observations.Contacts.table` to unit vectors and
+doubles the inner-product levels.
 
 References.
 [BrowneOCathain2026] P. J. Browne and P. O Cathain, "Cliques in graphs constructed from Strongly
-Orthogonal Subsets in exceptional root systems", arXiv:2604.02983, 2026.
-[Wikipedia421] "4_21 polytope" and "3_21 polytope", Wikipedia (Properties sections read): vertices
-are the E8 roots, vertex figure 3_21, and the 1-skeleton of 3_21 is the Gosset graph.
-[MathWorldGosset] E. W. Weisstein, "Gosset Graph", MathWorld (56 vertices, degree 27).
+Orthogonal Subsets in exceptional root systems", arXiv:2604.02983 v1, 2026.
+[WinterVanLuijk2021] R. Winter and R. van Luijk, "The Action of the Weyl Group on the E8
+Root System", Graphs and Combinatorics 37 (2021), 1965-2064, doi:10.1007/s00373-021-02315-8.
 -/
 noncomputable section
 namespace Recon.Eight

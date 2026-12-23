@@ -23,14 +23,11 @@ Main results:
 * `symmetric_bounds`: for w = (1, 1) and p = (s, 1 - 2s, s) with 0 < s < 1/2:
   8/((1 - (1-2s)/128) 2) <= alpha(p) <= 2/s.
 
-Not proved: a closed form for alpha(p). A private numerical calculation (not published) reported
-values consistent with alpha = 2/s at s = 1/3, 0.45, 0.49, and alpha below twice the spectral gap
-for p = (0.1, 0.8, 0.1); that calculation does not establish equality, and none of it is
-formalized. The lower bound's gain g is not claimed to be sharp (it is proportional to
-p_1). For fixed conductances g tends to 0 as
-the middle mass tends to 0, so the lower bound tends to 8/R. If the end masses also tend to 1/2 each, the
-upper bound tested at h = (R, 1/w2, 0), whose energy is R and whose variance tends to R^2/4,
-tends to 8/R as well.
+These are bounds on alpha(p). The gain g is proportional to the middle mass
+p_1 for fixed conductances. As that mass tends to zero the lower bound tends
+to 8/R. If both end masses also tend to 1/2, take h = (R, 1/w2, 0). Its
+energy is R and its variance tends to R^2/4, so the upper bound tends to
+8/R as well.
 
 Proof of the gain, in words. Put f = sqrt u, so the entropy H(u) is the p-average of
 phi(f^2) with phi(x) = x log x, and the mass condition is sum p_i f_i^2 = 1. The inequality
@@ -56,10 +53,11 @@ extreme.
   The entropy correction and half of K pay for g (a - c)^2 (`gain_core`), and the other half
   of K covers g K because g <= 1/2.
 
-Route comparison. The upper bound in `path_bounds` calls `lawRate_le` from `FixedLaw.lean`, which
-perturbs the constant density u = 1 by a small multiple of h; it is the same perturbation idea
-as in [BobkovTetali2006] (Bobkov and Tetali let the perturbation tend to zero, while the Lean
-proof uses finite small perturbations). For the lower bound, strictness above 8/R and
+Route comparison. For the upper bound, `path_bounds` calls `lawRate_le` in
+`FixedLaw.lean`. Its linearization uses u_i = 1 + t (h_i - mean_p(h)) for
+small positive t. Centering h keeps the p-mean of u equal to one. Bobkov
+and Tetali [BobkovTetali2006] pass to a limit. Here `variance_necessary`
+uses finite perturbations. For the lower bound, strictness above 8/R and
 the explicit gain g, we did not find a published statement or proof in the sources consulted:
 searches on entropy decay or modified log-Sobolev constants for small graphs and effective
 resistance, and on three-point birth-death chains; page opened: [BobkovTetali2006] (full
@@ -70,8 +68,8 @@ bound, and a squared-remainder identity for the path energy. A failed search doe
 References
 * [BobkovTetali2006] S. G. Bobkov and P. Tetali, "Modified Logarithmic Sobolev Inequalities in
   Discrete Settings", J. Theoret. Probab. 19 (2006), doi:10.1007/s10959-006-0016-3
-  (author-hosted preprint, full text; its Prop. 3.5 uses the same perturbation idea as the upper
-  bound, whose Lean proof goes through `lawRate_le` and `variance_necessary`).
+  (author preprint BT_ENT.pdf, Proposition 3.5 on p. 9 and proof on p. 10.
+  The upper bound uses a related perturbation via `lawRate_le` and `variance_necessary`).
 
 ASCII only.
 -/
@@ -756,10 +754,9 @@ theorem path_strict {w1 w2 : Real} (hw1 : 0 < w1) (hw2 : 0 < w2) {p : Fin 3 -> R
   refine div_lt_div_of_pos_left (by norm_num) (mul_pos (by linarith) R0) ?_
   nlinarith
 
-/-- Instance: unit conductances and the symmetric law (s, 1 - 2s, s), 0 < s < 1/2.
-Lower bound from `path_gain` (gain (1-2s)/128), upper bound 2/s from h = (1, 0, -1)
-(the prior-art numerics report alpha = 2/s at s = 1/3, 0.45, 0.49; not proved here).
-Here R = 2, and h = (1, 0, -1) has mean 0, variance 2 s and energy 2, so 2 E/Var = 2/s. -/
+/-- For unit conductances and the symmetric law (s, 1 - 2s, s), take 0 < s < 1/2.
+The lower bound uses `path_gain` with gain (1-2s)/128. The test h = (1, 0, -1)
+has mean zero, variance 2s and energy 2. This gives 2/s as an upper bound. -/
 theorem symmetric_bounds {s : Real} (h0 : 0 < s) (h1 : s < 1/2) :
     8 / ((1 - (1 - 2*s)/128) * 2) <= lawRate pathA pathB (pathW 1 1) ![s, 1 - 2*s, s] /\
     lawRate pathA pathB (pathW 1 1) ![s, 1 - 2*s, s] <= 2 / s := by

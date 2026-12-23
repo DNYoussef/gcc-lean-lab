@@ -33,7 +33,8 @@ scalar test is over complex unit directions.
 4. Repair when only `C2` moves: any real `D` making `[[I, A], [A, C2 + D]]` positive
    semidefinite has `v . D v >= 3/50 = 0.03 |v|^2`. This is a directional inequality: the
    Rayleigh quotient of `D` along `v` is at least 0.03. The step to operator norm at least 0.03
-   (and that the rank-one shift has norm exactly 0.03) is on paper, not formalized. Adding exactly
+   (and that the rank-one shift has norm exactly 0.03) is proved in `Connections.JaySkolem.JayNorm`.
+   Adding exactly
    `0.03 vv*` (unit `v`), i.e. `[[3/200,-3/200],[-3/200,3/200]]`, gives `C2' = [[7/80,1/40],
    [1/40,47/80]]` and a positive semidefinite block matrix.
 5. The dilation: `K = [[1/4,0,s],[0,3/4,s],[s,s,1/2]]`, `s = sqrt 10/20 = 1/sqrt 40`, is
@@ -59,10 +60,9 @@ their corners are too, and the spectral theorem gives the three moments.
 
 Comparison with published work. Statement: positive semidefiniteness of the block Hankel
 matrix is a known necessary condition for matrix moments. For three matrix moments `s0, s1, s2`
-on `[0,1]`, the odd-length criterion in [FKM2017] (Section 2, Theorem 2.4, as read in the HTML
-version) requires both `[[s0,s1],[s1,s2]]` and `s1 - s2` to be positive semidefinite. The second
-condition comes from substituting `alpha = 0`, `beta = 1`, `n = 1` into the theorem (our
-specialization, not printed in the paper). See also [Zag2009] (abstract only) and [HJ2012] for
+on `[0,1]`, [FKM2017, Theorem 2.4] requires both `[[s0,s1],[s1,s2]]` and `s1 - s2`
+to be positive semidefinite. This follows by taking `alpha = 0`, `beta = 1`
+and `n = 1` in (2.5). See also [Zag2009, (2)-(5)] and [HJ2012] for
 background on matrices. For the repaired data `A - C2'` is `[[13/80,-1/40],[-1/40,13/80]]`,
 positive definite by a hand computation that is not formalized. The dilation also explains it:
 compressing `K - K^2` to the first two coordinates gives `A - C2'`, and the eigenvalues of
@@ -75,10 +75,14 @@ chooses `y = -A z` and uses a negative direction of `S`. The repair proof makes 
 nonnegative for every `y` and `z`. The sources consulted contain no proof of this particular
 example, so we make no route comparison for it.
 
-Not in this file: the noise threshold. `Connections.JaySkolem.JayNorm` proves that every
-perturbation of size below `0.03 / (1 + sqrt 5/4)^2` is still rejected, and that this radius
-lies strictly between 0.0123429 and 0.012343 (about 0.01234). It does not prove that the
-radius is the largest possible.
+The companion `Connections.JaySkolem.JayNorm` treats two separate questions.
+With only `C2` allowed to move, `jay_min_repair` gives minimum Euclidean operator
+norm 0.03. In `jay_noise_reject`, add arbitrary real 2 by 2 matrices `E0`, `E1`,
+`E2` to `I`, `A`, `C2`, respectively, using the same `E1` in both off-diagonal
+blocks. If each error has Euclidean operator norm at most `eps` and
+`eps < 0.03 / (1 + sqrt 5/4)^2`, the block is still not positive semidefinite.
+`jay_noise_radius_bounds` places this sufficient radius strictly between
+0.0123429 and 0.012343. Optimality of that radius is left open.
 
 References and reading scope of each source.
 
@@ -91,17 +95,11 @@ References and reading scope of each source.
   Press, 2012, doi:10.1017/CBO9781139020411 (publisher page only, catalogue entry only; no
   chapter list was visible and no section is claimed). Standard textbook on matrix theory.
 * [FKM2017] B. Fritzsche, B. Kirstein, C. Madler, "On the structure of Hausdorff moment
-  sequences of complex matrices", arXiv:1701.04246, 2017 (Section 2 read in the HTML version;
-  the middle sections were not). Theorems 2.3 and 2.4 give necessary and sufficient
-  conditions, in terms of block Hankel matrices, for a finite matrix sequence to be the moments
-  of a positive semidefinite matrix-valued measure on an interval; the odd-length case uses the
-  plain block Hankel matrix
-  and a second block Hankel matrix built from the moments weighted by the quadratic
-  `(t - alpha)(beta - t)`.
-* [Zag2009] S. M. Zagorodnyuk, "Truncated matricial moment problems on a finite interval: the
-  operator approach", arXiv:0910.3882, 2009 (abstract only). Describes all solutions of such
-  problems in the general case, using results of Krein and Ovcharenko on generalized
-  resolvents of Hermitian contractions.
+  sequences of complex matrices", arXiv:1701.04246v1, 2017. Section 2,
+  Theorem 2.4, equation (2.5), p. 5. https://arxiv.org/pdf/1701.04246v1
+* [Zag2009] S. M. Zagorodnyuk, "Truncated matricial moment problems on a finite
+  interval: the operator approach", arXiv:0910.3882v1, 2009. Section 1, (2)-(5),
+  p. 1. https://arxiv.org/pdf/0910.3882v1
 -/
 
 open Matrix
@@ -281,10 +279,11 @@ theorem jay_repair_eq : jayC2rep = jayC2 + jayRepair /\
   . simp [jayRepair, jayV, dotProduct, mulVec, Fin.sum_univ_two]
     norm_num
 
-/-- Necessity, as a directional inequality: any real change `D` of `C2` alone that makes the
-block matrix positive semidefinite has `v . D v >= 3/50 = 0.03 |v|^2`. The operator-norm
-consequence is on paper. Reason: the form of the repaired block matrix at `(-Av, v)` is
-`-3/50 + v . D v`, and positive semidefiniteness makes it nonnegative. -/
+/-- A change `D` of `C2` alone making the block positive semidefinite must
+satisfy `v . D v >= 3/50 = 0.03 |v|^2`. Indeed, at `(-Av, v)` the repaired
+form is `-3/50 + v . D v` and must be nonnegative. This is the directional
+bound. See `jay_min_repair` in `Connections.JaySkolem.JayNorm` for the
+operator-norm result. -/
 theorem jay_repair_necessary (D : Matrix (Fin 2) (Fin 2) Real)
     (h : (jayBlock (jayC2 + D)).PosSemidef) :
     3 / 100 * dotProduct jayV jayV <= dotProduct jayV (mulVec D jayV) := by

@@ -9,6 +9,28 @@ In particular, four sequences in the FCC model satisfy a reconstruction
 rule. The rooted histories at the two sites, the intact walks connecting
 them and the global totals after deleting them are linked so that any
 three determine the fourth at the same horizon.
+
+Compare two pairs of distinct sites at positive scale. Track the
+rooted walks from each endpoint, the walks joining the endpoints
+and the total walks left after removing both sites. Agreement of
+any three histories through a common length forces agreement of
+the fourth by `pair_three_of_four`.
+
+[SunEtAl2021], Lemma 3, equation (16), gives a matrix formula for
+the loss on deleting a group. For two sites, its entries involve
+both rooted counts and the connecting and return counts. Here
+`returns_of_earlier_walks` supplies the extra round of return data
+from shorter rooted walks in this crystal. Suppose a and c have
+the same key. If a lies more than the site threshold ahead of b
+in the first coordinate and c lies that far ahead of d, the cross
+counts vanish through that threshold. By `pair_recover_far`,
+matching surviving totals at least through that depth then forces
+b and d to have the same key.
+
+References
+[SunEtAl2021] Yang Sun, Wei Zhao and Junjie Zhou.
+Structural Interventions in Networks.
+Preprint, version 2, 2021. arxiv:2101.12420
 -/
 set_option autoImplicit false
 namespace Synergetics.Vacancy
@@ -27,12 +49,14 @@ theorem returns_of_earlier_walks (hm : 0 < m) (ha : Inside m a) (hc : Inside m c
   have cx := (key_valid m c).mpr hc
   have ia := point_valid ax
   have ic := point_valid cx
+  -- The first possible rooted split cannot precede the common prefix.
   obtain ⟨t,_,ne,loc⟩ := witness hm ax cx eq
   have le : n ≤ t := by
     by_contra h
     apply ne
     rw [← walks_repr,← walks_repr]
     exact prev t (by omega)
+  -- At small lengths use the degree for two-step returns. The other case uses local neighborhoods.
   rcases loc with small | near
   · have step : ∀ i ≤ 1, (crystal m).returns a i = (crystal m).returns c i := by
       apply local_returns ha hc
@@ -87,6 +111,7 @@ theorem pair_three_of_four (hm : 0 < m)
     let Y := SamePairTotals m n a b c d
     ((A ∧ B ∧ X) ∨ (A ∧ B ∧ Y) ∨ (A ∧ X ∧ Y) ∨ (B ∧ X ∧ Y)) → A ∧ B ∧ X ∧ Y := by
   intro A B X Y given
+  -- Recover each new coefficient from the balance after all four shorter histories agree.
   have allEq (i : Nat) (hi : i ≤ n) :
       walks m i a = walks m i c ∧ walks m i b = walks m i d ∧
       (crystal m).hit b i a = (crystal m).hit d i c ∧
@@ -102,9 +127,10 @@ theorem pair_three_of_four (hm : 0 < m)
   exact ⟨fun i hi => (allEq i hi).1,fun i hi => (allEq i hi).2.1,
     fun i hi => (allEq i hi).2.2.1,fun i hi => (allEq i hi).2.2.2⟩
 
-/-- Knowing one endpoint class and the two cross histories through the
-single-vacancy depth is enough to recover the other endpoint class.
-Further rounds of the remaining totals test only the cross histories. -/
+/-- Suppose one key matches and the cross counts agree through the single-site
+threshold. For any horizon at least that long, the surviving totals agree through
+the horizon exactly when the second key matches and the cross counts agree
+through the horizon. -/
 theorem pair_recover_second (hm : 0 < m)
     (ha : Inside m a) (hb : Inside m b) (hc : Inside m c) (hd : Inside m d)
     (hab : a ≠ b) (hcd : c ≠ d) (hac : key a = key c)
@@ -112,6 +138,7 @@ theorem pair_recover_second (hm : 0 < m)
     SamePairTotals m n a b c d ↔ key b = key d ∧ SameCross m n a b c d := by
   constructor
   · intro h
+    -- First use the three known histories up to the single-site threshold.
     have allEq := pair_three_of_four hm ha hb hc hd hab hcd (depth m)
       (.inr (.inr (.inl ⟨fun i _ => orbit_invariant m i hac,hx,fun i hi => h i (hi.trans hn)⟩)))
     have hbd := history_separates hm b d hb hd allEq.2.1
@@ -147,6 +174,7 @@ theorem pair_cancellation (hm : 0 < m)
   have someDiff : ∃ i, i ≤ depth m ∧ walks m i b ≠ walks m i d := by
     by_contra! eq
     exact hbd (history_separates hm b d hb hd eq)
+  -- Use the earliest difference at the unmatched endpoint to locate the forced change in cross counts.
   let t := Nat.find someDiff
   have first : t ≤ depth m ∧ walks m t b ≠ walks m t d := Nat.find_spec someDiff
   have prev : ∀ i < t, walks m i b = walks m i d := by

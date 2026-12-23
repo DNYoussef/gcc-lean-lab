@@ -8,20 +8,25 @@ import Mathlib.Tactic.Positivity
 /-!
 # Track 1B, item 1.7: endpoint work under a variation budget
 
-Sources: the project's private research-map and opportunity-map notes (not published).
-- The research-map notes put vbar = (int_a^b v dt)/(b-a) and ubar = (f(b)-f(a))/(b-a),
-  subtract the means and apply Cauchy-Schwarz to get
-  |W - vbar (f(b)-f(a))|^2 <= (int_a^b (v-vbar)^2 dt)(int_a^b (f'-ubar)^2 dt),
-  with equality when f' - ubar is proportional to v - vbar.
-- The opportunity-map notes restate it as |W - vbar Delta f| <= ||v - vbar||_2
-  ||f' - mean of f'||_2, with equality for proportional centered signals.
+The project's private notes discuss a continuous estimate. Sufficient
+hypotheses are `a < b`, an absolutely continuous real path f on `[a,b]` and
+square-integrable force v and velocity f' there. Define work W as the
+integral of v f'. Write vbar and ubar for the interval means of v and f'.
+Absolute continuity gives integral f' = f(b) - f(a), so ubar is
+`(f(b) - f(a)) / (b - a)`. Centering and applying Cauchy-Schwarz gives
 
-Finite-sum form. Index set `i`, positive weights `w i`, force samples
-`v i`, path-velocity samples `x i`. The weighted sums define discrete
-displacement (`sum w x`), work (`sum w v x`), and means (`mean w v`,
-`mean w x`). When the weights are quadrature weights, these sums approximate
-the corresponding continuous quantities. The integral bound and quadrature
-convergence are outside this formalization.
+  |W - vbar (f(b)-f(a))|^2 <= (int_a^b (v-vbar)^2 dt)(int_a^b (f'-ubar)^2 dt).
+
+Proportional centered signals give equality. This continuous calculation is
+background to the finite-sum theorems.
+
+Finite-sum form. For a nonempty finite index set, the positive weights `w i`,
+force samples `v i` and velocity samples `x i` define discrete displacement
+(`sum w x`), work (`sum w v x`) and means (`mean w v`, `mean w x`).
+If a quadrature rule converges for the chosen representatives of f', v
+and v f', its sums approximate displacement, integrated force and work,
+respectively. The integral bound and quadrature convergence are outside
+this formalization.
 
 The source states only the "if" half of the equality case. The exact
 equality case also includes constant v (then both sides are zero); the

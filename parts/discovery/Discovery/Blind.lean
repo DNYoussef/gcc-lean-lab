@@ -28,12 +28,13 @@ nothing trimmed, two data sets that are proportional are confusable. The second 
 symmetry check: reflect all phases, relabel the sites, and compare derivatives (the velocity
 is odd under the reflection, `flip_vel`).
 
-Comparison with the literature. The statements concern a specific four-site model and a
-specific record, and the sources consulted did not provide either blindness statement.
-The symmetry used is the ordinary reflection of phases combined with a rotation of
-the ring by half a turn: for sine coupling, theta -> c - theta maps solutions to solutions for
-any constant c, which `flip_flow` checks directly. We cite no source for this symmetry, and no
-published proof of these particular blindness statements was read.
+For any constant c, reflecting every phase by x -> c - x reverses all
+phase differences. On paper the velocities reverse too, by oddness of
+sine, so the reflected phases again solve the equations. Here `flip_flow`
+checks c = 3 pi/2 together with the permutation exchanging opposite
+sites. This choice carries the initial data in `quarter_turn_blind`
+between the two configurations. No published proof of these particular
+blindness statements was read.
 
 Scope. The trajectory result allows any set S of observation times. The curves have the
 specified phases at time zero whether or not zero belongs to S. At every time in S their

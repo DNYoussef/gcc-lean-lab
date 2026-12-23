@@ -34,19 +34,18 @@ continuous linear map commutes with the interval integral.
 
 ## How the route compares with the literature
 
-Statements. For the complex case, [Degirmen2021] (Section 1, as read) defines the generated
-complex field by pairs and gives the norm `beta(sqrt(a^2 + b^2))` with values in the output
-arithmetic. That is the same recipe as here on the complex plane (see `ComplexPlane`), but we did
-not find the real Banach-space statement for a single generated arithmetic stated in the sources
-consulted, and we did not open Sect. 10.6 of [GrossmanKatz1972]. A continuous linear map
-commutes with the Bochner integral: section "Properties", subsection on linear operators, of
-[WikiBochner2026]. The chain rule for Frechet derivatives is in the section "Properties" of
-[WikiFrechet2026]; we use it only through Mathlib's equivalence lemmas.
+Statements. [GrossmanKatz1972], Sect. 10.6, p. 82, states that each generated arithmetic is a
+real Banach space with norm `|alpha^-1(u)|` and scalar multiplication by the encoded scalar
+`alpha(r)`. It identifies the derivative between the resulting spaces with the star-derivative
+and compares the real-input case with the Banach-valued integral. Lean exhibits the linear
+isometry, proves the derivative equivalence, and represents the integral and average in decoded
+input coordinates. For the complex case, [Degirmen2021], Sect. 1, gives the encoded Euclidean
+norm of a generated pair. The Bochner integral commutes with continuous linear maps
+([WikiBochner2026], "Properties"), and [WikiFrechet2026], "Properties", states the chain rule.
 
-Route. We read no published proof of the Banach structure. The route is Mathlib transport
-rather than a hand proof: pull the norm back, show the decoding is an isometry, and read off
-completeness. [WikiBochner2026] states the integral commutation for a continuous linear operator between
-Banach spaces; we use the same fact, in Mathlib's form for continuous linear maps.
+Route. The book states the Banach-space construction and omits proofs (preface, p. vi). Lean
+pulls back the norm and scalar action, obtains the linear isometry and transfers completeness
+from the reals. The integral proof uses Mathlib's commutation through a continuous linear map.
 
 Scope. Decoding induces the topology of `Number alpha`. Agreement with a given topology
 on A depends on the generator. The derivative equivalences use only bijectivity of the generators.
@@ -54,8 +53,7 @@ on A depends on the generator. The derivative equivalences use only bijectivity 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013 (the authors' web site was
-  read; the book was not opened for this file).
+  Massachusetts, 1972. Fourth printing, July 1978, ISBN 0912938013.
 * [Degirmen2021] N. Degirmen, "Non-Newtonian Approach to C*-Algebras", arXiv, 2021,
   arXiv:2107.07010 (Section 1, definitions of the complex field and its norm, read in the HTML
   version).

@@ -17,11 +17,12 @@ The project adds **581 named public theorems** and **277 other named public decl
 
 ## Start here
 
-From the repository root:
+The `lake build CrossMath` target includes both `CrossMath` and `Observations` in `lakefile.toml`.
+To build all default targets before running the checks, use these commands from the repository root.
 
 ```sh
 lake exe cache get
-lake build CrossMath
+lake build
 lake env lean parts/crossmath/Audit.lean
 lake env lean parts/crossmath/Examples.lean
 ```
@@ -59,7 +60,7 @@ The all-frequency statement concerns counts. The rigidity statement concerns the
 
 Lean checks the entire family of frames with cyclic coordinates $(0,\pm1,\pm t)$ at a common scale for $t>1/2$. The proof subtracts a rigid motion, fixes six velocity components and uses 113 polynomial elimination steps. With all 30 bars the rigidity rank is 30, leaving just six rigid motions. Removing the same six bars leaves exactly six internal modes. The parameter is $x=2t-1$ in the source.
 
-At $t=1$, Lean matches the twelve positions to the first FCC shell and verifies all nearest-neighbor contacts. The last six bars are face diagonals. At $t=\varphi$ the rescaled points match the measured icosahedron, and the edge set equals the edge set computed from its exposed faces. As $t$ varies, lengths can change. The family is a comparison of frameworks, with no assertion of a continuous fixed-bar flex between the endpoints.
+At $t=1$, Lean matches the twelve positions to the first FCC shell and verifies all nearest-neighbor contacts. The last six bars are face diagonals. At $t=\varphi$ the rescaled points match the measured icosahedron, and the edge set equals the edge set computed from its exposed faces. The rank comparison allows lengths to vary. Section 8 describes a separate rescaling that keeps the 24 original bar lengths fixed.
 
 **Proofs** include `Struts.pinned`, `Struts.full_rank`, `Struts.internal`, `Struts.first_shell`, `Struts.all_contacts`, `Struts.all_edges`, `Struts.regular_rank`, `Struts.ve_internal`, `Struts.ve_diagonals` and `Struts.distinction`. The source files are `Struts.lean`, `FrameMotion.lean` and `Endpoints.lean`.
 
@@ -133,7 +134,7 @@ E_f=\frac{\sum_i w_i p_i}{\sum_i w_i},\qquad
 \frac{d E_f}{dt}=\frac{\sum_i w_i(p_i-E_f)^2}{\sum_i w_i}.
 $$
 
-All contributions are positive. Two distinct exponents force strictly increasing elasticity. Conversely, constant elasticity $p$ means every summand already has exponent $p$. For $N(F)=10F^2+2$, exponents 2 and 0 give
+Every weight is positive. Each term in the variance numerator is nonnegative, and their sum is positive exactly when the exponents are not all equal. Two distinct exponents force strictly increasing elasticity. Conversely, constant elasticity $p$ means every summand already has exponent $p$. For $N(F)=10F^2+2$, exponents 2 and 0 give
 
 $$
 E_N(F)=\frac{20F^2}{10F^2+2},\quad
@@ -169,7 +170,7 @@ For weighted powers the dominant coefficients add. In particular, $\log N(n)-2\l
 
 ### Filling the cluster
 
-Lean counts all even-coordinate-sum lattice points inside the dilated cuboctahedron, including its boundary, and proves
+For each nonnegative integer $F$, let $C(F)$ count the lattice points with even coordinate sum inside the cuboctahedron dilated by $F$, including its boundary. Lean proves
 
 $$
 C(F)=\frac{10F^3+15F^2+11F+3}{3},\qquad
@@ -180,7 +181,7 @@ Here $V$ uses tetrahedra. With raw Lebesgue volume the limiting density is $1/2$
 
 More generally the unique odd cubic of the form $u y^3+v y$ whose central difference equals $Ax^2+\chi$ is $P(y)=(A/3)y^3+(\chi-A/12)y$. Oddness and the difference equation already force $P(1/2)=\chi/2$. For a sphere this recovers the single central site. This is an algebraic explanation conditional on the chosen centering and symmetry.
 
-The centered elasticity is $3-14/(20y^2+7)$. The ordinary frequency elasticity carries the additional factor $F/(F+1/2)$. This gives an exact test of the difference between a unit change and an origin shift.
+The elasticities use the real polynomial extension of the count. For $y>0$, the elasticity with respect to $y$ is $3-14/(20y^2+7)$. For $F>0$, the elasticity with respect to $F$ is the centered value at $y=F+1/2$ multiplied by $F/(F+1/2)$. This gives an exact test of the difference between a unit change and an origin shift.
 
 **Proofs** include `Cluster.actual`, `Cluster.lattice_polynomial`, `Cluster.exact_correction`, `Cluster.density`, `Centering.forced_center`, `Centering.unique_cubic`, `Centering.centered` and `Centering.unshifted`.
 
@@ -196,7 +197,7 @@ A stronger characterization explains when that average is forced. Suppose $M$ is
 
 The icosahedron is the convex hull of twelve explicitly given points. Lean verifies twenty supporting triangles, the full boundary, equal edge lengths, thirty edges and five incident faces at every vertex. A dissection into twenty pyramids gives the volume. Its square in reference units is $100+150\varphi$, hence irrational.
 
-Any common positive unit preserves the ratio. At least one of the two numbers assigned to the reference tetrahedron and the equal-edge icosahedron is therefore irrational. Lean also excludes a finite dissection of this icosahedron into rational-volume compact convex pieces in those units, including FCC lattice tetrahedra. Infinite decompositions and other size choices are separate questions.
+Any common positive unit preserves the ratio. At least one of the two numbers assigned to the reference tetrahedron and the equal-edge icosahedron is therefore irrational. The dissection result uses the reference tetrahedron as the volume unit. In that unit every finite dissection of this icosahedron into compact convex pieces includes a piece of irrational volume. In particular, no finite family of tetrahedra with all vertices on the specified FCC lattice can dissect it (`Obstruction.no_fcc_dissection`). Infinite decompositions and other size choices are separate questions.
 
 For the function $x\mapsto1/x$, the lack of a finite punctured limit at zero survives transport of the input, output, function and limit. Keeping the written formula while changing the output scale can give a derivative under the harmonic convention. This changes the mathematical problem. The project makes no claim that Grossman and Katz promised to remove singularities.
 
@@ -270,9 +271,13 @@ The strongest common principle is to specify exactly what is transported. For a 
 
 One concrete consequence is the equal-count pair proved in `Struts.distinction`. A full sequence of scale observations determines the three polynomial coefficients but can still leave the underlying geometry ambiguous. Edge incidences and coordinates resolve the rigidity question here. Supporting planes and a volume dissection resolve the measurement question.
 
-The next unresolved mechanical question is whether the internal infinitesimal modes integrate to finite motions with specified bar lengths. The checked continuous rhombus motion answers this for a separate planar example. The twelve-vertex calculation here is first order.
+The six internal modes counted by `Struts.ve_internal` are infinitesimal. A separate construction in `Observations/Motion.lean` gives a finite motion. The path `pose edgeD` takes the cuboctahedron at $x=1$ continuously to the regular icosahedron at $x=\sqrt{5}$ while keeping all 24 original bars at squared length 2 in raw coordinates (`Observations.Motion.paths`, `start`, `finish`, `bars24`). The six selected face diagonals shorten (`diagonal`, `diagonal_moves`).
+
+The `Jitterbug` modules in Connections also give a continuous motion through the icosahedron to an octahedron. Exhibiting one path does not establish that every internal infinitesimal motion is tangent to a motion preserving those bars. The continuous rhombus motion is a separate planar example.
 
 ## Verification
+
+The figures of 276 library modules and 12,726 safe kernel declarations below refer to the build before the Connections additions of 2026-12-16. See `parts/connections/Audit.lean` for the audit that includes the later modules.
 
 Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): the 59 modules of
 this part (37 `CrossMath`, 22 `Observations`) compiled. `Audit.lean` walked 5,948 safe kernel

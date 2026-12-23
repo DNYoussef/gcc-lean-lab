@@ -6,9 +6,9 @@ not be finite. Only the law's support set and the edge list are finite.
 What is proved, in plain words. A network has finitely many edges e from a e to b e with conductance
 w e >= 0. For a potential h the energy is E(h) = sum_e w e (h (a e) - h (b e))^2, for a positive
 density u the dissipation is prod(u) = sum_e w e (u (a e) - u (b e)) (log u (a e) - log u (b e)),
-and for a probability law p on a finite set s the entropy is H = sum p u log u. This file supplies
-the "linearization": a density 1 + t (h - mean) close to 1 for which the entropy is at least t^2
-Var(h)/(2 (1 + delta)) and the dissipation at most t^2 E(h)/(1 - delta).
+and for a probability law p on a finite set s the entropy is H = sum p u log u.
+To compare variance and energy, the proof perturbs the constant density on
+s and all edge endpoints and leaves it equal to 1 elsewhere.
 * `finite_probe`: for every potential h and 0 < delta < 1 there is t > 0 and a positive density u,
   normalized under p, equal to 1 + t (h - mean) on s, with |u - 1| <= delta everywhere, t^2 Var(h)
   <= 2 (1 + delta) H and (1 - delta) prod(u) <= t^2 E(h).
@@ -25,19 +25,19 @@ dissipation above by the energy (`prod_upper`), with error factors (1 +- delta).
 <= C prod(u) and cancelling t^2 gives (1 - delta) 4 Var <= (1 + delta) C E for all small delta,
 hence 4 Var <= C E.
 
-Comparison with the literature. Applying the entropy inequality to 1 + eps f and letting eps tend to
-0 to compare the log-Sobolev constants with the spectral gap is the argument of Proposition 3.5 in
-[BobkovTetali2006] (author-hosted preprint numbering). Our files replace the limit by an explicit
-radius delta, with explicit error factors, so that no asymptotic expansion is quoted (the proof of
-their Theorem 6.5 expands the entropy as half the variance plus a cubic error). We did not find the
-explicit-radius form stated in the sources consulted, and we did not compare line by line with their
-proof beyond the one-line description above. Verdict on the route: the same idea, in a quantitative
-variant. The normalization of the Dirichlet form (their energy versus our sum over edges) was not
-matched here.
+In the manuscript of [BobkovTetali2006], Proposition 3.5 on p. 9
+compares log-Sobolev constants with the spectral gap. Its proof on p. 10
+tests (3.3)-(3.5) on f/n as n grows. In the proof of Theorem 6.5, p. 31,
+the entropy of 1 + g near equilibrium is half the variance of g up to
+an error of order ||g||_infinity^3. Here `finite_probe` bounds entropy
+and dissipation at a specified radius, and `close_order_small` removes
+the error factors. This comparison does not identify the normalizations
+of the two energy forms.
 
 References
 [BobkovTetali2006] S. G. Bobkov, P. Tetali, "Modified Logarithmic Sobolev Inequalities in Discrete
-  Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3. -/
+  Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
+  Numbering follows the authors' manuscript at https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf -/
 noncomputable section
 namespace Discovery.Entropy
 open Finset Real GK GK.EntropyMixing

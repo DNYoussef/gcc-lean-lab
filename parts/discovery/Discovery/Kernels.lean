@@ -4,10 +4,11 @@ import Observations.Contacts
 /-! Resistance certificates using only row counts, antipodes, and common
 neighbor counts on any 240-point optimal code in dimension eight.
 
-What is proved, in plain words. Let p be a family of 240 unit vectors in R^8 indexed by I, with all
-distinct inner products at most 1/2 (an optimal kissing configuration; up to isometry this is the
-set of 240 minimal vectors of the E8 lattice, but nothing below uses that). For a value t of the
-inner product (t = 1/2, the contact graph, or t = 0, the orthogonality graph) let `adj p t` be the
+Take 240 unit vectors in R^8 indexed by I, with inner product at most 1/2
+for every pair of distinct indices. Up to isometry these are the 240
+minimal vectors of E8 divided by sqrt(2) to make them unit vectors.
+The proofs do not use this identification. For t = 1/2 (contact) or
+t = 0 (orthogonality), let `adj p t` be the
 0/1 adjacency matrix of "inner product equals t". The Laplacian of that graph (`Discovery.Green`)
 applied to a "kernel" built from four pieces, the identity, the antipodal map, and the adjacency
 rows of i and of its antipode, depends on the two vertices only through their inner product.
@@ -38,26 +39,33 @@ Laplacian of the kernel is expanded by linearity over its four terms. The two po
 select single adjacency entries, and the two adjacency-row terms count common neighbours of k with i
 and with the antipode of i.
 
-Comparison with the literature. The classification of the 240-point configuration as the E8 roots
-is [BannaiSloane1981] (abstract only), and its association scheme from the spherical 7-design
-property, with these inner product classes, is in [DelsarteGoethalsSeidel1977] (Theorem 7.4 and
-Example 8.4). The counts of roots at each inner product with a fixed root (126, 56, 1) are derived
-in [Elkies2019] (equations (2) to (4)), and the degree 56 of the contact graph is Proposition 3.8
-of [BrowneOCathain2026]. We did not locate the common-neighbour table 56, 27, 12, 1 or the kernel
-formulas here in those sources. The contact graph is not distance-regular: non-adjacent pairs at
-inner products 0 and -1/2 are both at graph distance 2 but have 12 and 1 common neighbours, so a
-catalogue of distance-regular graphs is not the place to look. No published proof of these lemmas
-was read, so no route comparison is made.
+[BannaiSloane1981, Theorem 5 and (6)] gives the tight spherical 7-design,
+the four-class association scheme and the shell counts 1, 56, 126, 56, 1
+in increasing order of inner product, including the vector itself.
+Theorems 7 and 8 give uniqueness. [DelsarteGoethalsSeidel1977, Theorems
+7.4 and 7.5] explains how the design equations determine intersection
+numbers. Examples 8.4 and 8.5 relate the design to the E8 roots of length
+sqrt(2). [Elkies2019, (2)-(4)] computes counts in that root normalization.
+[BrowneOCathain2026, Proposition 3.8 and Table 1] gives degree 56 for
+the contact graph. Here `hits_contact` and `hits_ortho` use the imported
+intersection counts to evaluate the two adjacency products. For example,
+two vertices at inner product 0 have 12 common contacts, while a pair at
+-1/2 has one. Both pairs are at graph distance two, so the contact graph
+fails distance regularity.
 
 References
 [BannaiSloane1981] E. Bannai, N. J. A. Sloane, "Uniqueness of Certain Spherical Codes", Canad. J.
   Math. 33 (1981) 437-449, doi:10.4153/CJM-1981-038-7.
+  Section 2, Theorems 5, 7 and 8, pp. 439-441. https://neilsloane.com/doc/Me71.pdf
 [DelsarteGoethalsSeidel1977] P. Delsarte, J. M. Goethals, J. J. Seidel, "Spherical codes and
-  designs", 1977, doi:10.1007/BF03187604.
+  designs", Geom. Dedicata 6 (1977) 363-388, doi:10.1007/BF03187604.
+  Theorems 7.4-7.5, pp. 379-380. Examples 8.4-8.5, pp. 382-384.
 [Elkies2019] N. D. Elkies, "Math 272y: Rational Lattices and their Theta Functions, October 23:
   Some applications of the 7-design property for E8", Harvard course notes, 2019.
+  Equations (2)-(4), pp. 1-2. https://abel.math.harvard.edu/~elkies/E8.pdf
 [BrowneOCathain2026] P. J. Browne, P. O Cathain, "Cliques in graphs constructed from Strongly
-  Orthogonal Subsets in exceptional root systems", arXiv:2604.02983, 2026. -/
+  Orthogonal Subsets in exceptional root systems", arXiv:2604.02983v1, 2026.
+  Proposition 3.8 and Table 1, pp. 6 and 8. https://arxiv.org/pdf/2604.02983v1 -/
 noncomputable section
 namespace Discovery.Code240
 open Finset Synergetics.RationalTrig Synergetics.RationalTrig.Kissing Observations.Contacts

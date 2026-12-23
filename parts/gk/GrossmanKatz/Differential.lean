@@ -32,15 +32,16 @@ uniform characterization uses that a continuous additive real function is linear
 
 ## How the route compares with the literature
 
-Statements. The rules are the classical differentiation rules, read in coordinates; the authors'
-web site records that the general calculus of [GrossmanKatz1972] (Sect. 6.8, pp. 44-45) is the
-classical calculus of `beta^-1 f alpha` (secondhand: we did not open the book), and a 1973
-review quoted there says the book omits proofs, so we have no published proof of these rules
-from that source to compare with. The
-chain rule for Frechet derivatives is stated in the section "Properties" of [WikiFrechet2026].
-The mean value theorem (continuity on `[a, b]`, differentiability on `(a, b)`, some `c` with
-derivative equal to the slope) is in the section "Statement" of [WikiMVT2026], which proves it
-from Rolle's theorem. The classical fact that a continuous additive real function is linear is
+[GrossmanKatz1972], Sect. 6.1, pp. 38-39, defines the star-limit and continuity. Sect. 6.2,
+pp. 39-40, describes continuous equal-increment functions by a generated affine formula
+and gives the gradient. Sect. 6.3, p. 40, defines the derivative by a quotient limit and states
+the sum and constant-multiple rules. Sect. 6.8, pp. 44-45, identifies the corresponding real
+calculus through `beta^-1 f alpha`. Sect. 6.9, p. 47, states the first mean value theorem for
+the two-generator calculus. The preface, p. vi, says the book omits proofs. The chain rule for
+Frechet derivatives is stated in "Properties" of [WikiFrechet2026].
+For `a < b`, continuity on `[a, b]` and differentiability on `(a, b)` give some `c` in `(a, b)`
+with derivative equal to the endpoint slope. See [WikiMVT2026], "Statement" and "Proof". The
+classical fact that a continuous additive real function is linear is
 Proposition 1.1.4 of [Leinster2021] and is listed in the lead of [WikiCauchyFE2026].
 
 Routes. We apply Mathlib's `exists_deriv_eq_slope` to the coordinate function and
@@ -48,9 +49,9 @@ translate the conclusion back. We have not compared the proof inside Mathlib wit
 Uniform characterization: [Leinster2021] proves linearity from additivity by showing
 `f(q) = q f(1)` for rational `q` (Lemma 1.1.2 at 1) and then comparing with `x |-> f(1) x`, both
 continuous and equal on the dense rationals.
-Mathlib's `map_real_smul`, which we use, has the same two steps. Our own steps are the reduction
-to additivity: from equal increments we get `F(x + y) - F(x) = F(y) - F(0)` for the coordinate
-function `F`, so `x |-> F(x) - F(0)` is additive.
+In Lean, equal increments give `F(x + y) - F(x) = F(y) - F(0)` for the coordinate function `F`.
+Thus `T(x) = F(x) - F(0)` is additive. It is continuous, so applying `map_real_smul` to `T` at
+`t` and `1` gives `T(t) = t * T(1)`.
 
 Scope. `D` is total, with value `beta 0` where no derivative exists. Use `HasD` or `DiffAt`
 to assert existence. The quotient rule needs the denominator value to differ from `beta 0`.
@@ -58,14 +59,13 @@ to assert existence. The quotient rule needs the denominator value to differ fro
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013 (the authors' web site was
-  read; the book was not opened for this file).
-* [WikiFrechet2026] Wikipedia contributors, "Frechet derivative", Wikipedia, 2026 (section
-  "Properties", chain rule, read).
-* [WikiMVT2026] Wikipedia contributors, "Mean value theorem", Wikipedia, 2026 (sections
-  "Statement" and its proof, read).
-* [WikiCauchyFE2026] Wikipedia contributors, "Cauchy's functional equation", Wikipedia, 2026
-  (lead, regularity conditions, read).
+  Massachusetts, 1972. Fourth printing, July 1978, ISBN 0912938013.
+* [WikiFrechet2026] Wikipedia contributors, "Frechet derivative", "Properties" (chain rule).
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1376856817#Properties
+* [WikiMVT2026] Wikipedia contributors, "Mean value theorem", "Statement" and "Proof".
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1381690119#Statement
+* [WikiCauchyFE2026] Wikipedia contributors, "Cauchy's functional equation", lead.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1388289445
 * [Leinster2021] T. Leinster, "Entropy and Diversity: The Axiomatic Approach", Cambridge
   University Press (arXiv:2012.02113; arXiv front matter dated 2020, the book is listed as 2021)
   (Section 1.1, Lemma 1.1.2 and Proposition 1.1.4 in the PDF numbering).
@@ -209,8 +209,8 @@ theorem HasD.div (h : HasD α β f d a) (k : HasD α β g e a) (hne : g a ≠ β
   -- because `g a` is not `beta 0` and `beta.symm` is injective.
   have hn : coord α β g (α.symm a) ≠ 0 := by
     rw [coord_symm]; exact mt β.symm_apply_eq.mp hne
-  -- Apply the real quotient rule `HasDerivAt.div`; `simpa` unfolds the generated operations and
-  -- checks that `(g a)^2` agrees with the generated product `g a * g a` (`pow_two`).
+  -- Apply the real quotient rule `HasDerivAt.div`. On real coordinates, `pow_two` rewrites the
+  -- square of `beta.symm (g a)` as its product with itself.
   simpa [HasD, coord_def, GK.div, GK.sub, GK.mul, pow_two] using HasDerivAt.div h k hn
 
 /-- Chain rule: `(u o f)'(a) = u'(f a) * f'(a)`. The inner derivative `d` lives in `B`, but the
@@ -320,9 +320,8 @@ theorem isUniform_iff : IsUniform α β f ↔ ∃ m c : ℝ, f = uniform α β m
     have hc : Continuous T := hcont.sub continuous_const
     -- Candidate parameters: slope `m = T(1)` and intercept `c = F(0)`.
     refine ⟨T 1, F 0, ?_⟩
-    -- A continuous additive real function is linear (`map_real_smul`: first rational multiples,
-    -- then density of the rationals): `T(t) = t * T(1)`; adding back `F(0)` gives
-    -- `F(t) = T(1) * t + F(0)`.
+    -- Applying `map_real_smul` to the continuous additive map `T` at `t` and `1` gives
+    -- `T(t) = t * T(1)`. Adding back `F(0)` gives `F(t) = T(1) * t + F(0)`.
     have hf : F = fun t => T 1 * t + F 0 := by
       funext t
       have ht := map_real_smul T hc t 1
@@ -337,7 +336,8 @@ theorem isUniform_iff : IsUniform α β f ↔ ∃ m c : ℝ, f = uniform α β m
     -- (`fun_prop`); the increment property is checked on the real coordinates below.
     refine ⟨by rw [coord_uniform]; fun_prop, ?_⟩
     intro a b c' d h
-    -- Decode the hypothesis `b - a = d - c` into the real equation `b' - a' = d' - c'`.
+    -- Decode `b - a = d - c'` into `b' - a' = d' - c0`. Here `a'`, `b'`, `d'` are the real
+    -- coordinates of `a`, `b`, `d` and `c0` is the real coordinate of `c'`.
     simp only [sub, Equiv.apply_eq_iff_eq] at h
     simp only [sub, uniform, lift, Equiv.symm_apply_apply, Equiv.apply_eq_iff_eq]
     -- Goal: `m b' + c - (m a' + c) = m d' + c - (m c0 + c)`, with `c0` the coordinate of the third

@@ -4,50 +4,52 @@ import Bridge.Readout
 /-! An equivalence of geometry and a family of entropy experiments. The
 coordinates of the column totals carry labels. The rows may be anonymous.
 
-What this file proves, in plain words. A "row family" `S` is a list of finite
-subsets `S j` of an index set `I`. For such a family define its entropy
+What this file proves, in plain words. Let `S` be a finite family of subsets `S j` of a
+finite position type `I`. For this family define its entropy
 `profile`: the set of pairs `(c, e)` where `c` is a vector of column totals of
-some feasible weight table (each row a probability vector supported on `S j`)
+some feasible weight table (each row restricted to `S j` is a probability vector)
 and `e` is at most the total entropy of that table. Then:
 
 * `envelope`: when every row is nonempty, for every price vector `x`, the
   soft-maximum reading `field S x` (the sum over rows of `log (sum of exp (x i))`)
   is the greatest value of `e + sum c i * x i` over the profile. So the profile determines the field
   (`field_of_profile`).
-* `profile_iff_gram`: for two optimal 240-vector codes `P`, `Q` in R^8 (unit
-  vectors, inner products at most 1/2, 240 of them), the profiles of their
-  contact families coincide exactly when their labelled Gram matrices (tables
+* `profile_iff_gram` concerns two families `P`, `Q`, each of 240 unit vectors in R^8 with
+  inner products at most 1/2 between distinct labels. The profiles of their contact
+  families coincide exactly when their labelled Gram matrices (tables
   of all inner products) coincide.
 
 Idea of the argument. For a single row the soft maximum is the largest value of
 `sum w i * (x i - log (w i))` over probability vectors `w` (`Bridge.Dual.maximum`),
 and the total over rows can be rearranged as the sum of the row values
 (`sum_rows`). That gives `envelope`. For the second claim, equal profiles give
-equal fields, so equal probe readings at every price vector. Take four readings at the price vectors
-`stimulus` (two chosen positions, each strength either applied or set to zero),
-add the two single-position readings and subtract the joint and baseline ones;
-this is the interaction of `Bridge.Probes`. A row missing either position
+equal fields, so equal probe readings at every price vector. Choose two strictly positive
+boosts (the proof uses 1 and 1). Take four readings at the price vectors `stimulus` for
+two distinct positions, with each boost applied or set to zero. Add the two single-position
+readings and subtract the joint and baseline readings. This is the interaction of
+`Bridge.Probes`. A row missing either position
 cancels, and every row of size 56 containing both contributes the same positive
 gap, so the interaction is (number of rows through both positions) times that gap,
 and the table of common contacts pins down the inner products (`gram_of_panel`). The converse is
 immediate: equal
 Gram matrices give equal contact sets.
 
-Route compared with the literature. In convex-analysis terms `field S x` is the support function
-of the set `profile S` in the direction `(x, 1)`: the supremum of a linear function over a set is
-called its support function in [BoydVandenberghe2004] (Example 3.24, p. 92, text read). For row
-families with nonempty rows, `field_of_profile` proves that equal profiles give equal fields
-(support functions in the directions `(x, 1)` only). That the field determines a convex closed
+Comparison with the literature. When every row is nonempty, `field S x` is the support
+function of `profile S` in direction `(x, 1)`. This is the supremum of a linear function
+over the profile ([BoydVandenberghe2004], Examples 3.7 and 3.24, the latter on p. 92).
+An empty row would make the profile empty because its weights could not sum to one.
+For families with nonempty rows, `field_of_profile` proves that equal profiles give equal
+fields. Only directions `(x, 1)` occur here. That the field determines a convex closed
 profile for arbitrary families is not proved and not claimed (profile convexity is not shown
 here). For admissible 240-vector codes, equal fields give equal probe interactions and hence equal
 Gram matrices, and equal Gram matrices give equal profiles (`profile_iff_gram`). The row-wise
-maximum is the maximum form of the log-sum-exp conjugate pair of [BoydVandenberghe2004] (Example
-3.25 with p. 94); see `Bridge.Dual`. For nonempty rows, `envelope` is the finite variational
-formula for a log partition function ([WainwrightJordan2008], Theorem 3.4(a) and (b)), applied to
-independent choices of one position from each row. At fixed expected column totals the joint
-entropy is largest for a product of row laws, so one probability vector per row is enough.
-`envelope` states the resulting maximum over the entropy profile. We did not find the equivalence
-with the Gram matrix of a kissing configuration stated in the sources consulted.
+maximum is the variational form of the log-sum-exp conjugate pair of [BoydVandenberghe2004]
+(Example 3.25, p. 93, and p. 94). See `Bridge.Dual`. Compare [WainwrightJordan2008],
+Theorem 3.4(a)-(b), pp. 67-68, for the log partition formula. For nonempty rows one can take
+independent choices of one position per row. Replacing a joint law by the product of its row
+marginals preserves the expected column totals and cannot decrease entropy. Lean proves
+`envelope` directly by adding the row maxima. The step from fields to Gram matrices uses
+the contact counts and probe interactions above.
 
 References.
 [BoydVandenberghe2004] S. Boyd and L. Vandenberghe, "Convex Optimization",

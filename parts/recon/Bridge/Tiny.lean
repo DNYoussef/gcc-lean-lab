@@ -34,8 +34,8 @@ the residues 1, 2, 1, 3 for `c = 0, 1, 12, 27`: only `c = 1` (inner product -1/2
 residue 2. For moduli 1, 2, 4, which divide 56, every value is 0. For modulus 3, `n^27 = n`
 modulo 3, so the values at `c = 1` and `c = 27` agree.
 
-Route compared with the literature. We did not find the integer probe or the modulus-5
-threshold stated in the sources consulted, and we cite no source for them.
+This file cites no outside source for the integer probe or the modulus bound within
+the stated family of probes.
 -/
 noncomputable section
 namespace Bridge.Tiny

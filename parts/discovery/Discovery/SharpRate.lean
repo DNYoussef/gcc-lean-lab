@@ -17,17 +17,19 @@ An "experiment" is a probability law p on the vertices and a positive density u 
 Its entropy H is the sum of p k * u k * log (u k). Its dissipation D is the sum over edges of
 w e * (u a - u b) * (log u a - log u b).
 
-* `sharp_rate`: the quotients D/H over experiments with H > 0 have infimum exactly 8/R. Every
-  quotient is strictly larger than 8/R, so the infimum is never attained.
+* For `sharp_rate`, fix rho > 0. The test must accept all strictly positive
+  weights p and all positive functions u within rho of 1 everywhere, even
+  before normalization. Over normalized experiments passing the test with
+  H > 0, the infimum of D/H is 8/R and every quotient strictly exceeds it.
 * `sharp_infimum` allows all probability laws. `positive_infimum` restricts to laws with positive mass
   at every vertex. `local_infimum` imposes that and, for any rho > 0, the bound |u k - 1| <= rho at
   every vertex. All three infima (over experiments with H > 0) equal 8/R. The radius restriction
   alone gives the same value by inclusion (its quotient set lies between the other two).
 * For distinct vertices i, j joined by a positive-conductance path, `pair_infimum` gives the
   infimum 8 / resistance(i, j) of D/H over densities with u i + u j = 2 and positive half-half
-  entropy H of the pair. `pair_rate` gives the same infimum, with strict non-attainment, when only
-  densities passing an extra test are allowed, provided the test admits every density within some
-  radius rho > 0 of 1.
+  entropy H of the pair. `pair_rate` gives the same strict infimum if
+  an extra test accepts all positive functions u within some radius rho > 0
+  of 1 everywhere, even before the condition u i + u j = 2 is imposed.
 
 Scope: the uniform infimum ranges over all probability laws. For a prescribed law, every quotient
 with H > 0 exceeds 8/R, so 8/R bounds its infimum from below whenever its quotient set is nonempty
@@ -63,57 +65,71 @@ to approach 8/R arbitrarily closely.
 
 ## Published ingredients and related results
 
-Page numbers for [BobkovTetali2006] are from parts/discovery/REFERENCES.md; theorem and example
-numbers are from the author's preprint of the paper. As far as we checked:
-
-* Step 1 is known. The proof of Proposition 3.6 in [BobkovTetali2006] reduces to the same pointwise
-  comparison, (a - b)^2 <= (1/2)(a^2 - b^2) log (a / b), which is step 1 with a = sqrt x and
-  b = sqrt y; it is described there as observed by Diaconis and Saloff-Coste (p. 301).
-* Step 2 is known in part. [BobkovTetali2006], Example 3.8, equation (3.11) (p. 303), gives the
-  sharp log-Sobolev constant of the two-point space for each weight; they attribute it to Diaconis
-  and Saloff-Coste (1996), whom we know only through them. Read in our normalization, for weights
-  p, q the sharp coefficient of (b - a)^2 is pq / L(p, q), with L the logarithmic mean
-  (p - q) / (log p - log q). Since L(p, q) >= sqrt(pq), the coefficient is at most sqrt(pq) <= 1/2,
-  with 1/2 at p = q = 1/2. That weight-free bound, with strictness for a < b, is what step 2 uses;
-  Example 3.9 treats general two-point Markov chains (pp. 304-305). We did not find "entropy is at
-  most half the squared oscillation of sqrt u, for any law" in the sources consulted, nor the chord
-  reduction from many values to two under a name of its own.
-* Step 3 uses the variational characterization in `resistance_spec` and `diameter_spec`: the pair
-  resistance is the least constant C with (h i - h j)^2 <= C * energy h for all potentials h, and
-  the diameter is the least C valid for every pair. This is the Dirichlet principle (see also
-  parts/discovery/REFERENCES.md).
-* Step 4 is the linearisation technique. [BobkovTetali2006] Proposition 3.5 tests the inequality on
-  1 + f/n and lets n grow, which bounds each log-Sobolev constant above by the spectral gap. In the
-  proof of their Theorem 6.5 the leading entropy term is half the variance of the perturbation and
-  the leading dissipation term is its energy. Their Section 6 studies attainment over densities for
-  a prescribed law, which holds when the modified constant is strictly below the spectral-gap value.
-  Here the infimum is joint over laws and densities, and every positive-entropy quotient is
-  strictly above 8/R.
-* [SchlichtingSlowik2017] give capacitary criteria for Poincare inequalities, which control
-  variance, and for standard log-Sobolev inequalities, which control the entropy of f^2. The
-  abstract reports asymptotically sharp constants for metastable chains. Capacity from a point to a
-  disjoint target set is the least energy of a potential equal to 1 at the point and 0 on the set;
-  its reciprocal is the effective resistance between them when the set is held at one potential.
-  The material consulted contained no modified log-Sobolev statement and no 8/R statement.
-* [CaputoDaiPraPosta2007], Lemma 2.1 and Proposition 2.5, derive a modified log-Sobolev inequality
-  from a Bochner-type curvature lower bound. The proof here gets its constant from the variational
-  characterization of the resistance diameter. The material consulted supplied no curvature proof
-  of the uniform 8/R result.
-
-What we did not find stated in the sources consulted: the exact infimum over all laws, 8/R, for a
-general network; that the infimum is never attained; and that densities arbitrarily close to
-equilibrium already approach it. A failed search does not show these are absent from the literature.
+* Step 1 uses the same pointwise comparison as [BobkovTetali2006],
+  Proposition 3.6, proof on p. 10. In their (3.3), D/H is bounded below
+  by twice the modified constant rho_0.
+* The chord reduction in step 2 is the Edmundson-Madansky bound as
+  displayed by [EgozcueEtAl2012, (2.2)]. For the normalized case with
+  distinct extrema on the support, take the vertex law as Q, its product
+  with the density as P and the convex function x log x in [Binette2019,
+  Corollary 2]. Equation (7) gives the endpoint bound. Zero-mass vertices
+  can enlarge the range. A density constant on the support has H = 0.
+* For p, q > 0 with p + q = 1 the sharp coefficient of (b - a)^2 in
+  the two-point entropy bound for the squared values is pq / L(p,q).
+  For unequal weights L(p,q) = (p - q)/(log p - log q), with continuous
+  extension L(p,p) = p. See [DiaconisSaloffCoste1996, Theorem A.2],
+  [ChafaiMalrieu2009, Lemma 4.1] and [BobkovTetali2006, Example 3.8,
+  (3.11)] in dimension one. Since L(p,q) >= sqrt(pq), this coefficient
+  is at most 1/2. It equals 1/2 at balance. The strict inequality for
+  0 < a < b in step 2 comes from `binary_strict`, including at balance.
+  If either weight vanishes, the entropy is zero.
+* For step 3, [SchlichtingSlowik2017, (1.9)] expresses capacity as the
+  infimum of energy at fixed boundary values. Their Definition 1.8
+  treats variance and entropy of a square at unit energy.
+  [LenzEtAl2018] identifies the optimal squared oscillation constant with
+  the resistance diameter R. Under a global Poincare inequality, the
+  infimum of the second Neumann eigenvalue over full-support probability
+  laws is 4/R. This is the spectral comparison for the variance in step 4.
+  The network here is finite and connected by positive edges, so path
+  bounds give the required Poincare inequality. Parallel conductances
+  add and loops contribute zero in the symmetric energy convention.
+* For step 4, [BobkovTetali2006, Proposition 3.5] tests (3.3)-(3.5)
+  on f/n as n grows. The proof of Theorem 6.5 expands entropy and
+  dissipation near 1 for a prescribed law. Here the infimum of D/H
+  allows the law to vary, and the probes work at every positive radius.
+* [CaputoDaiPraPosta2007, Lemma 2.1 and Proposition 2.5] gives a
+  Bochner criterion for a modified log-Sobolev inequality for reversible
+  irreducible chains. The constant here comes from resistance diameter.
 
 ## References
 
 * [BobkovTetali2006] S. G. Bobkov and P. Tetali, "Modified logarithmic Sobolev inequalities in
-  discrete settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3
-  (page numbers from parts/discovery/REFERENCES.md).
-* [CaputoDaiPraPosta2007] P. Caputo, P. Dai Pra and G. Posta, "Convex entropy decay via the
-  Bochner-Bakry-Emery approach", arXiv:0712.2578 (2007).
-* [SchlichtingSlowik2017] A. Schlichting and M. Slowik, "Poincare and logarithmic Sobolev constants
-  for metastable Markov chains via capacitary inequalities", arXiv:1705.05135 (2017), Ann. Appl.
-  Probab. 29 (2019) 3438-3488 (Definition 1.8 and abstract). -/
+  discrete settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
+  Numbering from the authors' manuscript, pp. 9-10, 12-13 and 31.
+  https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf
+* [EgozcueEtAl2012] M. Egozcue, L. Fuentes Garcia, W.-K. Wong and R. Zitikis,
+  "The smallest upper bound for the pth absolute central moment of a class of
+  random variables", Math. Scientist 37 (2012) 125-131. Proof of Theorem 1.2,
+  (2.2), p. 6 of https://caminos.udc.es/gmni/pdf/2012/The%20smallest%20upper%20bound.pdf
+* [Binette2019] O. Binette, "A Note on Reverse Pinsker Inequalities",
+  arXiv:1805.05135v2, Corollary 2, (7), p. 1. https://arxiv.org/pdf/1805.05135v2
+* [DiaconisSaloffCoste1996] P. Diaconis and L. Saloff-Coste, "Logarithmic Sobolev
+  inequalities for finite Markov chains", Ann. Appl. Probab. 6 (1996), Theorem A.2,
+  p. 743, doi:10.1214/aoap/1034968224. https://pi.math.cornell.edu/~lsc/papers/log-aoap.pdf#page=49
+* [ChafaiMalrieu2009] D. Chafai and F. Malrieu, "On fine properties of mixtures
+  with respect to concentration of measure and Sobolev type inequalities",
+  arXiv:0805.0987v3, Lemma 4.1, p. 14. https://arxiv.org/pdf/0805.0987v3
+* [LenzEtAl2018] D. Lenz, M. Schmidt and P. Stollmann, "Topological Poincare
+  type inequalities and lower bounds on the infimum of the spectrum for graphs",
+  arXiv:1801.09279v1, Proposition 3.4 and Theorem 3.6, pp. 11 and 13.
+  https://arxiv.org/pdf/1801.09279v1
+* [CaputoDaiPraPosta2007] P. Caputo, P. Dai Pra and G. Posta, "Convex entropy
+  decay via the Bochner-Bakry-Emery approach", arXiv:0712.2578v1, Lemma 2.1
+  and Proposition 2.5, pp. 3 and 7. https://arxiv.org/pdf/0712.2578v1
+* [SchlichtingSlowik2017] A. Schlichting and M. Slowik, "Poincare and logarithmic
+  Sobolev constants for metastable Markov chains via capacitary inequalities",
+  first posted 2017. See arXiv:1705.05135v2 (2019), (1.9) and Definition 1.8,
+  pp. 8-9. https://arxiv.org/pdf/1705.05135v2 -/
 noncomputable section
 namespace Discovery.Entropy
 open Finset Real GK GK.EntropyMixing
@@ -226,11 +242,11 @@ H > 0. Here H is the half-half entropy at i, j and D is the dissipation on the w
 def pairRates (a b : E → V) (w : E → ℝ) (i j : V) (test : (V → Pos) → Prop) : Set ℝ :=
   Quotients (fun u => (u i).val+(u j).val=2 ∧ test u) (pairEntropy i j) (prod a b w)
 
-/-- Use all densities or any collection which includes a neighborhood of 1. Assume nonnegative
-conductances and distinct vertices i and j joined by a positive-conductance path. If the test admits
-every density within some radius rho > 0 of 1, the admissible pair experiments with H > 0 have
-strict infimum 8 over the resistance of i and j. Apply `rate_lemma`, using `pair_upper` for
-strictness and `local_pair_iff` for minimality. -/
+/-- Assume nonnegative conductances and distinct sites i and j linked by a
+positive-conductance path. For some rho > 0 the test must accept every
+positive u within rho of 1 everywhere. The set `pairRates` separately
+imposes u i + u j = 2 and positive pair entropy. Its strict infimum is
+8 over the pair resistance, by `rate_lemma`, `pair_upper` and `local_pair_iff`. -/
 theorem pair_rate (hw : ∀ e, 0 ≤ w e) (path : Linked a b w i j) (ne : i ≠ j)
     {test : (V → Pos) → Prop} (hp : 0 < ρ) (incl : ∀ u, Near ρ u → test u) :
     StrictInf (pairRates a b w i j test) (8 / resistance a b w i j) := by
@@ -293,14 +309,14 @@ def rates (a b : E → V) (w : E → ℝ) (test : (V → ℝ) → (V → Pos) �
 
 variable [Nontrivial V]
 
-/-- All experiments, full-support experiments, and every positive-radius neighborhood of equilibrium
-have the same optimal uniform constant. Precisely: take nonnegative conductances on a connected
-finite network with at least two vertices, and let rho > 0. If the admissible experiments include
-every one with full-support law and density within rho of 1, then the quotients D/H over admissible
-experiments with H > 0 have strict infimum 8/R, where R is the resistance diameter. So 8 H < R D
-whenever H > 0, and no constant C < R satisfies 8 H <= C D even on the nearly constant full-support
-densities. Proof: apply `rate_lemma` with the strict bound from `uniform_upper` and the minimality
-of the diameter from `local_positive_iff`. -/
+/-- Assume a connected finite network with nonnegative conductances,
+at least two vertices and rho > 0. The hypothesis `incl` requires `test p u`
+for every strictly positive weight function p and every positive u within
+rho of 1 at every vertex, even when the inputs are unnormalized.
+The set `rates` separately imposes normalization and H > 0 as well as
+the test. Its infimum is 8/R for resistance diameter R, and every quotient
+strictly exceeds it. The proof combines `uniform_upper` and `local_positive_iff`
+through `rate_lemma`. -/
 theorem sharp_rate (hw : ∀ e, 0 ≤ w e) (conn : Connected a b w)
     {test : (V → ℝ) → (V → Pos) → Prop} (hr : 0 < ρ)
     (incl : ∀ p u, (∀ k, 0 < p k) → Near ρ u → test p u) :

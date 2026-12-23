@@ -37,10 +37,12 @@ Proved:
   and arbitrary real `p_k` (so phantom components `p_k < 0` are included) gives a nonnegative
   statistic `sum_i b_i H^2(t_i)`.
 
-Not proved: the source's remark that evolving dark energy can make the statistic negative, any
-statement about noise, radiation, curvature or the printed decimal weights. The zero count is
-used through `coeff_zero_of_zeros` (distinct zeros) plus `dropped_zero_of_double` (a double zero
-of `W` is a zero of the next Rolle sum); no general multiplicity-counting theorem is stated.
+In particular `null_pos` gives W(4) > 0 and W(2) > 0. These terms are covered
+in mixtures with nonnegative amplitudes. A negative curvature amplitude falls
+outside that guarantee. The algebra does not establish physical identifications
+with radiation or curvature, a model of evolving dark energy, noise behavior or
+the printed decimal weights. The Lean zero count treats distinct zeros and uses
+`dropped_zero_of_double` for each specified double zero.
 
 Idea of the argument. Write `W(x) = sum_i b_i exp(x t_i)` (five terms) and `h(x) = W(x) exp(-x t_0)`.
 The first term of `h` is constant, so its derivative `G = h'` is a four-term exponential sum with
@@ -78,34 +80,33 @@ Informally, by the classical multiplicity bound: both zeros have order at least 
 most four, so each has order exactly two; the leading Taylor term at each is a nonzero multiple of
 a square, which has the same sign on both sides, so the sign is fixed by the behaviour at infinity.
 
-Comparison with the published route. The zero-count lemma (1) is known: [Li2026] (Lemma 2.1 in
-Section 2.1, the part we read) states that a sum of `N` exponentials with distinct real exponents
-and not all coefficients zero has at most `N - 1` real zeros, counted with multiplicity. It calls
-the bound classical and sketches the same proof: in the constant-coefficient case, multiply by an
-exponential to make one term constant, differentiate to remove that term, and use Rolle's theorem
-for the induction. `ExpZeros` uses the same multiply, differentiate and Rolle induction to count
-distinct zero locations; a listed zero where the derivative also vanishes is handled by hand through
-`dropped_zero_of_double`. The proof of [Li2026, Theorem 2.2] also discusses the ordered pairs
-`exp(-c x)` and `x exp(-c x)` for several distinct constants `c`, and calls that family an extended
-complete Chebyshev system on `[0, infinity)`: each initial segment of `m` functions has at most `m -
-1` zeros counted with multiplicity for any combination with coefficients not all zero. For the
-weights and sign theorems here the direct comparison uses Lemma 2.1 on plain exponential sums:
-prescribing zeros of order at least two at `0` and `3` exceeds the allowance of three for four terms
-and exhausts the allowance of four for five terms. We did not find either theorem stated in the
-sources consulted, so the sign argument by touching (mean value theorem, then the distinct-zero
-bound for the next shifted derivative) and the invertibility of the weight matrix are compared with
-no published proof that we read. For interpolation data numbering exactly the dimension of the
-function space, [AliPales2024, Lemma 3.1, condition (12)] gives unique solvability when the
-determinant of the prescribed basis values and derivatives is nonzero; its Examples 3.8 to 3.10
-compute determinants for specific operators. This is a statement about our search only. Both
-theorems sit close to the standard theory of extended Chebyshev systems, so a textbook treatment of
-that theory, which we did not open, may well contain them.
+Comparison with the literature. [Li2026, Lemma 2.1] counts real zeros with
+multiplicity for sums of exponentials with distinct real exponents and
+polynomial coefficients. Its constant-coefficient case gives the bound
+used above. The Lean proof counts distinct locations and handles the
+additional derivative constraints explicitly.
 
-References consulted for this comparison
-* [Li2026] Ruijie Li, "Certified minimax normal-scale mixtures for the logistic-normal integral",
-  arXiv:2611.32270, 2026.
-* [AliPales2024] Ali Hasan Ali and Zsolt Pales, "Hermite-type interpolation in terms of exponential
-  polynomials", arXiv:2412.07925, 2024.
+The linear-coefficient case also gives an immediate proof of
+`weightMatrix_det_ne_zero`. A nonzero vector in the left kernel would make
+`A + B x + (C + D x) exp(3 x)` vanish at the four distinct nodes from
+columns zero through three. The exponents are zero and three, so Lemma 2.1
+allows at most three real zeros. Drop an identically zero block if needed.
+This deduction works on the entire real line. The positive scales in the
+proof of [Li2026, Theorem 2.2] are unnecessary here. The Lean argument
+rules out a right kernel vector via `four_terms_null`.
+
+[AliPales2024, Lemma 3.1] gives unique interpolation under its determinant
+condition (12). The four values in each column here also describe the
+value and first derivative at zero and three of the exponential associated
+with that node. The zero count supplies the required nonsingularity.
+
+References
+
+* [Li2026] R. Li, "Certified minimax normal-scale mixtures for the logistic-normal
+  integral", arXiv:2611.32270v3, 2026. Section 2.1, Lemma 2.1, p. 5.
+* [AliPales2024] A. H. Ali and Z. Pales, "Hermite-type interpolation in terms
+  of exponential polynomials", arXiv:2412.07925v1, 2024.
+  Lemma 3.1, condition (12), p. 6.
 -/
 
 open Finset

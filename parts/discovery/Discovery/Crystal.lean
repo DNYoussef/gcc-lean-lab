@@ -13,8 +13,10 @@ may have relative error eps, the overall gain is unknown, and readings may be lo
 t corrupted slots of its own, so the trim test omits at most e + 2t slots). The goal is to tell
 which site was removed, up to the symmetry of the
 crystal (`key`, `SameOrbit`).
-* `clean_iff`: with no noise and unknown gain, the records of rounds 0..n of two sites p, q are
-  confusable iff they are equal, so the unknown gain costs nothing (`SameDeletion`).
+* `clean_iff` assumes a positive scale m and two sites inside the crystal.
+  Observe every round from 0 through n with zero relative noise, no erasures
+  and no corruptions. Even with an unknown positive gain, the records are
+  confusable exactly when the integer histories agree (`SameDeletion`).
 * `orbit_iff`: for m > 0, reading every round up to the sharp depth `depth m`, each repeated r
   times with e + 2t < r, two sites collide (at noise zero) iff they are in the same symmetry orbit.
 * `terminal_necessary`: for m > 0 and eps >= 0, an identifying schedule whose slots all read
@@ -47,8 +49,11 @@ of these statements, so no route comparison is made.
 References
 [Hagos2000] E. M. Hagos, "The characteristic polynomial of a graph is reconstructible from the
   characteristic polynomials of its vertex-deleted subgraphs and their complements",
-  Electron. J. Combin. 7 (2000) R12.
-[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes", arXiv:1908.09903, 2019. -/
+  Electron. J. Combin. 7 (2000) R12. Section 2, (2), p. 2.
+  https://www.combinatorics.org/ojs/index.php/eljc/article/download/v7i1r12/pdf
+[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes",
+  arXiv:1908.09903v1, 2019. Section 1.1, Problem 1.1.3 and its solution,
+  PDF pp. 5-6. https://arxiv.org/pdf/1908.09903v1 -/
 noncomputable section
 open Finset GK.ShapeTest Synergetics.FCC Synergetics.FCC.History Synergetics.Vacancy
 namespace Discovery.Crystal

@@ -10,8 +10,8 @@ calculus and the later "exponential" calculus use the same pair of scales.
 A "scale" is a bijection from the real line to the values of a chosen type (`Scale`). The calculus in
 `GrossmanKatz.Base` takes one scale `alpha` for the input and one scale `beta` for the output and
 differentiates the ordinary real function `t |-> beta^{-1}(f(alpha t))`. This file specialises that
-general calculus to the three pairs built from the identity scale `classical` and the exponential
-scale `geometric` on the positive reals:
+general calculus to the three non-classical pairs formed from the identity scale `classical`
+and the exponential scale `geometric` on the positive reals:
 
 * input classical, output geometric: the geometric (multiplicative) calculus. A positive function f
   differentiable at x has derivative exp(f'(x)/f(x)), the exponential of the logarithmic derivative.
@@ -44,20 +44,21 @@ derivative exp(a f'(a)/f(a)) in Sect. 4.3 (pp. 26-27), where they call it the re
 of the same book uses one generator for inputs and one for outputs. Sect. 6.8 (pp. 44-45) describes
 using classical calculus on t |-> beta^{-1}(f(alpha(t))) and mapping the real results back, and
 Sect. 6.10 (pp. 47-48) takes the identity or the exponential for each generator, giving four
-scale pairs. In [Grossman1979] (chapter 2, Sect. 2.11) and [Grossman1983] (chapter 2, Sect. 2.11)
+scale pairs. See also Section 2.11 of [Grossman1979], p. 27, and Section 2.11 of
+[Grossman1983], p. 34. In both books
 each operator is related to the classical one through exp and ln. Both [BoruahHazarika2016a]
 (Sections 5.1-5.2) and [RizaEminaga2014] (Section 2.1) give the bigeometric derivative formula;
 [BoruahHazarika2016a, Section 6.1] identifies its exponent as the elasticity and calls the
 exponential the resiliency. For the integral, [Slavik2007, Section 2.1] traces product integration
-to Volterra, and Example 2.5.6 gives exp(integral of A) for the scalar product integral of
-1 + A dt. Substituting A = log f gives the same value, exp(integral of log f), under the hypotheses
-of that result. [BashirovEtAl2008] is listed as a bibliographic reference only.
+to Volterra, and Example 2.5.6, p. 35, gives exp(integral of A) for the scalar product integral of
+1 + A dt. For a < b and f positive and continuous on [a,b], A = log f is continuous
+there. The scalar product integral then has value exp(integral of log f).
+[BashirovEtAl2008] is listed as a bibliographic reference only.
 
 Route. [GrossmanKatz1972] states each calculus separately in chapters 2 to 4 and then gives the
-general system in chapter 6; this file follows the same plan in the opposite order, general
-calculus first (`GrossmanKatz.Base`) and the three special cases here. The book prints no proofs
-(its preface leaves them to the reader), so there is no published proof in it to compare with:
-the Lean proofs supply arguments for statements the book leaves to the reader. Two papers prove
+general system in chapter 6. Lean starts with the general calculus (`GrossmanKatz.Base`)
+and derives the three special cases here. The book's preface, p. vi, explains why the
+authors omit proofs. Two papers prove
 the bigeometric derivative rules for that one calculus. [BoruahHazarika2016a, Section 5.2] takes the
 logarithm of the defining limit and uses L'Hopital's rule to reach exp(x f'/f); the factor x comes
 from differentiating f(hx) with respect to h. Section 5.3 gets the product and quotient rules from
@@ -78,11 +79,11 @@ both when used for inputs and when used for outputs.
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013.
+  Massachusetts, 1972, fourth printing 1978, ISBN 0912938013.
 * [Grossman1979] M. Grossman, "The First Nonlinear System of Differential and Integral Calculus",
-  1979, isbn:0977117006.
+  Mathco, first printing, 1979.
 * [Grossman1983] M. Grossman, "Bigeometric Calculus: A System with a Scale-Free Derivative",
-  1983, isbn:0977117030.
+  Archimedes Foundation, first printing, 1983.
 * [BashirovEtAl2008] A. E. Bashirov, E. M. Kurpinar and A. Ozyapici, "Multiplicative calculus and
   its applications", J. Math. Anal. Appl. 337 (2008) 36-48, doi:10.1016/j.jmaa.2007.03.081
   (not read).

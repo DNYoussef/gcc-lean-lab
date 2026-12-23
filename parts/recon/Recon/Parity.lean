@@ -3,18 +3,25 @@ import Recon.Mixed
 What this file proves, in plain words. A label is the common-neighbour count recoded by `f`:
 `label f G i j = f (count G i j)`. `Stable` fixes the label `p` at level 1 and `m` at level -1,
 and keeps the label of a level-0 pair unchanged when an endpoint is replaced by its opposite.
-Among stable signed matrices on the same indices with the same `d`, `f`, `p`, `m`, the labels
-identify `G` iff `p != m` and they determine the opposite pairs (`Recon.Mixed.criterion`). Two extra
-hypotheses on the template `G` remove the second condition. `exchange G`: for any distinct `i`, `j`
-some entry-preserving permutation of order 2 swaps them. `oddSigns G`: for distinct `i`, `j` the
-count `count G i j` is odd exactly when `G i j` is `1` or `-1` (for the E8 table the counts 27, 1
-are odd and 12, 0 are even, which is the pattern asked for; this is stated for orientation and is
-not proved here). Results, for signed stable `G` with `exchange` and `p != m`: `parity` says that
-for distinct `i`, `j` the number `tally` of indices `k` that carry label `p` towards both (marking
-needs distinct ends, so `k != i, j`) has the same parity as `count G i j`. With `oddSigns` as well,
-`decode` says `G i j = 1` iff the label is `p` and `tally` is odd; `parity_restore` says two such
-matrices (both with `exchange` and `oddSigns`, `p != m`) with the same labels are equal; and
-`parity_iff` says that within that class the labels identify `G` iff `p != m`.
+Fix the indices and `d`, `f`, `p`, `m`. We observe the label on every pair of distinct indices.
+Among stable signed matrices, those labels identify `G` exactly when `p != m` and the labels
+determine the opposite pairs (`Recon.Mixed.criterion`).
+
+Under `exchange G`, an entry-preserving involution can swap any two distinct indices.
+Under `oddSigns G`, for distinct `i`, `j`, the count `count G i j` is odd exactly when `G i j`
+is `1` or `-1`. The E8 counts 27, 1, 12, 0 illustrate this pattern. This file assumes the
+pattern when needed and does not prove the E8 table.
+
+Suppose `G` is signed and stable with `exchange G` and `p != m`. For distinct `i`, `j`, `parity`
+says that `tally` and `count G i j` have the same parity. Here `tally` counts indices distinct
+from both `i` and `j` that carry label `p` towards both. With `oddSigns G` as well, `decode`
+says `G i j = 1` iff the label is `p` and `tally` is odd. Under these same assumptions on both
+`G` and `H`, `parity_restore` gives equality if the labels agree on every pair of distinct
+indices. In particular the opposite pairs then agree.
+
+The characterization `parity_iff` allows both cases. Among signed stable matrices with
+`exchange` and `oddSigns`, the off-diagonal labels identify `G` exactly when `p != m`.
+If `p = m`, `swap` gives a different matrix in this class with the same off-diagonal labels.
 
 Idea of the argument. A finite set carrying a fixed-point-free involution has even size
 (`even_set`). The indices counted by `tally` split into those where `G i k = G j k` and those where
@@ -25,11 +32,6 @@ are excluded by uniqueness of opposites and by `p != m`) and pair up under the o
 (`zero_even`). Hence `tally` and `count` agree mod 2. With `oddSigns` an odd `tally` leaves only
 the levels 1 and -1, and the labels `p`, `m` (with `p != m`) separate those two, which gives
 `decode`.
-
-Route compared with the literature. The counting argument (a set with a fixed-point-free involution
-has even size) is elementary. We did not find the parity statements or `parity_iff` in the sources
-consulted, and we read no published proof to compare with; no outside source is cited for this
-file.
 -/
 noncomputable section
 namespace Recon.Mixed
@@ -188,9 +190,10 @@ theorem decode (g : Signed G d) (a : Stable G d f p m) (sep : p ≠ m)
   · exact e
   exact (sep (l.symm.trans (a.neg i j e))).elim
 
-/-- Two signed, stable matrices that both satisfy `exchange` and `oddSigns` and have the same labels
-are equal (`p != m`): `tally` agrees, so `decode` gives the same level-1 pairs, and `restore`
-finishes. -/
+/-- Fix `d`, `f`, `p`, `m` with `p != m`. Suppose both matrices are signed and stable and both
+satisfy `exchange` and `oddSigns`. If their labels agree on every pair of distinct indices,
+then the matrices are equal. The labels determine `tally`, so `decode` gives the same
+level-1 pairs and `restore` gives equality. -/
 theorem parity_restore (g : Signed G d) (h : Signed H d) (a : Stable G d f p m)
     (b : Stable H d f p m) (sep : p ≠ m) (x : exchange G) (y : exchange H)
     (o : oddSigns G) (u : oddSigns H) (eq : same f G H) : G = H := by
@@ -213,10 +216,10 @@ theorem parity_restore (g : Signed G d) (h : Signed H d) (a : Stable G d f p m)
   dsimp only
   rw [decode g a sep x o i j ne,decode h b sep y u i j ne,eq i j ne,c]
 
-/-- Among signed stable matrices with `exchange` and `oddSigns`, the labels identify `G` exactly when
-`p != m`. If `p = m`, `swap` gives a permuted matrix with the same labels that differs from `G`; it
-stays in the class (renaming preserves signedness, stability, `exchange`, `oddSigns`). If
-`p != m`, this is `parity_restore`. -/
+/-- Among signed stable matrices with `exchange` and `oddSigns`, the off-diagonal labels
+identify `G` exactly when `p != m`. If `p = m`, `swap` gives a different matrix with the same
+off-diagonal labels. Renaming preserves signedness, stability, `exchange` and `oddSigns`.
+If `p != m`, apply `parity_restore`. -/
 theorem parity_iff (g : Signed G d) (a : Stable G d f p m)
     (x : exchange G) (o : oddSigns G) :
     (∀ H, Signed H d → Stable H d f p m → exchange H → oddSigns H →

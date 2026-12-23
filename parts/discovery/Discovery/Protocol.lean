@@ -28,24 +28,23 @@ to trial.
 Idea of the argument. If n > e + 2 t then the erased and the two replaced sets together cover fewer
 than n trials, so some trial is untouched; there the shared reading is explained by both hypotheses.
 If n <= e + 2 t, the budget can cover every trial: erase E, let x's explanation drop the trials of
-B, z's those of C, and let the reading be z's in B and x's elsewhere. Each hypothesis is then
-explained by that record outside its own dropped set. Combined with the one-trial theorems this
-reduces Robust to a count plus Separates.
+B, z's those of C, and use z's reading on B and x's elsewhere. Each
+hypothesis then explains the record outside E and its own dropped set.
+The one-trial results reduce Robust to a count plus Separates.
 
-Comparison with the literature. The counting is the unique-decoding condition for errors and
-erasures. [Blaum2019], Problem 1.1.3 and its solution (Section 1.1), show that a code of minimum
-distance d corrects s errors together with t erasures when 2 s + t <= d - 1, by observing that two
-codewords can differ only inside the erased set and the two error sets. Here the trials are the
-coordinates and when n > e + 2 t a collision must leave an untouched trial, whose reading is
-compatible with both hypotheses. The forward implication uses Blaum's union-bound argument with
-compatibility in place of equality of symbols; the converse here uses a budget split and an explicit
-common record. The combination with the calibration thresholds `Separates` of the three-state ring
-model is specific to this development; we did not find it stated in the sources consulted. Scope:
-`Robust` says no common record exists (the states are distinguishable in principle); it does not
-give a decoding algorithm.
+A code of minimum Hamming distance d corrects e erasures and t errors
+if e + 2 t < d [Blaum2019]. Two codewords that explain the same received
+record must agree outside the erased positions and both error sets.
+Here the trials are the coordinates. If n > e + 2 t, a collision must
+leave a trial whose reading is compatible with both hypotheses.
+The converse constructs one common record by splitting the budget.
+`Robust` expresses distinguishability in principle. A decoding algorithm
+would require a further construction.
 
 References
-[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes", arXiv:1908.09903 (2019). -/
+[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes",
+  arXiv:1908.09903v1, 2019. Section 1.1, Problem 1.1.3 and its solution,
+  PDF pp. 5-6. https://arxiv.org/pdf/1908.09903v1 -/
 noncomputable section
 open Finset
 namespace Discovery
@@ -94,9 +93,9 @@ theorem trial_iff {R : α → β → Prop} {x z : α} (hx : ∃ y, R x y) (hz : 
       obtain ⟨v,hv⟩ := hz
       obtain ⟨E,B,C,hE,hB,hC,cover⟩ :=
         split_budget (show (univ : Finset (Fin n)).card ≤ e+2*t by simpa)
-      -- Take the reading v (what z would give) on B and u (what x would give) elsewhere. Then x is
-      -- explained outside E and B. A trial outside E and C lies in B, because the three sets cover
-      -- everything, and there the reading v is z's.
+      -- Use z's reading v on B and x's reading u elsewhere. Then x explains
+      -- the record outside E and B. Every trial outside E and C lies in B,
+      -- so z explains the record there.
       refine ⟨E,B,C,hE,hB,hC,fun i => if i ∈ B then v else u,?_,?_⟩
       · exact fun i _ a => by simpa only [if_neg a] using hu
       · intro i a b
@@ -141,10 +140,12 @@ theorem robust_iff (v : State → Jet) (he : 0 ≤ ε) :
   · rintro ⟨a,b⟩ i j ne h
     exact ((test i j).mp h).elim (not_le.mpr a) (b i j ne)
 
-/-- The full experimental design threshold, including the equality cases. Hypotheses: K > 0 and 0 <= eps
-< 1. Conclusion: a pulse angle u with cosine in [0, 1) makes the design Robust exactly when e + 2 t < n
-and stretch(eps)^4 < (1 + best)/(1 - best). This is the full design threshold, with the equality case
-excluded by the strict inequality: the best single trial angle `bestAngle` is optimal. -/
+/-- For K > 0 and 0 <= eps < 1 there exists a pulse with 0 <= cos u < 1
+making the design Robust exactly when e + 2 t < n and
+stretch(eps)^4 < (1 + best)/(1 - best). Equality at either threshold
+fails. Within this cosine range, `optimal` gives the optimality of
+`bestAngle` for one trial. Angles outside the range can do better,
+as `wide_robust` shows. -/
 theorem optimal_robust (hk : 0 < K) (he : 0 ≤ ε) (le : ε < 1) :
     (∃ u, 0 ≤ cos u ∧ cos u < 1 ∧ Robust (pulse K u) ε n e t) ↔
       e+2*t < n ∧ stretch ε ^ 4 < (1+best)/(1-best) := by

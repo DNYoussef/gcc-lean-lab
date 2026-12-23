@@ -5,11 +5,34 @@ import Synergetics.FoldMotionTheorem
 
 The four affine weights of a point in vMFC are x-y, 2(y-z),
 3(1-x-y), and 2(x+y+z-1). Vanishing of one weight selects a face.
+
+In a simplex, a point is on a facet exactly when its
+corresponding barycentric coordinate is zero. See
+[GallierQuaintance2017], Section 6.1, pp. 107-108.
+
+Here `weights` reconstructs the point from four explicit
+affine functions. Positive weights place it in an open
+subset of the solid. A supporting plane puts each entire
+panel on the frontier. Together these facts identify the
+ambient topological boundary, so `a_module_fold` ends
+exactly on that boundary. The net is [Fuller1997],
+Figure 913.01 C.
+
+References
+[GallierQuaintance2017] Jean Gallier and Jocelyn Quaintance.
+Notes on Convex Sets, Polytopes, Polyhedra, Combinatorial Topology, Voronoi Diagrams and
+Delaunay Triangulations.
+University of Pennsylvania, 2017.
+
+[Fuller1997] R. Buckminster Fuller with E. J. Applewhite.
+Synergetics: Explorations in the Geometry of Thinking.
+Estate of R. Buckminster Fuller, electronic edition, 1997.
 -/
 set_option autoImplicit false
 namespace Synergetics.Origami.Net.Motion
 noncomputable section
 
+/-- An affine functional nonpositive at all four corners remains nonpositive on their convex hull. -/
 private theorem hull_side (l : Plane) {a b c d : Point}
     (ha : value l a ≤ 0) (hb : value l b ≤ 0)
     (hc : value l c ≤ 0) (hd : value l d ≤ 0) :
@@ -33,6 +56,7 @@ private theorem hull_side (l : Plane) {a b c d : Point}
   rw [e]
   exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos hr hx) (mul_nonpos_of_nonneg_of_nonpos hs hy)
 
+/-- Three zero values and a strictly negative fourth put the whole triangular panel on the frontier. -/
 private theorem exposed (l : Plane) {a b c d : Point}
     (ha : value l a = 0) (hb : value l b = 0)
     (hc : value l c = 0) (hd : value l d < 0) :
@@ -43,6 +67,7 @@ private theorem exposed (l : Plane) {a b c d : Point}
     simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hx ⊢
     tauto
   intro hi
+  -- An interior point must give a strict inequality because the fourth vertex does.
   have hs := support_strict l (interior_subset_intrinsicInterior hi)
     (hull_side l ha.le hb.le hc.le hd.le) ⟨d,subset_convexHull ℝ _ (by simp),hd⟩
   have hn := support_weak (-l) (a := a) (b := b) (c := c)
@@ -51,6 +76,7 @@ private theorem exposed (l : Plane) {a b c d : Point}
   rw [value_neg] at hn
   linarith
 
+/-- A convex combination of three vertices belongs to their closed triangle. -/
 private theorem panel_of_combo {x y z p : Point} (a b c : ℝ)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a+b+c = 1)
     (e : a • x + b • y + c • z = p) : p ∈ panel x y z := by
@@ -67,11 +93,16 @@ private theorem panel_of_combo {x y z p : Point} (a b c : ℝ)
   · rw [Fin.sum_univ_three]
     exact e
 
+/-- Affine weight of the vertex v. -/
 private def av (p : Point) := p 0-p 1
+/-- Affine weight of the midpoint M. -/
 private def am (p : Point) := 2*(p 1-p 2)
+/-- Affine weight of the face center F. -/
 private def af (p : Point) := 3*(1-p 0-p 1)
+/-- Affine weight of the center C. -/
 private def ac (p : Point) := 2*(p 0+p 1+p 2-1)
 
+/-- The four weights sum to one and their weighted average is the original point. -/
 private theorem weights (p : Point) :
     av p + am p + af p + ac p = 1 ∧
     av p • v + am p • M + af p • F + ac p • C = p := by
@@ -84,10 +115,12 @@ private theorem weights (p : Point) :
     norm_num [av,am,af,ac,v,M,F,C,Mite.m,Flags.mid,w,Mite.diag,Matrix.cons_val_two] <;> ring_nf
   rfl
 
+/-- All four weights are nonnegative on the tetrahedral hull. -/
 private theorem weights_nonneg {p : Point} (hp : p ∈ hull v M F C) :
     0 ≤ av p ∧ 0 ≤ am p ∧ 0 ≤ af p ∧ 0 ≤ ac p := by
   have aux (l : Plane) (ha : value l v ≤ 0) (hb : value l M ≤ 0)
       (hc : value l F ≤ 0) (hd : value l C ≤ 0) := hull_side l ha hb hc hd p hp
+  -- Apply the half-space test to the negative of each weight up to a positive scale.
   refine ⟨?_,?_,?_,?_⟩
   · have h : value (-1,1,0,0) p ≤ 0 := by
       apply aux <;> norm_num [value,v,M,F,C,Mite.m,Flags.mid,w,Mite.diag,Matrix.cons_val_two]
@@ -110,6 +143,7 @@ private theorem weights_nonneg {p : Point} (hp : p ∈ hull v M F C) :
     norm_num [value] at h
     linarith
 
+/-- Strictly positive weights place the point in the ambient interior. -/
 private theorem weights_pos {p : Point} (hp : 0 < av p ∧ 0 < am p ∧ 0 < af p ∧ 0 < ac p) :
     p ∈ interior (hull v M F C) := by
   let U := {q : Point | 0 < av q ∧ 0 < am q ∧ 0 < af q ∧ 0 < ac q}
@@ -120,6 +154,7 @@ private theorem weights_pos {p : Point} (hp : 0 < av p ∧ 0 < am p ∧ 0 < af p
     have h₄ : Continuous ac := by unfold ac; fun_prop
     exact (isOpen_lt continuous_const h₁).inter ((isOpen_lt continuous_const h₂).inter
       ((isOpen_lt continuous_const h₃).inter (isOpen_lt continuous_const h₄)))
+  -- Every point of this open set is reconstructed by a convex combination of the vertices.
   refine interior_maximal (t := U) ?_ ho hp
   rintro q ⟨a,b,c,d⟩
   apply mem_convexHull_of_exists_fintype ![av q,am q,af q,ac q] ![v,M,F,C]
@@ -136,6 +171,7 @@ private theorem weights_pos {p : Point} (hp : 0 < av p ∧ 0 < am p ∧ 0 < af p
   · rw [Fin.sum_univ_four]
     exact (weights q).2
 
+/-- Every frontier point lies on at least one of the four closed triangular panels. -/
 private theorem boundary_subset :
     frontier (hull v M F C) ⊆ panel v F M ∪ (panel v M C ∪ (panel C F v ∪ panel C M F)) := by
   have hclosed : IsClosed (hull v M F C) :=
@@ -144,6 +180,7 @@ private theorem boundary_subset :
   rw [hclosed.closure_eq] at hp
   obtain ⟨a,b,c,d⟩ := weights_nonneg hp
   obtain ⟨s,e⟩ := weights p
+  -- Test each possible missing vertex. If none is missing, positivity contradicts frontier membership.
   rcases eq_or_lt_of_le d with u|u
   · left
     apply panel_of_combo _ _ _ a c b (by linarith)
@@ -172,6 +209,7 @@ boundary of the same A₂ whose relative volume is one twenty-fourth. -/
 theorem final_frontier : fold 1 '' sheet = frontier Mite.A₂ := by
   rw [closed_surface,← spatial_module.1]
   refine Set.Subset.antisymm ?_ boundary_subset
+  -- Reorder the hull for each panel to put its omitted vertex last in the supporting-plane test.
   apply Set.union_subset
   · have h : hull v M F C = hull v F M C := by
       unfold hull

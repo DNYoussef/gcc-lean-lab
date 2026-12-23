@@ -3,11 +3,13 @@ import Bridge.Readout
 /-! Exact threshold for noise on the calibrated scalar: the known baseline minus the
 raw reading, divided by log t. -/
 /-!
-What this file proves, in plain words. For `t > 1` the calibrated score is the score divided
-by `log t`. The raw reading is a known baseline minus the score, so the calibrated score is
-also the baseline minus the raw reading, divided by `log t`. For a pair of distinct vectors
-it is one of four code values 0, 1, 12, 27, and every one occurs (`calibrated_range`).
-Suppose the calibrated value may be off by an absolute error `a` plus a relative error `r`
+What this file proves. For `t > 1`, the calibrated score is the score divided by `log t`.
+Equivalently, subtract the raw reading from the known baseline and divide by `log t`.
+For 240 unit vectors in R^8 with inner product at most 1/2 between distinct indices, the
+values on distinct pairs are exactly 0, 1, 12 and 27. Each occurs (`calibrated_range`).
+
+The interval test itself is independent of the vector family. Suppose the reported value
+may be off by an absolute error `a` plus a relative error `r`
 times its true value, as in `Observations.Noise`. Then all four values are pairwise
 distinguishable iff `2a + r < 1` and `2a + 39r < 15` (`threshold`), for `a, r >= 0`.
 

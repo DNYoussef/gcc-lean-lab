@@ -20,8 +20,10 @@ velocity `x` to `log ((1 + x) / (1 - x))`, is twice the rapidity; (3) `rapid` is
 for `y' = 1 - y^2` (and the sigmoidal inverse for `y' = (1 - y^2) / 2`); (4) every global
 solution of `y' = (1 - y^2) / 2` in `(-1, 1)` is `sigmoidal (t + c)`; (5) placing a velocity `x`
 on a diameter of the unit disk with unit direction `u`, GK sigmoidal addition of velocities
-corresponds to Moebius gyroaddition of the points; (6) a solution of `y' = 1 - y^2` on
-`[s, t]` that stays in `(-1, 1)` satisfies `y t = (y s + tanh (t - s)) / (1 + y s * tanh (t - s))`.
+corresponds to Moebius gyroaddition of the points. (6) Suppose `s <= t`,
+and assume y stays in `(-1, 1)` on `[s, t]` and has two-sided derivative
+`1 - y^2` at each point, including the endpoints. Then
+`y t = (y s + tanh (t - s)) / (1 + y s * tanh (t - s))`.
 
 Idea of the argument. The chart is the antiderivative of `1 / (1 - y^2)`, and the one
 log-ratio derivative `hasDerivAt_logRatio` gives all three versions up to the factors 1/2
@@ -32,32 +34,21 @@ the disk addition formula sends `u * x` and `u * y` to `u * (x + y) / (1 + x * y
 numerator is `u * (x + y)`, and `conj (u * x) * (u * y) = x * y` because `conj u * u = 1`. Taking
 `x = tanh r` and `y = tanh s` makes this `u * tanh (r + s)` by the addition formula for `tanh`.
 
-Published formulas for rapidity and disk addition. Rapidity as `artanh (v / c)` and the fact that it adds
-under velocity composition, with `tanh` of a sum giving the relativistic velocity formula, are
-standard ([WikiRapidity2026], lead and the section on velocity addition; [Lawson2022],
-Sect. 4.1, Eq. (4.22) and Problem 4.4, where `c tanh` is the isomorphism from `(R, +)` to
-the signed velocities in `(-c, c)` with the velocity-addition law; the problem asks the reader to prove
-this). The page
-[WikiGyrovector2026] (Sect. 2.3 and
-2.4) gives Moebius addition on the disk and says Moebius and Einstein addition agree on
-parallel vectors. So (1), the `tanh` addition law used in (6), and the idea behind (5) are known in
-substance. We did not find (2) to (4), (5) in this exact form, or (6), the flow of
-`y' = 1 - y^2`, tying `artanh` to the GK sigmoidal scale and to the ODE, stated in the
-sources consulted. Our route to the flow formula is: chart
-increment equals elapsed time, then undo `artanh` with `tanh`, then add. We read no
-published proof of that chain, so its comparison is open.
+[Lawson2022, equation (4.22)] gives the one-dimensional velocity law.
+Problem 4.4 asks the reader to show that c times the hyperbolic tangent
+transports addition to that law. Take c equal to one and invert to obtain
+rapidity. For the disk compare [Suksumran2021, equation (3.13)]. Along a
+diameter the conjugate product reduces to the product of signed coordinates.
+The Lean argument then uses the factor of two in the sigmoidal inverse and
+the elapsed-time identity for the differential equation.
 
-References.
+References
 
-* [WikiRapidity2026] Wikipedia contributors, "Rapidity", Wikipedia, page read 2026-12-17
-  (no identifier). Lead: rapidity is `artanh (v / c)`; section on velocity addition: rapidities
-  add and `tanh` of a sum gives the velocity law.
-* [Lawson2022] Jimmie Lawson, "Special Relativity, Einstein Velocity Addition, and
-  Gyrogroups: An Introduction", arXiv:2202.08204, 2022. Sect. 4.1 (one-dimensional addition,
-  Eq. 4.22) and Problem 4.4 (section read).
-* [WikiGyrovector2026] Wikipedia contributors, "Gyrovector space", Wikipedia, page read
-  2026-12-17 (no identifier). Sect. 2.3: Moebius addition on the disk; Sect. 2.4: Moebius and
-  Einstein agree on parallel vectors.
+* [Lawson2022] J. Lawson, "Special Relativity, Einstein Velocity Addition, and
+  Gyrogroups: An Introduction", arXiv:2202.08204v1, 2022. Section 4.1,
+  equation (4.22) and Problem 4.4 on p. 24.
+* [Suksumran2021] T. Suksumran, "Geometry of gyrogroups via Klein's approach",
+  arXiv:2109.02105v1, 2021. Equation (3.13) on p. 12.
 -/
 
 noncomputable section
@@ -157,8 +148,9 @@ theorem toDisk_add (u : Synergetics.Gyro.Heading) (x y : GK.SigmoidRealm) :
   linarith
 
 /-- The flow of `y' = 1 - y ^ 2` in `(-1, 1)`, in closed form:
-`y t = (y s + tanh (t - s)) / (1 + y s tanh (t - s))`. The solution must stay in `(-1, 1)`
-on `[s, t]` and solve the equation there. -/
+`y t = (y s + tanh (t - s)) / (1 + y s tanh (t - s))`. Assume `s <= t`.
+On `[s, t]` the solution must stay in `(-1, 1)` and satisfy the equation
+with a two-sided derivative at every point, including both endpoints. -/
 theorem rapidity_flow {y : Real -> Real} {s t : Real} (hst : s <= t)
     (hy : forall r, s <= r -> r <= t -> (-1 < y r /\ y r < 1) /\ HasDerivAt y (1 - y r ^ 2) r) :
     y t = (y s + Real.tanh (t - s)) / (1 + y s * Real.tanh (t - s)) := by

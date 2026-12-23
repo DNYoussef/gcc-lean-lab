@@ -45,19 +45,17 @@ Use `HasD` when existence matters.
 
 ## How the route compares with the literature
 
-The definitions are the conjugation recipe of the general calculus: the authors' web site records
-that Sect. 6.8 (pp. 44-45) of [GrossmanKatz1972] describes the general calculus of two generators
-as the classical calculus of `beta^-1 f alpha`, mapped back. Here `coord` forms the real
-function. The generated operations then encode their results. We used the authors' account
-of Section 6.8 and the 1973 review quoted there. We did not consult the book directly.
-Encoding the operations by `Equiv` rather than by partial inverses is a choice of this library:
-a realm that is a type makes `alpha.symm` total.
+[GrossmanKatz1972], Sect. 5.3, p. 34, defines generated arithmetic by decoding the arguments,
+performing real arithmetic and encoding the result. Sect. 6.8, pp. 44-45, defines the real
+function `t |-> beta^-1(f(alpha(t)))` and relates its gradient, derivative, average and integral
+to those of the two-generator calculus by applying `beta`. The book gives the average and
+integral correspondence for star-continuous functions on the interval. Lean uses `coord` for
+the real function and makes `alpha.symm` total on the realm type with `Equiv`.
 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, Pigeon Cove,
-  Massachusetts, 1972 (original publication year), isbn:0912938013 (the authors' web site was
-  read; the book was not opened for this file).
+  Massachusetts, 1972. Fourth printing, July 1978, ISBN 0912938013.
 -/
 noncomputable section
 open MeasureTheory Set Filter Topology
@@ -71,8 +69,9 @@ abbrev Pos := {x : ℝ // 0 < x}
 /-- The identity generator: the ordinary real arithmetic and calculus. -/
 def classical : Scale ℝ := Equiv.refl ℝ
 
-/-- The exponential generator, a bijection from the reals onto the positive reals. It makes
-addition the ordinary product and gives the geometric (multiplicative) calculus. -/
+/-- The exponential generator is a bijection onto the positive reals. Its generated addition
+is ordinary multiplication. Pairing `classical` input with `geometric` output gives the geometric
+calculus. Using `geometric` for input and output gives the bigeometric calculus. -/
 def geometric : Scale Pos where
   toFun x := ⟨Real.exp x, Real.exp_pos x⟩
   invFun y := Real.log y.val

@@ -33,26 +33,27 @@ third child. With r the value at the shared junction and p, q the values at the 
 junctions, the first two tests compare 3 u(v) with 2r + p and 3 u(z) with 2r + q (each is a dual
 radius estimate inside one child). A third test, a side bound inside the third child, compares p
 with q. Adding the three quadratic-in-t inequalities at t, -t, t cancels all three junction
-values and leaves (y - z)^2 <= (10/9)(sum of the three child costs). The three child costs add up
+values and leaves (u(v) - u(z))^2 <= (10/9)(sum of the three child costs).
+The three child costs add up
 to (3/5) of the cost of w (the recursion `cost_next`), which gives the factor 10/9 times
 3/5 = 2/3.
 
 Comparison with the literature. For unit edge resistances, [Creffield2021] (section "Resistance
-scaling", equations (2) to (4)) gives the corner-to-corner resistance (2/3)(5/3)^(j-1) at level j,
+scaling", equation (2)) gives the corner-to-corner resistance (2/3)(5/3)^(j-1) at level j,
 with j = 1 the single triangle. Our level n = j - 1 has all conductances multiplied by (5/3)^n,
 which divides resistances by that factor, so the corner resistance here is 2/3 at every level.
 [CucuringuStrichartz2008] give, for distinct vertices x and y, the formula
 1/R(x, y) = min {E(u) : u(x) = 0, u(y) = 1} (formula (1.1), page 319) and the energy scaling.
-The passages read give no maximum over vertex pairs: [Creffield2021] treats outer corners only.
-That the resistance between ANY two vertices is at most 2/3 (so the diameter equals the corner
-value), proved here by the dual test, was not found stated in the sources consulted. The weaker
-constant 8/3 is
-`GK.EntropyMixing.gasket_osc`. No published proof of the exact diameter was read, so no route
-comparison is made.
+The corner calculation concerns one pair. The variational formula
+applies to each pair separately. To control all pairs in the finite graph, `sharp_osc` uses the dual
+tests above. The field in `extremal_energy` realizes the corner bound and
+`diameter_exact` proves that 2/3 is the best constant at every level.
 
 References
 [Creffield2021] C. E. Creffield, "Fractals on a benchtop: Observing fractal dimension in a
-  resistor network", The Physics Teacher 60 (2022) 410, arXiv:2107.02322.
+  resistor network", The Physics Teacher 60 (2022), 410-413.
+  doi:10.1119/5.0054306. See arXiv:2107.02322v1, "Resistance scaling",
+  equation (2). https://arxiv.org/pdf/2107.02322v1
 [CucuringuStrichartz2008] M. Cucuringu, R. S. Strichartz, "Infinitesimal resistance metrics on
   Sierpinski gasket type fractals", Analysis 28 (2008) 319-331, doi:10.1524/anly.2008.0917. -/
 noncomputable section

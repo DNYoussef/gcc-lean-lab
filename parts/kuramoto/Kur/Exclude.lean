@@ -22,44 +22,47 @@ angular error `eps` per oscillator, bound `0.6839 + (imbalance/n)^2 + 24*eps`.
 
 Idea: a Lagrange multiplier. Stability gives `traceB >= 0` (Kur.Stability), i.e. the sum of
 `A i j*b(cos(theta i - theta j))` is nonnegative, so `W <= sum A i j*(1 + l*b(cos ...))` for
-every `l >= 0`. For the actual phase difference `d`, the weighted term `a*(1 + l*b(cos d))` is at most `F l d`
-(`pair`; it is linear in `a` on `[0,1]`, so the maximum is at an endpoint),
-and when each phase is close to its grid point the cosine is close to the grid cosine, at a
-cost of 12 times the chord distances (the Lipschitz bounds of Kur.Base). Summing over pairs,
-the grid sum is controlled by `grid q l` and the population imbalance (`population`,
-Kur.Population). A multiplier `l` with `grid q l < 0.683877*q` exists for every q >= 2, q != 4
-(`cert`: finite certificates for q <= 60, the integral estimate of Kur.Tail above).
+every `l >= 0`. For the actual phase difference `d`, the weighted term `a*(1 + l*b(cos d))`
+is at most `F l d` since the maximum over `a` in `[0,1]` occurs at an endpoint.
+For the multiplier `0 <= l <= 4` supplied by `cert`, replacing actual angles by grid
+centers costs at most 12 times the sum of their chord errors (`pair`). The factor 12
+uses both `l <= 4` and the Lipschitz constant 3 for `b` on `[-1,1]`. Summing over pairs
+reduces the estimate to `grid q l` and the population imbalance (`population`,
+Kur.Population). For `q >= 2` and `q != 4`, `cert` gives `grid q l < 0.683877*q` by finite
+certificates for `q <= 60` and the integral estimate of Kur.Tail for larger grids.
 
 Comparison with the published route. Yoneda, Tatsukawa and Teramae [YonedaTatsukawaTeramae2021]
 study twisted states on circulant networks with 0/1 couplings. Their Jacobian is circulant, so
 its eigenvalues are Fourier sums, linear in the binary coupling choices; for a fixed size and
 twist, Theorem 1 (Section IV) solves the integer program for the densest circulant that
-stabilizes that twisted state. Their
-Theorem 2 (Section VI, eqs. (43)-(44)) gives the supremum 0.683875... of the connectivity of
-stable nonsynchronous twisted states on simple circulants, approached along N = 19m, p = m as m
-grows and not attained at any finite N. That supremum bounds their class and gives a lower bound
-for the critical connectivity. Our `screen` instead gives, for `n > 0` and any weighted matrix
-with entries in `[0,1]` and a grid labelling, one necessary inequality from the Hessian test in the directions
-`cos theta` and `sin theta` (on a uniform twisted state these are Fourier modes), relaxed with
-a multiplier `l`, with population and displacement error terms. The constant 0.683877 lies just
-above their 0.683875... . They list as open whether non-circulant dense networks do better
-(closing discussion). The bound applies to any labelling for the allowed grid sizes, but gives a
-useful density bound when `(imbalance/n)^2 + 24*cost/n < 0.316123`, so that the right-hand side
-is below 1; the theorem takes the labelling and rotation as inputs and supplies none for an
-arbitrary state. We did not find our weighted-graph,
-any-grid bound stated in the sources consulted. Route verdict: variant in the stability test (for a
-uniform twist, `cos theta` and `sin theta`
-are the real and imaginary parts of one Fourier mode), different in the optimization (integer
-program over couplings versus a multiplier on total weight). This compares the set-up of
-Theorem 1 and eqs. (19)-(24); confidence: medium.
+stabilizes that twisted state. Their connectivity is minimum degree divided by `n-1` (p. 1).
+For a simple regular graph of degree `d` on `n >= 2` vertices, the largest `mu` satisfying
+`Dense A mu` is `d/n` with zero diagonal or `(d+1)/n` after adding a unit diagonal. The
+diagonal leaves phase differences on distinct pairs unchanged and contributes zero to the
+energy and Hessian. Both density conventions differ from `d/(n-1)` by at most `1/n`.
+The comparison of constants below is therefore a limiting one.
+Their Theorem 2 (Section VI, p. 6, eqs. (43)-(44)) gives the supremum 0.683875... for
+nonsynchronous twists on simple circulants under strict linear stability modulo rotation.
+The Jacobian has one zero eigenvalue from common rotation and all other eigenvalues must be
+negative (Section II.B, p. 2, and Section IV, p. 3). The supremum is approached along
+`N = 19m`, `p = m` and is not attained at finite `N`. It gives a lower bound for critical
+connectivity. Here `Stable` requires a nonnegative Hessian and allows additional zero modes.
+
+Here `screen` applies for `n > 0` to Hessian-stable states of weighted matrices with entries
+in `[0,1]` and any labelling on a grid of `q >= 2` points with `q != 4`. It uses the Hessian
+in the directions `cos theta` and `sin theta`, the real and imaginary parts of a Fourier mode
+for a uniform twist. The multiplier bounds the total weight with population and displacement
+errors. Its constant 0.683877 is slightly above the limiting value in (44). At a local
+minimum, `exclusion` gives a density bound below one whenever
+`(imbalance/n)^2 + 24*cost/n < 0.316123`. The labelling and rotation are inputs. The paper
+optimizes over binary circulant couplings (Section IV, Theorem 1).
 
 References.
 [YonedaTatsukawaTeramae2021] R. Yoneda, T. Tatsukawa and J.-n. Teramae, "The lower bound of the
-network connectivity guaranteeing in-phase synchronization", arXiv:2104.05954, 2021.
+network connectivity guaranteeing in-phase synchronization", arXiv:2104.05954 v2, 2021.
 
 Scope note: the published value is in doi:10.1063/5.0054271 (arXiv:2104.05954). It is for stable
-nonsynchronous twisted states on circulants. A converse of this kind for grid labellings on every
-weighted graph we did not find stated in the sources consulted (parts/kuramoto/REFERENCES.md).
+nonsynchronous twisted states on circulants with strict linear stability modulo rotation.
 -/
 
 noncomputable section
@@ -97,7 +100,8 @@ theorem move (x y : ℝ) : displacement (x-y) ≤ displacement x + displacement 
 centres `c, d` and rotation `o`:
 `a + l*a*b(cos(x-y)) <= F l (c-d) + 12*displacement(x-o-c) + 12*displacement(y-o-d)`.
 Reason: `a*(1 + l*b(cos(x-y))) <= max 0 (1 + l*b(cos(x-y)))` for `a` in `[0,1]`; the cosine
-moves by at most the two chord errors (`cosdiff`, `move`), `b` is 3-Lipschitz (`bLip`) and `l <= 4`. -/
+moves by at most the two chord errors (`cosdiff`, `move`). The values `cos (x-y)` and `cos (c-d)`
+lie in `[-1,1]`, where `b` is 3-Lipschitz (`bLip`). The bound `l <= 4` gives the factor 12. -/
 theorem pair {l : ℝ} (hl : 0 ≤ l) (hu : l ≤ 4) {a : ℝ} (ha : 0 ≤ a ∧ a ≤ 1)
     (x y c d o : ℝ) :
     a + l*(a*b (cos (x-y))) ≤ F l (c-d) +

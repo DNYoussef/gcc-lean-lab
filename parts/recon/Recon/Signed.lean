@@ -1,16 +1,17 @@
 import Mathlib
 
-/-! Intrinsic reconstruction. Gram entries are scaled to ±1 on
-the two signed relations. The diagonal magnitude may exceed 1.
+/-! Intrinsic reconstruction. The two signed levels are 1 and -1.
+The diagonal value `d` must exceed 1.
 
 What this file proves, in plain words. A "Gram matrix" here is any table `G i j` of real numbers
 indexed by a type `I` (the entry stands for the inner product of vector `i` and vector `j`).
 `Signed G d` says that `G` looks like the Gram matrix of a configuration closed under negation: the
 diagonal is `d > 1`; `G` is symmetric; every off-diagonal entry is `-d`, `-1`, `0` or `1`; every
 index has an "opposite" whose row is the negative of its row; two distinct indices that are not
-opposite have a common index at level 1 (`meet`); and some pair is at level 1 (`live`). The type A
-roots (`Recon.A`, `d = 2`) and the 240 roots of E8, scaled to unit length and with inner products
-doubled (`Recon.Eight`, `d = 2`), are examples. A readout `f : R -> T` is applied to the entries.
+opposite have a common index at level 1 (`meet`), and some pair is at level 1 (`live`).
+Examples with `d = 2` are the type A roots on at least four letters (`Recon.A`) and the
+240 unit-normalized E8 roots with doubled inner products (`Recon.Eight`). Apply a readout
+`f : R -> T` to the entries.
 The main theorem `classification` says: `f` identifies `G` (every signed `H` with the same `d` and
 the same `f`-values off the diagonal equals `G`) if and only if `f 1 != f (-1)`, that is, if and
 only if `f` tells the two signed levels apart. The "if" half is `restore`, the "only if" half
@@ -28,20 +29,21 @@ have no common neighbour in that graph (`absent`, which uses `meet`). So the opp
 for `G` and `H`, hence so do the pairs at level `t`, and the opposite `k` of `i`, whose entries are
 `G k j = - G i j`, settles the sign of the remaining entries (`restore`).
 
-Route compared with the literature. In a configuration closed under negation, exchanging the two
-labels `i` and `j` of an opposite pair replaces both of their vectors by their negatives. Switching
-a vertex set of a graph corresponds to replacing the vectors of that set by their antipodes, which
-flips exactly the inner products between the set and its complement [Nozaki2009] (Section 2.1, HTML
-version read), negating the entries across the cut. Exchanging the opposite pair `i`, `j` is the
-same sign change on the pair `{i, j}`: the entry of the pair itself and the diagonal are unchanged,
-and a crossing entry of 0 stays 0, so the level-1 contact graph changes only at the crossing
-edges. We did not find
-the classification of which readouts of the entries identify a signed matrix in the sources
-consulted, and we read no published proof of it.
+Comparison with the literature. [Nozaki2009], section 2.1, pp. 2-3, describes Seidel
+switching. In the matrix with zero diagonal, -1 on edges and 1 on nonedges between
+distinct vertices, switching negates entries across a cut. Every crossing pair changes
+adjacency. In the equiangular line representation this replaces the selected vectors by
+their negatives.
+
+Exchanging two opposite labels in `obstruction` also negates the crossing entries, with
+the pair of labels on one side of the cut. Here the contact graph uses level 1 for an
+edge. Crossing entries of 1 cease to be edges, those of -1 become edges, and zeros stay
+zero and remain nonedges. No crossing entry can be `-d`, since negating it would put `d`
+off the diagonal. The comparison concerns the sign change across the cut.
 
 References.
 [Nozaki2009] H. Nozaki, "Geometrical approach to Seidel's switching for strongly regular graphs",
-arXiv:0909.2603, 2009.
+arXiv:0909.2603 v2, 2010 (first submitted 2009).
 -/
 noncomputable section
 namespace Recon

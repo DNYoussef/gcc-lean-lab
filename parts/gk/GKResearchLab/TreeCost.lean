@@ -1,5 +1,25 @@
 import GKResearchLab.UniformScore
 
+/-!
+# Cheapest connections through sorted points
+
+For sorted locations, the path joining consecutive labels attains minimum
+total transformed length even among connected multigraphs. Two different
+labels may occupy the same location. A general comparison is the theorem on
+safe edges in Jessica Su, Stanford CS161, Lecture 15, Minimum Spanning Trees, Section 1.2,
+https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture15.pdf
+At a cut between a prefix and the rest of a complete graph on the sorted
+labels, the edge between consecutive labels has minimum weight across the cut.
+This remains true with ties because the length transform is nondecreasing.
+
+Here `path_le` works directly by contraction. The removed edge costs at
+least as much as the last consecutive gap, and contracting it cannot increase
+the cost of any retained edge. The induction bounds every connected competitor.
+The last theorem applies the spacing result to prefixes of one independent
+uniform sequence. For the role of the normalization see the discussion of
+Schweinhart's Counterexample 4 in GKLogMetric.lean.
+-/
+
 open GK.LogMetric Set
 noncomputable section
 namespace GapVolume
@@ -14,12 +34,15 @@ def Connects (n : Nat) (edges : Finset Nat) (u v : Nat -> Nat) : Prop :=
       (forall e, Membership.mem edges e -> Iff (P (u e)) (P (v e))) ->
       forall k, k <= n -> P k)
 
+/-- Sum the cost of each edge label once, including parallel edges. -/
 def cost (x : Nat -> Real) (edges : Finset Nat) (u v : Nat -> Nat) :=
   edges.sum (fun e => rho (x (v e)) (x (u e)))
 
+/-- Cost of the n consecutive gaps among the first n + 1 sorted locations. -/
 def pathCost (n : Nat) (x : Nat -> Real) : Real :=
   (Finset.range n).sum (fun i => phi (spacing x i))
 
+/-- Following consecutive indices connects every vertex to zero. -/
 lemma path_connects (n : Nat) : Connects n (Finset.range n) id Nat.succ := by
   constructor
   case left =>
@@ -43,6 +66,7 @@ theorem path_le (n : Nat) (x : Nat -> Real) (m : MonotoneOn x (Iic n))
     simp only [pathCost, Finset.range_zero, Finset.sum_empty, cost]
     exact Finset.sum_nonneg fun _ _ => rho_nonneg _ _
   | succ n ih =>
+    -- Exclude loops. Otherwise the final vertex could be its own proposed neighbor.
     let inc := edges.filter (fun e => And (u e <= n) (v e = n + 1))
     have live : inc.Nonempty := by
       by_contra empty
@@ -59,6 +83,7 @@ theorem path_le (n : Nat) (x : Nat -> Real) (m : MonotoneOn x (Iic n))
     have ha := prop.1
     have hmax := prop.2
     have info := Finset.mem_filter.mp ha
+    -- Contract to the greatest adjacent index below the final one.
     let c := fun i => if i = n+1 then u a else i
     have ca : c (u a) = c (v a) := by simp [c, info.2.2]
     have bounds (e : Nat) (he : Membership.mem edges e) :
@@ -99,6 +124,7 @@ theorem path_le (n : Nat) (x : Nat -> Real) (m : MonotoneOn x (Iic n))
         have h2 : c (v e) <= v e := by unfold c; split <;> omega
         rw [h1]
         linarith [mon _ _ h2 h.2]
+    -- The removed edge spans at least the last gap, even with repeated locations.
     have last : phi (spacing x n) <= rho (x (v a)) (x (u a)) := by
       rw [rho, info.2.2, spacing, abs_of_nonneg (sub_nonneg.mpr (mon _ _ (by omega) le_rfl))]
       exact phi_mono (sub_nonneg.mpr (mon _ _ (by omega) le_rfl))
@@ -109,10 +135,12 @@ theorem path_le (n : Nat) (x : Nat -> Real) (m : MonotoneOn x (Iic n))
     rw [pathCost, Finset.sum_range_succ]
     exact r
 
+/-- Costs attainable on the labels from zero through n. -/
 def costs (n : Nat) (x : Nat -> Real) : Set Real :=
   {r | Exists fun edges => Exists fun u => Exists fun v =>
     And (Connects n edges u v) (r = cost x edges u v)}
 
+/-- Consecutive edges attain the least cost. Several minimizers may exist. -/
 theorem least_path (n : Nat) (x : Nat -> Real) (m : MonotoneOn x (Iic n)) :
     IsLeast (costs n x) (pathCost n x) := by
   constructor
@@ -141,6 +169,7 @@ theorem least_path (n : Nat) (x : Nat -> Real) (m : MonotoneOn x (Iic n)) :
 def minLength {n : Nat} (x : Row n) : Real :=
   Real.sqrt n * sInf (costs (n - 1) (extend (sorted x))) / n
 
+/-- With the normalization built into both quantities, the minimum equals the gap score. -/
 theorem minLength_eq {n : Nat} (x : Row n) :
     minLength x = score n (spacing (extend (sorted x))) := by
   cases n with
@@ -158,6 +187,8 @@ theorem minLength_eq {n : Nat} (x : Row n) :
     simp only [score, Nat.succ_sub_one, pathCost, scaled, Finset.mul_sum]
 
 open MeasureTheory Set Filter
+/-- No proposed function L is an almost sure limit for the normalized minimum
+on prefixes of an independent sequence of uniform points in the unit interval. -/
 theorem iid_minLength {W : Type} [MeasurableSpace W] {mu : Measure W}
     [IsProbabilityMeasure mu] (x : Nat -> W -> Real)
     (hi : ProbabilityTheory.iIndepFun x mu)

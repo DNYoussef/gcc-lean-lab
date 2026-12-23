@@ -31,16 +31,10 @@ Sanity check, not a proof: W(t) = 1 / (t (log (A/t))^p) has elasticity -1 + p / 
 so logCorrection = p exactly, and it is integrable at 0 exactly when p > 1, as in the usual
 comparison integral of ds / s^p after the substitution s = log (A/t).
 
-Known or not. The mean value step is the same device as in `accumulation_identity` of
-`GKResearchBridges`, with the extra weight log A - log t. We searched for a published
-statement of a logarithmic refinement of this kind (integrability at growth exponent one
-from an elasticity bound, a Karamata-type bound for regularly varying functions, estimates of
-integrals from lower bounds on t W'/W) and did not find this stated in the sources consulted;
-the search included Karamata-type integral estimates and a page on slowly varying functions,
-and no published statement or proof of the all-cutoff bound used here was identified. The
-route is therefore recorded as no published proof read. Caution: the sanity-check family
-above is the Bertrand (logarithmic) integral test, which is classical, and the bound sits close to
-it, so we claim nothing new for the comparison itself.
+Proof comparison. The mean value step uses the device in `accumulation_identity` of
+`GKResearchBridges`, with the extra weight log A - log t. No published proof of the bound
+for all cutoffs was read. The example above is the classical Bertrand logarithmic integral
+test. The comparison makes no claim of priority.
 
 References
 [WikiMVT2026] Wikipedia contributors, "Mean value theorem", section "Cauchy's mean value

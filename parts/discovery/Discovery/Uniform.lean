@@ -11,10 +11,12 @@ all pairs (`Controls`) when (h i - h j)^2 <= C E(h) for every potential h and ve
 i, j. On a connected network with nonnegative conductances and at least two vertices,
 `diameter_spec` in `Discovery.Resistance` shows that these C are exactly those at least the
 resistance diameter. Below, all conductances and C are assumed nonnegative.
-* `spread_on`, `spread`: for two vertices i, j and any 0 < delta < 1 there is a law with
-  positive mass at every vertex whose variance satisfies 4 Var(h) >= (1 - delta)(h i - h j)^2
-  for every h. It starts with delta times the uniform law and adds (1 - delta)/2 at i and
-  again at j (both additions go to one vertex if i = j).
+* For i and j in a finite set s and 0 < delta < 1, `spread_on` gives weights
+  positive everywhere whose restriction to s sums to 1. The variance on s
+  satisfies 4 Var(h) >= (1 - delta)(h i - h j)^2 for every h. Each vertex
+  gets delta divided by the size of s. The construction adds (1 - delta)/2
+  at i and again at j, even if i = j. Only weights on s enter this law.
+  Taking s to be the whole finite vertex set gives `spread`.
 * `uniform_upper`: if C controls all pairs, then 8 H <= C D for every law and density, and
   equality forces H = 0 (this is `network` with the whole vertex set; the law may give zero
   mass to some vertices).
@@ -36,21 +38,23 @@ bound forces 4 Var(h) <= C E(h) for the chosen law. Choosing the law with `sprea
 variance at least (1 - delta)/4 of (h i - h j)^2, which gives the pair inequality up to a factor
 1 - delta, for every 0 < delta < 1, and `close_order` lets delta tend to 0.
 
-Comparison with the literature. For one edge of conductance c, the sharp rate uniform over
-laws is 8c; this agrees with the symmetric equality case of Example 3.9 in [BobkovTetali2006]
-after converting to the D/H normalization (see `Discovery.SharpLSI`). The linearization
-step is the idea of Proposition 3.5 of that paper, where an inequality is applied to
-1 + f/n with n growing to show that every modified log-Sobolev constant is at most the
-spectral gap. Our variant chooses the law as well as the test density: the variance is at
-least (1 - delta) times the variance of the half-half law on the chosen pair, which tends to
-(h i - h j)^2/4 as delta tends to zero. The resulting description of the best uniform
-constant as 8 over the resistance diameter we did not find stated in the sources consulted.
+For a network of two vertices joined by a single edge of conductance
+c > 0 the resistance diameter is 1/c. Thus the sharp rate uniform over
+laws in `Discovery.SharpRate` is 8c. To compare the balanced law, set
+both jump probabilities to 1 in [BobkovTetali2006, Example 3.9, p. 13].
+Their edge coefficient is then 1/2 and the modified constant rho_0 is
+2. By (3.3) on p. 9 the optimal D/H rate is 2 rho_0 = 4. Multiplying
+that form by 2c gives conductance c and rate 8c.
+
+The proof of Proposition 3.5 on p. 10 tests (3.3)-(3.5) on f/n for a
+fixed law as n grows. Here `spread` also varies the law. Its variance
+lower bound tends to the half-half variance (h i - h j)^2 / 4.
 
 References
 [BobkovTetali2006] S. G. Bobkov and P. Tetali, "Modified Logarithmic Sobolev Inequalities
   in Discrete Settings", J. Theoret. Probab. 19 (2006) 289-336,
-  doi:10.1007/s10959-006-0016-3. Read in full as an author-hosted preprint: Propositions
-  3.5 and 3.6 with proofs, Examples 3.8 and 3.9. -/
+  doi:10.1007/s10959-006-0016-3. Numbering follows the authors' manuscript,
+  pp. 9-10 and 13. https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf -/
 noncomputable section
 namespace Discovery.Entropy
 open Finset Real GK GK.EntropyMixing

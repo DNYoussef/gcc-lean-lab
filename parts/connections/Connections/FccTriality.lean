@@ -11,10 +11,8 @@ What is proved, in plain words. The FCC lattice is the set of integer triples wh
 even. Half the coordinate sum, reduced modulo 3, is an additive map `triality` from the
 lattice to `Z/3`, and it is not zero. Conversely, any additive map to `Z/3` that is
 unchanged by each of the three coordinate half-turns (rotation by 180 degrees about the x, y
-or z axis) is zero. So the nonzero mod-3 label cannot be invariant under all three half-turns; it measures
-the
-coordinate sum, which locates a layer along the direction `(1,1,1)`; triality records the
-layer index modulo 3.
+or z axis) is zero. In particular, the nonzero label depends on the chosen
+layer direction. Along (1,1,1) it records the layer index modulo 3.
 
 Idea of the argument. Division by two is additive on even integers (the two halves of the
 sum add, because no remainder is lost). For the obstruction: a vector `v` plus its three
@@ -22,30 +20,25 @@ half-turn images is the zero vector, since in each coordinate two of the four ve
 the entry and two carry its negative. An invariant additive map `f` sends that relation to
 `4 f(v) = 0`, and in `Z/3` this forces `f(v) = 0` because 4 is a unit there.
 
-Published background on the FCC lattice. The catalogue identifies the lattice `D3` with the
-face-centred cubic lattice ([NebeCatalogue2026], comments field). That `D3` is the even-sum
-integer triples is not stated there. It follows directly: the vectors `(1,1,0)`, `(1,0,1)`,
-`(0,1,1)` have determinant of absolute value 2, so they span an index-2 subgroup of the
-integer triples, and they lie in the even-sum subgroup, which also has index 2, so they span
-it. Face-centred cubic packing consists of triangular layers stacked in the pattern ABCABC, so
-every third layer repeats ([WikiClosePacking2026], section on positioning and spacing). We did
-not find in the sources consulted the explicit identification "the layers perpendicular to
-(1,1,1) are the planes of constant coordinate sum, labelled by half the sum modulo 3". The
-plane `x + y + z = 2k` has label `k` modulo 3. To see the ABC pattern, project the layers
-onto the plane `x + y + z = 0`. Moving up one layer translates the projected lattice by
-`(1/3, 1/3, -2/3)`; one or two such shifts give noninteger coordinates, while three give the
-integer vector `(1, 1, -2)` of the plane lattice. The Lean definition formalizes the label,
-and the projection argument explains its geometric meaning. The invariance obstruction is
-elementary and we did not look for a published form of it.
+The D3 entry in [NebeCatalogue2026] identifies the face-centered cubic
+lattice in COMMENTS. Its BASIS rows are (1,1,0), (1,-1,0) and (0,1,-1).
+Each has even coordinate sum. Their determinant has absolute value two,
+so their integer span has index two in the integer triples. The even-sum
+subgroup also has index two by reducing the sum modulo two. Thus this
+basis spans exactly the group used by `fcc`.
+
+The plane x + y + z = 2k has label k modulo 3. To see the layer pattern,
+project orthogonally onto x + y + z = 0. Translation by (1,1,0) moves up
+one layer. Its projection (1/3,1/3,-2/3) repeats modulo the plane lattice
+after three steps since (1,1,-2) lies in that lattice. One or two steps
+leave noninteger coordinates. This explains the ABC pattern geometrically.
+The Lean declarations concern the additive label and its symmetries.
 
 References.
 
-* [NebeCatalogue2026] Catalogue of Lattices (page hosted at RWTH Aachen by Gabriele Nebe),
-  "The Lattice D3", page read 2026-12-17 (no identifier; catalogue entry only). Comment: this
-  is the face-centred cubic lattice.
-* [WikiClosePacking2026] Wikipedia contributors, "Close-packing of equal spheres", Wikipedia,
-  page read 2026-12-17 (no identifier). Section on positioning and spacing: FCC is ABC ABC
-  stacking.
+* [NebeCatalogue2026] G. Nebe and N. J. A. Sloane, Catalogue of Lattices,
+  "The Lattice D3", BASIS and COMMENTS. RWTH Aachen, entry last modified
+  July 18, 2014 and checked December 23, 2026 (UTC).
 -/
 
 namespace Connections.FccTriality

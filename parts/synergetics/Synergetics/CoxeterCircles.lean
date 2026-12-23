@@ -6,6 +6,35 @@ import Mathlib.Data.Set.Card
 
 We use one integer normal for each antipodal pair of directions. The
 sphere is the round sphere in the original raw Cartesian coordinates.
+
+A cuboctahedron gives 25 central planes. The nine mirrors sort and
+sign the coordinates. They cut the sphere into 48 chambers, as in
+[BowdenEtAl2017], pp. 4-5. The other sixteen planes subdivide each
+chamber. Only four of their signs can vary once the coordinates
+are positive and strictly decreasing.
+
+[Fuller1975], Sections 450.11-16 and 451.01, gives the four families
+of axes and the number of vertices on their equators. Compare
+`directions_on_circles`. The triangle in Figure 453.01 occupies
+one chamber. Here `subdivision` gives seven sign patterns there.
+A segment inside the corresponding cone projects to a path on
+the sphere. Conversely a connected set cannot change signs off
+the circles. Thus `grid_components` counts 336 connected regions.
+Their shapes are a separate question. [FearnleyMoberly2004],
+p. 342, identifies a quadrilateral amid the triangles.
+
+References
+[Fuller1975] R. Buckminster Fuller with E. J. Applewhite.
+Synergetics: Explorations in the Geometry of Thinking.
+Macmillan, 1975. isbn:0-02-541870-X
+
+[BowdenEtAl2017] Laney Bowden, Andrea Haynes, Clayton Shonkwiler and Aaron Shukert.
+Spherical Geometry and the Least Symmetric Triangle.
+Preprint, 2017. arxiv:1708.01559
+
+[FearnleyMoberly2004] Chris Fearnley and Jeannie Moberly.
+Supercircles: Expanding Buckminster Fuller's Foldable Circle Models.
+Bridges Proceedings, pp. 341-342, 2004.
 -/
 
 set_option autoImplicit false
@@ -26,16 +55,22 @@ def rest : List Site :=
   [![1,1,1],![1,1,-1],![1,-1,1],![2,1,1],![2,-1,1],![2,1,-1],![2,-1,-1],
    ![1,2,1],![1,2,-1],![1,1,2],![1,1,-2],![1,-1,2]]
 
+/-- Collect the mirrors, the four planes that cut the open chamber and the remaining planes. -/
 def grid : List Site := mirrors ++ cuts ++ rest
 
+/-- Evaluate the linear form with integer normal `v`. -/
 def value (v : Site) (p : Point) : ℝ := ∑ i, (v i : ℝ) * p i
 
+/-- Intersect the plane through the origin normal to `v` with the sphere. -/
 def circle (v : Site) : Set Point := {p | p ∈ sphere ∧ value v p = 0}
 
+/-- Require every listed form to be nonzero at the point. -/
 def Off (l : List Site) (p : Point) : Prop := ∀ v ∈ l, value v p ≠ 0
 
+/-- Require identical strict signs for all listed forms at two points. -/
 def Same (l : List Site) (p q : Point) : Prop := ∀ v ∈ l, 0 < value v p * value v q
 
+/-- Compute the integer inner product before passing to real coordinates. -/
 def normalDot (u v : Site) : ℤ := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
 
 /-- A strict Gram inequality certifies distinct planes independently of
@@ -45,6 +80,7 @@ theorem distinct_normals : mirrors.length = 9 ∧ grid.length = 25 ∧
     grid.Pairwise (fun u v => normalDot u v ^ 2 < normalDot u u * normalDot v v) := by
   decide +kernel
 
+/-- Count the twelve possible step directions that lie in the plane. -/
 def incident (v : Site) : ℕ :=
   (FCC.moves.filter fun p => decide (normalDot v (FCC.site p) = 0)).length
 
@@ -57,6 +93,7 @@ theorem directions_on_circles :
 
 variable {p q r : Point} {l : List Site}
 
+/-- Moving the point and its normal by the same signed permutation preserves evaluation. -/
 private theorem value_act (g : Signed) (v : Site) (x : Point) :
     value (act g v) (act g x) = value v x := by
   unfold value
@@ -66,9 +103,11 @@ private theorem value_act (g : Signed) (v : Site) (x : Point) :
   simp only [act]
   split <;> simp
 
+/-- Reversing a normal reverses the sign of the form. -/
 private theorem value_neg (v : Site) (x : Point) : value (-v) x = -value v x := by
   simp [value,Finset.sum_neg_distrib]
 
+/-- Require each transformed normal or its negative to occur in the list. -/
 private def Stable (l : List Site) (g : Signed) : Prop :=
   ∀ v ∈ l, act g v ∈ l ∨ -(act g v) ∈ l
 
@@ -76,10 +115,12 @@ private instance (l : List Site) (g : Signed) : Decidable (Stable l g) := by
   unfold Stable
   infer_instance
 
+/-- Check the mirror list and the full list on the three generators. -/
 private theorem stable_base :
     (Stable mirrors s₁ ∧ Stable mirrors s₂ ∧ Stable mirrors s₃) ∧
     (Stable grid s₁ ∧ Stable grid s₂ ∧ Stable grid s₃) := by decide +kernel
 
+/-- Pull two points back through a signed permutation that preserves the planes. -/
 private theorem Same.forward (h : Same l p q) (g : Signed) (hs : Stable l g) :
     Same l (act g⁻¹ p) (act g⁻¹ q) := by
   intro v hv
@@ -90,9 +131,11 @@ private theorem Same.forward (h : Same l p q) (g : Signed) (hs : Stable l g) :
   · exact h _ ht
   · simpa only [value_neg,neg_mul_neg] using h _ ht
 
+/-- Stability on the generators makes sign agreement invariant under the whole group. -/
 private theorem Same.action (base : Stable l s₁ ∧ Stable l s₂ ∧ Stable l s₃)
     (g : Signed) : Same l (act g p) (act g q) ↔ Same l p q := by
   have hg : g ∈ Subgroup.closure ({s₁,s₂,s₃} : Set Signed) := by rw [generators]; trivial
+  -- Extend the sign test from generators by closure under multiplication and inversion.
   induction hg using Subgroup.closure_induction generalizing p q with
   | mem u hu =>
     have hs : Stable l u := by
@@ -119,18 +162,22 @@ private theorem Same.action (base : Stable l s₁ ∧ Stable l s₂ ∧ Stable l
     rw [← act_mul, ← act_mul, mul_inv_cancel, act_one, act_one] at t
     exact t.symm
 
+/-- Signed permutations carry mirror chambers to mirror chambers. -/
 theorem mirrors_act (g : Signed) : Same mirrors (act g p) (act g q) ↔ Same mirrors p q :=
   Same.action stable_base.1 g
 
+/-- Signed permutations preserve agreement of all 25 signs. -/
 theorem grid_act (g : Signed) : Same grid (act g p) (act g q) ↔ Same grid p q :=
   Same.action stable_base.2 g
 
 
+/-- Sign agreement is symmetric. -/
 theorem Same.symm (h : Same l p q) : Same l q p := by
   intro v hv
   rw [mul_comm]
   exact h v hv
 
+/-- Use the common nonzero signs at the middle point to compare the endpoints. -/
 theorem Same.trans (a : Same l p q) (b : Same l q r) : Same l p r := by
   intro v hv
   have c := mul_pos_iff.mp (a v hv)
@@ -142,18 +189,23 @@ theorem Same.trans (a : Same l p q) (b : Same l q r) : Same l p r := by
   · exact False.elim (lt_asymm c₂ d₁)
   · exact Or.inr ⟨c₁,d₂⟩
 
+/-- A point agrees with itself exactly when it avoids every listed plane. -/
 theorem same_self : Same l p p ↔ Off l p := by
   simp only [Same,Off,mul_self_pos]
 
+/-- Agreement forces the first point off every plane. -/
 theorem Same.off (h : Same l p q) : Off l p := same_self.mp (h.trans h.symm)
 
+/-- Split sign agreement over a concatenated list. -/
 private theorem same_append (a b : List Site) :
     Same (a ++ b) p q ↔ Same a p q ∧ Same b p q := by
   simp only [Same,List.mem_append,or_imp,forall_and]
 
+/-- Separate the mirrors, the four cuts and the other forms. -/
 theorem grid_split : Same grid p q ↔ (Same mirrors p q ∧ Same cuts p q) ∧ Same rest p q := by
   rw [grid,same_append,same_append]
 
+/-- Describe the open chamber by three strict coordinate inequalities. -/
 private theorem strict_coords : Strict p ↔ p 1 < p 0 ∧ p 2 < p 1 ∧ 0 < p 2 := by
   constructor
   · intro h
@@ -171,18 +223,22 @@ private theorem strict_coords : Strict p ↔ p 1 < p 0 ∧ p 2 < p 1 ∧ 0 < p 2
       · exact c.trans b
       · exact c
 
+/-- All chosen mirror forms are positive in the open chamber. -/
 private theorem strict_mirrors (h : Strict p) : ∀ v ∈ mirrors, 0 < value v p := by
   obtain ⟨a,b,c⟩ := strict_coords.mp h
   norm_num [mirrors, value, Fin.sum_univ_three,Matrix.cons_val_two]
   all_goals repeat' first | constructor | linarith
 
+/-- The remaining twelve forms have fixed positive signs there too. -/
 private theorem strict_rest (h : Strict p) : ∀ v ∈ rest, 0 < value v p := by
   obtain ⟨a,b,c⟩ := strict_coords.mp h
   norm_num [rest, value, Fin.sum_univ_three,Matrix.cons_val_two]
   all_goals repeat' first | constructor | linarith
 
+/-- Avoiding the mirrors rules out zero coordinates and ties in absolute value. -/
 theorem regular_of_off (h : Off mirrors p) : Regular p := by
   norm_num [Off,mirrors,value,Fin.sum_univ_three,Matrix.cons_val_two] at h
+  -- The three axis forms forbid zeros. The sum and difference forms forbid ties.
   rcases h with ⟨a,b,c,d,e,f,g,u,v⟩
   constructor
   · intro i j hij
@@ -204,6 +260,7 @@ theorem regular_of_off (h : Off mirrors p) : Regular p := by
     · exact b
     · exact c
 
+/-- Matching the mirror signs of an interior point characterizes the open chamber. -/
 theorem chamber_mirrors (h : Strict p) : Same mirrors p q ↔ Strict q := by
   constructor
   · intro same
@@ -217,6 +274,7 @@ theorem chamber_mirrors (h : Strict p) : Same mirrors p q ↔ Strict q := by
     exact strict_coords.mpr ⟨by linarith,by linarith,c⟩
   · exact fun hq v hv => mul_pos (strict_mirrors h v hv) (strict_mirrors hq v hv)
 
+/-- Inside this chamber only the four cut signs need comparison. -/
 theorem chamber_grid (h : Strict p) : Same grid p q ↔ Strict q ∧ Same cuts p q := by
   rw [grid_split,chamber_mirrors h]
   exact ⟨And.left,fun a => ⟨a,fun v hv => mul_pos (strict_rest h v hv) (strict_rest a.1 v hv)⟩⟩
@@ -232,13 +290,16 @@ def rays : Fin 7 → Site := fun i =>
   | 5 => ![8,5,1]
   | _ => ![9,6,2]
 
+/-- The form at a lattice point is the real image of the integer inner product. -/
 theorem value_embed (u v : Site) : value u (embed v) = (normalDot u v : ℝ) := by
   simp [value,embed,Fin.sum_univ_three,normalDot]
 
+/-- All seven sample rays lie in the open chamber. -/
 theorem rays_strict (i : Fin 7) : Strict (embed (rays i)) := by
   rw [strict_coords]
   fin_cases i <;> norm_num [embed,rays,Matrix.cons_val_two]
 
+/-- Two sample rays match on all cuts exactly when their indices agree. -/
 private theorem rays_separate (i j : Fin 7) :
     Same cuts (embed (rays i)) (embed (rays j)) ↔ i = j := by
   have h : ∀ a b : Fin 7, (∀ v ∈ cuts, 0 < normalDot v (rays a) * normalDot v (rays b)) ↔
@@ -247,11 +308,13 @@ private theorem rays_separate (i j : Fin 7) :
   exact h i j
 
 set_option maxHeartbeats 1400000 in
+/-- Each point of the open chamber off the cuts matches one of the seven samples. -/
 private theorem ray_exists (hp : Strict p) (h : Off cuts p) :
     ∃ i, Same cuts p (embed (rays i)) := by
   obtain ⟨a,b,c⟩ := strict_coords.mp hp
   norm_num [Off,cuts,value,Fin.sum_univ_three,Matrix.cons_val_two] at h
   obtain ⟨f,g,k,u⟩ := h
+  -- Split on the signs of the cuts and use the coordinate order to rule out impossible combinations.
   rcases lt_or_gt_of_ne g with g' | g'
   · rcases lt_or_gt_of_ne f with f' | f'
     · rcases lt_or_gt_of_ne k with k' | k'
@@ -281,6 +344,7 @@ private theorem ray_exists (hp : Strict p) (h : Off cuts p) :
     all_goals repeat' first | constructor | linarith
 
 
+/-- Each point in the open chamber off the grid matches a unique sample on all planes. -/
 theorem subdivision (hp : Strict p) (h : Off grid p) :
     ∃! i, Same grid p (embed (rays i)) := by
   obtain ⟨i,hi⟩ := ray_exists hp (same_self.mp (grid_split.mp (same_self.mpr h)).1.2)
@@ -289,13 +353,16 @@ theorem subdivision (hp : Strict p) (h : Off grid p) :
   exact (rays_separate j i).mp (((chamber_grid hp).mp hj).2.symm.trans hi)
 
 
+/-- Scalar multiplication of the point scales the form by the same factor. -/
 theorem value_scale (v : Site) (p : Point) (a : ℝ) :
     value v (a • p) = a * value v p := by
   simp only [value,Fin.sum_univ_three,Pi.smul_apply,smul_eq_mul]
   ring
 
+/-- Normalize a vector by the square root of its squared length. -/
 def radial (p : Point) : Point := (Real.sqrt (norm2 p))⁻¹ • p
 
+/-- A vector of positive squared length normalizes to the sphere. -/
 theorem radial_mem {p : Point} (h : 0 < norm2 p) : radial p ∈ sphere := by
   have eq (a : ℝ) : norm2 (a • p) = a^2 * norm2 p := by
     simp only [norm2, Fin.sum_univ_three, Pi.smul_apply, smul_eq_mul]
@@ -303,11 +370,13 @@ theorem radial_mem {p : Point} (h : 0 < norm2 p) : radial p ∈ sphere := by
   change norm2 (radial p) = 1
   rw [radial,eq,inv_pow,Real.sq_sqrt h.le,inv_mul_cancel₀ h.ne']
 
+/-- Positive radial normalization of the second point preserves sign agreement. -/
 theorem Same.radial_right (h : Same l p q) (hq : 0 < norm2 q) : Same l p (radial q) := by
   intro v hv
   rw [radial,value_scale,mul_left_comm]
   exact mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr hq)) (h v hv)
 
+/-- A regular point has positive squared length. -/
 theorem positive_norm (h : Regular p) : 0 < norm2 p := by
   rw [norm2, Fin.sum_univ_three]
   exact add_pos (add_pos (sq_pos_of_ne_zero (h.2 0)) (sq_pos_of_ne_zero (h.2 1)))
@@ -316,19 +385,23 @@ theorem positive_norm (h : Regular p) : 0 < norm2 p := by
 /-- Open spherical sector specified by the signs of all linear forms. -/
 def sector (l : List Site) (p : Point) : Set Point := {q | q ∈ sphere ∧ Same l p q}
 
+/-- Collect the distinct spherical sign classes of points off the listed planes. -/
 def sectors (l : List Site) : Set (Set Point) :=
   {s | ∃ p ∈ sphere, Off l p ∧ sector l p = s}
 
+/-- Points with matching signs define the same spherical sector. -/
 theorem Same.sector_eq (h : Same l p q) : sector l p = sector l q := by
   ext x
   exact ⟨fun u => ⟨u.1,h.symm.trans u.2⟩,fun u => ⟨u.1,h.trans u.2⟩⟩
 
+/-- Count sectors from the unique chamber and sample index for each point off the planes. -/
 private theorem sector_count {n : ℕ} (sample : Fin n → Point)
     (ha : ∀ g p q, Same l (act g p) (act g q) ↔ Same l p q)
     (hm : ∀ p q, Same l p q → Same mirrors p q)
     (hb : ∀ i, Strict (sample i) ∧ Off l (sample i))
     (hc : ∀ p, Strict p → Off l p → ∃! i, Same l p (sample i)) :
     (sectors l).ncard = 48*n := by
+  -- Use the inverse signed permutation to carry a sample out of the standard chamber.
   let rep := fun z : Signed × Fin n => act z.1⁻¹ (sample z.2)
   have evaluate (z : Signed × Fin n) (x : Point) :
       Same l x (rep z) ↔ Same l (act z.1 x) (sample z.2) := by
@@ -340,6 +413,7 @@ private theorem sector_count {n : ℕ} (sample : Fin n → Point)
     exact (ha _ _ _).mpr (same_self.mpr (hb z.2).2)
   have reg (x : Point) (h : Off l x) : Regular x :=
     regular_of_off (same_self.mp (hm _ _ (same_self.mpr h)))
+  -- The chamber is unique first. Within it the sample index is unique.
   have repr (x : Point) (h : Off l x) : ∃! z, Same l x (rep z) := by
     obtain ⟨g,hg,ug⟩ := unique_sector (reg x h)
     have hg' := same_self.mp ((ha g _ _).mpr (same_self.mpr h))
@@ -362,6 +436,7 @@ private theorem sector_count {n : ℕ} (sample : Fin n → Point)
       have e := positive_norm (reg _ h)
       exact ⟨radial (rep z),radial_mem e,((same_self.mpr h).radial_right e).symm.off,
         ((same_self.mpr h).radial_right e).sector_eq.symm⟩
+  -- Equality of two sectors forces their representatives to have the same label.
   have inj : Function.Injective images := by
     intro z w e
     have h := valid z
@@ -373,6 +448,7 @@ private theorem sector_count {n : ℕ} (sample : Fin n → Point)
   rw [eq, Set.ncard_image_of_injective _ inj, Set.ncard_univ,
     Nat.card_eq_fintype_card, Fintype.card_prod, signed_card, Fintype.card_fin]
 
+/-- With no interior cuts, one sample in each of the 48 chambers suffices. -/
 theorem mirror_count : (sectors mirrors).ncard = 48 := by
   have s := rays_strict 0
   have h := sector_count (l := mirrors) (n := 1) (fun _ => embed (rays 0))
@@ -381,6 +457,7 @@ theorem mirror_count : (sectors mirrors).ncard = 48 := by
     (fun _ a _ => ⟨0,(chamber_mirrors a).mpr s,fun _ _ => Subsingleton.elim _ _⟩)
   exact h
 
+/-- The seven samples in each chamber give 336 spherical sign classes. -/
 theorem grid_count : (sectors grid).ncard = 336 := by
   have h := sector_count (l := grid) (n := 7) (fun i => embed (rays i))
     (fun g _ _ => grid_act g) (fun _ _ a => (grid_split.mp a).1.1)
@@ -392,6 +469,8 @@ theorem grid_count : (sectors grid).ncard = 336 := by
 /-- Removing the union of the listed circles from the round sphere. -/
 def complementOf (l : List Site) : Set Point := {p | p ∈ sphere ∧ Off l p}
 
+/-- Remove the spherical zero sets of the listed forms.
+Each nonzero normal gives a great circle. -/
 theorem complementOf_eq (l : List Site) :
     complementOf l = sphere \ {p | ∃ v ∈ l, p ∈ circle v} := by
   ext x
@@ -403,12 +482,14 @@ theorem complementOf_eq (l : List Site) :
   · rintro ⟨a,b⟩
     exact ⟨a,fun v h e => b ⟨v,h,a,e⟩⟩
 
+/-- Each form is continuous as a finite sum of coordinate functions times constants. -/
 private theorem continuous_value (v : Site) : Continuous (value v) := by
   simp only [value, Fin.sum_univ_three, show value v =
     fun p => (v 0:ℝ)*p 0 + (v 1:ℝ)*p 1 + (v 2:ℝ)*p 2 from by
       funext p; rw [value,Fin.sum_univ_three]]
   fun_prop
 
+/-- A fixed strict sign pattern cuts out a convex intersection of open half-spaces. -/
 private theorem cone_convex (l : List Site) (p : Point) :
     Convex ℝ {x | Same l p x} := by
   intro x hx y hy a b ha hb eq v hv
@@ -425,13 +506,16 @@ private theorem cone_convex (l : List Site) (p : Point) :
     exact h₂
   · exact add_pos_of_pos_of_nonneg (mul_pos t h₁) (mul_nonneg hb h₂.le)
 
+/-- Squared length is a continuous function of the coordinates. -/
 private theorem norm2_cont : Continuous norm2 := by
   have h : norm2 = fun p => p 0 ^2 + p 1 ^2 + p 2 ^2 := by funext p; rw [norm2,Fin.sum_univ_three]
   rw [h]
   fun_prop
 
+/-- When avoiding the planes implies regularity, radial projection gives paths in each sector. -/
 theorem sector_path_connected (reg : ∀ x, Off l x → Regular x)
     (h : Off l p) : IsPathConnected (sector l p) := by
+  -- Project the convex cone radially. Regularity keeps the normalization away from zero.
   let C := {x | Same l p x}
   have pos (x) (hx : x ∈ C) : 0 < norm2 x := positive_norm (reg x (Same.symm hx).off)
   have cont : ContinuousOn radial C :=
@@ -450,13 +534,14 @@ theorem sector_path_connected (reg : ∀ x, Off l x → Regular x)
   rw [image]
   exact pc.image' cont
 
-/-- No preconnected set in the complement can meet opposite signs of a linear form. -/
+/-- A listed form cannot change sign on a preconnected subset of the complement. -/
 theorem same_of_preconnected {s : Set Point} (hs : s ⊆ complementOf l)
     (hc : IsPreconnected s) (hp : p ∈ s) (hq : q ∈ s) : Same l p q := by
   intro v hv
   have hne : (0:ℝ) ∉ value v '' s := by
     rintro ⟨x,hx,e⟩
     exact (hs hx).2 v hv e
+  -- A sign change would force zero into the connected image of the set.
   have t := (continuous_value v).continuousOn (s := s)
   rcases lt_or_gt_of_ne ((hs hp).2 v hv) with a|a <;>
     rcases lt_or_gt_of_ne ((hs hq).2 v hv) with b|b
@@ -465,6 +550,7 @@ theorem same_of_preconnected {s : Set Point} (hs : s ⊆ complementOf l)
   · exact False.elim (hne (hc.intermediate_value hq hp t ⟨b.le,a.le⟩))
   · exact mul_pos a b
 
+/-- Under the regularity assumption, a sector is a whole connected component. -/
 theorem sector_component (reg : ∀ x, Off l x → Regular x)
     (h : p ∈ complementOf l) :
     sector l p = connectedComponentIn (complementOf l) p := by
@@ -477,9 +563,11 @@ theorem sector_component (reg : ∀ x, Off l x → Regular x)
     exact ⟨(sub hq).1, same_of_preconnected sub isPreconnected_connectedComponentIn
       (mem_connectedComponentIn h) hq⟩
 
+/-- Collect the connected components of the spherical complement. -/
 def regions (l : List Site) : Set (Set Point) :=
   {s | ∃ p ∈ complementOf l, connectedComponentIn (complementOf l) p = s}
 
+/-- If the complement avoids singular directions, its components are the sign sectors. -/
 theorem regions_eq (reg : ∀ x, Off l x → Regular x) : regions l = sectors l := by
   ext s
   constructor
@@ -488,15 +576,18 @@ theorem regions_eq (reg : ∀ x, Off l x → Regular x) : regions l = sectors l 
   · rintro ⟨p,a,b,rfl⟩
     exact ⟨p,⟨a,b⟩,(sector_component reg ⟨a,b⟩).symm⟩
 
+/-- The nine mirror circles leave 48 connected regions on the sphere. -/
 theorem mirror_components : (regions mirrors).ncard = 48 := by
   rw [regions_eq (l := mirrors) (fun _ h => regular_of_off h),mirror_count]
 
+/-- The 25 circles leave 336 connected regions on the sphere. -/
 theorem grid_components : (regions grid).ncard = 336 := by
   have reg : ∀ x, Off grid x → Regular x := by
     intro x h
     exact regular_of_off (same_self.mp (grid_split.mp (same_self.mpr h)).1.1)
   rw [regions_eq reg,grid_count]
 
+/-- Any nonzero evaluation rules out the zero vector. -/
 private theorem norm_positive_of_value {v : Site} (h : value v p ≠ 0) : 0 < norm2 p := by
   rw [norm2,Fin.sum_univ_three]
   by_contra! hn
@@ -512,6 +603,8 @@ private theorem norm_positive_of_value {v : Site} (h : value v p ≠ 0) : 0 < no
 witness on exactly one circle after radial normalization. -/
 theorem distinct_circles {u v : Site}
     (h : normalDot u v ^ 2 < normalDot u u * normalDot v v) : circle u ≠ circle v := by
+  -- Subtract the component along the first normal, clearing the denominator to keep integer
+  -- coordinates.
   let w : Site := normalDot u u • v - normalDot u v • u
   have hu : normalDot u w = 0 := by
     simp only [w, normalDot, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
@@ -531,10 +624,12 @@ theorem distinct_circles {u v : Site}
   rw [radial,value_scale] at z
   exact (mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr hq)) hm).ne' z
 
+/-- Distinct normals in the grid define distinct circle sets with no repetition. -/
 theorem grid_nodup : (grid.map circle).Nodup := by
   rw [List.Nodup,List.pairwise_map]
   exact distinct_normals.2.2.2.imp (fun h => distinct_circles h)
 
+/-- The mirror sublist also defines distinct circle sets. -/
 theorem mirrors_nodup : (mirrors.map circle).Nodup := by
   have h := grid_nodup
   rw [grid,List.map_append,List.map_append] at h

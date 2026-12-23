@@ -1,5 +1,15 @@
 import GKResearchLab.SortedGaps
 
+/-!
+# From a distribution function to the law of each complemented spacing
+
+For positive n the function t^n on the unit interval already specifies the two
+tails. At zero there is no mass to its left or at zero, and by one all the
+mass has been counted. Equality of the two measures on lower half-lines then
+determines them on Borel sets. This connects the volume calculation in
+`GapVolume.gap_cdf` to the marginal hypothesis in `sorted_no_ae_limit`.
+-/
+
 open MeasureTheory Filter Set
 namespace GK.LogMetric
 
@@ -27,6 +37,7 @@ theorem complementLaw_Iic {n : Nat} (hn : 0 < n) {t : Real} (ht : 0 <= t) (ht1 :
     Iic_inter_Ioc_of_le ht1, eq.symm]
   exact (ofReal_integral_eq_lintegral_ofReal hd.integrableOn_Ioc hnn).symm
 
+/-- For positive n the density integrates to one. -/
 theorem complementLaw_prob {n : Nat} (hn : 0 < n) :
     IsProbabilityMeasure (complementLaw n) := by
   constructor
@@ -72,7 +83,7 @@ theorem complementLaw_of_cdf {n : Nat} (hn : 0 < n) (g : W -> Real) (hg : Measur
     exact (empty m (h 0 le_rfl zero_le_one)).trans
       (empty _ (complementLaw_Iic hn le_rfl zero_le_one)).symm
 
-/-- It now suffices to compute half-line probabilities of the internal gaps. -/
+/-- For measurable internal gaps it suffices to know their complements' half-line probabilities. -/
 theorem sorted_no_ae_limit_of_cdf (x : Nat -> W -> Nat -> Real)
     (sorted : forall n, Filter.Eventually (fun a => OrderedUnitSample n (x n a)) (ae mu))
     (meas : forall n i, Membership.mem (Finset.range (n - 1)) i ->

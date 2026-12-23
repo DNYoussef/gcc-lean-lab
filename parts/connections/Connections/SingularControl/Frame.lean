@@ -36,7 +36,7 @@ sigma^T, G = R R^T) in the Euclidean norm: there the shortest lift of `x` is
 `leadingLaw_euclidean` in `Connections.SingularControl.Leading` does, for the
 Euclidean norm and `k >= 1`.
 
-## What is proved, with no other hypothesis
+## Results under the stated hypotheses
 
 * `stress_frame`: `stress` annihilates the rate map at `d = 0`.
 * `rateMap_surjective`: the rate map is onto for every `d > 0` (from
@@ -49,8 +49,8 @@ Euclidean norm and `k >= 1`.
   `zeroSumLift_spec` (every zero-sum command), `probeLift_spec` and
   `probeLift1_spec` (the second-order representative
   `q = f4 - f5 + (2 s/3) f2`), `staticLift_spec` with `tangent_staticLift`
-  (the basis `f1`, `f3`, `f4 + f5` of the bounded commands have lifts annihilated
-  by `T(x)` for every `x`, hence exact for every `d`).
+  (the vectors `f1`, `f3`, `f4 + f5` span the commands with `S = F = Delta = 0`.
+  Their lifts are annihilated by every `T(x)` and are exact for all `d`).
 * Stress pairings: `stress_tangent_zeroSumLift` (gives `F`),
   `stress_unit_probeLift`, `stress_tangent_probeLift1`, and `gammaK_eq`
   (gives the source's `gamma_1 = 1277 sqrt 85 / 17340` and
@@ -67,14 +67,12 @@ With `S = sum y`, `F = (-3 y2 + s (y4 - y5))/2`, `Delta = (y5 - y4)/2`,
 * `row_bounded`: if `S = F = Delta = 0`, `cost <= |lift|^2` for every `d`,
   with no use of `LeadingLaw`.
 
-Each of the first three rows is a scaled limit. It gives growth of the
-cost exactly like `d^-(2m)`, `d^-(2m-2)` or `d^-(2m-4)` when its limiting
-coefficient is positive (S, F or Delta nonzero); when the coefficient is 0
-it says only that the cost is of smaller order, and the next row applies.
-For `k >= 1` the cases are exhaustive: the first nonzero entry among S, F
-and Delta picks the row, and if all three vanish `row_bounded` applies.
-Lean states the four rows one by one; there is no single combined theorem.
-`minNorm` and `cost` are infima; that they are attained is not used.
+A positive limiting coefficient gives growth of the indicated order.
+A zero coefficient gives smaller order at that scale. For `k >= 1` we
+can then apply the next row. In that range the first nonzero entry among
+S, F and Delta picks the growth law. If all three vanish, `row_bounded`
+applies. Lean states the four results separately. Neither `minNorm` nor
+`cost` needs to attain its infimum.
 
 ## The idea of the argument
 
@@ -108,14 +106,15 @@ simplifies with `s^2 = 45/17` and takes an absolute value.
 ## How the route compares with the literature
 
 The ingredients are standard. A stress is a left null vector of the rigidity matrix. In
-[ConnellyGortler2015] (Section 2.1, Theorem 2.5, read there) second-order rigidity holds
+[ConnellyGortler2015] (v3, Section 2.1, Theorem 2.5) second-order rigidity holds
 exactly when every nontrivial first-order flex is blocked by an equilibrium stress, that is,
 some stress has positive quadratic form on it.
 For a full-row-rank matrix `A`, the Euclidean shortest solution of `A z = r` is
 `A^T (A A^T)^-1 r`; it is perpendicular to the kernel, so adding a nonzero kernel vector
 makes it longer [Boyd2012]. For a real-analytic family of real matrices with `d` real, the
-pseudoinverse has a Laurent expansion near `d = 0` [AvrachenkovLasserre2013] (Theorem 7 of
-the preprint); the frame's leading coefficient still needs a calculation.
+pseudoinverse has a Laurent expansion on a punctured neighborhood of `d = 0`
+[AvrachenkovLasserre2013, preprint, Theorem 7]. The leading coefficient
+for this frame still needs a calculation.
 Our route does not expand the pseudoinverse. `row_sum` squares the leading norm limit directly;
 `row_first` and `row_second` use explicit lifts and the stress pairings of the residuals;
 `row_bounded` uses one exact lift.
@@ -129,11 +128,15 @@ the sources consulted, and no published proof of it was read.
 
 * [AvrachenkovLasserre2013] K. E. Avrachenkov and J. B. Lasserre, "Analytic perturbation of
   generalized inverses", Linear Algebra and its Applications 438, 1793-1813, 2013,
-  doi:10.1016/j.laa.2011.10.037.
+  doi:10.1016/j.laa.2011.10.037. Numbering follows the June 5, 2011
+  preprint, Section 6, Theorems 6 and 7, pp. 16-17, equations (30)-(31).
+  https://www.academia.edu/16847087/Analytic_perturbation_of_generalized_inverses
 * [Boyd2012] S. Boyd, "Least-norm solutions of underdetermined equations", lecture 8 of EE263,
   Stanford University, Autumn 2012-13 (lecture notes).
 * [ConnellyGortler2015] R. Connelly and S. J. Gortler, "Prestress stability of triangulated
-  convex polytopes and universal second-order rigidity", arXiv:1510.04185.
+  convex polytopes and universal second-order rigidity", arXiv:1510.04185v3,
+  2017. Section 2.1, Proposition 2.2 and Theorem 2.5, pp. 5-6.
+  https://arxiv.org/pdf/1510.04185v3
 -/
 
 noncomputable section
@@ -159,7 +162,7 @@ def stress : Rate (Fin 30 -> Real) Real where
   map_add' r q := by simp only [Pi.add_apply]; ring
   map_smul' c r := by simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-/-- The limiting direction coordinate `s = sqrt (45/17)`. -/
+/-- The limiting direction coordinate `s = sqrt (45/17)` for `k >= 1`. -/
 def xi0 : Real := Real.sqrt (45 / 17)
 
 /-- The sum `S` of the six brace rates, with `stress (cmd y) = -3 S` (`stress_cmd`). If a
@@ -399,7 +402,7 @@ def staticLift (y : Fin 6 -> Real) : Sites 12 3 :=
     ![-y 1/2 - y 3/4 - y 4/2, -y 1/2 - y 3/4 - y 4, y 4/4],
     ![0, 0, 0]]
 
-/-- The first-order lift `z0` of `probeCmd x`. -/
+/-- The base lift `z0` of `probeCmd x`, exact at `d = 0`. -/
 def probeLift (x : Real) : Sites 12 3 :=
   ![![-x/8 - 1/8, x/8, x/8 + 1/8],
     ![-x/24 - 1/8, x/24, 1/8 - x/24],
@@ -414,7 +417,8 @@ def probeLift (x : Real) : Sites 12 3 :=
     ![0, 0, 1/4],
     ![0, 0, 0]]
 
-/-- The second-order lift `z1`: `R(0) z1 = -T(s) z0` at `x = s`. -/
+/-- The first-order correction `z1` in `z0 + d z1`. At `x = s` it satisfies
+`R(0) z1 = -T(s) z0`. -/
 def probeLift1 (x : Real) : Sites 12 3 :=
   ![![55/408 - x/24, 2/17 - x/8, -x/24 - 35/408],
     ![2/17, 2/51, -10/51],
@@ -450,8 +454,9 @@ theorem zeroSumLift_spec (y : Fin 6 -> Real) (hS : cmdS y = 0) :
     linarith
 
 /-- For every `y`, `stress (T(x) (zeroSumLift y)) = (-3 y2 + x (y4 - y5)) / 2`. At `x = s`
-this is `F`. For a zero-sum command and `x = xi d` it is the negative of the stress pairing of
-the residual divided by `d`. Verified by writing out the 30 bar rates and collecting terms
+this is `F`. For a zero-sum command, `d > 0` and `x = xi d`, it equals the
+negative stress pairing of the residual divided by `d`. Verified by writing
+out the 30 bar rates and collecting terms
 with `ring`. -/
 theorem stress_tangent_zeroSumLift (x : Real) (y : Fin 6 -> Real) :
     stress (rigidity (tangentSites x) bars (zeroSumLift y)) = (-3 * y 2 + x * (y 4 - y 5)) / 2 := by

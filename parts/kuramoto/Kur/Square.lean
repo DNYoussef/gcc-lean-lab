@@ -22,8 +22,10 @@ have nonpositive total when `sum u = 0` (`corr`): by `cos^2 = (1 + cos 2x)/2` th
 `S2 = sum cos(2 a_i - 2 a_j) u_i u_j`, and each of `S1`, `S2` is a squared modulus (`mode`), hence
 nonnegative. So `0 <= sum score_i u_i^2`; negative scores make this impossible unless `u = 0`.
 
-Comparison with the published route. The test vector is that of [LepsveridzeZhang2026], Section 4,
-eq. (14) (see Kur.Shear). Both arguments use centered offsets. In the
+Comparison with the preprint. The test vector adapts [LepsveridzeZhang2026], Section 4,
+eq. (14), p. 9. Their bulk vector is `i^j (1 + i t_v)`. In Kur.Shear the real and imaginary
+parts `X`, `Y` use `exp(i a) (1 + 1.4 i u)`, changing the linear coefficient from 1 to 1.4.
+Both arguments use centered offsets. In the
 four-cluster notation T_j (sum of the offsets in cluster `j`, Lemma 7), `S1 = (T_0 - T_2)^2 +
 (T_1 - T_3)^2` and, when `sum_j T_j = 0`, `S2 = 4 (T_0 + T_2)^2`. Their cyclic sum
 `sum_j T_j T_{j+1} = -(T_0 + T_2)^2` is `-S2/4`, so both arguments use the nonpositivity of a

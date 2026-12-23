@@ -3,11 +3,13 @@ import Mathlib
 /-!
 # Two-round exact averaging: the 31-input counting bound (I17)
 
-Source: the project's private notes on two-round exact averaging (not published). They
-argue that if a row reads at most a values in round one and b in round two, any final value
-depends on at most a * b original coordinates, and that exact averaging needs all 240
-coefficients nonzero. A combined budget of at most 30 caps the product at 225, so
-a * b >= 240 forces a + b >= 31. At 31 inputs only the budgets 15 and 16 reach a product of 240 or more. The
+The project's private notes on exact averaging consider two rounds. In the
+first, each row reads at most `a` original coordinates. In the second, each
+row uses at most `b` first-round values. A final support lies in the union
+of at most `b` sets of size at most `a`. Exact averaging needs all 240 original
+coordinates, so `a * b >= 240`. A budget of at most 30 gives `a * b <= 225`.
+Thus `a + b >= 31`. At 31 only the budgets 15 and 16, in either order,
+reach a product of 240. The
 notes also say a directed 16 + 15 schedule attains 31; that schedule's existence rests on the
 notes' construction certificate and is not proved here.
 
@@ -21,24 +23,21 @@ arithmetic-geometric mean inequality for these nonnegative inputs. The budget gi
 uniqueness at sum 31, Lean checks the 32 possible values of `a`. On paper,
 `a(31-a) = 240 - (a-15)(a-16)`, which is below 240 at every other integer (14 and 17 give 238).
 
-Known or not, and the route. The two-variable inequality is textbook material [WikiAMGM2026]; the
-route used here (expand the square of the difference) is the proof given in that article's lead.
-We did not find the 31-input counting bound itself stated in the sources consulted; the
-Hendrickx et al. paper below was opened in part [HJOV2014] and, in the sections read, contains no
-per-round budget or product-of-budgets argument, so no route comparison is made for the counting
-claim. The dependency count that would turn the arithmetic into a statement about schedules is
-not in Lean.
+The arithmetic bound follows directly by expanding the nonnegative
+square of the difference, as in the two-variable arithmetic-geometric
+mean inequality.
+[HJOV2014, Proposition 2] gives a graph of diameter two on which two
+rounds of graph-constrained linear updates cannot average exactly.
+Theorem 3 gives sufficient spectral conditions for a product of updates
+in diameter time. Neither result supplies the row budgets here. The Lean
+theorems start with the arithmetic constraints.
 
 References.
 
 * [HJOV2014] Julien M. Hendrickx, Raphael M. Jungers, Alexander Olshevsky, Guillaume
-  Vankeerberghen, "Graph diameter, eigenvalues, and minimum-time consensus", arXiv:1211.6324,
-  2012 (sections 1 to 4 read). Background on exact average consensus in a minimum number of
-  linear rounds, with lower bounds for linear consensus protocols. That paper concerns a fixed
-  undirected graph; it is not the source of the counting bound below.
-* [WikiAMGM2026] Wikipedia contributors, "Inequality of arithmetic and geometric means",
-  Wikipedia, 2026, en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means
-  (the two-variable case in the lead).
+  Vankeerberghen, "Graph diameter, eigenvalues, and minimum-time consensus",
+  Automatica, 2014. doi:10.1016/j.automatica.2013.11.034. See arXiv:1211.6324v3
+  (2013), Proposition 2 and Theorem 3, pp. 4-5. https://arxiv.org/pdf/1211.6324v3
 -/
 
 namespace Connections.Track1A

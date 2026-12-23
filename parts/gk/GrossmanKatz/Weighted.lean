@@ -5,7 +5,7 @@ import GrossmanKatz.Base
 
 Jane Grossman, Michael Grossman and Robert Katz, *The First Systems of
 Weighted Differential and Integral Calculus*, §§2.1–3.13.
-The section numbers are those recorded by this library; they were not checked against the book.
+Page numbers below refer to the printing marked July 1980.
 
 A density `u` is positive and continuous on the real line. The weighted
 derivative measures change per unit of integrated density. Its limit
@@ -72,7 +72,8 @@ because for a continuously differentiable integrator that integral equals `int f
 [WikiRiemannStieltjes2026] (we used only that identity, not a proof of it).
 
 * `meanValue`: an application of Cauchy's theorem [WikiMVT2026] to `(f, U)`, then division by
-  `u(c) > 0`. No published proof of the weighted statement was read.
+  `u(c) > 0`. [GrossmanGrossmanKatz1980], pp. 20-21, states the weighted theorem and points
+  out the Cauchy argument for its quotient form.
 * `average_meanValue`: for continuous `f` and a continuous nonnegative weight, ProofWiki proves
   `int u f = f(c) * int u` for some `c` in the closed interval [ProofWikiWMVT2026]. Its proof treats
   zero mass separately and otherwise uses extrema and the intermediate value theorem. Here the proof
@@ -80,27 +81,28 @@ because for a continuously differentiable integrator that integral equals `int f
 * `firstFTC`, `firstFTC_interior`, `secondFTC` apply the classical fundamental theorems to the
   products with `u` [WikiFTC2026]. In `basic`, dividing the resulting net change by the mass
   parallels the calculation of the average of an ordinary derivative by dividing net change by
-  length [Jerison2010].
+  length [Jerison2010]. See also [GrossmanGrossmanKatz1980], pp. 22 and 28, for the weighted
+  Basic Theorem and the two weighted fundamental theorems.
 * `hasD_const_iff`: the proof applies `secondFTC` to the constant weighted derivative `m` and obtains
   `f(x) - f(0) = m U(x)`. Another way to derive it is to observe that `f - m U` has zero derivative
-  everywhere. We read no published proof.
+  everywhere. [GrossmanGrossmanKatz1980], pp. 16 and 20, gives the affine form and states the
+  constant derivative characterization.
 * `hasD_iff_reparam`: the inverse derivative formula is stated in [WikiInverseFunctionRule2026]. Here
   inverse differentiability comes from Mathlib's local inverse theorem, and the equivalence is then
   proved by the chain rule with `U^(-1)` in one direction and with `U` in the other.
   `integral_reparam` uses Mathlib's definite-integral substitution theorem with `s = U(x)`
   [WikiSubstitution2026].
-* `discrete_basic`: a telescoping sum, a standard fact; weighted discrete calculus is also the
-  subject of [GrossmanGrossmanKatz1980], which was not opened.
-The section references follow this library's citations to the book [GrossmanGrossmanKatz1980]. A
-bookseller listing identifies the 2006 reprint, and search-result catalogue records identify the
-1980 edition. The book itself was not consulted, so its section numbering, statements and proofs
-were not verified.
+* `discrete_basic` and `discrete_basic_equal_mass` use telescoping. [GrossmanGrossmanKatz1980],
+  section 2.7, p. 21, weights successive gradients by interval mass on an equally spaced grid.
+  Lean allows any strictly increasing grid. The note on p. 22 gives the ordinary mean of the
+  gradients for equal masses. See pp. 0 and 14 for the two partition conventions. The book
+  counts points, while `n` in Lean counts pieces and can even be zero.
 
 ## References
 
 * [GrossmanGrossmanKatz1980] J. Grossman, M. Grossman and R. Katz, "The First Systems of Weighted
-  Differential and Integral Calculus", Archimedes Foundation, 1980 (a 2006 reprint is listed under
-  isbn:9780977117017; bookseller listing only, the book was not opened).
+  Differential and Integral Calculus", Archimedes Foundation, first printing July 1980.
+  The scanned copy bears ISBN 0-9771170-1-4.
 * [WikiMVT2026] Wikipedia contributors, "Mean value theorem", Wikipedia, 2026 (section on
   Cauchy's mean value theorem).
 * [ProofWikiWMVT2026] ProofWiki contributors, "Mean Value Theorem for Integrals/Generalization",
@@ -145,7 +147,7 @@ at `a` Lean's `deriv` is `0`, so this is `0` there; use `HasD` when existence ma
 def D (f : ℝ → ℝ) (a : ℝ) : ℝ := deriv f a / u a
 
 /-- The functions `x |-> m * U(x) + k`, affine in the cumulative mass: the analogue of straight
-lines (section 2.3 as cited by this library). Their weighted derivative is the constant `m`. -/
+lines (section 2.3, p. 16). Their weighted derivative is the constant `m`. -/
 def uniform (m k : ℝ) (x : ℝ) : ℝ := m * u.primitive x + k
 
 /-- The mass of a degenerate interval `[a, a]` is zero: an integral over no length. -/
@@ -226,7 +228,7 @@ theorem exists_hasD_iff : (∃ d, u.HasD f d a) ↔ DifferentiableAt ℝ f a := 
   · intro h
     exact ⟨_, u.hasD_D h⟩
 
-/-- Section 2.6 (as cited by this library). The weighted derivative of `f` at `a` is `d` exactly when
+/-- Section 2.6, p. 19. The weighted derivative of `f` at `a` is `d` exactly when
 the gradient `(f y - f a) / mass a y` tends to `d` as `y -> a`, `y != a`. So the definition by a
 limit of relative increments (change of `f` per unit of mass) agrees in both directions with
 differentiation followed by division by the weight. Proof idea: the gradient is the ordinary slope
@@ -549,7 +551,7 @@ theorem sum_mass (p : ℕ → ℝ) (n : ℕ) :
   -- 0).
   exact Finset.sum_range_sub (fun i => u.primitive (p i)) n
 
-/-- Discrete Basic Theorem (section 2.7 as cited by this library). The partition may have unequal
+/-- Discrete Basic Theorem (compare section 2.7, p. 21). The partition may have unequal
 widths: for strictly increasing points `p 0 < p 1 < ... < p n`, the mass-weighted average of the
 gradients of `f` over the pieces equals the gradient of `f` over the whole interval. For `n > 0`
 every piece has positive mass, so the quotient is a weighted average; for `n = 0` both sides are
@@ -812,8 +814,8 @@ end Weighted
 /-! ### Absorbing a weight into the input scale (§§2.11 and 3.12)
 
 The cumulative mass need not map onto ℝ. In this section `hu` is the
-precise extra assumption this library uses to exhibit a *global* generator. The section numbers are the
-library's recorded references.
+extra assumption this library uses to exhibit a *global* generator. Compare the range
+assumptions on pp. 29 and 49.
 The integral and average equalities only need continuity on the segment.
 -/
 
@@ -1079,9 +1081,15 @@ end Generated
 
 /-! ### Weighted geometric calculus (§3.13)
 
-Section number as recorded by this library. The original function `w` must take values above
-**1** because geometric
-zero is 1. In real coordinates it becomes the positive density `log ∘ w`.
+The original function `w` must take values above **1** because geometric zero is 1.
+In real coordinates it becomes the positive density `x |-> log (w x)`.
+
+[GrossmanGrossmanKatz1980], pp. 50-51, gives the average and integral for continuous
+positive `f`. Lean's `geometric_average` and `geometric_integral` are definitional equalities.
+For the usual integral interpretation, `t |-> log (w t) * log (f t)` must be interval
+integrable between `a` and `b`. Otherwise `intervalIntegral.integral_undef` makes the
+integral of this product zero. Its quotient by the mass is then also zero in Lean,
+so both exponentials are `1`.
 -/
 section Geometric
 variable (w : ℝ → Pos) (hc : Continuous (fun x => (w x).val))
@@ -1150,7 +1158,7 @@ theorem geometric_hasD {d : ℝ} (hf : HasDerivAt (fun t => (f t).val) d a) :
 
 end Geometric
 
-/-- The worked integral on printed p. 28 (as cited by this library). The weight is `x^2 + 1`, which is
+/-- The worked integral on printed p. 28. The weight is `x^2 + 1`, which is
 continuous and at least `1`, hence positive. -/
 def quadraticWeight : Weight :=
   ⟨fun x => x^2 + 1, by fun_prop, fun x => by positivity⟩

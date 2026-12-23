@@ -3,15 +3,15 @@ import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib
 
-/-! A simultaneous arithmetic probe. Select one odd prime greater than the
-row size per requested pair. One vector of strictly positive integer inputs
-works for every row family, without knowing the incidence relation.
+/-! A simultaneous arithmetic probe. Select a distinct odd prime greater than the row size
+for each requested pair. One assignment of strictly positive integer inputs works for
+every row family of that size indexed by the given finite type `J`.
 
-What this file proves, in plain words. A "row family" is a list of subsets
-`S j` of an index set `I`, all of the same size `d`. Feed one list of positive
-integers `z` to it: add up `z` over each subset, then multiply the row sums
-together. This single whole number is `output S z`. The file shows that `z`
-can be chosen BEFORE the row family is known, so that for each requested pair
+What this file proves, in plain words. A row family consists of finitely many finite
+subsets `S j` of a position type `I`, all of the same positive size `d`. The type `I` can
+be infinite. Assign a positive integer `z i` to each position `i`, add the assigned values
+in each row and multiply the row sums to obtain `output S z`. The assignment `z` can be
+chosen before the row family is known so that for each of finitely many requested pairs
 `(a t, b t)` of positions the exponent of a chosen prime `P t` in `output S z`
 is exactly the number of rows of `S` that contain both `a t` and `b t`
 (`pack`). So one integer carries every pair count at once.
@@ -27,23 +27,19 @@ exactly once, so the row contributes `1` to the exponent of `p` and the other
 rows contribute `0`. The exponent of a prime in a product is the sum of the
 exponents of the factors. The Chinese remainder theorem (residues modulo
 pairwise coprime moduli can be prescribed independently) lets one `z` do this
-for every pair's prime simultaneously (the primes must be distinct). The theorem `real_reading`
-links the integer to the real-valued soft-maximum reading `field` of
-`Bridge.Equivalence`: the logarithm of `output S z` equals that reading at
-the inputs `log (z i)`.
+for every pair's prime simultaneously (the primes must be distinct). When the position type
+is finite, `real_reading` also shows that the logarithm of `output S z` equals the field
+of `Bridge.Equivalence` at the inputs `log (z i)` for nonempty rows and positive inputs.
 
-Route compared with the literature. The ingredients (Chinese remainder
-theorem, p-adic valuation of a product) are undergraduate facts and we cite
-no source for them. We did not find the combined construction, an integer
-whose prime exponents read out incidence counts of an unknown row family,
-stated in the sources consulted. The soft maximum itself is the
-`h = 1` case of the Maslov operation `u +_h v = h log (exp (u/h) + exp (v/h))`
-of [Litvinov2005] (section 2, full text read) for two inputs; iterating that operation
-gives the formula for any nonempty finite row.
+Comparison with the literature. The soft maximum for two inputs is the `h = 1` case of
+the Maslov operation `u +_h v = h log (exp (u/h) + exp (v/h))` in [Litvinov2005],
+section 2, p. 3. Iterating gives the formula for any nonempty finite row. The citation
+concerns this real-valued operation. The incidence count in `pack` uses the arithmetic
+argument above.
 
 References.
 [Litvinov2005] G. L. Litvinov, "The Maslov Dequantization, Idempotent and
-Tropical Mathematics: a Very Brief Introduction", arXiv:math/0501038, 2005.
+Tropical Mathematics: a Very Brief Introduction", arXiv:math/0501038, 2005 (v4, 2006).
 -/
 noncomputable section
 namespace Bridge.Arithmetic
@@ -94,7 +90,7 @@ theorem valuation_product {p : ℕ} [Fact p.Prime] (f : J → ℕ) (h : ∀ i, 0
     rw [prod_insert n,sum_insert n,padicValNat.mul (h i).ne'
       (prod_pos (fun j _ => h j)).ne',ih]
 
-/-- If `z > 0` is congruent to `p*d` modulo `p^2` and `p` does not divide `d`, then `p`
+/-- For a prime `p`, if `z > 0` is congruent to `p*d` modulo `p^2` and `p` does not divide `d`, then `p`
 divides `z` exactly once. -/
 theorem valuation_one {p z d : ℕ} (hp : p.Prime) (hz : 0 < z) (hd : ¬p ∣ d)
     (h : z ≡ p*d [MOD p^2]) : padicValNat p z = 1 := by
@@ -181,11 +177,11 @@ theorem one_prime {d p : ℕ} (hd : 0 < d) (hp : p.Prime) (odd : 2 < p) (large :
   rw [output, valuation_product _ h]
   simp only [row_count hd hp odd large a b z pos enc _ (reg _),sum_boole,shared,Nat.cast_id]
 
-/-- The quantifier order is essential. z is selected before any S is given.
+/-- Fix the finite row index type `J` first. Then choose `z` before any row family `S` is given.
 
 For rows of size `d > 0`, requested pairs `(a t, b t)` and distinct odd primes `P t`
 larger than `d`, there is one vector `z` of positive integers (each below
-`2 + prod (P t)^2`) such that, for every row family `S` whose rows all have size `d`,
+`2 + prod (P t)^2`) such that, for every row family `S` indexed by `J` with all rows of size `d`,
 the exponent of `P t` in `output S z` is the number of rows containing both `a t` and
 `b t`. The vector `z` comes from the Chinese remainder theorem: the moduli `(P t)^2` are
 pairwise coprime, so for each position `k` there is a residue `r k` below their product

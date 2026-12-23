@@ -8,6 +8,29 @@ removed vertex. The two possible last vertices give two escape sequences.
 For matched endpoint data, a first difference in the cross counts gives
 twice the same difference in the surviving totals. This works even when
 shorter connecting walks exist. There is no distance restriction.
+
+In a finite graph with symmetric adjacency, compare two pairs
+of distinct sites. Suppose corresponding endpoints have matching
+rooted totals and return counts through length n. Then the lists
+of surviving totals agree through n exactly when the counts of
+walks between the sites agree through n.
+
+Compare one deletion in [FuhlbruckEtAl2024], Lemma 2.4, and group
+deletion in [SunEtAl2021], Lemma 3 (16) and Appendix B (35).
+The latter treats discounted walks on loopless networks and
+splits at first entry. Here `pair_last_visit` splits at the other
+end. The finite sums allow loops and require no discount.
+`pair_combined_difference` also handles a change in rooted totals
+at the current length.
+
+References
+[SunEtAl2021] Yang Sun, Wei Zhao and Junjie Zhou.
+Structural Interventions in Networks.
+Preprint, version 2, 2021. arxiv:2101.12420
+
+[FuhlbruckEtAl2024] Frank Fuhlbruck, Johannes Kobler, Oleg Verbitsky and Maksim Zhukovskii.
+Gathering Information about a Graph by Counting Walks from a Single Vertex.
+Preprint, version 2, 2024. arxiv:2409.03690
 -/
 set_option autoImplicit false
 
@@ -21,6 +44,7 @@ def pairEscape (a b : α) : Nat → Nat
   | 0 => 1
   | t+1 => ∑ y ∈ G.adj a, G.pairAvoid a b t y
 
+/-- The order of the two forbidden sites does not affect survival. -/
 theorem pairAvoid_swap (a b : α) (n : Nat) (x : α) :
     G.pairAvoid a b n x = G.pairAvoid b a n x := by
   induction n generalizing x with
@@ -32,12 +56,14 @@ theorem pair_last_visit (hab : a ≠ b) (n : Nat) (x : α) :
     G.paths n x = G.pairAvoid a b n x +
       ∑ i ∈ range (n+1), (G.hit a (n-i) x * G.pairEscape a b i +
         G.hit b (n-i) x * G.pairEscape b a i) := by
+  -- Induct on length with the start free.
   induction n generalizing x with
   | zero =>
     by_cases ha : x = a
     · subst x; simp [paths,pairAvoid,hit,pairEscape,hab]
     by_cases hb : x = b <;> simp [paths,pairAvoid,hit,pairEscape,ha,hb,hab.symm]
   | succ n ih =>
+    -- Extend the shorter decomposition by summing over the first neighbor.
     have step : (∑ y ∈ G.adj x, G.paths n y) = (∑ y ∈ G.adj x, G.pairAvoid a b n y) +
         ∑ i ∈ range (n+1), (G.hit a (n+1-i) x * G.pairEscape a b i +
           G.hit b (n+1-i) x * G.pairEscape b a i) := by
@@ -48,6 +74,7 @@ theorem pair_last_visit (hab : a ≠ b) (n : Nat) (x : α) :
       intro i hi
       rw [sum_add_distrib, ← sum_mul, ← sum_mul,
         show n+1-i = n-i+1 by have := mem_range.mp hi; omega, hit, hit]
+    -- Separate walks whose last visit to the pair occurs at the start.
     rw [paths,step,sum_range_succ _ (n+1),Nat.sub_self,hit,hit,pairAvoid,pairEscape,pairEscape]
     by_cases ha : x = a
     · subst x
@@ -78,6 +105,7 @@ theorem pair_deletion_convolution (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     G.total n = G.pairRemaining a b n +
       ∑ i ∈ range (n+1), (G.paths (n-i) a * G.pairEscape a b i +
         G.paths (n-i) b * G.pairEscape b a i) := by
+  -- Sum over starts and reverse the walks ending at each forbidden site.
   unfold total pairRemaining
   simp_rw [G.pair_last_visit hab n]
   rw [sum_add_distrib,Finset.sum_comm (s := G.sites) (t := range (n+1))]
@@ -91,10 +119,12 @@ def EndpointMatch (a c : α) (n : Nat) : Prop :=
   (∀ i ≤ n, G.paths i a = G.paths i c) ∧
   (∀ i ≤ n, G.returns a i = G.returns c i)
 
+/-- Keep the rooted and return equalities at a shorter cutoff. -/
 private theorem restrict_match {j n : Nat} (e : G.EndpointMatch a c n) (h : j ≤ n) :
     G.EndpointMatch a c j :=
   ⟨fun i hi => e.1 i (hi.trans h), fun i hi => e.2 i (hi.trans h)⟩
 
+/-- Cancel equal earlier contributions and retain the current hit and escape terms. -/
 private theorem pair_escape_step (hab : a ≠ b) (hcd : c ≠ d) (n : Nat)
     (hac : ∀ i ≤ n, G.returns a i = G.returns c i)
     (prev : ∀ i < n, G.hit b i a = G.hit d i c)
@@ -105,6 +135,7 @@ private theorem pair_escape_step (hab : a ≠ b) (hcd : c ≠ d) (n : Nat)
   cases n with
   | zero => simp [pairEscape,hit,hab,hcd,paths]
   | succ n =>
+    -- The terms of positive escape length below the new cutoff agree.
     have shared :
         (∑ i ∈ range n, (G.returns a (n+1-(i+1)) * G.pairEscape a b (i+1) +
           G.hit b (n+1-(i+1)) a * G.pairEscape b a (i+1))) =
@@ -115,6 +146,7 @@ private theorem pair_escape_step (hab : a ≠ b) (hcd : c ≠ d) (n : Nat)
       have := mem_range.mp hi
       obtain ⟨e₁,e₂⟩ := old (i+1) (by omega)
       rw [e₁,e₂,hac _ (by omega),prev _ (by omega)]
+    -- Keep the current cross count and the current escape count in each recursion.
     have u := G.pair_walk_convolution hab (n+1)
     have v := G.pair_walk_convolution hcd (n+1)
     rw [sum_range_succ',Nat.sub_zero,pairEscape,pairEscape,mul_one,mul_one,shared,
@@ -130,6 +162,7 @@ theorem pair_escape_balance (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     (prev : ∀ i < n, G.hit b i a = G.hit d i c) :
     G.pairEscape a b n + G.hit b n a = G.pairEscape c d n + G.hit d n c ∧
     G.pairEscape b a n + G.hit b n a = G.pairEscape d c n + G.hit d n c := by
+  -- Recover the shorter escape sequences together by strong induction.
   induction n using Nat.strong_induction_on with
   | h n ih =>
     have old (i : Nat) (hi : i < n) :
@@ -139,6 +172,7 @@ theorem pair_escape_balance (ha : a ∈ G.sites) (hb : b ∈ G.sites)
         (fun j hj => prev j (hj.trans hi))
       rw [prev i hi] at u v
       exact ⟨Nat.add_right_cancel u,Nat.add_right_cancel v⟩
+    -- Reverse the connecting walks for the other orientation.
     have back (i : Nat) (hi : i < n) : G.hit a i b = G.hit c i d := by
       rw [← G.hit_symm ha hb,← G.hit_symm hc hd,prev i hi]
     have u := G.pair_escape_step hab hcd n hac.2 prev old
@@ -158,6 +192,7 @@ theorem pair_combined_difference (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     (prev : ∀ i < n, G.hit b i a = G.hit d i c) :
     G.pairRemaining a b n + 2*(G.paths n a + G.paths n b + G.hit d n c) =
     G.pairRemaining c d n + 2*(G.paths n c + G.paths n d + G.hit b n a) := by
+  -- The shorter data force agreement of the earlier escapes.
   have old (i : Nat) (h : i < n) :
       G.pairEscape a b i = G.pairEscape c d i ∧
       G.pairEscape b a i = G.pairEscape d c i := by
@@ -169,9 +204,11 @@ theorem pair_combined_difference (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     exact ⟨Nat.add_right_cancel u,Nat.add_right_cancel v⟩
   have back (i : Nat) (hi : i < n) : G.hit a i b = G.hit c i d := by
     rw [← G.hit_symm ha hb,← G.hit_symm hc hd,prev i hi]
+  -- Leave the current endpoint totals free in both orientations.
   have ea := G.pair_escape_step hab hcd n ra prev old
   have eb := G.pair_escape_step hab.symm hcd.symm n rb back fun i hi => (old i hi).symm
   rw [← G.hit_symm ha hb,← G.hit_symm hc hd] at eb
+  -- Compare the two decompositions of the same total.
   have u := G.pair_deletion_convolution ha hb hab n
   have v := G.pair_deletion_convolution hc hd hcd n
   rw [sum_range_succ,Nat.sub_self,paths,paths,one_mul,one_mul] at u
@@ -181,6 +218,7 @@ theorem pair_combined_difference (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     simp only [sum_range_zero,pairEscape,paths,hit,if_neg hab,if_neg hcd] at u v ⊢
     omega
   | succ n =>
+    -- Only the ends of the sums can contribute to the difference.
     have shared :
         (∑ i ∈ range n, (G.paths (n+1-(i+1)) a * G.pairEscape a b (i+1) +
           G.paths (n+1-(i+1)) b * G.pairEscape b a (i+1))) =
@@ -195,8 +233,9 @@ theorem pair_combined_difference (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     rw [sum_range_succ',Nat.sub_zero,pairEscape,pairEscape,mul_one,mul_one] at v
     omega
 
-/-- Cross walks with positive length can start at either vacancy.
-At the first change the surviving totals differ by twice the same amount. -/
+/-- Match the rooted and return counts at corresponding endpoints through length n.
+If the cross counts agree at shorter lengths, the difference of the surviving totals at n
+is twice the difference of the cross counts at n, in the same order. -/
 theorem pair_first_difference (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     (hc : c ∈ G.sites) (hd : d ∈ G.sites) (hab : a ≠ b) (hcd : c ≠ d)
     (n : Nat) (hac : G.EndpointMatch a c n) (hbd : G.EndpointMatch b d n)
@@ -215,11 +254,13 @@ theorem pair_history_iff_hit (ha : a ∈ G.sites) (hb : b ∈ G.sites)
     (n : Nat) (hac : G.EndpointMatch a c n) (hbd : G.EndpointMatch b d n) :
     (∀ i ≤ n, G.pairRemaining a b i = G.pairRemaining c d i) ↔
     (∀ i ≤ n, G.hit b i a = G.hit d i c) := by
+  -- Restrict the balance to any earlier round.
   have balance (i : Nat) (hi : i ≤ n) :=
     G.pair_first_difference ha hb hc hd hab hcd i (G.restrict_match hac hi)
       (G.restrict_match hbd hi)
   constructor
   · intro h i hi
+    -- Recover connecting counts one round at a time.
     induction i using Nat.strong_induction_on with
     | h i ih =>
       have r := balance i hi (fun j hj => ih j hj (hj.le.trans hi))
@@ -245,6 +286,7 @@ theorem endpoint_match_of_key (ha : Inside m a) (hc : Inside m c)
   · intro i _
     rw [paths_walks ha,paths_walks hc,rel.walk_eq ha i]
   · intro i _
+    -- A site symmetry also matches the repeated pair used for returns.
     have same : PairOrbit m a a c c := by
       obtain ⟨f,g,h₁,h₂,h₃,_⟩ := rel
       exact ⟨f,g,h₁,h₂,Or.inl ⟨h₃,h₃⟩⟩

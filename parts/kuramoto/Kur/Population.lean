@@ -25,10 +25,9 @@ The main term is `(n/q) * n * grid q l`, since every column of `K` sums to `grid
 `err`s add to 0, so the constant 1 contributes nothing, and `0 <= K <= 2`), and
 `sum |err a| |err b| = imbalance^2`.
 
-We did not find this estimate stated in the sources consulted; it is elementary counting and is
-used by `screen` in Kur.Exclude to handle unequal grid populations. The comparison of that file's
-bound with the literature is in its header. The
-hypotheses `0 <= l` and `l <= 4` are used only to get `K <= 2`.
+The counting estimate enters `screen` in Kur.Exclude to handle unequal grid populations.
+That module compares its density bound with the literature. Here the hypotheses `0 <= l`
+and `l <= 4` enter only through `K <= 2`.
 -/
 open Real Finset
 noncomputable section

@@ -11,10 +11,11 @@ explanation (`Collision`, from `Discovery.Faults`):
   exactly when BOTH ratio classes, A and its complement within the schedule s, have more than
   e + 2t members. The iff needs 0 <= eps < 1 and (1+eps)^2 < 3 (1-eps)^2, which says that a ratio
   of 3 is too far from a ratio of 1 for one gain to explain both.
-* `compression_sharp`: for every e and t there is a schedule of exactly 2 (e + 2t + 1) readings,
-  with eps = 0, on which the hypotheses are told apart, while every strictly smaller subschedule
-  collides. So the 2 (b + 1) size in `compress_pair` (`Discovery.Design`, with b = e + 2t) cannot be
-  lowered.
+* `compression_sharp` gives, for every e and t, a set A and a schedule s
+  of 2 (e + 2t + 1) natural-number positions on which these signals can be
+  distinguished at eps = 0. Every schedule with fewer positions collides
+  for the same signals and budgets, even if it uses positions outside s.
+  This makes the size bound in `Discovery.Design` (`compress_pair`) sharp.
 * `distance` and `three_ratios`: for positive signals and 0 <= eps < 1, if the ratios take three
   values 3, 1 and 1/3, with r positions at each extreme and at least 2 r at the middle value, a
   collision exists exactly when the budget e + 2t reaches `distance r eps`, so `distance r eps` is
@@ -26,13 +27,14 @@ explanation (`Collision`, from `Discovery.Faults`):
 
 Idea of the argument. `collision_iff_trim` turns a collision into "delete at most e + 2t positions,
 then be confusable". For positive signals and 0 <= eps < 1, put r_i = x i / z i and
-S = (1+eps)/(1-eps). Reading i permits gains in the closed interval [r_i/S, S r_i]. One gain works
-for all surviving readings exactly when the largest lower endpoint is at most the smallest upper
-endpoint, which is the pairwise inequality (1-eps)^2 r_i <= (1+eps)^2 r_j of `ratio_iff`. With only
-two or three ratio values this is a short list of inequalities between constants. For these
-schedules, deleting both extreme classes is optimal at small noise, deleting either extreme class is
-optimal at intermediate noise, and the empty deletion works once all the ratios can share a gain.
-Counting the survivors of each class against the budget gives both directions.
+S = (1+eps)/(1-eps). Reading i permits gains in [r_i/S, S r_i].
+If no readings survive, every positive gain works. Otherwise one gain
+works exactly when the largest lower endpoint is at most the smallest
+upper endpoint. Equivalently, (1-eps)^2 r_i <= (1+eps)^2 r_j for every
+surviving pair i, j by `ratio_iff`. For two incompatible ratio values
+one must delete a whole class. Under the size assumptions of `three_ratios`,
+an optimal deletion removes both extreme classes at small noise, either
+extreme class at intermediate noise, and nothing at large noise.
 
 Comparison with the literature. The deletion budget e + 2t is the one from error-and-erasure
 decoding [Blaum2019] (Problem 1.1.3, Section 1.1). We did not find the threshold curve `distance`
@@ -40,7 +42,9 @@ or a size-sharpness statement for the ratio-window compression in the sources co
 published proof of these statements was read, so no route comparison is made.
 
 References
-[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes", arXiv:1908.09903, 2019. -/
+[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes",
+  arXiv:1908.09903v1, 2019. Section 1.1, Problem 1.1.3 and its solution,
+  PDF pp. 5-6. https://arxiv.org/pdf/1908.09903v1 -/
 noncomputable section
 open Finset GK.ShapeTest
 namespace Discovery
@@ -110,8 +114,10 @@ theorem two_level_iff (he : 0 ≤ ε) (lt : ε < 1) (gap : (1+ε)^2 < 3*(1-ε)^2
 
 /-- The bound in compress_pair cannot be uniformly decreased, even at
 zero ordinary noise and against a constant comparison signal. Precisely, for every e and t there is a
-schedule s of 2 (e + 2t + 1) positions and a set A such that `level A` and the constant signal 1 do
-not collide on s at eps = 0, yet every subschedule with fewer positions does collide. -/
+schedule s of 2 (e + 2t + 1) natural-number positions and a set A such that
+`level A` and the constant 1 do not collide on s at eps = 0. With the same
+signals and budgets every schedule of smaller cardinality collides, including
+those using positions outside s. -/
 theorem compression_sharp (e t : ℕ) :
     ∃ s A : Finset ℕ, s.card = 2*(e+2*t+1) ∧
       ¬Collision s (level A) (fun _ => 1) 0 e t ∧
@@ -127,7 +133,7 @@ theorem compression_sharp (e t : ℕ) :
   -- No collision on s: both classes have exactly n > e + 2t members (eps = 0 meets the gap).
   · rw [two_level_iff le_rfl (by norm_num) (by norm_num),inter_eq_right.mpr sub,card_sdiff_of_subset sub]
     omega
-  -- A smaller subschedule a collides: otherwise both its classes have at least n members, so
+  -- Any smaller schedule a collides. Otherwise both its classes have at least n members, so
   -- |a| = |a minus A| + |a meet A| >= 2n = |s|, contradicting |a| < |s|.
   · intro a h
     by_contra hn

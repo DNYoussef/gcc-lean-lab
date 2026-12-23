@@ -37,23 +37,27 @@ of `k` the cosine is at least 0.99, giving the upper bound 0.01 - A j l per entr
 entry the upper bound is 2 - A j l. Summing gives 0 <= 2 n - 1.99 p - (row sum of j), and the
 density bound gives 1.99 p <= 1.292 n, so p <= 0.65 n.
 
-Comparison with the published route. For exact flat squares the zero-error version of `flux`
-follows from the edge balance in [OKeeffe2026b] (Appendix B, Step 1): opposite groups send equally
-many edges to the adjacent groups. `flux` adds an explicit error bound for weighted local minima
-with small phase offsets. We did not find that form stated in the sources consulted. For `big`:
-for an unsynchronized equilibrium exactly at the corners of a square, on a simple graph with
-augmented minimum degree (delta + 1)/n > 0.7 and positive semidefinite Hessian, [OKeeffe2026b]
-(Appendix B, Steps 1 and 2) shows that all four corners are occupied and that opposite groups
-share no edges. Counting the missing neighbours of a vertex in the opposite group gives the cap n
-- (delta + 1) on each group, equation (B1). Our `big` gives the looser cap 0.65 n, for symmetric
-weights in [0,1], offsets up to 0.00005 and row sums at least 0.708 n, from the first- and
-second-order conditions at one oscillator outside the cluster. For context: [LepsveridzeZhang2026]
+Comparison with the preprints. [OKeeffe2026b], Appendix B, Steps 1-2, p. 9, considers an
+unsynchronized square equilibrium with positive semidefinite Hessian on a simple graph with
+`(delta+1)/n > 0.7`. In Step 1 the Hessian rules out opposite edges. Torque balance gives
+equal edge counts across the four adjacent cuts. All four groups are occupied.
+
+These facts give the following count. Include a unit diagonal and put `D = delta+1`.
+The group of size `p` sends at least `p*(D-p)` edges to adjacent groups, since at most `p`
+of each augmented row lies inside and none goes to the opposite group. By the cut equalities
+the opposite group sends the same total to adjacent groups, at most `o*(n-p-o)`. Taking
+`D >= 0.708*n` gives the zero-error version of `flux`. The count is a deduction from Step 1.
+Lean allows real weights and small offsets, with an explicit error term.
+
+Step 2, (B1), bounds each group by `n - (delta+1)` using a vertex in the opposite group.
+Our `big` gives the looser cap 0.65 n for symmetric weights in [0,1], offsets up to 0.00005
+and row sums at least 0.708 n. It uses the first- and second-order conditions at one oscillator
+outside the group. For related estimates, [LepsveridzeZhang2026]
 (Section 3, Lemma 4 and Theorem 2), under a minimum-degree hypothesis for simple graphs, derive
-near-quarter-turn clustering with cluster sizes close to n/4 for nonsynchronized local minima; we
-read that paper only in part. [OKeeffe2026] (Section V, Step 2 of the proof of Theorem 3) states
-an inequality involving the masses of adjacent groups; the proof of it is in an appendix we did
-not read. Here the quarter-turn structure is a hypothesis, and the cap on one cluster is obtained
-directly from the Hessian and the stationarity equations.
+near-quarter-turn clustering with cluster sizes close to n/4 for nonsynchronized local minima.
+[OKeeffe2026], Section V, Step 2, (10), and Appendix D.2, pp. 17-18, bounds a linear
+combination of two adjacent group masses using opposite links and approximate balance.
+Here the quarter-turn reference structure is a hypothesis.
 
 References.
 [LepsveridzeZhang2026] S. Lepsveridze and S. Zhang, "Graphs with connectivity 3/4 - epsilon are

@@ -4,16 +4,42 @@ import Synergetics.RigiditySpace
 # Equilibrium stresses, second-order motions and universal rigidity
 
 All bars in this model constrain equality of squared lengths. Two distinct
-stress criteria are proved. Positivity on nontrivial infinitesimal flexes
-rules out their continuation to second order. A positive semidefinite
-stress with affine nullspace, together with the direction condition,
-forces every equivalent realization in every dimension to be congruent.
+stress criteria are proved. An equilibrium stress that is positive on first-order
+flexes outside the range of R obstructs their continuation to second order.
+The sufficient condition for universal rigidity uses an equilibrium stress with
+nonnegative scalar energy. It assumes every scalar field of zero energy agrees
+with an affine function on the reference sites.
+Together with the direction condition these hypotheses force congruence for
+every equivalent realization in any dimension.
+
+Apply a stress to the second derivative of each bar constraint.
+At equilibrium the acceleration terms cancel. The remaining
+energy must vanish. A first-order flex of strictly positive energy
+therefore admits no acceleration satisfying the second-order equations.
+Here the range of R is the chosen comparison space. See [ConnellyWhiteley1996],
+Theorem 4.4.1, for the tensegrity version of `prestress_second_order`.
+
+For `universal_of_stress` compare [ConnellyGortler2015], Theorem 4.1.
+Here the affine description of zero energy is an explicit assumption.
+The direction test makes the length change vanish on all vectors.
+In the four-site example the midpoint can move across a side to
+first order, yet its vertical motion fails the second-order test.
+
+References
+[ConnellyWhiteley1996] Robert Connelly and Walter Whiteley.
+Second-Order Rigidity and Prestress Stability for Tensegrity Frameworks.
+SIAM Journal on Discrete Mathematics 9, 453-491, 1996. doi:10.1137/S0895480192229236
+
+[ConnellyGortler2015] Robert Connelly and Steven Gortler.
+Iterative Universal Rigidity.
+Preprint, version 2, 2015. arxiv:1401.7029
 -/
 set_option autoImplicit false
 noncomputable section
 namespace Synergetics.Rigidity
 
 variable {n d e k D : ℕ}
+/-- A linear combination of the entries indexed by bars. -/
 abbrev BarFunctional (e : ℕ) := (Fin e → ℝ) →ₗ[ℝ] ℝ
 
 /-- Equilibrium is the zero virtual work condition from zero_work_iff. -/
@@ -37,19 +63,23 @@ theorem acceleration_expansion (p u a : Pose n d) (b : Bars n e) (j : Fin e) (t 
   intro i _
   ring
 
+/-- An equilibrium stress evaluates to zero on the squared velocity differences of a second-order
+motion. -/
 theorem stress_obstruction {p u a : Pose n d} {b : Bars n e} {σ : BarFunctional e}
     (he : Equilibrium p b σ) (ha : SecondOrder p b u a) :
     σ (squareLength u b) = 0 := by
+  -- Apply the stress to eliminate acceleration by equilibrium.
   have h := congrArg σ ha.2
   rw [map_add,he,map_zero,zero_add] at h
   exact h
 
-/-- R describes the rigid-body velocities, for instance planeMotion p
-or spaceMotion p. A single stress must work for all nontrivial flexes. -/
+/-- One equilibrium stress works for every first-order flex outside the range of R.
+The caller can choose the rigid velocities as this range. -/
 def PrestressStable (p : Pose n d) (b : Bars n e) (R : (Fin k → ℝ) →ₗ[ℝ] Pose n d) : Prop :=
   ∃ σ : BarFunctional e, Equilibrium p b σ ∧
     ∀ u, rates p b u = 0 → u ∉ LinearMap.range R → 0 < σ (squareLength u b)
 
+/-- The velocity of every second-order motion belongs to the supplied motion space. -/
 def SecondOrderRigid (p : Pose n d) (b : Bars n e) (R : (Fin k → ℝ) →ₗ[ℝ] Pose n d) : Prop :=
   ∀ u a, SecondOrder p b u a → u ∈ LinearMap.range R
 
@@ -66,6 +96,7 @@ theorem prestress_second_order {p : Pose n d} {b : Bars n e}
 def scalarEnergy (b : Bars n e) (σ : BarFunctional e) (x : Fin n → ℝ) : ℝ :=
   σ (fun j => (x (b j).1 - x (b j).2)^2)
 
+/-- The stress energy is nonnegative for every scalar assignment to vertices. -/
 def StressPSD (b : Bars n e) (σ : BarFunctional e) : Prop :=
   ∀ x, 0 ≤ scalarEnergy b σ x
 
@@ -81,6 +112,7 @@ def NoConic (p : Pose n d) (b : Bars n e) : Prop :=
     (∀ j, B (p (b j).1 - p (b j).2) (p (b j).1 - p (b j).2) = 0) →
     ∀ x, B x x = 0
 
+/-- Squared distance of two sites, summed over the coordinates of their placement. -/
 def distanceSq (p : Pose n d) (i j : Fin n) : ℝ := ∑ r, (p i r - p j r)^2
 
 /-- Equivalent lengths force every pairwise squared distance in any dimension. -/
@@ -88,6 +120,7 @@ def Universal (p : Pose n d) (b : Bars n e) : Prop :=
   ∀ (D : ℕ) (q : Pose n D), squareLength q b = squareLength p b →
     ∀ i j, distanceSq q i j = distanceSq p i j
 
+/-- A placement's stress energy splits into the scalar energies of its coordinate functions. -/
 theorem energy_sum (q : Pose n D) (b : Bars n e) (σ : BarFunctional e) :
     σ (squareLength q b) = ∑ r, scalarEnergy b σ (fun i => q i r) := by
   have h : squareLength q b =
@@ -98,6 +131,7 @@ theorem energy_sum (q : Pose n D) (b : Bars n e) (σ : BarFunctional e) :
   rw [h,map_sum]
   rfl
 
+/-- At the reference placement the equilibrium stress evaluates to zero on bar lengths squared. -/
 theorem equilibrium_energy {p : Pose n d} {b : Bars n e} {σ : BarFunctional e}
     (he : Equilibrium p b σ) : σ (squareLength p b) = 0 := by
   have h : squareLength p b = rates p b p := by
@@ -114,9 +148,11 @@ theorem affine_of_stress {p : Pose n d} {b : Bars n e} {σ : BarFunctional e}
       ∀ r i j, q i r - q j r = L r (p i - p j) := by
   have htotal := equilibrium_energy he
   rw [← hq,energy_sum] at htotal
+  -- Nonnegativity forces each summand of the zero total to vanish.
   have hz := (Finset.sum_eq_zero_iff_of_nonneg
     (s := Finset.univ) (f := fun r : Fin D => scalarEnergy b σ (fun i => q i r))
     (fun _ _ => hn _)).mp htotal
+  -- Recover the affine coordinate functions and cancel their constant terms in differences.
   have hx (r : Fin D) : ∃ L : (Fin d → ℝ) →ₗ[ℝ] ℝ,
       ∀ i j, q i r - q j r = L (p i - p j) := by
     obtain ⟨c,L,hl⟩ := hk (fun i => q i r) (hz r (Finset.mem_univ _))
@@ -125,25 +161,29 @@ theorem affine_of_stress {p : Pose n d} {b : Bars n e} {σ : BarFunctional e}
     rw [hl i,hl j,map_sub,add_sub_add_left_eq_sub]
   exact ⟨fun r => Classical.choose (hx r),fun r => Classical.choose_spec (hx r)⟩
 
+/-- Sum the products of matching coordinate functionals on two input vectors. -/
 private def gramForm (L : Fin D → (Fin d → ℝ) →ₗ[ℝ] ℝ) :
     (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ) →ₗ[ℝ] ℝ :=
   ∑ r, (L r).smulRight (L r)
 
+/-- The quadratic value of the resulting form is a sum of squares. -/
 private theorem gram_eval (L : Fin D → (Fin d → ℝ) →ₗ[ℝ] ℝ) (x : Fin d → ℝ) :
     gramForm L x x = ∑ r, (L r x)^2 := by
   simp only [gramForm,LinearMap.sum_apply,LinearMap.smulRight_apply,LinearMap.smul_apply,
     smul_eq_mul,pow_two]
 
+/-- The projection onto one of the input coordinates. -/
 private def coordinates (d : ℕ) (r : Fin d) : (Fin d → ℝ) →ₗ[ℝ] ℝ :=
   LinearMap.proj r
 
-/-- If the edge directions avoid a conic at infinity, the affine map
-preserves every distance. -/
+/-- If the affine map preserves bar lengths and no nonzero quadratic form
+vanishes on all bar directions, it preserves every pairwise distance. -/
 theorem congruent_of_affine {p : Pose n d} {b : Bars n e} {q : Pose n D}
     (hc : NoConic p b) (hq : squareLength q b = squareLength p b)
     {L : Fin D → (Fin d → ℝ) →ₗ[ℝ] ℝ}
     (hL : ∀ r i j, q i r - q j r = L r (p i - p j)) :
     ∀ i j, distanceSq q i j = distanceSq p i j := by
+  -- Subtract the original squared norm form from the form induced by the image coordinates.
   let B := gramForm L - gramForm (coordinates d)
   have eq (i j : Fin n) :
       B (p i - p j) (p i - p j) = distanceSq q i j - distanceSq p i j := by
@@ -169,25 +209,31 @@ theorem universal_of_stress {p : Pose n d} {b : Bars n e} {σ : BarFunctional e}
 Sites 0, 2 and 3 form a nondegenerate planar triangle. Site 1 is the
 midpoint of side 02. Bars 01 and 12 are additional constraints.
 -/
+/-- Three collinear points at equal spacing and a fourth point above the first. -/
 def midpointSites : Pose 4 2 := ![![0,0],![1,0],![2,0],![0,1]]
 
+/-- The original triangle and both halves of its horizontal side. -/
 def midpointBars : Bars 4 5 := ![(1,0),(2,1),(2,0),(3,0),(2,3)]
 
+/-- Give each half weight two, the whole side weight minus one and both other bars weight zero. -/
 def midpointStress : BarFunctional 5 where
   toFun s := 2*s 0 + 2*s 1 - s 2
   map_add' a b := by simp only [Pi.add_apply]; ring
   map_smul' c a := by simp only [RingHom.id_apply,Pi.smul_apply,smul_eq_mul]; ring
 
+/-- The stress energy is the square of the second difference along the subdivided side. -/
 theorem midpoint_energy (x : Fin 4 → ℝ) :
     scalarEnergy midpointBars midpointStress x = (x 0 - 2*x 1 + x 2)^2 := by
   change 2*(x 1-x 0)^2 + 2*(x 2-x 1)^2 - (x 2-x 0)^2 = _
   ring
 
+/-- The squared second difference certifies nonnegative energy. -/
 theorem midpoint_psd : StressPSD midpointBars midpointStress := by
   intro x
   rw [midpoint_energy]
   exact sq_nonneg _
 
+/-- The five first-order bar constraints written in plane coordinates. -/
 private theorem midpoint_rates (u : Pose 4 2) :
     rates midpointSites midpointBars u =
     ![u 1 0 - u 0 0, u 2 0 - u 1 0, 2*(u 2 0 - u 0 0), u 3 1 - u 0 1,
@@ -207,6 +253,7 @@ private theorem midpoint_rates (u : Pose 4 2) :
       2*(u 2 0-u 3 0) - (u 2 1-u 3 1)
     ring
 
+/-- The weighted rates of the three collinear bars cancel for every velocity. -/
 theorem midpoint_equilibrium : Equilibrium midpointSites midpointBars midpointStress := by
   intro u
   rw [midpoint_rates]
@@ -217,6 +264,7 @@ theorem midpoint_equilibrium : Equilibrium midpointSites midpointBars midpointSt
 first-order motion. -/
 theorem midpoint_flexible :
     Flexible midpointSites midpointBars (planeMotion midpointSites) := by
+  -- Move just the midpoint perpendicularly to its two incident bars.
   let u : Pose 4 2 := ![![0,0],![0,1],![0,0],![0,0]]
   refine ⟨u,?_,?_⟩
   · rw [midpoint_rates]
@@ -228,6 +276,7 @@ theorem midpoint_flexible :
     have h₂ : a 1 + a 2*2 = 0 := congrFun (congrFun h 2) 1
     linarith only [h₀,h₁,h₂]
 
+/-- A flex whose vertical second difference vanishes is a planar rigid motion. -/
 private theorem midpoint_trivial (u : Pose 4 2) (hu : rates midpointSites midpointBars u = 0)
     (hd : u 0 1 - 2*u 1 1 + u 2 1 = 0) :
     u ∈ LinearMap.range (planeMotion midpointSites) := by
@@ -236,6 +285,7 @@ private theorem midpoint_trivial (u : Pose 4 2) (hu : rates midpointSites midpoi
   have h₁ : u 2 0 - u 1 0 = 0 := congrFun hu 1
   have h₃ : u 3 1 - u 0 1 = 0 := congrFun hu 3
   have h₄ : 2*(u 2 0-u 3 0) - (u 2 1-u 3 1) = 0 := congrFun hu 4
+  -- Read off the translation at the origin and the angular velocity from the adjacent site.
   refine ⟨![u 0 0,u 0 1,u 1 1-u 0 1],?_⟩
   funext i j
   fin_cases i <;> fin_cases j
@@ -256,21 +306,26 @@ private theorem midpoint_trivial (u : Pose 4 2) (hu : rates midpointSites midpoi
   · change u 0 1 + (u 1 1-u 0 1)*0 = u 3 1
     linarith
 
+/-- A flex outside the rigid motions has a strictly positive vertical contribution. -/
 theorem midpoint_prestress :
     PrestressStable midpointSites midpointBars (planeMotion midpointSites) := by
   refine ⟨midpointStress,midpoint_equilibrium,?_⟩
   intro u hu hn
+  -- A zero vertical second difference would put the motion in the excluded subspace.
   have hz : u 0 1 - 2*u 1 1 + u 2 1 ≠ 0 := fun h => hn (midpoint_trivial u hu h)
   rw [energy_sum,Fin.sum_univ_two,midpoint_energy,midpoint_energy]
   exact add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hz)
 
+/-- The midpoint flex cannot continue to second order outside the rigid motions. -/
 theorem midpoint_second_order :
     SecondOrderRigid midpointSites midpointBars (planeMotion midpointSites) :=
   prestress_second_order midpoint_prestress
 
+/-- Vanishing second difference lets one affine function interpolate all four assigned values. -/
 theorem midpoint_affine : AffineKernel midpointSites midpointBars midpointStress := by
   intro x hx
   rw [midpoint_energy,sq_eq_zero_iff] at hx
+  -- Use the values at the origin and the two unit coordinate points to interpolate.
   refine ⟨x 0,(x 1-x 0) • coordinates 2 0 + (x 3-x 0) • coordinates 2 1,?_⟩
   intro i
   simp only [LinearMap.add_apply,LinearMap.smul_apply,smul_eq_mul,coordinates,
@@ -285,6 +340,7 @@ theorem midpoint_affine : AffineKernel midpointSites midpointBars midpointStress
   · change x 3 = x 0 + ((x 1-x 0)*0+(x 3-x 0)*1)
     ring
 
+/-- The horizontal, vertical and sloping bars determine the diagonal of every bilinear form. -/
 theorem midpoint_directions : NoConic midpointSites midpointBars := by
   intro B h x
   let a : Fin 2 → ℝ := ![1,0]
@@ -298,6 +354,7 @@ theorem midpoint_directions : NoConic midpointSites midpointBars := by
   have h₂ : midpointSites 2 - midpointSites 3 = (2:ℝ) • a - b := by
     funext i
     fin_cases i <;> norm_num [midpointSites,a,b,Matrix.cons_val_two,Matrix.cons_val_three]
+  -- The two axis directions remove the pure terms, then the sloping bar removes the mixed term.
   have ha : B a a = 0 := by rw [← h₀]; exact h 0
   have hb : B b b = 0 := by rw [← h₁]; exact h 3
   have hc : B ((2:ℝ) • a - b) ((2:ℝ) • a - b) = 0 := by rw [← h₂]; exact h 4

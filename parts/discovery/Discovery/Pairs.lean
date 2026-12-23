@@ -17,8 +17,8 @@ arbitrarily replaced. `PairWorks` says that no two distinct states can produce a
 * `pair_schedule_iff` (0 < K, 0 <= eps < 1): PairWorks holds exactly when each pulse position is
   used on strictly more than e + 2 t trials of the schedule. There is no accuracy condition on eps
   beyond eps < 1.
-* `min_pair_cost`: the fewest trials in a working schedule is exactly 2 (e + 2 t + 1), attained with
-  e + 2 t + 1 trials at each position.
+* For K > 0 and 0 <= eps < 1, `min_pair_cost` gives the minimum of
+  2 (e + 2 t + 1) trials, attained by taking e + 2 t + 1 at each position.
 
 Idea of the argument. Relative error below 1 cannot turn a zero reading into a nonzero one or the
 reverse (`same_support`), and the three states have different zero patterns over the two positions:
@@ -30,17 +30,17 @@ delete them (the budget e + 2 t covers the erasures plus both outlier sets) and 
 If both positions have more than e + 2 t trials, each position keeps a surviving trial and the zero
 patterns separate every pair. Cost: the two counts must each be at least e + 2 t + 1.
 
-Comparison with the literature. The count e + 2 t is the classical one for decoding erasures and
-errors together: in [Blaum2019], Problem 1.1.3 with its solution (Section 1.1), a code of minimum
-distance d corrects s errors and t erasures whenever 2 s + t <= d - 1, because two codewords differ
-only inside the erased set and the two error sets. Here the union bounds the number of trials
-excluded from the shared-reading test, and on the surviving trials the comparison allows an unknown
-gain and relative error. This file applies the gain and relative-error model of `Discovery.Faults`
-to the three-state readout table. We did not find that layer stated in the sources consulted; no
-published proof of it was read.
+A code of minimum Hamming distance d corrects e erasures and t errors if
+e + 2 t < d [Blaum2019]. Two codewords explaining the same received record
+must agree outside the erased positions and both error sets. Here the same
+union bounds the number of excluded trials. On surviving trials the two
+explanations allow relative error and an unknown gain, but relative error
+below 1 still forces the two zero patterns to agree.
 
 References
-[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes", arXiv:1908.09903 (2019). -/
+[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes",
+  arXiv:1908.09903v1, 2019. Section 1.1, Problem 1.1.3 and its solution,
+  PDF pp. 5-6. https://arxiv.org/pdf/1908.09903v1 -/
 noncomputable section
 open Finset
 namespace Discovery.Ring

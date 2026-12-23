@@ -23,10 +23,11 @@ are correct as stated: R = sin(delta/2)/2 after the kick (for 0 <= delta <= 2 pi
 dR/dt = K r with the three r above (for 0 < delta < 2 pi), and on 0 <= delta <= pi/2 the normalized gap is
 s - 2 s^3, maximized exactly at delta = arccos(2/3) = 2 arcsin(1/sqrt 6)
 (about 48.19 degrees); evaluating the gap there gives 2/(3 sqrt 6) (about
-0.2722). The smallest separation between two predicted derivatives is |K| times the
-normalized gap, so discrimination needs known, nonzero coupling (at K = 0 all
-three derivatives vanish). For a fixed kick with distinct
-predictions and known nonzero K, the nearest-prediction rule is guaranteed to recover the
+0.2722). For `0 < d <= pi/2` the smallest separation
+of the three derivatives is `|K|` times the normalized gap. At `K = 0`
+all three derivatives vanish. The following rule uses known, nonzero K.
+For a fixed kick with distinct predictions, it chooses the nearest prediction.
+On paper, this recovers the
 configuration when the absolute error in the measured dR/dt is strictly less than half the
 smallest separation between predictions (at exactly half, the midpoint of a closest pair
 is a tie). At 30 degrees and at the optimum the normalized half-gaps are about 0.112071934
@@ -73,16 +74,19 @@ squared coherence used here are in `Discovery.Ring`. The abstract of [DenesSando
 studies stationary patterns in a ring of identical, locally coupled Kuramoto oscillators and
 reports unstable saddle states that limit prediction of which stationary state a run reaches.
 
-References (checked 2026-12-17 at the arXiv abstract pages).
+References. The comparisons here use the abstracts in the versions linked below.
 
 * [RodriguesPeronJiKurths2016] F. A. Rodrigues, T. K. D. M. Peron, P. Ji, J. Kurths,
   "The Kuramoto model in complex networks", Physics Reports 610 (2016) 1-98,
-  arXiv:1511.07139, doi:10.1016/j.physrep.2015.10.008 (review; abstract only).
+  doi:10.1016/j.physrep.2015.10.008. See arXiv:1511.07139v1, p. 1.
+  https://arxiv.org/pdf/1511.07139v1
 * [DenesSandorNeda2019] K. Denes, B. Sandor, Z. Neda, "Pattern selection in a ring of
   Kuramoto oscillators", Communications in Nonlinear Science and Numerical Simulation
-  78 (2019) 104868, arXiv:1801.03028 (abstract only).
+  78 (2019) 104868. See arXiv:1801.03028v2, p. 1.
+  https://arxiv.org/pdf/1801.03028v2
 * [DetteTitoff2009] H. Dette, S. Titoff, "Optimal discrimination designs", Annals of
-  Statistics 37 (2009) 2056-2082, arXiv:0908.1912 (abstract only).
+  Statistics 37 (2009) 2056-2082. See arXiv:0908.1912v1, first page.
+  https://arxiv.org/pdf/0908.1912v1
 -/
 
 noncomputable section

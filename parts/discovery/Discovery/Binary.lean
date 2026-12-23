@@ -24,29 +24,36 @@ If either weight is zero the entropy bracket vanishes and the claim is immediate
 rests on two elementary facts: `log_step` (log x < (x - 1/x)/2 for x > 1, which is
 y < sinh y for y > 0 at y = log x) and `moment_bound` (2 p q (t + a) <= sqrt(p t^2 + q a^2)).
 
-Comparison with the literature. For each Bernoulli law with 0 < p < 1 and q = 1 - p,
-the sharp coefficient is p q (log q - log p)/(q - p), and at p = q it is defined by its
-limit, 1/2. The Lean theorem gives a strict bound with the uniform coefficient 1/2. For the
-Bernoulli law [ChafaiMalrieu2010] state in Lemma 4.1 (Section 4) that
-Ent(f^2) <= ((log q - log p)/(q - p)) p q (f(0) - f(1))^2 and that this function of p cannot
-be improved; they attribute it to Diaconis and Saloff-Coste and to Higuchi and Yoshida, and
-point to an elementary proof by Bobkov in Saloff-Coste's Saint-Flour notes, which we did not
-read. [BobkovTetali2006] give the sharp log-Sobolev constant for Bernoulli measures (the biased
-cube, of which the two-point space is the one-factor case) as Example 3.8, (3.11), crediting
-Diaconis and Saloff-Coste. For unequal positive weights, p q (log q - log p)/(q - p) is at
-most sqrt(p q) <= 1/2 (by log x <= (x - 1/x)/2 at x = sqrt(max/min)); at equal weights it
-equals 1/2. This turns the published inequality into the non-strict form of ours; the
-comparison is our remark and is not formalized here. Route: no published proof was read, so we make no
-claim about whether the route (differentiate in the upper endpoint at fixed weights) matches
-one. What the Lean file adds to the quoted statement is the strict inequality, valid for
-every weight in [0, 1], with no limit or case split on p other than the endpoints p = 0, 1.
+For a two-point law with positive weights p and q, the optimal coefficient
+in Ent(f^2) <= c (f(0) - f(1))^2 is c = p q (log q - log p)/(q - p)
+when p and q differ, and 1/2 at balance [ChafaiMalrieu2010, Lemma 4.1].
+See also [DiaconisSaloffCoste1996, Theorem A.2] with edge weight p q.
+
+Here is the comparison on paper. For unequal positive weights, applying
+log x <= (x - 1/x)/2 at x = sqrt(max(p,q)/min(p,q)) gives
+c <= sqrt(p q) < 1/2, so the published inequality already gives the
+strict uniform bound for a < b. A zero weight makes the entropy zero.
+At p = q = 1/2 the coefficient alone gives only the non-strict bound.
+Strictness there also follows from the second derivative displayed on
+p. 744 of [DiaconisSaloffCoste1996]. Scale the two positive values to
+mean one and write them as 1 + s/2 and 1 - s/2. On 0 < |s| < 2 the
+entropy has second derivative less than 1, and both its value and first
+derivative vanish at zero. Thus it lies strictly below s^2/2 for unequal
+values. Scaling back multiplies both sides by the same positive factor.
+
+`binary_strict` uses a direct argument for all weights, varying the upper
+value while holding the lower value and weights fixed.
 
 References
-[BobkovTetali2006] S. G. Bobkov, P. Tetali, "Modified Logarithmic Sobolev Inequalities in
-  Discrete Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
-[ChafaiMalrieu2010] D. Chafai, F. Malrieu, "On fine properties of mixtures with respect to
-  concentration of measure and Sobolev type inequalities", Ann. Inst. Henri Poincare
-  Probab. Stat. 46 (2010) 72-96, arXiv:0805.0987. -/
+
+[DiaconisSaloffCoste1996] P. Diaconis and L. Saloff-Coste, "Logarithmic Sobolev
+  inequalities for finite Markov chains", Ann. Appl. Probab. 6 (1996), 695-750.
+  Appendix, Theorem A.2 and its proof, pp. 743-746.
+  https://doi.org/10.1214/aoap/1034968224
+[ChafaiMalrieu2010] D. Chafai and F. Malrieu, "On fine properties of mixtures
+  with respect to concentration of measure and Sobolev type inequalities",
+  Ann. Inst. Henri Poincare Probab. Stat. 46 (2010), 72-96.
+  doi:10.1214/08-AIHP309. See arXiv:0805.0987v1, Lemma 4.1, p. 14. https://arxiv.org/pdf/0805.0987v1 -/
 noncomputable section
 namespace Discovery.Entropy
 open Real Set

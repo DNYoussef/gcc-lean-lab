@@ -11,11 +11,19 @@ times the infimum of the Euclidean speeds that realize `x` tends to
 (`row_sum_euclidean`, `row_first_euclidean`, `row_second_euclidean`) need no separate leading-law
 assumption.
 
-Upper bound: an explicit velocity that repairs only the five rows incident to
-joint 0; scaling by the contact cubic clears the variable denominator in Cramer's formulas. Lower bound:
-a moving vector perpendicular to all rigid motions. The project's private notes
-(not published) state the matrix limit of `(R R^T)^-1`; that stronger form is
-not proved here, only the limit of that infimum; that it is attained is not used.
+An explicit velocity repairs only the five rows incident to joint 0. Scaling by
+the contact cubic clears the variable denominator in Cramer's formulas. A moving
+vector perpendicular to all rigid motions gives the lower bound.
+
+The project's private notes state a matrix limit. Here is its relation to the
+scalar law on paper. Write `m = k + 2`, `G = R R^T` and `stress x = sigma^T x`.
+For `d > 0` the map R is onto. By the least-norm formula below, the square of
+the scaled speed is the quadratic form of `d^(2m) G^-1`. Its limit for every
+`x` is `3888 (stress x)^2`. Values on the basis vectors give the diagonal.
+The value on `e_i + e_j` minus the two diagonal values gives twice entry `i,j`.
+Thus the matrix converges to `3888 sigma sigma^T`. Conversely, the matrix limit
+gives the speed limit by taking square roots. Lean proves the scalar form
+without assuming the infimum is attained.
 
 `k = 0` is left out because the proof takes continuity of the offset from a lemma
 stated for `k >= 1`; the law is neither claimed nor refuted there.
@@ -33,7 +41,10 @@ it is a number, not a velocity, and measures the least required speed. At
 `d = 0` the frame is singular: `stress` annihilates `R(0)` (`stress_frame`), so `R(0)` is not onto.
 The theorem says that `d^(k+2) * minNorm` tends to `sqrt 3888 * |stress x|`. When `stress x` is
 not zero this means `minNorm` is asymptotic to `sqrt 3888 * |stress x| * d^(-(k+2))`. When
-`stress x = 0` it says that `minNorm` is of smaller order than `d^(-(k+2))`; the exact order is left open.
+`stress x = 0`, the leading law alone gives only smaller order than `d^(-(k+2))`.
+For brace commands, `row_first_euclidean` and `row_second_euclidean` determine
+the speed order after the respective cancellations if the corresponding scaled
+squared-cost limit is positive.
 
 ## Idea of the argument
 
@@ -68,7 +79,7 @@ standard.
 * For a surjective rate map `R` the shortest velocity realizing `x` is `R^T (R R^T)^-1 x`. The usual
   proof is orthogonality. Write the displayed solution as `R^T a`. Every other solution is
   `R^T a + h` with `R h = 0`, and the inner product of `R^T a` with `h` equals that of `a` with
-  `R h`, which is zero. By Pythagoras the squared norm grows by `|h|^2` [Boyd2012, slides 8-4 to 8-6].
+  `R h`, which is zero. By Pythagoras the squared norm grows by `|h|^2` [Boyd2007, slides 8-4 to 8-6].
 * An equilibrium stress assigns a weight to each bar and annihilates the rate map, so it is a left
   null vector [ConnellyGortler2015, Prop. 2.2]. A first-order flex is blocked if some equilibrium
   stress (which may depend on the flex) has positive pairing with the squared relative velocities of
@@ -80,31 +91,39 @@ standard.
   estimates alone do not determine the leading coefficient for this rank-changing path.
 
 Route. The closest published treatment of pseudoinverses near a rank drop that we read is
-[AvrachenkovLasserre2013, Thm. 7 of the preprint]. For a real analytic family `A(z)` it shows that the
-Moore-Penrose inverse has a Laurent expansion on a punctured neighborhood of `z = 0`, possibly with
-negative powers of `z`. The proof writes it as the group inverse of `A(z)^T A(z)` times `A(z)^T` and
+[AvrachenkovLasserre2013, preprint, Theorem 7]. For a real analytic family `A(z)` with real
+entries and real parameter, the Moore-Penrose inverse has a Laurent expansion near zero
+on a punctured interval. The proof writes it as the group inverse of `A(z)^T A(z)` times `A(z)^T` and
 applies their Laurent-series theorem for group inverses (Theorem 6); a reduction process then computes
-the coefficients. Theorem 7 is an existence statement for the whole expansion. We read only the
-simple-pole case of [FranchiParuolo2016, Sect. 2.1], not the general recursion. There, for a square
-matrix function, the first-order coefficient is projected onto the complements of the column and row
-spaces of `A(0)`, and the reduced square matrix is inverted to give the leading Laurent coefficient.
+the coefficients. Theorem 7 is an existence statement for the whole expansion.
+For a simple pole, [FranchiParuolo2016, Section 2.1] also explains how to
+recover the coefficient in the original coordinates. In the real case take an
+analytic square matrix A(z) invertible near zero except at zero, with A(0)
+nonzero and singular. Let U and V have orthonormal columns spanning its left
+and right nullspaces, respectively. If `B = U^T A'(0) V` is invertible, the
+coefficient of `z^(-1)` in the inverse of A(z) is `V B^(-1) U^T`.
 Both published arguments work with Laurent coefficients. This proof instead obtains the scalar limit
 from the norm of an explicit competing velocity and a Cauchy-Schwarz lower bound with an explicit test
-vector. The perpendicularity step is the kernel orthogonality of the least-norm proof of [Boyd2012].
+vector. The perpendicularity step uses the same kernel orthogonality as [Boyd2007].
 
 ## References
 
 * [AvrachenkovLasserre2013] K. E. Avrachenkov and J. B. Lasserre, "Analytic perturbation of generalized
   inverses", Linear Algebra and its Applications 438, 1793-1813, 2013,
-  doi:10.1016/j.laa.2011.10.037.
-* [Boyd2012] S. Boyd, "Least-norm solutions of underdetermined equations", lecture 8 of EE263,
-  Stanford University, Autumn 2012-13 (lecture notes).
+  doi:10.1016/j.laa.2011.10.037. Numbering follows the June 5, 2011
+  preprint, Section 6, Theorems 6 and 7, pp. 16-17, equations (30)-(31).
+  https://www.academia.edu/16847087/Analytic_perturbation_of_generalized_inverses
+* [Boyd2007] S. Boyd, EE263, lecture 8, Stanford University, Autumn 2007-08.
+  Slides 8-4 to 8-6. https://see.stanford.edu/materials/lsoeldsee263/08-min-norm.pdf
 * [ConnellyGortler2015] R. Connelly and S. J. Gortler, "Prestress stability of triangulated convex
-  polytopes and universal second-order rigidity", arXiv:1510.04185.
+  polytopes and universal second-order rigidity", arXiv:1510.04185v3, 2017.
+  Section 2.1, Proposition 2.2 and Theorem 2.5, pp. 5-6. https://arxiv.org/pdf/1510.04185v3
 * [FranchiParuolo2016] M. Franchi and P. Paruolo, "Inverting a matrix function around a singularity
   via local rank factorization", SIAM J. Matrix Anal. Appl. 37(2), 774-797, 2016,
-  doi:10.1137/140999839.
-* [Xu2018] X. Xu, "On the perturbation of the Moore-Penrose inverse of a matrix", arXiv:1809.00203.
+  doi:10.1137/140999839. Section 2.1, pp. 777-778, (2.3)-(2.7) and the display for B0.
+  https://iris.uniroma1.it/bitstream/11573/868120/3/Franchi_Inverting-a-matrix_2016.pdf#page=4
+* [Xu2018] X. Xu, "On the perturbation of the Moore-Penrose inverse of a matrix",
+  arXiv:1809.00203v1, pp. 2-3. https://arxiv.org/pdf/1809.00203v1
 -/
 
 noncomputable section
@@ -173,7 +192,8 @@ private def rows (p q s j l : Real) : Fin 30 -> Real :=
   ![-2*p+q+s+l,0,0,0,2*p+q+s+l,0,0,0,0,0,0,0,0,0,0,0,
     -p+2*q-s+l,0,0,0,p+2*q-s+l+j,0,0,0,4*q+l,0,0,0,0,0]
 
-/-- The rate of `mode u d p q s r t` at the placement with joint 0 at `(u, 2d, d)` is
+/-- Displace joint 0 by `(u, 2d, d)` from `(0, 2, 1)` in the singular frame.
+The rate of `mode u d p q s r t` at this placement is
 `rows p q s (A r + B t) (u p + 2 d q + d s + C r + D t)`. Row differences recover `p, q, s`. After
 subtracting `u p + 2 d q + d s` from `l`, the remaining two equations determine `r, t` uniquely when
 the determinant is nonzero. The proof checks the 30 rows one at a time; the proof
@@ -196,7 +216,8 @@ private def dual (u d : Real) : Velocity :=
 
 /-- `dual u d` is perpendicular to every infinitesimal rigid motion (three translations, three
 rotations) of the
-placement with joint 0 at `(u, 2d, d)`. The inner product is a linear form in the six motion
+placement with joint 0 displaced by `(u, 2d, d)` from its original position
+`(0, 2, 1)`. The inner product is a linear form in the six motion
 parameters `q`, and every coefficient is zero. -/
 private theorem orthogonal (u d : Real) (q : Fin 6 -> Real) :
     inner Real (dual u d) (euclideanEquiv.symm (spaceMotion (shift u (2*d) d) q)) = 0 := by
@@ -251,8 +272,9 @@ private theorem pairing (x : Fin 30 -> Real) (h : rows (P x) (Q x) (S x) (J x) (
   simp [stress, rows]
   ring
 
-/-- A velocity whose rate is `m = cubic u (2d) d` times `rows p q s j l`, at the placement with joint 0
-at `(u, 2d, d)`. It uses ten times the usual Cramer numerators for the last two parameters, since the
+/-- Displace joint 0 by `(u, 2d, d)` from `(0, 2, 1)` in the singular frame.
+This velocity has rate `m = cubic u (2d) d` times `rows p q s j l`.
+It uses ten times the usual Cramer numerators for the last two parameters, since the
 determinant of the 2 x 2 system is `m / 10`. The resulting polynomial formula also works at `m = 0`. -/
 private def correction (u d p q s j l : Real) :=
   let h := l - u*p - 2*d*q - d*s

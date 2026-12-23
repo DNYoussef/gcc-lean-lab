@@ -6,10 +6,10 @@ import Discovery.Kernels
 /-!
 Geometry: reading the labelled Gram matrix of 240 unit vectors from soft-maximum probes.
 
-What this file proves, in plain words. Let `p` be a family of 240 unit vectors in R^8 whose
-distinct members have inner product at most 1/2. Each vector has exactly 56 "contacts"
+What this file proves, in plain words. Let `p` be a family of 240 unit vectors in R^8 with
+inner product at most 1/2 between distinct indices. Each vector has exactly 56 contacts
 (vectors at inner product 1/2; `optimal_distribution`). Apply the probe `interaction` of
-`Bridge.Probes` to the contact sets with strengths `56*t` and `56*(t^2-1)`, for any `t > 1`.
+`Bridge.Probes` to the contact sets with boosts `56*t` and `56*(t^2-1)`, for any `t > 1`.
 The result for the pair `(i, j)` is `common p i j * log t`, where `common p i j` is the
 number of vectors in contact with both (`contact_score`). For distinct vectors this number
 is 0, 1, 12, 27 when the inner product is -1, -1/2, 0, 1/2 (`table` in
@@ -25,26 +25,32 @@ and gives (rows holding both `i` and `j`) times `log t`. Row `k` holds `i` exact
 `p i . p k = 1/2`, so that count is `common p i j` (`shared_contact`). Since `log t > 0` it
 can be cancelled, and the table of counts is inverted to inner products.
 
-Route compared with the literature. That every root of the 240-root system has 56 roots at inner
-product 1/2 (after scaling to unit length) is classical. [Elkies2019] solves for the numbers of
-roots at inner products 0, 1, 2 with a fixed root of squared length 2 and gets 126, 56, 1
-(equations (2) to (4)); dividing the roots by `sqrt 2` gives inner products 0, 1/2, 1. The
-common-contact counts 27, 12, 1, 0 used here are proved in `Observations.Contacts.table`. The 27
-is classical. At a root x, seen as a vertex of the 4_21 polytope, the vertices of the 3_21 vertex
-figure correspond to the 56 contacts of x [Wikipedia421]. The two-dimensional faces of 4_21 are
-triangles, so two vertices of the figure are joined exactly when their roots are in contact. The
-vertices and edges of 3_21 form the Gosset graph, in which every vertex has degree 27
-[MathWorldGosset], so a contact y of x has 27 common contacts with x. We did not find 12, 1 and 0
-stated in the sources consulted, nor the use of a log-sum-exp second difference to read the
-counts. We read no published proof of either, so the route is not compared.
+Comparison with the literature. For the E8 root system [Elkies2019], (2)-(4), gives
+126, 56 and 1 roots at inner products 0, 1 and 2 with a fixed root of squared length 2.
+Dividing each vector by `sqrt 2` turns the contact level 1 into 1/2.
+
+Here is a geometric derivation for E8. In the root polytope the edges are the contact
+pairs and the triangular faces are exactly the mutually contacting triples
+([WinterVanLuijk2021], Proposition 2, p. 1971). For the converse directly, let `x,y,z`
+be mutually contacting unit roots. The linear functional given by dot product with
+`x+y+z` equals 2 on each of the three and is at most 3/2 on every other root. It exposes
+their triangle. Every edge lies in the same number of triangles by Weyl group transitivity.
+There are 6720 edges and 60480 triangles (Corollary 1, p. 1972, and Proposition 4, p. 1973).
+Each contact pair therefore has `3 * 60480 / 6720 = 27` common contacts.
+
+The remaining entries also follow for E8. Antipodes have no common contact. At inner
+product -1/2 the common contact is unique by negating the third root in Lemma 7, p. 1976.
+For an orthogonal pair the number `c` is constant by Proposition 6, p. 1974. Count two-step
+walks from one root, sorting by endpoint. Proposition 1, pp. 1970-1971, gives the class sizes,
+so `56^2 = 56 + 56*27 + 126*c + 56*1 + 1*0`, hence `c = 12`.
+This calculation concerns the roots. `Observations.Contacts.table` proves the four counts
+for every family satisfying the hypotheses above, without requiring root coordinates.
 
 References.
-[Elkies2019] N. D. Elkies, "Math 272y: Rational Lattices and their Theta Functions, October
-23: Some applications of the 7-design property for E8", Harvard course notes, 2019 (year
-taken from the course page address; the section containing equations (2) to (4) was read).
-[Wikipedia421] "4_21 polytope" and "3_21 polytope", Wikipedia (Properties sections read): vertices
-are the E8 roots, vertex figure 3_21, and the 1-skeleton of 3_21 is the Gosset graph.
-[MathWorldGosset] E. W. Weisstein, "Gosset Graph", MathWorld (56 vertices, degree 27).
+[Elkies2019] N. D. Elkies, "Some applications of the 7-design property for E8",
+Harvard Math 272y notes, 23 October 2019, https://abel.math.harvard.edu/%7Eelkies/E8.pdf .
+[WinterVanLuijk2021] R. Winter and R. van Luijk, "The Action of the Weyl Group on the E8
+Root System", Graphs and Combinatorics 37 (2021), 1965-2064, doi:10.1007/s00373-021-02315-8.
 -/
 noncomputable section
 namespace Bridge.Geometry
@@ -66,7 +72,7 @@ theorem shared_contact (i j : I) : shared (neighbors p) i j = common p i j := by
   simp [neighbors, dotProduct_comm (p k) (p i), dotProduct_comm (p k) (p j)]
 
 /-- The probe score of the pair `(i, j)` at level `t`: the interaction of the contact sets with
-strengths `56*t` and `56*(t^2-1)`. The constants are chosen for an admissible family of 240 vectors,
+boosts `56*t` and `56*(t^2-1)`. The constants are chosen for an admissible family of 240 vectors,
 where `optimal_distribution` gives every index exactly 56 contacts. -/
 def score (i j : I) (t : ℝ) :=
   interaction (neighbors p) i j (56*t) (56*(t^2-1))
@@ -118,7 +124,7 @@ it loses the sign of the inner product (see `same_orth`). -/
 def orth (i : I) := univ.filter fun j => p i ⬝ᵥ p j = 0
 
 /-- For an admissible family of 240 vectors and `t > 1`, the orthogonality sets have size 126
-(`optimal_distribution`). With strengths `126*t` and `126*(t^2-1)` the interaction of the pair `(i,
+(`optimal_distribution`). With boosts `126*t` and `126*(t^2-1)` the interaction of the pair `(i,
 j)` is `orthoTally (p i . p j) * log t`. Here `orthoTally x = 126 - 72 (1 - x^2)`, plus 6 if `x =
 0`, is the number of vectors orthogonal to both `i` and `j` (`hits_ortho`); for `x` not 0 it depends
 on `x` only through `x^2`. -/

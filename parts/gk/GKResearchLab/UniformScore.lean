@@ -2,6 +2,19 @@ import GKResearchLab.OrderLaw
 import Mathlib.Probability.Independence.Basic
 import GKResearchLab.GapCDF
 
+/-!
+# Uniform samples of increasing size
+
+Sorting gives constant density on the ordered cube region. Translation and
+dilation give the distribution of each internal gap's complement. Together
+these two facts verify the marginal assumptions of the score argument.
+The row law is required separately at every size. The rows may share points.
+
+For the classical joint laws, see A. DasGupta, Finite Sample Theory of Order
+Statistics and Extremes, Example 6.2 and Theorem 6.6(b), PDF pp. 3 and 13,
+https://www.stat.purdue.edu/~dasgupta/orderstats.pdf
+-/
+
 open MeasureTheory MeasureTheory.Measure Set Filter
 open GK.LogMetric
 
@@ -12,9 +25,11 @@ set_option maxHeartbeats 1000000
 variable {W : Type} [MeasurableSpace W] {mu : Measure W}
 variable {n : Nat}
 
+/-- Keep the n entries and set all subsequent coordinates to zero. -/
 def extend (x : Row n) (i : Nat) : Real :=
   if h : i < n then x (Fin.mk i h) else 0
 
+/-- Sorting a uniform row weights ordered volume by the number of permutations. -/
 theorem ordered_law (x : W -> Row n)
     (law : MeasurePreserving x mu (volume.restrict (cube n))) (S : Set (Row n))
     (hS : MeasurableSet S) :
@@ -25,6 +40,7 @@ theorem ordered_law (x : W -> Row n)
   rw [Measure.restrict_apply ms, inter_comm] at e
   exact e.trans (order_volume S hS)
 
+/-- Almost every sorted row is ordered and lies in the unit interval up to its length. -/
 theorem sample (x : W -> Row n)
     (law : MeasurePreserving x mu (volume.restrict (cube n))) :
     Filter.Eventually (fun a => OrderedUnitSample n (extend (sorted (x a)))) (ae mu) := by

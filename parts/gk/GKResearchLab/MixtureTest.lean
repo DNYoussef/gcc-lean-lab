@@ -39,7 +39,8 @@ matrices, and those of its shift, are positive semidefinite. We evaluate one Han
 at the coefficient vector (1, -10, 9) of p(z) = (z-1)(9z-1); the witness weights are the
 coefficients of p(z)^2. That theorem is stated for an infinite sequence and measures on [0,
 infinity), which contain our finite mixtures of bases r > 0; we use only the necessary direction, on
-finitely many indices. The sections consulted do not state this relative-error test, the five-point
+finitely many indices. The statements of Theorems 1.2 and 3.2 do not give this
+relative-error test, the five-point
 example, or the shift-symmetric bilinear-form result in `autocorrelation`. The five-point example
 uses one ordinary Hankel quadratic form; the general finite-data test (`robust`) accepts any
 polynomial nonnegative on the positive bases. The proof of `autocorrelation` obtains the example's
@@ -179,8 +180,8 @@ theorem witness_square (r : ℝ) :
 
 /-- The data pass the local tests of strict decrease (with positive values) and strict log-convexity:
 data(k+1)^2 < data k * data(k+2) for k = 0, 1, 2. The three differences product minus square are
-exactly 296/81, 2296/729 and 296/6561, checked by `norm_num`; taking logs gives strictly increasing
-consecutive log differences. -/
+296/81, 2296/729 and 296/6561 by substitution. Lean uses `norm_num` to check the inequalities.
+Taking logs gives strictly increasing consecutive log differences. -/
 theorem passes_local : (∀ k : ℕ, k < 4 → 0 < data (k+1) ∧ data (k+1) < data k) ∧
     ∀ k : ℕ, k < 3 → data (k+1)^2 < data k * data (k+2) := by
   constructor <;> intro k hk <;> interval_cases k <;> norm_num [data]

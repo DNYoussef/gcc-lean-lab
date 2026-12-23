@@ -9,19 +9,18 @@ of Weighted Differential and Integral Calculus* §§2.1–2.2, 2.9, 3.1–3.2, 3
 and Jane Grossman, *Meta-Calculus* §§2.3–2.4, 2.9, 2.12.
 
 Here `n` counts cells, so a partition into `n` cells has `n + 1` points.
-The left sums omit the final endpoint. The averages include both endpoints.
+Left sums use the indices i with 0 <= i < n. For n > 0 the grid averages use
+indices 0 through n, including both endpoints.
 The estimates use continuity only on the interval under consideration.
-The section and page numbers above come from this library's own source map; the books, including
-*The First Systems of Weighted Differential and Integral Calculus* (not in the reference list
-below), were not opened and the numbers were not checked against them.
+The comparisons below give the editions and printed pages for the main claims.
 
 ## What this file proves
 
 Notation: a grid is a list of points `s 0 = a <= s 1 <= ... <= s n = b` (`IsGrid`). A `Weight`
 `u` is a positive continuous density; `u.mass a b` is its integral over `[a, b]`,
-`u.integral f a b` the integral of `u f`, and `u.average f a b` their quotient (all from
-`Base`). `cellSum g f n s` is the sum over the cells of (integral of `g` over the cell) times
-`f` at the left end of the cell.
+`u.integral f a b` is the weighted integral of `f` against `u`, and `u.average f a b` is that
+weighted integral divided by the mass (all from `Base`). `cellSum g f n s` sums the integral
+of `g` over each cell multiplied by `f` at its left end.
 
 * Convergence of left sums (`cell_error`, `error_bound`, `tendsto_cellSum`): if `a < b`, `g`
   and `f` are continuous on `[a, b]`, and each `S n` for `n > 0` is a grid from `a` to `b` with
@@ -45,7 +44,7 @@ Notation: a grid is a list of points `s 0 = a <= s 1 <= ... <= s n = b` (`IsGrid
 * Characterization (`IsIntegral`): for `a < b` and `f` continuous on `[a, b]`, an operator `Q`
   that gives `mu a b * k` on constants, preserves pointwise order of continuous functions and
   adds over adjacent intervals equals the weighted integral when `mu` is the mass of a weight
-  (`weighted_integral_unique`), the ordinary integral when `mu a b = b - a`
+  (`weighted_integral_unique`), the ordinary integral when `mu r t = t - r` for every `r < t`
   (`ordinary_integral_unique`), and the generated integral after decoding
   (`generated_integral_unique`, `generated_weighted_integral_unique`). No linearity or
   continuity of `Q` is assumed; the laws leave the diagonal and reversed intervals free.
@@ -54,7 +53,7 @@ Notation: a grid is a list of points `s 0 = a <= s 1 <= ... <= s n = b` (`IsGrid
 
 One cell. On a cell `[p, q]` the sample `f p` differs from `f x` by at most eta. So the term
 (integral of `g` over the cell) times `f p` differs from the integral of `g f` over the cell by
-at most (bound `C` on `|g|`) times eta times the cell length (`cell_error`).
+at most (positive bound `C` on `|g|`) times eta times the cell length (`cell_error`).
 Adding up. The cell lengths add to `b - a` (a telescoping sum), so the total error is at most
 `C eta (b - a)` (`error_bound`).
 Making eta small. A continuous `f` on a closed bounded interval is uniformly continuous
@@ -66,9 +65,10 @@ Counting points. For n > 0, when each cell has mass m/n, m != 0, and the last no
 mean of all the samples is n/(n + 1) times the left sum divided by m, plus `f b/(n + 1)`. The
 factor tends to one and the last term to zero (`tendsto_sampleMean_of_cellSum`).
 Equal-mass cells. The cumulative mass `x |-> u.mass a x` is continuous, being the integral of a
-continuous density with a varying upper end. A positive lower bound c for `u` on `[a, b]` makes
-every increment from x to y at least c (y - x), so it is strictly increasing; the intermediate
-value theorem then pulls the equally spaced values back to grid points (`exists_massGrid`). The
+continuous density with a varying upper end. If c > 0 bounds `u` below on [a, b],
+then for a <= x <= y <= b the increment in mass from x to y is at least c (y - x).
+The cumulative mass is therefore strictly increasing on [a, b]. The intermediate
+value theorem pulls the equally spaced values back to grid points (`exists_massGrid`). The
 same lower bound makes the mesh vanish: a cell of mass m/n has width at most m/(n c)
 (`massGrid_mesh`).
 Characterization. For one cell, squeeze `f` between the constants `f a - eta` and `f a + eta`;
@@ -81,41 +81,47 @@ is within epsilon of the left sums for fine equally spaced grids, that is, it is
 ## How the route compares with the literature
 
 Statement. Convergence of left Riemann sums of a continuous function as the mesh goes to zero
-is the basic theory of the Riemann integral. [WikiRiemannSum2026] (sections on the definition
-and on the connection with integration) defines the integral as the limit of Riemann sums as the
-largest subinterval width tends to zero, and says that for suitable functions all Riemann sums
-converge to the same value; the sections we read describe convergence for Riemann integrable
-functions, and here continuity on a compact interval is what supplies integrability. Take
-G(x) = integral from a to x of g; each cell weight is an increment of G, so `cellSum` is a left
-Riemann-Stieltjes sum for `f` against G, and [WikiRiemannStieltjes2026] (subsection on
-differentiable integrators) identifies, for a continuously differentiable integrator G, the
-Stieltjes integral of `f` against G with the ordinary integral of `f G'`; here G' = g.
-`tendsto_stieltjes` is the left-sum version of that identification. For equal cells and a function with
-bounded
-derivative of size at most M1, [WikiRiemannSum2026] (section on the left rule) bounds the left
-sum error by M1 (b - a)^2/(2n). `leftSum_error` has the same shape for a Lipschitz function
-with constant K, but with (b - a)^2/n. With the same numerical constant it is twice the bound
-obtained by integrating K (x - left end) over each cell; Lean bounds that expression by
-K (b - a)/n throughout the cell. It is a weaker valid bound, not a sharp one. We read no written proof of
+is the basic theory of the Riemann integral. Compare [WikiRiemannSum2026] on Riemann
+sums and [WikiRiemannStieltjes2026] on continuously differentiable integrators.
+
+If G(x) integrates g from a to x and g is continuous on [a,b] with a < b, the cell
+weights in `cellSum` are increments of G. Its derivative on the interior is g and
+the corresponding one-sided derivatives hold at a and b. The theorem
+`tendsto_stieltjes` treats equal cells and assumes continuous f and g on [a,b]
+and an integrator p with ordinary derivative g at every point of [a,b],
+including both endpoints. Under these assumptions the left sums against p
+converge to the integral of the product f g.
+
+For equal cells, integrating the usual pointwise bound on the left-rule error
+for a K-Lipschitz function gives K (b - a)^2/(2n). The proof of `leftSum_error`
+uses K (b - a)/n throughout each cell in place of K (x - left end). The resulting
+bound K (b - a)^2/n is twice the integrated bound for the same K. We read no written proof of
 `tendsto_cellSum` and compare no route for it; the uniform continuity argument above is the
 standard way to prove that continuous functions are Riemann integrable.
 
-Equal-mass grids. We did not find the equal-mass sampling results (`exists_massGrid`,
-`massGrid_mesh`, `tendsto_massGrid_mean`) stated in the sources consulted, and no route is
-compared for them. In probabilistic terms: set H(x) = `u.mass a x`/`u.mass a b` and let h be
+Equal-mass grids. [GrossmanGrossmanKatz1983], Section 1.5, p. 8, and Section 4.5,
+pp. 40-41, gives the mean over equally weighted cells using both endpoints.
+See also [GrossmanEtAl1980], Section 2.9, pp. 24-25, and Section 3.9, pp. 44-45,
+and [Gro1981], Section 2.9, pp. 20-21. For a continuous function on [a,b] with
+a < b and a positive continuous density, the unweighted sample mean on an
+equal-mass grid tends to the weighted average. The alternative takes a weighted
+mean on an equally spaced grid. Lean counts n cells and n+1 nodes, proves
+that a grid exists for n > 0 and supplies the mesh estimate used for convergence.
+
+A second way to see the limit is to set H(x) = `u.mass a x`/`u.mass a b` and let h be
 `f` composed with the inverse of H on [0, 1]; an equal-mass grid has nodes H^(-1)(i/n). The
 first n samples with weight 1/n form an ordinary left Riemann sum for h, and the mean of all
 n + 1 samples is that sum times n/(n + 1) plus h(1)/(n + 1), so it has the same limit.
-Substituting t = H(x) in the integral of h gives the weighted average. This is our own
-reduction, not something we found stated in a source.
-Caution: the substitution t = H(x) is the classical quantile (inverse distribution function)
-change of variable, so the limit statement is a standard fact in that form.
+Substituting t = H(x) gives the weighted average by the quantile change of variable.
 
-Characterization. Caution: describing the integral by its value on constants, order and
-additivity over adjacent intervals is a standard axiomatic picture (see the same note in
-`Averages`). We did not find in the sources consulted the statement that value on
-constants, preservation of order and pasting over adjacent intervals determine the weighted
-integral on continuous functions without linearity. The nearest results we opened are these.
+Characterization. [GrossmanKatz1972], Section 6.6, pp. 43-44, states uniqueness
+from values on constants, order and pasting. [GrossmanGrossmanKatz1983] gives
+the weighted average counterpart in Sections 1.2 and 1.5, pp. 3-4 and 7-9.
+Multiplying that average by the positive mass gives the weighted integral,
+as in [Gro1981], Section 2.12, p. 25. For ordered endpoints one can also
+divide the integral laws by the mass to recover the three average laws.
+The proof here goes directly through cell bounds and left sums.
+Compare two other formulations.
 [CavalcanteTodorov2008] (Lemma 3.1 in section 3) assumes a continuous density `rho`,
 additivity `I x y + I y z = I x z` for every ordering of the three points, and the local formula
 `I x (x + h) = rho x * h + r(h)` with `r(h)/h` tending to zero; it shows that at most one such
@@ -125,25 +131,29 @@ and no partitions are used. [Merkle2015] (section 2)
 axiomatizes the integral as a linear functional with a positivity condition, and proves mean
 value theorems, not our uniqueness. Our hypotheses differ from the first (values on constants,
 order, and pasting for ordered intervals, with the mass given), and our route, a limit of left
-sums with an epsilon estimate, differs from the first source's route: different. For a fixed
+sums with an epsilon estimate, differs from the first source's argument. For a fixed
 `f` one could try to apply their lemma to `I x y = Q f x y`, extended to reversed intervals by
 changing sign and set to zero on the diagonal. Continuity makes the largest change of `f` on a
 cell of width |h| tend to zero, while the cell mass is at most a constant times |h|, so the
-squeeze between constants would give the local expansion with `rho = u f`. We did not carry
-this out.
+error in replacing `Q f x (x+h)` by `f x` times the signed cell mass,
+divided by |h|, tends to zero. For nonzero h with x and x+h in [a,b],
+continuity of u at x gives `u.mass x (x+h) / h` tending to `u x`. This gives
+the expansion with `rho = u f` in the interior and the one-sided versions at the
+endpoints. This last comparison is informal. Lean uses sums.
 
 ## References
 
-* [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", isbn:0912938013 (the
-  authors' web site was read; the book was not opened and the section and page attribution
-  comes from the library's source map).
-* [GrossmanGrossmanKatz1983] J. Grossman, M. Grossman and R. Katz, "Averages: A New Approach",
-  Archimedes Foundation, 1983 (catalogue entry only; the book was not read).
-* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", 1981, isbn:0977117022
-  (catalogue entry only, on the authors' web site).
-* [WikiRiemannSum2026] Wikipedia contributors, "Riemann sum", Wikipedia, 2026.
-* [WikiRiemannStieltjes2026] Wikipedia contributors, "Riemann-Stieltjes integral", Wikipedia,
-  2026.
+* [GrossmanEtAl1980] Jane Grossman, Michael Grossman and Robert Katz, The First Systems of
+  Weighted Differential and Integral Calculus, first printing, July 1980.
+* [GrossmanKatz1972] M. Grossman and R. Katz, Non-Newtonian Calculus, Lee Press, 1972,
+  fourth printing, 1978, ISBN 0912938013.
+* [GrossmanGrossmanKatz1983] J. Grossman, M. Grossman and R. Katz, Averages: A New Approach,
+  Archimedes Foundation, first printing, 1983.
+* [Gro1981] Jane Grossman, Meta-Calculus: Differential and Integral, first printing, July 1981.
+* [WikiRiemannSum2026] Wikipedia, "Riemann sum", Left rule and Connection with integration.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1367425751
+* [WikiRiemannStieltjes2026] Wikipedia, "Riemann-Stieltjes integral", Differentiable g.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1386900886
 * [CavalcanteTodorov2008] R. Cavalcante and T. D. Todorov, "A Lost Theorem: Definite Integrals
   in Asymptotic Setting", American Mathematical Monthly 115 (2008), arXiv:0804.3156.
 * [Merkle2015] M. Merkle, "An axiomatic integral and a multivariate mean value theorem",
@@ -187,8 +197,9 @@ theorem IsGrid.integrable (hs : IsGrid a b n s) (hf : ContinuousOn f (Icc a b))
 def cellSum (g f : ℝ → ℝ) (n : ℕ) (s : ℕ → ℝ) : ℝ :=
   ∑ i ∈ Finset.range n, (∫ x in s i..s (i+1), g x) * f (s i)
 
-/-- One cell contributes at most its length times the density bound times the oscillation of the sampled
-function. If `p <= q`, `g` and `f` are continuous on `[p, q]`, `|g| <= C` there and `|f p - f x| <= eta`
+/-- The absolute error on one cell is at most its length times the density bound times the
+oscillation of the sampled function. If `p <= q`, `g` and `f` are continuous on `[p, q]`,
+`|g| <= C` there and `|f p - f x| <= eta`
 there, then `(integral of g) * f p` differs from the integral of `g f` by at most `C * eta * (q - p)`.
 The difference is the integral of `g x * (f p - f x)`, whose integrand is at most `C * eta` in absolute
 value. -/
@@ -337,7 +348,7 @@ theorem node_isGrid (hab : a < b) (hn : 0 < n) : IsGrid a b n (node a b n) where
     (Nat.cast_le.mpr h) (div_nonneg (sub_nonneg.mpr hab.le) (Nat.cast_nonneg _))) _
 
 /-- The equally spaced grids have vanishing mesh: the step `(b - a)/n` tends to zero as `n` grows,
-so eventually it is below any `delta`. -/
+so eventually it is below any positive `delta`. -/
 theorem node_mesh (a b : ℝ) : VanishingMesh (node a b) := by
   intro δ hδ
   -- A fixed number divided by `n` tends to 0 as `n` tends to infinity.
@@ -368,12 +379,14 @@ theorem tendsto_leftSum (hab : a < b) (hf : ContinuousOn f (Icc a b)) :
   -- With `g = 1` the integral over a cell is its width `(b - a)/n`, so `cellSum` is `leftSum`.
   simpa [cellSum, intervalIntegral.integral_const, smul_eq_mul, node_step, leftSum] using h
 
-/-- Sampling a density on an ordinary grid recovers the interval mass. -/
+/-- For `a < b`, left sums of the density `u` over `n` equal cells of `[a, b]` tend to
+the interval mass `u.mass a b` as `n` tends to infinity. -/
 theorem tendsto_mass (u : Weight) (hab : a < b) :
     Tendsto (leftSum u a b) atTop (𝓝 (u.mass a b)) :=
   tendsto_leftSum hab u.cont.continuousOn
 
-/-- Sampling the product on an ordinary grid recovers the weighted integral. -/
+/-- For `a < b` and `f` continuous on `[a, b]`, left sums of the product `u f` over `n`
+equal cells tend to the weighted integral `u.integral f a b` as `n` tends to infinity. -/
 theorem tendsto_weightedSum (u : Weight) (hab : a < b) (hf : ContinuousOn f (Icc a b)) :
     Tendsto (leftSum (fun x => u x * f x) a b) atTop (𝓝 (u.integral f a b)) :=
   tendsto_leftSum hab (u.cont.continuousOn.mul hf)
@@ -453,9 +466,8 @@ theorem tendsto_sampleMean (hab : a < b) (hf : ContinuousOn f (Icc a b)) :
   · simpa only [one_mul] using tendsto_cellSum hab (g := fun _ => 1) continuousOn_const hf
       (fun _ hn => node_isGrid hab hn) (node_mesh a b)
 
-/-- Left sums recover changes measured against a differentiable path. Set `f = v`, `p = h`, and `g =
-deriv
-h` for the library's source map entry on *Meta-Calculus*, section 2.4. Statement: let `a < b`, suppose
+/-- Left sums recover changes measured against a differentiable path. Use `f = v`, `p = h`,
+`g = deriv h` for *Meta-Calculus*, Section 2.4, p. 13. Let `a < b` and suppose
 `f` and `g` are continuous on `[a, b]` and `p` has derivative `g x` at every `x` in `[a, b]`. On equal
 subdivisions, the sum of each left value of `f` times the corresponding increment of `p` tends to the
 integral of `f g`. The increment of `p` over a cell is the integral of `g` over it. -/
@@ -729,8 +741,10 @@ theorem two_weighted_limits (u : Weight) (hab : a < b) (hf : ContinuousOn f (Icc
     Tendsto (fun n => sampleMean f n (massGrid u a b n)) atTop (𝓝 (u.average f a b)) :=
   ⟨tendsto_weightedMean u hab hf, tendsto_massGrid_mean hab hf (massGrid_spec u hab)⟩
 
-/-- The original left-sample definition of meta-change, with `v`
-evaluated at the left argument (not the path value). -/
+/-- Compare *Meta-Calculus*, Section 2.4, p. 13.
+For a < b, assume f is differentiable at each point of [a,b]
+and its derivative is continuous on that interval. Sampling v at each left argument,
+rather than at the path value, gives sums converging to the v-weighted integral of f'. -/
 theorem tendsto_metaChange (v : Weight) (hab : a < b)
     (hd : ∀ x ∈ Icc a b, DifferentiableAt ℝ f x)
     (hc : ContinuousOn (deriv f) (Icc a b)) :
@@ -779,7 +793,7 @@ last sample is included. -/
 def starMean (n : ℕ) : B :=
   β ((∑ i ∈ Finset.range (n+1), β.symm (F (point α r t n i))) / ((n : ℝ) + 1))
 
-/-- The library's source map associates this result with *Non-Newtonian Calculus*, section 6.6. If `r`
+/-- Compare *Non-Newtonian Calculus*, Section 6.6, p. 43. If `r`
 precedes `t` in the generated order and the coordinate function of `F` is continuous on the coordinate
 interval, the generated sums `starSum`, decoded with `beta.symm`, tend to the decoded generated
 integral. It is `tendsto_leftSum` read in coordinates. -/
@@ -789,7 +803,7 @@ theorem tendsto_integral (hrt : lt α r t)
   simp only [starSum, integral, Equiv.symm_apply_apply]
   exact tendsto_leftSum hrt hc
 
-/-- The library's source map associates this result with *Non-Newtonian Calculus*, section 6.4, and
+/-- Compare *Non-Newtonian Calculus*, Section 6.4, p. 41, and
 *Averages*, section 4.2. Under the same hypotheses the generated means `starMean` over the `n + 1`
 points, decoded with `beta.symm`, tend to the decoded generated average. It is `tendsto_sampleMean` read
 in coordinates. -/
@@ -799,7 +813,7 @@ theorem tendsto_average (hrt : lt α r t)
   simp only [starMean, average, Equiv.symm_apply_apply]
   simpa only [sampleMean, point, coord] using tendsto_sampleMean hrt hc
 
-/-- The library's source map associates this result with *Averages*, section 4.5. Suppose `coord alpha
+/-- Compare *Averages*, Section 4.5, pp. 40-41. Suppose `coord alpha
 beta
 W = u.w` for a positive continuous density `u`, `alpha.symm r < alpha.symm t`, and `coord alpha beta F`
 is continuous on that closed coordinate interval. The weighted sample means of the decoded values over

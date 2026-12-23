@@ -37,8 +37,7 @@ open Synergetics
 #print axioms Synergetics.Lattice.distance_count
 
 example : (Lattice.shell 3).ncard = 92 := by
-  rw [Lattice.shell_count (by decide)]
-  decide
+  exact Lattice.shell_count (f := 3) (by decide)
 ```
 
 The single-file edition contains the same declarations. Open it by itself in a Mathlib 4.19.0 project. Importing the modular library into that file would redeclare the same names.
@@ -81,7 +80,7 @@ $$
 =\frac{|\det(b-a,c-a,d-a)|}{2}.
 $$
 
-For integer sites with even coordinate sum, replacing the third component by half the coordinate sum removes a factor of two from the determinant. The original determinant is therefore even. The larger model permits all integer triples and triples whose three fractional parts are each one half. In this enlarged lattice a face of the reference tetrahedron and its centroid enclose exactly one quarter of a unit.
+For integer sites with even coordinate sum, replacing the third component by half the coordinate sum removes a factor of two from the determinant. The original determinant is therefore even. The larger model permits all integer triples and triples whose three fractional parts are each one half. In this enlarged lattice one face and the centroid $(1/2,1/2,1/2)$ of the whole reference tetrahedron enclose exactly one quarter of a unit.
 
 ### From a tetrahedron to the A and B pieces
 

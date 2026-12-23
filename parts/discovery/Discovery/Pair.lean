@@ -11,12 +11,13 @@ positive density u the dissipation is prod(u) = sum_e w e (u (a e) - u (b e)) (l
 density u with sum p u = 1 is H = sum_{i in s} p i phi (u i).
 * `network`: if C >= 0 satisfies (f k - f l)^2 <= C E(f) for every potential f and all k, l in s,
   then 8 H <= C prod(u) for every such density u, and equality forces H = 0.
-* `pair_upper`: for distinct sites i and j, the case s = {i, j} with law (1/2, 1/2). If (h i - h
-  j)^2 <= C E(h) for every h (`PairControl`), then 8 pairEntropy <= C prod(u) whenever u i + u j =
-  2. All other vertices keep their edges in E and prod; only the entropy is taken on the pair.
-* `pair_equiv`: the converse. If 8 pairEntropy <= C prod(u) holds for every density with u i + u j =
-  2, then `PairControl` holds. So C works for these two-site experiments exactly when it controls
-  the pair. If i and j are linked by positive-conductance edges, `resistance_spec` in
+* For C >= 0 and two distinct sites i, j with weights (1/2, 1/2),
+  `pair_upper` assumes (h i - h j)^2 <= C E(h) for every h (`PairControl`).
+  It gives 8 pairEntropy <= C prod(u) for every positive u with u i + u j = 2.
+  All network edges still contribute to the dissipation.
+* `pair_equiv` proves the equivalence with `PairControl` under the same
+  assumptions on C and the sites. For sites linked by positive-conductance
+  edges, `resistance_spec` in
   `Discovery.Resistance` identifies the least such C as the pair resistance.
 * `pair_probe`: for 0 < delta < 1 and any test potential h with h i != h j (no resistance needed), a
   density u with u i + u j = 2 within delta of 1, with positive pair entropy, and (1 - delta) (h i -
@@ -27,28 +28,34 @@ density u with sum p u = 1 is H = sum_{i in s} p i phi (u i).
 
 Idea of the argument. Upper bound: put the test potential f = sqrt u in the control hypothesis, then
 use `entropy_control` (twice the entropy is at most the squared oscillation of sqrt u, file
-`Discovery.Scalar`) and `sqrt_bound` (4 E(sqrt u) <= prod u). Converse and probe: linearize at the
-density 1 + t (h - mean) (`finite_probe`, `variance_necessary` in `Discovery.Probes`); on the two
-point law (1/2, 1/2) the variance of h is (h i - h j)^2 / 4.
+`Discovery.Scalar`) and `sqrt_bound` (4 E(sqrt u) <= prod u). For the
+converse and the probe, `finite_probe` in `Discovery.Probes` constructs
+a density equal to 1 + t (h - mean) on the pair and all edge endpoints
+and equal to 1 elsewhere. Thus only finitely many values of h matter.
+The converse uses `variance_necessary` and the identity
+4 Var(h) = (h i - h j)^2 for the half-half law.
 
-Comparison with the literature. Example 3.9 of [BobkovTetali2006] treats two-point Markov kernels,
-the setting of the single-edge case once the law and the energy normalization are matched (not done
-here). Their Proposition 3.6 uses the edgewise square-root estimate behind `sqrt_bound`, and their
-Proposition 3.5 uses the perturbation of the constant density behind `Discovery.Probes`. Here the
-network upper bound also uses the chord-based oscillation estimate of `Discovery.Scalar`. We did not
-find in the sources consulted the network statement with the pair resistance as the exact optimal
-constant on the experiments u i + u j = 2, nor the explicit- radius probe `pair_probe`. No published
-proof of the exact network-pair statement or of the quantitative pair probe was read, so we claim
-nothing about the whole route. The effective-resistance side is in `Discovery.Resistance`
-([DoyleSnell2000]). Scope. `pairEntropy` averages phi(u i) and phi(u j) for any positive u. For
+In the manuscript of [BobkovTetali2006], Example 3.9 on p. 13 treats
+two-point Markov kernels. Proposition 3.6 on p. 10 uses the edgewise
+square-root estimate behind `sqrt_bound`. The proof of Proposition 3.5
+on p. 10 uses scaled test functions to compare constants with the spectral
+gap. These comparisons do not identify the energy normalizations. Here the
+law is supported on a pair but the energy includes every network edge.
+For the electrical definition of effective resistance see [DoyleSnell2000,
+Section 1.3.4]. The local comparison with pair control uses `resistance_spec`
+in `Discovery.Resistance`.
+
+`pairEntropy` averages phi(u i) and phi(u j) for any positive u. For
 distinct sites, `half_eval` identifies this average with the weighted entropy expression on {i, j}.
 The condition u i + u j = 2 makes u a density of total mass 1 under those weights.
 
 References
 [BobkovTetali2006] S. G. Bobkov, P. Tetali, "Modified Logarithmic Sobolev Inequalities in Discrete
   Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
-[DoyleSnell2000] P. G. Doyle, J. L. Snell, "Random walks and electric networks", arXiv:math/0001057
-  (version 3.02, 2000). -/
+  Numbering follows the authors' manuscript at https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf
+[DoyleSnell2000] P. G. Doyle and J. L. Snell, "Random walks and electric
+  networks", version 3.02, 2000. Section 1.3.4, PDF p. 42 of
+  arXiv:math/0001057v1. https://arxiv.org/pdf/math/0001057v1 -/
 noncomputable section
 namespace Discovery.Entropy
 open Finset Real GK GK.EntropyMixing

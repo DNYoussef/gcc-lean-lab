@@ -19,9 +19,11 @@ integrand (`convert`). (3) Initial value problems: for a continuous prescribed d
 function `solution` (the starting value plus the generated integral of `g`) has derivative `g`
 (`solution_hasD`) and takes the given value at the start (`solution_initial`), and it is the only
 function with these two properties (`solution_unique`). (4) A continuous field is determined by its
-integrals from a fixed point (`ext_of_integrals_eq`). A few remarks tie the unit weight and the
-two-density meta-derivative to the unweighted notions (`Weighted.mass_unit`, `Weighted.hasD_unit`,
-`Meta.D_ratioWeight`, `Meta.hasD_ratioWeight`).
+integrals from a fixed point (`ext_of_integrals_eq`). The unit weight recovers the
+unweighted extent and derivative (`Weighted.mass_unit`, `Weighted.hasD_unit`).
+For two densities the derivative formula is the one-weight formula with weight u/v.
+The two-density predicate also requires local smoothness (`Meta.D_ratioWeight`,
+`Meta.hasD_ratioWeight`).
 
 ## Idea of the argument
 
@@ -46,28 +48,26 @@ continuous outer function, proved from the chain rule and the fundamental theore
 [WikiSubstitution2026] (sections Statement for definite integrals and Proof); the fundamental
 theorems are [WikiFTC2026] (reused from earlier files). Their generated versions are obtained here
 by applying the real theorems to coordinate functions. The book [GrossmanKatz1972] defines the
-general calculi (Sect. 6.8, number secondhand); a 1973 review quoted on the authors' site says it
-omits all proofs, so no published proof of the generated versions was read; the verdict for
-`by_parts`, `substitution` and `solution_unique` is "no published proof read". The integration by
+general coordinate construction in Sections 6.1 and 6.8, pp. 38 and 44-45.
+The Basic Problem on p. 43 recovers a function value from a starting value and
+the derivative. Section 6.7, p. 44, states the two fundamental theorems. The
+authors omit proofs (preface, p. vi). We did not compare published proofs
+of `by_parts`, `substitution` or `solution_unique` in these coordinates. The integration by
 parts page uses the product rule and the fundamental theorem; the substitution page uses an
 antiderivative, the chain rule and the fundamental theorem; here Lean applies
 the corresponding real theorems to coordinate functions, and the initial value proof uses the first
-fundamental theorem for existence and the second for uniqueness. We did not find these generated
-statements stated in the sources consulted.
-Caution: generated derivatives, integrals and their rules are the subject of [GrossmanKatz1972],
-which was not opened, so this only reports the sources read and should not be read as a claim
-that the statements are new.
+fundamental theorem for existence and the second for uniqueness.
 
 ## References
 
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, 1972
-  (original publication year), isbn:0912938013 (the authors' web site was read; the book was
-  not opened for this file).
-* [WikiIntegrationByParts2026] Wikipedia, "Integration by parts" (section Theorem, subsection
-  Product of two functions; opened 2026-12).
-* [WikiSubstitution2026] Wikipedia, "Integration by substitution" (sections 1.2 and 1.3; opened
-  2026-12).
-* [WikiFTC2026] Wikipedia, "Fundamental theorem of calculus" (opened 2026-12).
+  (fourth printing, July 1978), ISBN 0912938013.
+* [WikiIntegrationByParts2026] Wikipedia, "Integration by parts", product of two functions.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1370001209#Product_of_two_functions
+* [WikiSubstitution2026] Wikipedia, "Integration by substitution", definite integrals and proof.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1385091377
+* [WikiFTC2026] Wikipedia, "Fundamental theorem of calculus", first and second parts.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1390899126
 -/
 noncomputable section
 open Set MeasureTheory
@@ -203,7 +203,7 @@ theorem D_ratioWeight (u v : Weight) (f : ℝ → ℝ) (x : ℝ) :
 
 /-- The meta-derivative with weights `u`, `v` exists and equals `d` exactly when `f` is smooth at
 `x` (continuously differentiable on an open neighbourhood) and the one-weight derivative for `u / v`
-Smoothness supplies an ordinary
+exists at x with value d. Smoothness supplies an ordinary
 derivative at `x`; the one-weight derivative for `w = u/v` equals `d` iff `f'(x) = w(x) d`, and
 since `w(x) > 0` that is `v(x) f'(x) / u(x) = d`, the value condition (`D_ratioWeight`). -/
 theorem hasD_ratioWeight (u v : Weight) (f : ℝ → ℝ) (x d : ℝ) :

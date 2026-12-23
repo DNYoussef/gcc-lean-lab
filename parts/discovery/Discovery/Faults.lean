@@ -19,9 +19,10 @@ exists exactly when one can delete a single set d of at most e + 2t positions so
 positions are `Confusable` (from
 `GKResearchLab.ShapeTest`: no budget, one gain c, one record y). Further results: `copies_iff`
 (with more than e + 2t copies of every position, a budgeted collision is the same as unbudgeted
-confusability of the original), `same_support` (below
-relative error 1, a confusable pair has the same zero pattern) and `proportional` (exactly
-proportional signals are confusable).
+confusability of the original) and `same_support` (below relative
+error 1, a confusable pair has the same zero pattern). By `proportional`,
+if eps >= 0, x is nonnegative on s and x i = c * z i there for a single
+c > 0, then x and z are confusable.
 
 Idea of the argument. The union of E, B and C has at most e + t + t = e + 2t positions, even when
 the three sets overlap. Conversely `split_budget` cuts any set of at most e + 2t positions into three
@@ -29,23 +30,26 @@ pieces that fit the budgets e, t, t. To build one record from a confusable witne
 surviving positions: on B copy the scaled reading c * z, which z still checks; on C (outside B) copy
 x, which x still checks; elsewhere keep y.
 
-Comparison with the literature. The counting e + 2t is the usual one for decoding with erasures and
-errors: a code of minimum distance d corrects e erasures together with t errors when e + 2t < d,
-[Blaum2019] (Problem 1.1.3 and its solution, Section 1.1; the solution bounds the distance between
-two codewords that explain one received word by the erasures plus the two error sets). The same
-sufficient condition, with the bound charged differently, is proved for subspace codes in
-[KoetterKschischang2007]: they show 2(t + rho) < D suffices, by the triangle inequality for the
-subspace metric (Theorem 2, Section 3.3). The forward
-implication here is the union bound of the Blaum solution (erased positions once, each hypothesis's
-error positions once). The converse constructs a shared real-valued record, and the setting differs:
-relative error with an unknown gain, where the two hypotheses play the role of two codewords. We
-did not find this exact two-sided statement for relative error with unknown gain in the sources
-consulted. Both sources state only sufficiency in the discrete setting.
+For coordinate errors and erasures, [Blaum2019] gives the sufficient
+condition e + 2t < d for a code of minimum Hamming distance d. Two codewords
+explaining the same record can differ only on the erased positions and the
+two sets of errors. This is the counting argument in the forward direction
+of `collision_iff_trim`. The converse here constructs a common real-valued
+record with relative error and an unknown positive gain.
+
+[KoetterKschischang2007] gives an analogous criterion for minimum-distance
+decoding on a subspace channel. Theorem 2 gives sufficiency of 2(t + rho) < D,
+where D is minimum subspace distance, t is the error-space dimension and
+rho is the maximum number of erasures induced by the channel. Each erasure
+costs two units in that bound and one in the coordinate count.
 
 References
-[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes", arXiv:1908.09903, 2019.
-[KoetterKschischang2007] R. Koetter, F. R. Kschischang, "Coding for Errors and Erasures in Random
-  Network Coding", arXiv:cs/0703061, 2007. -/
+[Blaum2019] M. Blaum, "A Short Course on Error-Correcting Codes",
+  arXiv:1908.09903v1, 2019. Section 1.1, Problem 1.1.3 and its solution,
+  PDF pp. 5-6. https://arxiv.org/pdf/1908.09903v1
+[KoetterKschischang2007] R. Koetter and F. R. Kschischang, "Coding for Errors
+  and Erasures in Random Network Coding", arXiv:cs/0703061v1, 2007.
+  Section 3.2, Theorem 2, (3), p. 7. https://arxiv.org/pdf/cs/0703061v1 -/
 noncomputable section
 open Finset GK.ShapeTest
 namespace Discovery

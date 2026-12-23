@@ -8,18 +8,18 @@ internal modes of the cuboctahedral bar frame extend to a finite motion that kee
 length fixed, and they ask for Fuller's jitterbug path together with 66 non-overlap
 inequalities along it.
 
-CrossMath already proves that the 24-bar cuboctahedron `CrossMath.Struts.vectorEq` with bars
-`CrossMath.Struts.unbraced`: by `ve_internal`, the velocity assignments that preserve the bar
-lengths to first order form a six-dimensional space of internal modes (after quotienting out
-rigid motions). Here we give one explicit finite motion of that same labelled frame, with all
-24 bar lengths constant.
+In CrossMath, `ve_internal` gives six internal dimensions for the first-order
+motions of `CrossMath.Struts.vectorEq` with bars `CrossMath.Struts.unbraced`,
+after removing rigid motions. Here we give one explicit finite motion of
+the same labelled frame with all 24 bar lengths constant.
 
 The vertices keep the cyclic shape of `CrossMath.Struts.frame`:
 `(0, +-a, +-b)`, `(+-a, +-b, 0)`, `(+-b, 0, +-a)`, in the same vertex order. The 24 bars are the
 edges of the 8 triangles (indexed by the eight sign choices for the three axes), and every bar
 has squared length
-`2 (a^2 - a b + b^2)`. Fuller's jitterbug keeps `a^2 - a b + b^2 = 1`:
-`a = 1 - t` and `b = long a` for `t` in `[0, 1]`.
+`2 (a^2 - a b + b^2)`. Our path through the stages of Fuller's jitterbug
+keeps `a^2 - a b + b^2 = 1` by setting `a = 1 - t` and `b = long a`
+for `t` in `[0, 1]`.
 
 * `t = 0`: `a = b = 1`, exactly `CrossMath.Struts.vectorEq` (`jitter_zero`).
 * `t = icoTime = 1 - sqrt 2 / 2`: exactly `CrossMath.Struts.regular`, the regular icosahedron
@@ -33,6 +33,12 @@ configuration identifications. Each triangle keeps its three side lengths, so it
 the rotation angle of each triangle is not computed here. The relation
 between the path's tangent and the first-order modes is left open.
 
+The 66 non-overlap tests are in `Connections.Jitterbug.NonOverlap`. On
+`[0, 1]`, balls of diameter `sqrt 2` at these sites have disjoint interiors
+exactly up to and including `icoTime` (`nonOverlap_iff`). Each brace pair
+has squared distance `4 (1 - t)^2`. The sites remain distinct until `t = 1`
+(`distinct_iff`).
+
 Idea of the argument. Each bar joins two sites such as `(0, a, b)` and `(a, b, 0)`. Subtracting
 gives `(-a, a - b, b)`, whose squared coordinates add to `a^2 + (a - b)^2 + b^2 =
 2 (a^2 - a b + b^2)`; a case check over all 24 bars (`config_bar`) shows the same value for
@@ -41,25 +47,25 @@ each of them. To keep the starting bar length `sqrt 2` (the value at `(a, b) = (
 (`long`) and taking `a = 1 - t` gives a continuous path on `[0, 1]`; the three named
 configurations are read off by evaluating at `t = 0`, `icoTime`, `1`.
 
-Comparison with the literature. [KusnerEtAl2018] (Section 5.5) describes Fuller's motion from
-the cuboctahedron to the icosahedron with fixed lengths for the bars of the moving frame (no
-formulas given there). [WikiCuboctahedron2026] (section "Cyclical cuboctahedron
-transformations") adds the octahedron end, where the twelve vertices pair up into the six
-octahedron vertices. So the statement is known qualitatively. The sections consulted describe
-the motion qualitatively; we did not find the explicit coordinates `(0, +-a, +-b)` with
-`a^2 - a b + b^2 = 1` or this bar-length computation in them, and we read no published
-parametrization to compare the route against. [KusnerEtAl2018] points to Verheyen for a
-detailed analysis; we did not open that work. The file formally identifies the cuboctahedral,
-regular icosahedral and octahedral stages; it gives no formal identification of Jessen's
-icosahedron, which the Wikipedia article also lists.
+Fuller describes the 24-strut assembly contracting through an icosahedron
+to an octahedron [Fuller1997, Sections 460.011 and 460.02-04].
+[KusnerEtAl2018, Section 5.5] describes the fixed-bar motion to the
+icosahedron and a rescaling that keeps the spheres at fixed radius.
+[Gray2002, Introduction] describes the change from twelve vertices to six.
+These are comparisons of stages and constraints. The Lean results do not
+identify the entire labelled path with a historical parametrization or
+single out Jessen's icosahedron.
 
 References
-* [KusnerEtAl2018] Rob Kusner, Woden Kusner, Jeffrey C. Lagarias, Senya Shlosman,
-  "Configuration Spaces of Equal Spheres Touching a Given Sphere: The Twelve Spheres Problem",
-  in New Trends in Intuitive Geometry, Bolyai Soc. Math. Stud. 27, Springer, 2018,
-  arXiv:1611.10297 (Section 5.5, read via the ar5iv HTML rendering).
-* [WikiCuboctahedron2026] Wikipedia contributors, "Cuboctahedron", Wikipedia, 2026 (section
-  Kinematics, subsection "Cyclical cuboctahedron transformations"; no identifier).
+
+* [Fuller1997] R. Buckminster Fuller with E. J. Applewhite, Synergetics,
+  Explorations in the Geometry of Thinking, electronic edition, 1997.
+  Sections 460.011 and 460.02-04.
+* [KusnerEtAl2018] R. Kusner, W. Kusner, J. C. Lagarias and S. Shlosman,
+  "Configuration Spaces of Equal Spheres Touching a Given Sphere: The Twelve
+  Spheres Problem", arXiv:1611.10297v3, 2018, Section 5.5, pp. 40-41.
+* [Gray2002] R. W. Gray, "The Jitterbug Motion", September 29, 2002.
+  Introduction, PDF page 2, and Figure 1.
 -/
 
 noncomputable section

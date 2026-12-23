@@ -4,16 +4,14 @@
 Formalizes the operator core of the meta-calculus toolkit
 (the meta-calculus toolkit, `meta_calculus/core/derivatives.py`):
 
-* the gradient transform `g * |g| ^ (2k-1)` and its safe window (0, 1/2] -
-  pointwise bounds that motivate the Python k-guardrail
-  (`BigeometricConfig.k_min/k_max` in the-agent-maker);
-* the affine k(L) form's structural facts (monotonicity, range bounds) -
-  never the fitted coefficients, which are empirical;
+* the gradient transform `g * |g| ^ (2k-1)` and its pointwise magnitude bounds
+  for `0 < k < 1/2` and the other stated parameter ranges;
+* the affine k(L) form's monotonicity and range bounds for a negative slope
+  and arbitrary intercept;
 * the bigeometric derivative through log charts and the Grossman-Katz
-  power-law constancy `D_BG[x^n] = e^n` (the toolkit's `verify_power_law`,
-  checked numerically there, proved here);
+  power-law constancy `D_BG[x^n] = e^n`;
 * the F007 unified derivative `(v(a)/u(a)) * beta'(f a) * f'(a) / alpha'(a)`
-  (registry formula attributed to Grossman 1981 meta-calculus weights, not checked against the book)
+  (registry formula using the weight factor from Grossman's fixed-weight derivative)
   with specialization lemmas recovering the classical and fixed-weight meta derivatives and the
   formulas for the geometric and bigeometric log-slopes (`f'/f` and `a f'/f`);
 * registry sync (2026-11-21): the registry's fixed-weight meta-derivative and
@@ -21,11 +19,8 @@ Formalizes the operator core of the meta-calculus toolkit
   multiplicative product rule, and the bigeometric power law for any
   positive coefficient.
 
-Published anchors (in the toolkit's references/ tree): Grossman & Katz 1972,
-Grossman 1981 *Meta-Calculus*, Grossman 1983 *Bigeometric Calculus*,
-Bashirov et al. 2008. Design note: F007 is stated over plain functions, not
-`Equiv`s - the derivative formula needs differentiability, not bijectivity,
-and the toolkit's `UnifiedDerivative` likewise just evaluates the formula.
+F007 is stated over plain functions. The local differentiability conditions used to interpret
+its formula as a scaled coordinate derivative are given with the definition below.
 
 ## What this file proves, in plain words
 
@@ -59,15 +54,13 @@ split on the sign.
 
 ## Comparison with the published route
 
-(A) [BH2016, Sect. 5.1] computes the constant `e ^ n` for the bigeometric derivative of
-`x ^ n` with n a positive integer. [BR2011, Sect. 2] relates the real multiplicative limit to
-`exp (f'/f)` for positive differentiable functions; for nonvanishing complex functions, Sect. 3
-Example 1 gives the constant case and Sect. 4 (b) states the product rule. Earlier notes on [GK1972]
-point to its treatment of the bigeometric and two-generator calculi. We did not open a source
-stating the F007 weight formula (the 1981 meta-calculus book was seen as a catalogue entry only), and
-we did not find the gradient-transform window or the affine k(L) bounds stated in the sources
-consulted; these two concern the toolkit's own parameters. Grossman 1983 and Bashirov et al. 2008,
-named in the anchors above, were not opened for this file.
+(A) [BH2016], Example 5.1.4, computes `e ^ n` for the bigeometric derivative of `x ^ n`
+with n a positive integer. [BR2011], Sect. 2, relates the real multiplicative limit to
+`exp (f'/f)` for positive differentiable functions. Its Sect. 3, Example 1, and Sect. 4 (b)
+give the nonzero constant case and product rule in the complex setting. [GK1972], Sects. 4.3
+and 6.8, treats the bigeometric derivative and the two-generator change of coordinates.
+[Gro1981], Sect. 2.8, gives the weight factor `v(a)/u(a)` for a smooth function.
+The F007 formula combines this factor with chart derivatives in the project registry.
 
 (B) Route. For the power law, [BH2016, Sect. 5.1] substitutes `x ^ n` into the ratio of the limit:
 for h > 0, h != 1, the ratio `f(h x) / f(x)` is `h ^ n`, and raising it to `1 / ln h` gives `e ^ n`.
@@ -75,25 +68,22 @@ The Lean proof instead changes coordinates to `u = log x`, differentiates the li
 and exponentiates the slope. Both calculations use that a power law is rescaled by a change of
 scale. Lean rewrites the log-log function as `u -> n * u` and differentiates it; in the published
 calculation, setting `s = ln h` turns the logarithm of the limit expression into the difference
-quotient `n * s / s = n` of the same line. For the product rule,
-[BR2011] states it and says it follows directly from the definition; the published proof steps are
-not available for comparison. The Lean proof applies the ordinary product rule, uses
-`exp (p + q) = exp p * exp q`, and
-clears denominators in the equality of exponents. Our `geomDeriv` is a formula; [BR2011, Sect. 2]
-starts from the limit `(f(t+h)/f(t)) ^ (1/h)` and states that it equals the formula for positive
-differentiable f.
+quotient `n * s / s = n` of the same line. For the product rule, [BR2011], Sect. 4 (b),
+points to the complex formula in its eq. (3). The Lean proof applies the ordinary product rule,
+uses `exp (p + q) = exp p * exp q`, and clears denominators in the equality of exponents.
+Our `geomDeriv` is defined by the corresponding real formula. [BR2011], Sect. 2, starts from
+the limit `(f(t+h)/f(t)) ^ (1/h)` and gives the formula for positive differentiable f.
 
 ## References
 
 * [BH2016] Khirod Boruah and Bipan Hazarika, "Bigeometric Calculus and its applications",
-  arXiv:1608.08088, 2016 (HTML version, first half read in full; Sect. 5.1 Eqs. 5.1-5.2 and Examples).
+  arXiv:1608.08088v2, 2016 (Sect. 5.1, eqs. 5.1-5.2 and Example 5.1.4).
 * [BR2011] Agamirza Bashirov and Mustafa Riza, "Complex Multiplicative Calculus",
-  arXiv:1103.1462, 2011 (HTML version; Sect. 2, Sect. 3 Eq. 3 and Example 1, Sect. 4 (b) used).
-* [GK1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus", 2006 printing, isbn:0912938013
-  (authors' site only; section and page numbers Sect. 4.3 pp. 26-27 and Sect. 6.8 are from earlier
-  batches and were not rechecked here).
-* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", 1981, isbn:0977117022
-  (catalogue entry only).
+  arXiv:1103.1462v1, 2011 (Sects. 2-4).
+* [GK1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus", Lee Press, 1972,
+  ISBN 0912938013 (Sects. 4.3 and 6.8).
+* [Gro1981] Jane Grossman, "Meta-Calculus: Differential and Integral", Archimedes Foundation,
+  1981, ISBN 0977117022 (Sects. 2.2-2.4 and 2.8).
 -/
 
 import GccLeanLab.Capstone
@@ -105,8 +95,7 @@ namespace GCC
 /-! ## 1. The bigeometric gradient transform and its safe window
 
 `bgTransform k g = g * |g| ^ (2k-1)`, so `|bgTransform k g| = |g| ^ (2k)` for g nonzero.
-The Python optimizer path (`BigeometricTransform.transform`) clamps k to
-[0.05, 0.5]. The bounds below compare the input and output magnitudes for one application of the
+The bounds below compare the input and output magnitudes for one application of the
 transform.
 
 Undergraduate fact used throughout: for a base b > 1, `t -> b ^ t` is strictly increasing, and
@@ -209,9 +198,8 @@ theorem bgTransform_expands_of_half_lt_k {k g : ℝ} (hk : 1 / 2 < k)
 
 /-! ## 2. Structural facts about the affine k(L) form
 
-Only the SHAPE is mathematics; the fitted coefficients (-0.0137, 0.1593,
-R^2 = 0.71 on 8 points) are empirical and live in the toolkit's
-identifiability tests, not here. -/
+The coefficient parameters are arbitrary in the structural results, with a negative slope
+hypothesis for monotonicity and the range bound. -/
 
 /-- The affine-in-log10 k formula: `k(L) = slope * log10 L + intercept`. Here `Real.logb 10 L` is the
 base-10 logarithm for L > 0. At negative L it uses `|L|`, and at L = 0 it returns 0 (so
@@ -233,13 +221,8 @@ theorem kOf_strictAntiOn {slope intercept : ℝ} (h : slope < 0) :
   linarith
 
 /-- Range bound: across scales L in [1, 10^12] the affine form stays inside
-[intercept + 12*slope, intercept]. Instantiated at the production constants
-this interval EXITS the transform's safe window: with the quoted constants the value at
-`L = 10^12` is `0.1593 - 12 * 0.0137 = -0.0051`, below the positive range. (That instantiation is a
-numerical remark about the toolkit's constants; the theorem assumes a strictly negative slope and
-allows any intercept.)
-Why: log10 L lies in [0, 12] for L in [1, 10^12]; with a negative slope the product
-`slope * log10 L` lies between `12 * slope` and 0. -/
+[intercept + 12*slope, intercept]. For example, slope -0.0137 and intercept 0.1593 give
+the lower endpoint -0.0051. The bound uses `log10 L` in [0, 12] and a negative slope. -/
 theorem kOf_mem_Icc {slope intercept L : ℝ} (h : slope < 0)
     (hL1 : 1 ≤ L) (hL2 : L ≤ (10 : ℝ) ^ (12 : ℝ)) :
     kOf slope intercept L ∈ Set.Icc (intercept + 12 * slope) intercept := by
@@ -276,8 +259,7 @@ theorem kOf_mem_Icc {slope intercept L : ℝ} (h : slope < 0)
 
 The bigeometric derivative reads a positive-to-positive map through log
 charts on BOTH axes; its multiplicative form is `D_BG[f](x) = exp (bgDeriv f x)`.
-The toolkit checks `D_BG[x^n] = e^n` numerically (`verify_power_law`,
-`constancy_analysis_v2.json`, CV = 0.0000); here it is a theorem.
+The theorem `bgDerivMul_powFlow` gives `D_BG[x^n] = e^n` on positive reals.
 
 Relation to the published definition [BH2016, Eq. 5.1]: the limit
 `lim_{h->1} (f(h x) / f(x)) ^ (1 / ln h)`. Writing `h = exp s`, the logarithm of the expression
@@ -301,8 +283,8 @@ def bgDeriv (f : PosReal → PosReal) (x : PosReal) : ℝ :=
   deriv (fun u : ℝ => Real.log (f (logChart.symm u)).1) (Real.log x.1)
 
 /-- Multiplicative form: `D_BG[f](x) = exp (bgDeriv f x)`, the form Grossman and Katz call the
-bigeometric derivative; for differentiable positive f its chain-rule form is `exp (x f'(x) / f(x))`,
-as recorded in earlier notes on [GK1972]. -/
+bigeometric derivative. For differentiable positive f the chain-rule calculation above gives
+`exp (x f'(x) / f(x))`. See [GK1972], Sect. 4.3, pp. 26-27. -/
 def bgDerivMul (f : PosReal → PosReal) (x : PosReal) : ℝ :=
   Real.exp (bgDeriv f x)
 
@@ -335,15 +317,11 @@ theorem bgDerivMul_powFlow (n : ℝ) (x : PosReal) :
 /-! ## 4. The F007 unified derivative
 
 `D*_w f(a) = (v(a) / u(a)) * beta'(f a) * f'(a) / alpha'(a)`
-(registry entry F007 in meta-calculus-portfolio docs/FORMULA_CLAIMS.json;
-toolkit `core/derivatives.py`; Grossman 1981). Both weights are read at the
-argument a (toolkit registry entry F007; we did not verify the convention against Grossman's book,
-which was consulted as a catalogue entry only). Reading v at f(a) instead would give a different
-formula for non-unit weights. Unit-weight
-lemmas cannot tell the two apart; `f007_meta` below can. The specialization
-lemmas recover the ordinary and fixed-weight derivatives and the formulas for the geometric and
-bigeometric log-slopes (a separate theorem recovers `geomDeriv` by exponentiating the geometric one);
-this is what the Python `UnifiedDerivative` implements. -/
+is the project registry's F007 formula. Both weights are evaluated at the argument a.
+[Gro1981], Sect. 2.8, p. 18, uses the same weight ratio for the fixed-weight derivative.
+The specializations recover the ordinary and fixed-weight derivatives and the geometric
+and bigeometric log-slopes. A separate theorem exponentiates the geometric log-slope to
+recover `geomDeriv`. -/
 
 /-- The F007 weighted unified derivative.
 
@@ -358,7 +336,7 @@ beta is differentiable at `f a`, and alpha has a differentiable local inverse at
 `alpha'(a) != 0` and `u a != 0`, the chain rule gives the derivative of `t -> beta (f (alpha^(-1) t))`
 at `t = alpha a`, scaled by `v a / u a`; the inverse contributes the factor `1 / alpha'(a)`. Outside
 such hypotheses the Lean definition still returns a value (undefined `deriv` is 0, division by 0 is
-0). The formula comes from the toolkit registry; the source book was seen as a catalogue entry only. -/
+0). The combined formula comes from the project registry. -/
 def f007Deriv (u v alpha beta : ℝ → ℝ) (f : ℝ → ℝ) (a : ℝ) : ℝ :=
   (v a / u a) * deriv beta (f a) * deriv f a / deriv alpha a
 
@@ -404,13 +382,11 @@ theorem f007_bigeometric (f : ℝ → ℝ) (a : ℝ) :
   simp [f007Deriv, Real.deriv_log, div_eq_mul_inv, inv_inv]
   ring
 
-/-! ## 5. The audit's tombstone: signSqrtChart
+/-! ## 5. The signed square-root chart
 
-The toolkit's original `Sqrt` generator mapped x to sqrt|x| while inverting
-as y^2 - silently wrong for x < 0 (AUDIT-2026-06-12, finding A1). That
-object is unconstructible here: a `Chart` is an `Equiv`, and Lean demands
-the two round-trip proofs below. The corrected Python class `SignedSqrt`
-cites this chart as its formal counterpart. -/
+The map `x -> sqrt |x|` identifies `x` and `-x`. The signed square root keeps
+the sign, with the signed square as its inverse. A `Chart` is an `Equiv`, so the
+Lean construction supplies both round-trip proofs. -/
 
 /-- Odd square root `sign(x) * sqrt |x|`, written piecewise: `sqrt x` for x >= 0, `-sqrt (-x)` below. -/
 def signSqrt (x : ℝ) : ℝ :=
@@ -464,9 +440,9 @@ any positive coefficient.
 
 Convention: in this section `Real` is the type of real numbers and `Ne x y` means `x != y`; this is
 only notation. In the linearity results the weights u, v are fixed functions while f varies.
-Known background: the geometric derivative is `exp (f'/f)` with the product rule
-and the value 1 on nonzero constants [BR2011, Sect. 2, Sect. 4 and Example 1 of Sect. 3, stated
-there for complex functions without zeros]. -/
+Known background: [BR2011], Sect. 2, gives `exp (f'/f)` for positive differentiable real functions.
+Sect. 3, Example 1, gives the value 1 for nonzero complex constants. Sect. 4 (b) gives the
+product rule for the complex derivative of nonvanishing functions. -/
 
 /-- With identity generators F007 is the fixed-weight meta-derivative
 `(v a / u a) * f'(a)`. Reading `v (f a)` instead would change the result whenever
@@ -478,8 +454,8 @@ theorem f007_meta (u v f : Real -> Real) (a : Real) :
   simp [f007Deriv]
 
 /-- The registry's meta-derivative with weights u, v (META_DERIVATIVE): the classical derivative scaled
-by the weight ratio `v a / u a` at the point a. The form is the registry's; Grossman's book was seen
-as a catalogue entry only. -/
+by the weight ratio `v a / u a` at the point a. [Gro1981], Sect. 2.8, p. 18, gives this
+formula for smooth functions. The Lean definition uses Mathlib's `deriv`. -/
 def metaDeriv (u v f : Real -> Real) (a : Real) : Real :=
   v a / u a * deriv f a
 

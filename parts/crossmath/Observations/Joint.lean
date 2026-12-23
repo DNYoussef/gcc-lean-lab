@@ -5,13 +5,39 @@ import CrossMath.Endpoints
 
 Start at the singular member frame 0. Move joint 0 by (u,v,w), keeping
 the other eleven joints in place and keeping the incidence list fixed.
-This is a family of placements with their own lengths. The three pins
-used to remove rigid motions are all on fixed joints.
+This is a family of placements with their own lengths. To remove rigid
+motions, fix three velocity components at joint 3, two at joint 1 and one
+at joint 2. These six scalar constraints use only unmoved joints.
+
+Which positions of joint zero admit a nontrivial first-order motion? At the singular
+placement in Example 2.16 of [Izmestiev2017], the other eleven joints determine a
+convenient reference frame. They stay put when defining a new placement. They may
+still have velocities in the rigidity test.
+
+The general determinant criterion and the degree are classical. Theorem 3.13 and
+Corollary 3.14 of [WhiteWhiteley1983], p. 495, give the pure condition and its
+factorization with constraints removing rigid motion. Lemma 4.3 on p. 501 gives
+degree three in homogeneous coordinates at a five-valent joint in space. Here the
+30 bars have full row rank at a positive frame parameter, so this graph meets the
+generic independence and count assumptions. Specialization could lower the degree.
+
+For these coordinates `rigid_iff` computes the actual condition over all real
+displacements. Eliminating 25 rows leaves five equations. Their last two have
+determinant `cubic` divided by ten, with a nonzero cubic term. No separation or
+genericity assumption excludes coincidences. The result concerns instantaneous
+velocities at each placement. It makes no claim of a finite motion with fixed lengths.
+
+References
+[Izmestiev2017] I. Izmestiev, Statics and kinematics of frameworks in Euclidean and
+non-Euclidean geometry, preprint, 2017, arXiv:1707.02172.
+[WhiteWhiteley1983] N. L. White and W. Whiteley, The Algebraic Geometry of Stresses in
+Frameworks, SIAM J. Algebraic Discrete Methods 4, 1983, doi:10.1137/0604049.
 -/
 noncomputable section
 namespace Observations.Joint
 open CrossMath CrossMath.Rigidity CrossMath.Struts LinearMap
 
+/-- Move label zero from (0,2,1) and keep the other eleven positions unchanged. -/
 def shift (u v w : ℝ) : Sites 12 3 :=
   ![
     ![u, v + 2, w + 1],
@@ -27,19 +53,24 @@ def shift (u v w : ℝ) : Sites 12 3 :=
     ![-1, 0, 2],
     ![-1, 0, -2]]
 
+/-- Zero displacement recovers the singular member of the imported family. -/
 theorem origin : shift 0 0 0 = frame 0 := by
   funext i j
   fin_cases i <;> fin_cases j <;> norm_num [shift,frame,Matrix.cons_val_two]
 
+/-- Signed polynomial whose vanishing detects a nontrivial infinitesimal flex. -/
 def cubic (u v w : ℝ) : ℝ :=
   11*u^2*v + 23*u^2*w + 34*u^2 + 5*v^3 - 21*v^2*w + 38*v^2 -
     v*w^2 - 116*v*w + 72*v + w^3 - 10*w^2 - 144*w
 
+/-- Fix three velocity coordinates at joint 3, two at joint 1 and one at joint 2. -/
 private def pinned (z : Sites 12 3) :=
   z 3 0 = 0 ∧ z 3 1 = 0 ∧ z 3 2 = 0 ∧ z 1 0 = 0 ∧ z 1 2 = 0 ∧ z 2 0 = 0
 
 variable (u v w : ℝ)
 
+/-- Each infinitesimal motion has a unique representative satisfying the six pins after
+subtracting translations and rotations. Rigidity means that representative vanishes. -/
 private theorem reduce :
     SpaceRigid (shift u v w) bars ↔
     ∀ z ∈ ker (rigidity (shift u v w) bars), pinned z → z = 0 := by
@@ -58,6 +89,7 @@ private theorem reduce :
       fin_cases i <;> simp <;> linarith
     rw [hq,map_zero]
   · intro h z hz
+    -- Match the selected velocities using differences at the three unchanged joints.
     let A := (z 1 2 - z 3 2)/4
     let B := (z 2 0 - z 3 0)/2
     let C := (z 3 0 - z 1 0)/4
@@ -83,6 +115,7 @@ private theorem reduce :
       unfold B
       ring
 
+/-- Encode three velocity components at joint zero and two free components at joints 10 and 11. -/
 private def mode (a b c r t : ℝ) : Sites 12 3 :=
   ![
     ![a, b, c],
@@ -102,6 +135,7 @@ set_option maxHeartbeats 18000000
 set_option maxRecDepth 6000
 
 /- The 25 fixed rows reduce the pinned velocity to five parameters. -/
+/-- The pins and the rows missing joint zero force every flex into the five-parameter family. -/
 private theorem remaining (z : Sites 12 3)
     (hz : z ∈ ker (rigidity (shift u v w) bars)) (hp : pinned z) :
     z = mode (z 0 0) (z 0 1) (z 0 2) (z 10 1) (z 11 2) := by
@@ -203,6 +237,7 @@ private theorem remaining (z : Sites 12 3)
     linear_combination (-1/4)*e21 + (1/4)*e23 + (1/8)*e25 + (-1/4)*p0 + (1)*p1 + (-1/4)*p2 + (1/4)*p3 + (1/4)*p4
   · rfl
 
+/-- A triangular system for three components followed by a homogeneous pair in two unknowns. -/
 private def reduced (u v w a b c r t : ℝ) :=
   a + ((v + w + 2)/4)*r + (0)*t = 0 ∧
   b + ((8*u - 3*v - 3*w - 18)/20)*r + ((u + v - 2*w)/5)*t = 0 ∧
@@ -210,12 +245,14 @@ private def reduced (u v w a b c r t : ℝ) :=
   ((2*u - 5*v + w - 18)/2)*r + (2*u)*t = 0 ∧
   (-(13*u*v + 29*u*w + 42*u - 3*v^2 - 22*v*w - 30*v + w^2 - 66*w - 72)/20)*r + (-(u*v + 3*u*w + 4*u + v^2 - 4*v*w + 4*v - w^2 - 8*w)/5)*t = 0
 
+/-- On a candidate velocity, the full bar test is equivalent to the five reduced equations. -/
 private theorem five (a b c r t : ℝ) :
     mode a b c r t ∈ ker (rigidity (shift u v w) bars) ↔ reduced u v w a b c r t := by
   rw [flex_iff]
   simp only [rate,Fin.sum_univ_three]
   constructor
   · intro hz
+    -- Only bars 0, 4, 16, 20 and 24 touch the displaced joint.
     have e0 : ((u) - (2))*((a) - (0)) + ((v + 2) - (1))*((b) - (r + t)) + ((w + 1) - (0))*((c) - (r + t)) = 0 := hz 0
     have e1 : ((u) - (-2))*((a) - (0)) + ((v + 2) - (1))*((b) - (t)) + ((w + 1) - (0))*((c) - (t)) = 0 := hz 4
     have e2 : ((u) - (1))*((a) - (2*r + t)) + ((v + 2) - (0))*((b) - (-r)) + ((w + 1) - (2))*((c) - (r + t)) = 0 := hz 16
@@ -290,10 +327,13 @@ private theorem five (a b c r t : ℝ) :
     · change ((-1) - (-1))*((r - t) - (-t)) + ((0) - (0))*((r) - (0)) + ((2) - (-2))*((t) - (t)) = 0
       ring
 
+/-- The two homogeneous equations have only the zero solution exactly when their determinant is
+nonzero. -/
 private theorem two (A B C D : ℝ) :
     (∀ r t : ℝ, A*r+B*t = 0 → C*r+D*t = 0 → r = 0 ∧ t = 0) ↔ A*D-B*C ≠ 0 := by
   constructor
   · intro h h0
+    -- Test perpendiculars to both rows first. The last test covers two zero rows as well.
     have h1 := h B (-A) (by ring) (by nlinarith)
     have h2 := h D (-C) (by nlinarith) (by ring)
     have ha : A = 0 := neg_eq_zero.mp h1.2
@@ -306,6 +346,8 @@ private theorem two (A B C D : ℝ) :
     · apply mul_left_cancel₀ h
       linear_combination A*g - C*f
 
+/-- The shifted placement is infinitesimally rigid exactly off the zero set of the displayed
+polynomial. -/
 theorem rigid_iff : SpaceRigid (shift u v w) bars ↔ cubic u v w ≠ 0 := by
   let A : ℝ := (2*u - 5*v + w - 18)/2
   let B : ℝ := 2*u
@@ -318,6 +360,7 @@ theorem rigid_iff : SpaceRigid (shift u v w) bars ↔ cubic u v w ≠ 0 := by
   rw [reduce,← e, ← two]
   constructor
   · intro hz r t h1 h2
+    -- The first three equations have unit pivots, even at a coincidence.
     let a := -(((v + w + 2)/4)*r + (0)*t)
     let b := -(((8*u - 3*v - 3*w - 18)/20)*r + ((u + v - 2*w)/5)*t)
     let c := -(((24*u - 19*v + w - 74)/20)*r + ((3*u - 2*v - w - 10)/5)*t)

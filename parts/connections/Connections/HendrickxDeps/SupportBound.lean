@@ -10,10 +10,13 @@ nonzero. The brief also fixes the communication model: each round replaces every
 combination of selected previous states; there is no memory of the original input after the
 first update. The brief writes the two stages as matrices with `(V/15)(U/16) = J/240`.
 
-Model used here. Round one is a matrix `Q`, round two is a matrix `P`, both square over the
-node type `n`. The matrix-product support theorems (`rowSupport_mul_witness`,
-`card_rowSupport_mul_le`, `card_le_mul_of_full_row`) need only a non-unital, non-associative
-semiring of entries. Protocol composition is taken over the reals, as in
+Model used here. The first round uses Q and the second P, both square
+matrices on a finite node type `n`. The three support results share the
+algebraic assumption `[NonUnitalNonAssocSemiring R]`. The witness lemma
+`rowSupport_mul_witness` needs no equality test. The cardinality theorems
+`card_rowSupport_mul_le` and `card_le_mul_of_full_row` use `[DecidableEq R]`
+to form row supports and `[DecidableEq n]` for node sets.
+Protocol composition is taken over the reals, as in
 `card_le_mul_of_exact_average`: there the final state is `P *v (Q *v x)`. Expanding its `i`th
 coordinate gives a sum over `k` and `j` of `P i k * Q k j * x j`; summing over `k` first gives the
 coefficient `(P * Q) i j` of `x j`, so the final value is the dot product of row `i` of `P * Q`
@@ -48,19 +51,18 @@ at `i` is `(P * Q) i j`, and exact averaging makes it `1 / card n > 0`. Thus eve
 the support of row `i`, so `card n <= a * b`. For 240 nodes the arithmetic fact
 `a * b >= 240 -> a + b >= 31` (imported) finishes.
 
-Known or not. The counting of how many inputs a value can depend on after two sparse linear
-rounds is elementary: it is the standard count of nonzeros per row in a product of two sparse
-matrices (a row of `P * Q` mixes at most `a` rows of `Q`, each with at most `b` nonzeros), and we
-cite no particular textbook for it. The sections we read of [HJOV2014]
-study exact linear consensus on a fixed undirected graph.
-They use a walk argument for entries in a counterexample and give algebraic conditions for
-products of update matrices to equal the averaging matrix. No published proof of the
-per-round support bound was read, so we make no route comparison.
+A row of `P * Q` uses at most b rows of Q, each with at most a nonzeros.
+The size of the union of their supports bounds the final row support,
+even when some terms cancel. In [HJOV2014], Proposition 2 uses walks
+to compute product entries on a specific graph. Theorem 3 gives sufficient
+algebraic conditions for consensus in the graph diameter number of rounds.
+These comparisons concern a fixed graph. The count here uses only row
+supports.
 
 References.
 * [HJOV2014] J. M. Hendrickx, R. M. Jungers, A. Olshevsky, G. Vankeerberghen, "Graph diameter,
-  eigenvalues, and minimum-time consensus", arXiv:1211.6324 (2012; Automatica 2014). Read
-  Sections 1 to 4 of the arXiv HTML; background on minimum-time linear consensus only.
+  eigenvalues, and minimum-time consensus", arXiv:1211.6324v3 (2013).
+  See Proposition 2 on p. 4 and Theorem 3 on p. 5. Published in Automatica, 2014.
 -/
 
 namespace Connections.HendrickxDeps

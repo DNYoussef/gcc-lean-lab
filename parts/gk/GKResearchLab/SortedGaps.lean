@@ -1,5 +1,16 @@
 import GKLogMetric
 
+/-!
+# What each gap contributes
+
+For a sorted row in the unit interval, the internal gaps have total length
+at most one. A single gap contributes a continuous function of its length.
+Integrating against the law of its complement therefore gives its expected
+contribution. The argument in `sorted_no_ae_limit` needs no product law for
+the gaps. See GKResearchLab/GapVolume.lean for the uniform spacing comparison
+with DasGupta, Theorem 6.6(b).
+-/
+
 open MeasureTheory Filter Set
 namespace GK.LogMetric
 
@@ -10,6 +21,7 @@ set_option autoImplicit false
 def OrderedUnitSample (n : Nat) (x : Nat -> Real) : Prop :=
   And (MonotoneOn x (Iio n)) (MapsTo x (Iio n) (Icc 0 1))
 
+/-- Difference of consecutive entries. For a row of length n use only i + 1 < n. -/
 def spacing (x : Nat -> Real) (i : Nat) : Real := x (i + 1) - x i
 
 /-- The internal gaps telescope to the distance between the extreme points. -/

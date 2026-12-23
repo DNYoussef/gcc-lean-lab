@@ -2,9 +2,10 @@ import Connections.SingularControl.Regimes
 import Connections.SingularControl.Frame
 import Connections.SingularControl.Leading
 
-/-! Wave 2, item W3 (I03): singular control regimes for the minimum-norm cost.
-`Regimes` holds the abstract scaled-limit lemmas and the exact-lift
-criterion; `Frame` instantiates them on the repository's rate map and source
-placement, with the source's 3888 leading law as a hypothesis, for any norm;
-`Leading` proves that law for the Euclidean norm and every `k >= 1`, so the
-three scaled limits hold there with no hypothesis left. -/
+/-! Singular control regimes for the minimum-norm cost.
+
+`Regimes` gives the abstract scaled limits and an exact-lift criterion.
+`Frame` applies them to the rate map assuming `LeadingLaw` for the chosen norm.
+`Leading` proves that law for the Euclidean norm and `k >= 1`. In this
+case the first limit applies to all commands. The second still requires
+`S = 0` and the third requires `S = F = 0`. -/

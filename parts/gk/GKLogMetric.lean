@@ -4,11 +4,14 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 /-!
 # A metric from a bounded bigeometric derivative
 
-This file verifies the analytic core of the construction in GKTopologyNote.md.
-It proves the metric axioms, Ahlfors bounds and nonconvergence of an explicit
-sequence of integrals. The final theorem rules out almost sure convergence
-given the indicated marginal integrals and gap constraints. The note proves
-the sample-law and persistent-homology identifications on paper.
+This file proves the metric axioms, explicit ball-mass bounds and nonconvergence
+of a sequence of integrals. The final theorem rules out almost sure convergence
+of scores under conditions on the gaps and their marginal integrals.
+For independent uniform points, `GapVolume.iid_score` in
+GKResearchLab/UniformScore.lean proves this conclusion for the sorted gaps.
+In GKResearchLab/TreeCost.lean, `GapVolume.minLength_eq` identifies the score
+with the normalized minimum cost of connecting the sample, and
+`GapVolume.iid_minLength` rules out an almost sure limit for that cost.
 
 ## What is proved, in plain words
 
@@ -29,16 +32,16 @@ Four things are proved about it.
    Ahlfors 2-regularity bounds, with constants 1/4 and 8.
 4. For `n >= 1`, a gap of ordinary length `t` contributes `sqrt n * phi t`. The score sums these
    contributions over the `n-1` internal gaps and divides by `n`. At `n = B^j` with `B = 2^16`,
-   the cosine in the contribution takes the sign `(-1)^j` when written in terms of `x = n * t`.
+   write `x = n * t` for `t > 0`. The cosine term is `(-1)^j * cos (freq * log x)`.
+   Parity preserves or reverses the residual cosine, which can have either sign.
    For `n >= 100` the expected score is at least 3/4 for even `j` and at most 1/2 for odd `j`
    (`expected_high`, `expected_low`). The expected scores have no limit (`expected_no_limit`).
    Under the stated integrability, marginal-mean and gap hypotheses, the scores cannot converge
    almost surely (`no_ae_limit`).
 
-For the random scores, the formal conclusion is failure of almost sure convergence under those
-hypotheses. That the spacings of uniform points satisfy the marginal hypothesis is outside this
-file. The formal Ahlfors result consists of the two explicit ball-mass bounds; Ahlfors regularity
-is not a defined predicate here.
+The quantifiers in `no_ae_limit` rule out any proposed almost sure limit. They
+leave open the size of the event on which the sequence converges. The Ahlfors
+conclusion in `regular` consists of two explicit inequalities for ball mass.
 
 ## The argument
 
@@ -55,8 +58,10 @@ turn almost sure convergence of the scores into convergence of their integrals, 
 
 ## How this compares with the published material
 
-- For a differentiable positive-valued function of a positive variable, the bigeometric derivative
-  is `exp(x f'(x) / f(x))`. The exponent is the elasticity used in this file [BoruahHazarika2016a].
+- For a positive function differentiable at x > 0, the bigeometric derivative
+  is `exp(x f'(x) / f(x))`. [GrossmanKatz1972, Section 4.3, pp. 26-27]
+  gives the formula and calls its exponent the elasticity. See also
+  [BoruahHazarika2016a, Section 5.2, (5.3)].
 - Statement. For a function from the nonnegative reals to the nonnegative reals that vanishes
   exactly at 0, [Pongsriiam2014] states metric preservation under increasing and subadditive
   (Lemma 7) and under concave (Lemma 6(ii)); the proofs there are cited to other works. Lemma 11
@@ -64,35 +69,49 @@ turn almost sure convergence of the scores into convergence of their integrals, 
   By a hand computation (not formalized), with `w = freq` the second derivative of `phi` at
   `t > 0` is `t^(-3/2) * (-1/4 - (1/8 + w^2/2) * cos(w * log t))`; since `w <= 1/2` the cosine
   coefficient has size at most 1/4, so `phi` is concave on `(0, infinity)`; continuity at zero
-  extends this to `[0, infinity)`, where Lemma 6(ii) applies. We did not find in the sources
-  consulted a statement that a bounded elasticity in `[0,1]` gives monotonicity and a decreasing
-  ratio; it is elementary (the log-derivatives of `phi` and `phi t / t` are `e / t` and
-  `(e - 1) / t` for elasticity `e`). That a decreasing ratio gives subadditivity is a classical
-  argument, proved by hand in `phi_subadd`.
+  extends this to `[0, infinity)`, where Lemma 6(ii) applies. For elasticity `e` at
+  `t > 0`, the logarithmic derivatives of `phi` and `phi t / t` are `e / t` and
+  `(e - 1) / t`. This explains the two signs in the ratio argument. The proof of
+  `phi_subadd` handles zero arguments separately and uses the ratio bound for positive ones.
   This file obtains the ratio bound from elasticity and the mean value theorem. Lemma 11 obtains
   it from concavity, by writing the smaller argument `a` as `(a/b) * b + (1 - a/b) * 0` for
   `0 < a < b`. The comparison with Lemmas 6(ii) and 7 is at the level of their statements.
-- The picture that a random-sample sum can fail to converge when the measure is Ahlfors regular
-  is [Schweinhart2020]: Definition 1 (the two-sided ball bound with one constant and a scale
-  cut-off), Theorem 3 (bounds of order `n^((d-alpha)/d)` with high probability for the sum of
-  minimum spanning tree edge lengths raised to `alpha`, for independent samples from an Ahlfors
-  `d`-regular measure and `0 < alpha < d`) and Counterexample 4 (a Cantor-type measure on `[0,1]`
-  whose normalized sum has no limit). In the present example the ball exponent is `d = 2`, and the
-  score uses lengths to the first power, `alpha = 1`.
-  Counterexample 4 uses a different construction (alternating Cantor scales, `d = log 2 / log 3`);
-  its proof is in an appendix of [Schweinhart2020] that we did not read. We did not find in the
-  sources consulted the present example (an interval with a log-periodic square-root metric).
+- [Schweinhart2020, Definition 1] gives the two-sided ball condition for
+  Ahlfors regularity. For independent samples from the same d-regular
+  measure and 0 < alpha < d, Theorem 3 bounds the sum of minimum spanning
+  tree edge lengths raised to alpha above and below by positive constants
+  times n^((d-alpha)/d) with high probability. Counterexample 4 gives a
+  measure supported in [0,1] with d = log(2)/log(3) for which the sum
+  divided by that power of n fails to converge in probability to a constant.
+
+  Appendix A starts with the usual Cantor measure. If its normalized sums
+  have no constant limit in probability, that measure serves directly.
+  Otherwise their limit c is positive and rescaling the Cantor set by
+  5/7 changes it to (5/7)^alpha c. The paper then constructs a different
+  measure whose normalized sums have subsequences converging in probability
+  to c and to (5/7)^alpha c.
+
+  Here the measure remains Lebesgue measure on the interval. The metric
+  produces the oscillation, with ball exponent 2 and length exponent 1.
+  The integrals in `expected_no_limit` do not converge. Under the gap
+  hypotheses, `no_ae_limit` rules out almost sure convergence to any
+  real-valued function. The result for normalized connecting length in
+  `GapVolume.iid_minLength` needs no persistent homology identification.
 
 ## References
 
 - [BoruahHazarika2016a] Khirod Boruah, Bipan Hazarika, "Bigeometric Calculus and its applications",
-  arXiv:1608.08088, 2016 (Sect. 5.1).
-- [GrossmanKatz1972] Michael Grossman, Robert Katz, "Non-Newtonian Calculus", isbn:0912938013
-  (2006 printing consulted; bigeometric derivative, Sect. 4.3).
+  arXiv:1608.08088v2, Section 5.2, (5.3), p. 13. https://arxiv.org/pdf/1608.08088v2
+- [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus",
+  Lee Press, 1972, ISBN 0-912938-01-3. Section 4.3, pp. 26-27 of the
+  fourth printing, July 1978.
 - [Pongsriiam2014] Prapanpong Pongsriiam, Imchit Termwuttipong, "On metric-preserving functions and fixed
-  point theorems", arXiv:1405.7259, 2014 (Lemmas 6, 7, 11).
+  point theorems", arXiv:1405.7259v1, Lemmas 6(ii), 7 and 11, pp. 3-4.
+  https://arxiv.org/pdf/1405.7259v1
 - [Schweinhart2020] Benjamin Schweinhart, "Fractal Dimension and the Persistent Homology of Random Geometric
-  Complexes", arXiv:1808.02196, 2020 version (Def. 1, Thm. 3, Counterex. 4).
+  Complexes", arXiv:1808.02196v6 (2020), Definition 1, p. 2, Theorem 3,
+  pp. 5-6, Counterexample 4, p. 6, and Appendix A, pp. 49 and 56-58.
+  https://arxiv.org/pdf/1808.02196v6
 -/
 
 noncomputable section
@@ -696,12 +715,13 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
 
 /-- A statement about random gaps, with the uniform-spacing marginal identity explicit.
 Only this one test function per gap is required. No independence of gaps is assumed.
-Hypotheses: for each `n` the `n - 1` gaps `g n i` are integrable after applying `scaled n`, have
-mean `gapAverage n (scaled n)`, and almost surely are nonnegative with sum at most 1. Conclusion: for
-every real-valued function `L`, the scores fail to converge to `L` almost surely. Their absolute
-values are bounded almost surely by 3/2, so dominated convergence would force their means, which
-are `expected n`, to converge; the even and odd subsequences rule this out
-(`expected_no_limit`). -/
+For each `n` the `n - 1` gaps `g n i` are integrable after applying `scaled n`
+and have mean `gapAverage n (scaled n)` in those units. Almost surely the
+gaps are nonnegative with sum at most one. There is no real-valued function
+L to which the scores converge almost surely. An almost sure limit would
+force convergence of the means by dominated convergence, since the scores
+are bounded in absolute value by 3/2 almost surely. The even and odd powers
+of `B` give conflicting bounds on these means (`expected_no_limit`). -/
 theorem no_ae_limit (g : ℕ → ℕ → Ω → ℝ)
     (hint : ∀ n, ∀ i ∈ Finset.range (n-1), Integrable (fun a => scaled n (g n i a)) μ)
     (hlaw : ∀ n, ∀ i ∈ Finset.range (n-1),

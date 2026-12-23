@@ -1,18 +1,19 @@
 import Discovery.Scalar
 
-/-! Finite-contrast inequalities for the converse. These give actual positive
-witnesses. No asymptotic Taylor expansion is assumed.
-
-In plain terms: explicit finite estimates, used in the converse argument, that control
-entropy and dissipation for positive densities.
+/-! Finite estimates for checking positive densities in the converse argument.
+The estimates take a density as input. The construction of the test density
+appears in `Discovery.Probes`. The proof of `close_order` chooses a positive
+tolerance if the proposed comparison fails. No Taylor expansion is assumed.
 
 What is proved, in plain words. Notation: phi(x) = x log x (`Discovery.Entropy.phi`); a
 network has edges e running from a e to b e with conductance w e >= 0; for a potential h the
 energy is E(h) = sum over edges of w e (h (a e) - h (b e))^2, and for a positive density u
 the dissipation is prod(u) = sum over edges of w e (u (a e) - u (b e)) (log u (a e) - log u (b e)).
-* `phi_lower`: for 0 < x <= B with B >= 1, (x - 1)^2 <= 2 B (x log x - x + 1). Near x = 1
-  and B = 1 the inequality is sharp: as x tends to 1 from below, (x log x - x + 1)/(x - 1)^2
-  tends to 1/2, so the factor 2 cannot be decreased.
+* `phi_lower` gives (x - 1)^2 <= 2 B (x log x - x + 1) for 0 < x <= B and B >= 1.
+  On paper, the factor 2 is optimal. At B = 1, divide the centered integrand
+  by (x - 1)^2 and let x approach 1 from below. The limit is 1/2 because
+  the integrand and its first derivative vanish at 1 and its second derivative
+  there is 1. Lean states the finite inequality.
 * `entropy_lower`: if p is a probability weight and u a density with mean 1 and u <= B
   (B >= 1), then sum p (u - 1)^2 <= 2 B H with H the entropy of u under p. This is
   `phi_lower` summed with the weights.
@@ -47,17 +48,20 @@ sources consulted; they are short calculus facts.
 References
 [BobkovTetali2006] S. G. Bobkov, P. Tetali, "Modified Logarithmic Sobolev Inequalities in
   Discrete Settings", J. Theoret. Probab. 19 (2006) 289-336, doi:10.1007/s10959-006-0016-3.
+  See the proof of Proposition 3.6 in the author preprint, p. 10.
+  https://tetali.math.gatech.edu/PUBLIS/BT_ENT.pdf#page=10
 [BobkovChistyakovGotze2019] S. G. Bobkov, G. P. Chistyakov, F. Gotze, "Non-Uniform Bounds in
   the Poisson Approximation with Applications to Informational Distances. II",
-  arXiv:1906.09156 (2019). -/
+  arXiv:1906.09156v1 (2019), Proposition 2.1, inequality (2.2) on p. 3,
+  proof on p. 4. https://arxiv.org/pdf/1906.09156v1 -/
 noncomputable section
 namespace Discovery.Entropy
 open Finset Real GK GK.EntropyMixing
 
-/-- Lower entropy bound with the correct local quadratic coefficient. For 0 < x <= B and
-B >= 1: (x - 1)^2 <= 2 B (x log x - x + 1). The right side is nonnegative and is the entropy
-integrand of the density value x, centred so that the mean-one terms cancel; summed over a
-law it gives `entropy_lower`. -/
+/-- For 0 < x <= B with B >= 1, (x - 1)^2 <= 2 B (x log x - x + 1).
+The right side is 2 B times the centered entropy integrand. Its linear
+correction vanishes on averaging a mean-one density, as used in
+`entropy_lower`. -/
 theorem phi_lower {x B : ℝ} (hp : 0 < x) (hb : x ≤ B) (hb' : 1 ≤ B) :
     (x-1)^2 ≤ 2*B*(phi x - (x-1)) := by
   -- F(r) = 2B(phi r - (r-1)) - (r-1)^2: the claim is F(x) >= 0 = F(1).

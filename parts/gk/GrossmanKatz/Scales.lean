@@ -2,14 +2,14 @@ import GrossmanKatz.Base
 
 /-! # Signed powers, quadratic, harmonic and sigmoidal arithmetic
 
-* *Averages*, §§3.8–3.9. The exponent of a generator is the reciprocal
-  of the exponent used on the observations in the usual power mean.
-* *Non-Newtonian Calculus*, chapters 7–8. Quadratic and harmonic scales
-  both have the whole real line as their realm, including zero.
+[GrossmanGrossmanKatz1983], Sections 3.8-3.9, pp. 30-32, gives signed powers
+and a sigmoidal generator. Here `power p` decodes with exponent 1/p. Both
+quadratic and harmonic scales use the whole real line, including zero.
 
 ## What this file proves
 
-Four families of generators, each with its arithmetic and its calculi. (1) The signed power `power
+One family of signed powers and three particular scales have the following properties.
+(1) The signed power `power
 p` (`p` nonzero): encode with `x |-> sign(x) |x|^p`, decode with the exponent `1/p`. Its generated
 product and quotient are the ordinary ones (`power_mul`, `power_div`); its sum and difference add or
 subtract the decoded coordinates and encode the result; for `p > 0` it is continuous and strictly
@@ -25,7 +25,8 @@ Lean) gives the parallel-resistance sum for positive arguments (`harmonic_parall
 on positive numbers (`harmonic_lt_iff`), the harmonic calculi, and the harmonic average, the
 reciprocal of the mean reciprocal (`average_harmonic`). (4) The sigmoidal scale maps the reals onto
 the open interval (-1, 1); its sum is the relativistic velocity addition law with light speed one
-(`sigmoidal_add`), and `hasD_sigmoidal` computes the classical-to-sigmoidal derivative of a
+(`sigmoidal_add`). For this scale we treat only the classical-to-sigmoidal derivative.
+The result `hasD_sigmoidal` computes this derivative of a
 realm-valued function from the ordinary derivative of its underlying real-valued function. Nothing
 here is claimed at the endpoints `-1`, `1` of the sigmoidal realm: they are not points of it.
 Several theorems assume `a != 0` or `f a != 0` so that the relevant signed-power derivative is taken
@@ -34,29 +35,35 @@ coordinates.
 
 ## Idea of the argument
 
-The generated derivative of `f` is the encoding by `beta` of the real derivative of the coordinate
-function `coord alpha beta f = beta.symm (f (alpha t))`, so the work is the chain rule applied to
-the three maps `alpha`, `f`,
-`beta.symm` (`hasD_of_scale_derivs`) together with the derivative of each scale. For the signed
-power the derivative comes from the real power rule on each side of zero. For the quadratic
-inverse `x |x|` the derivative at zero is computed from the slope limit, and the derivative of the
-quadratic scale itself then follows from the inverse function rule. Integrals and averages
+Write `coord alpha beta f t = beta.symm (f (alpha t))`. To get the generated derivative at `a`,
+take the ordinary derivative of this coordinate function at `alpha.symm a` and encode it with
+`beta`. The chain rule for `alpha`, `f` and `beta.symm` gives `hasD_of_scale_derivs` when
+the three derivatives exist. For the signed power the real power rule applies on either
+side of zero. For the quadratic
+inverse `x |x|` the derivative at zero is computed from the slope limit. Away from zero
+the inverse function rule gives the derivative of the quadratic scale. At zero the scale
+has no ordinary derivative (`quadratic_derivative_at_zero`). Integrals and averages
 reduce to the identity `coord classical quadratic f = f^2` on nonnegative data. The sigmoidal
 sum is a computation with the exponential: with `E(x) = (1+x)/(1-x)` the decoding exponentiates
 to `E`, sums multiply `E`, and `(E-1)/(E+1)` returns `(x+y)/(1+xy)`.
 
 ## How the route compares with the published one
 
-The chapter and section numbers of the two books named in the first lines of this header are
-inherited references and were not checked against the books.
-
-Statements. The signed square root and the reciprocal are among the example generators on the
-authors' site for the book [GrossmanKatz1972] (Appendix 1 there; the book itself was not
-opened). For positive data and nonzero `r`, the generator of exponent `1/r` gives the power mean of
-order `r`, with `r = -1, 1, 2` the harmonic, arithmetic and quadratic means, the standard
-generalized mean [WikiGeneralizedMean2026]. We did not find the signed-power extension to
-negative arguments, nor the equivalence `hasD_power_iff`, stated in the sources consulted;
-the closest paper opened, [Torres2021] (first part only), sets up a general generator arithmetic
+Statements. [GrossmanKatz1972], Section 7.1, p. 52, defines the signed square
+root and its signed-square inverse. Section 8.1, p. 59, assigns zero to the
+harmonic generator at zero and notes its discontinuity there. This agrees
+with Lean's reciprocal at zero. [GrossmanGrossmanKatz1983], Section 3.8,
+p. 30, already defines the signed extension for every nonzero exponent,
+with zero mapped to zero and reciprocal exponent for the inverse.
+For a nonempty finite sample of positive reals and r nonzero, the generator
+with exponent 1/r gives the power mean of order r. Taking r = -1, 1, 2 gives
+the harmonic, arithmetic and quadratic means [WikiGeneralizedMean2026].
+For nonzero r, a < b, f positive on [a,b] and f^r interval-integrable there,
+decode each f(t) to f(t)^r, take the ordinary interval average of those values
+and encode the result by raising it to 1/r. The interval results here treat the quadratic and
+harmonic cases. The comparison of the derivative
+equivalence `hasD_power_iff` for an arbitrary power with published results
+remains open. [Torres2021] (Section 2) sets up a general generator arithmetic
 but then fixes the exponential generator and defines the derivative for it alone.
 That the collinear velocity law is the addition law of the hyperbolic tangent, with tanh of the
 rapidity equal to signed velocity over light speed, is stated on [WikiVelocityAddition2026] (sections
@@ -69,28 +76,30 @@ is on [WikiSeriesParallel2026] (section Parallel circuits, Resistance, derived t
 shared voltage and currents adding; section Combining conductances); Lean takes the
 reciprocal-sum expression as the definition of harmonic addition and proves the product-over-sum
 formula by clearing denominators. The derivative of an
-inverse function (used for `hasDerivAt_quadratic`) is [WikiInverseFunctionRule2026]; the page
-derives it by differentiating `f(g(y)) = y` and assuming `g` differentiable, while Mathlib's
+inverse function (used for `hasDerivAt_quadratic`) appears in [WikiInverseFunctionRule2026].
+Its short derivation differentiates `f(g(y)) = y` and assumes `g` differentiable.
+In contrast, Mathlib's
 `HasDerivAt.of_local_left_inverse` used here needs only continuity of the inverse at the point,
 a nonzero derivative of the other function and a local inverse relation, and proves
-differentiability. No published proof of the generated-derivative formulas was read (a 1973
-review quoted on the authors' site says the book omits all proofs), so those routes are
-"no published proof read".
+differentiability. The preface to [GrossmanKatz1972], p. vi, explains the omission
+of proofs. We did not compare published proofs of the generated-derivative formulas.
 
 ## References
 
+* [GrossmanGrossmanKatz1983] J. Grossman, M. Grossman and R. Katz, Averages: A New Approach,
+  Archimedes Foundation, first printing, 1983.
 * [GrossmanKatz1972] M. Grossman and R. Katz, "Non-Newtonian Calculus", Lee Press, 1972
-  (original publication year), isbn:0912938013 (the authors' web site was read; the book was
-  not opened for this file).
+  (fourth printing, July 1978), ISBN 0912938013.
 * [Torres2021] D. F. M. Torres, "On a Non-Newtonian Calculus of Variations", arXiv:2107.14152
   (2021), Section 2 (definition of the derivative for the exponential generator; first part read).
-* [WikiGeneralizedMean2026] Wikipedia, "Generalized mean" (special cases table; opened 2026-12).
-* [WikiVelocityAddition2026] Wikipedia, "Velocity-addition formula" (sections Special relativity,
-  Hyperbolic geometry, With rapidity; opened 2026-12).
-* [WikiSeriesParallel2026] Wikipedia, "Series and parallel circuits" (Parallel circuits,
-  Resistance and Combining conductances; opened 2026-12).
-* [WikiInverseFunctionRule2026] Wikipedia, "Inverse function rule" (lead and Derivation;
-  opened 2026-12).
+* [WikiGeneralizedMean2026] Wikipedia, "Generalized mean", special cases.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1387417049#Special_cases
+* [WikiVelocityAddition2026] Wikipedia, "Velocity-addition formula", special relativity
+  and the treatment of rapidity. https://en.wikipedia.org/wiki/Special:PermanentLink/1386008014
+* [WikiSeriesParallel2026] Wikipedia, "Series and parallel circuits", parallel circuits.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1389530460#Resistance_2
+* [WikiInverseFunctionRule2026] Wikipedia, "Inverse function rule", lead and short derivation.
+  https://en.wikipedia.org/wiki/Special:PermanentLink/1389736804#Derivation
 -/
 
 noncomputable section
@@ -129,8 +138,9 @@ theorem signedPow_neg (hp : p ≠ 0) (x : ℝ) : signedPow p (-x) = -signedPow p
   · simp [hp]
   · rw [signedPow_of_neg p (neg_neg_of_pos hx), neg_neg, signedPow_of_nonneg p hx.le]
 
-/-- Decoding with exponent `1/p` undoes encoding with exponent `p`: `(|x|^p)^(1/p) = |x|` for
-`|x|` nonnegative, with the sign carried through by oddness. This is `left_inv` of `power`. -/
+/-- For nonzero `p`, decoding with exponent `1/p` undoes encoding with exponent `p`.
+The identity `(|x|^p)^(1/p) = |x|` handles magnitudes. Oddness preserves the sign.
+This supplies `left_inv` for `power`. -/
 theorem signedPow_leftInverse (hp : p ≠ 0) :
     Function.LeftInverse (signedPow p⁻¹) (signedPow p) := by
   intro x
@@ -491,7 +501,7 @@ theorem HasD.derivAt_of_anaquadratic {f : ℝ → ℝ} {d a : ℝ}
 -- With classical input and quadratic output, the coordinate function of `quadratic` is the
 -- identity, which gives the generated derivative 1 at zero.
 /-- The signed square root has a quadratic derivative at zero but no
-ordinary derivative there. Compare the nonzero condition in §7.2. -/
+ordinary derivative there. Compare the nonzero hypothesis in `HasD.derivAt_of_quadratic`. -/
 theorem quadratic_derivative_at_zero :
     HasD classical quadratic quadratic 1 0 ∧ ¬ DifferentiableAt ℝ quadratic 0 := by
   -- decoding after encoding is the identity, so the coordinate function is `t |-> t`
@@ -540,9 +550,8 @@ theorem average_quadratic {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
 
 /-! ## Harmonic scale and its three calculi -/
 
-/-- The book fixes the reciprocal of zero as zero, matching Lean's field convention. The harmonic
-scale is `x |-> 1/x` on the whole real line; it is its own inverse (`inv_inv`). It is a
-bijection of the reals only because of the convention `1/0 = 0`; it is discontinuous at 0
+/-- The harmonic scale is `x |-> 1/x` on the real line with Lean's convention `1/0 = 0`.
+It is its own inverse (`inv_inv`). It is discontinuous at zero
 since its values at `1/n` grow without bound (`not_continuousAt_harmonic_zero`). -/
 def harmonic : Scale ℝ where
   toFun x := x⁻¹
