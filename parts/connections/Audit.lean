@@ -1,5 +1,5 @@
 import Lean.Elab.Command
-import Lean.Util.CollectAxioms
+import LabAudit
 
 /-! Axiom audit for the Connections library and the base library GccLeanLab. Run with
 `lake env lean parts/connections/Audit.lean` after `lake build Connections GccLeanLab`.
@@ -37,18 +37,6 @@ run_cmd do
   mods := mods.push `GccLeanLab
   let env <- importModules (mods.map fun m => { module := m }) {}
   let ok := [``propext, ``Classical.choice, ``Quot.sound]
-  -- Check every stored copy of every constant in every loaded module that is not from a
-  -- package. Lean merges equal-typed theorems of two modules into one constant, so a walk
-  -- by name can follow the clean copy and miss a sorry in the other, or in its helpers.
-  let packages := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
-    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli]
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless packages.contains mod.getRoot do
-      for ci in data.constants do
-        for c in ci.getUsedConstantsAsSet do
-          if env.find? c matches some (.axiomInfo _) then
-            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
-              throwError "{ci.name} in {mod} uses axiom {c}"
   let mut roots : Array Name := #[]
   let mut theorems := 0
   for m in mods do
@@ -60,12 +48,12 @@ run_cmd do
       roots := roots.push ci.name
       if ci matches .thmInfo _ then theorems := theorems + 1
   if theorems == 0 then throwError "No theorems found"
-  let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
+  let state := LabAudit.collect env roots
   let bad := state.axioms.filter (fun a => !ok.contains a)
   unless bad.isEmpty do
     let users := roots.filter fun r =>
       match env.find? r with
       | some ci => let used := ci.getUsedConstantsAsSet; bad.any (fun a => used.contains a)
       | none => false
-    throwError "Unexpected axioms {bad}; library constants using them directly: {users}"
+    throwError "Unexpected axioms {bad}; direct users found in merged declarations: {users}"
   logInfo m!"Connections audit: {own} modules and {mods.size - own} of GccLeanLab, {roots.size} declarations, {theorems} theorems; axioms used: {state.axioms}"

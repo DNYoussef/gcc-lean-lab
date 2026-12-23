@@ -6,5 +6,6 @@ import GKResearchLab.EntropyMixing
 import GKResearchLab.ShapeTest
 import GKResearchLab.MixtureTest
 import GKResearchLab.CriticalGrowth
+import GKResearchLab.TreeCost
 
 /-! # Research applications of Grossman–Katz and related calculi -/

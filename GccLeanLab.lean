@@ -1,4 +1,5 @@
 import GccLeanLab.Basic
+import GccLeanLab.Growth
 import GccLeanLab.Capstone
 import GccLeanLab.MetaCalculus
 import GccLeanLab.LaneC

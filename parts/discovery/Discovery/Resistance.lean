@@ -30,11 +30,11 @@ the electric network, and nearby they identify the energy of the unit current fl
 effective resistance. With the electrical normalization the minimum is 1/R, where R is the effective
 resistance; rescaling a potential by its endpoint drop gives the reciprocal supremum formula. Lean
 takes that supremum as the DEFINITION of `resistance`: the Lean files do not prove that it equals
-the electrical resistance. We did not find the specific statements `link_iff` and the least-constant
-characterization in this form in the sources consulted; they are short. Route: we prove the least-
-constant characterization from a path bound and a test potential; the textbook proof of the
+the electrical resistance. For the optimal oscillation constant and resistance diameter see
+Lenz, Schmidt and Stollmann, Prop. 3.4, https://arxiv.org/pdf/1801.09279v2#page=12.
+Here a path bound and a test potential give the least control constant. The textbook proof of the
 Dirichlet principle was not compared, and the induction along a path with the loss factor 2 is not
-claimed sharp. Lean assigns 0 to the supremum of an empty or unbounded set of reals. The
+claimed sharp. Lean assigns 0 to the supremum of an empty set of reals or one unbounded above. The
 specification theorems give conditions under which the quotient set is nonempty and bounded and its
 supremum is the positive least control constant.
 
@@ -60,6 +60,16 @@ def Linked (a b : E → V) (w : E → ℝ) (i j : V) : Prop :=
 /-- Every two vertices are linked. -/
 def Connected (a b : E → V) (w : E → ℝ) : Prop :=
   ∀ i j, Linked a b w i j
+
+omit [Fintype E] in
+/-- Crossing a positive edge leaves the reachable component unchanged. -/
+theorem linked_edge (a b : E -> V) (w : E -> Real) (i : V) {e : E} (h : 0 < w e) :
+    Linked a b w i (a e) <-> Linked a b w i (b e) :=
+  Iff.intro
+    (fun g => ReflTransGen.tail g (Exists.intro e
+      (And.intro h (Or.inl (And.intro rfl rfl)))))
+    (fun g => ReflTransGen.tail g (Exists.intro e
+      (And.intro h (Or.inr (And.intro rfl rfl)))))
 
 /-- When all conductances are nonnegative, each edge term is at most the total energy. For an edge with
 w e > 0, divide by w e to get (f (a e) - f (b e))^2 <= E(f)/w e. -/
@@ -109,9 +119,7 @@ theorem cut (hw : ∀ e, 0 ≤ w e) (hn : ¬Linked a b w i j) :
   -- and the term vanishes as well.
   rcases (hw e).eq_or_lt with h|h
   · rw [← h,zero_mul]
-  have eq : Linked a b w i (a e) ↔ Linked a b w i (b e) :=
-    ⟨fun g => ReflTransGen.tail g ⟨e,h,.inl ⟨rfl,rfl⟩⟩,
-     fun g => ReflTransGen.tail g ⟨e,h,.inr ⟨rfl,rfl⟩⟩⟩
+  have eq := linked_edge a b w i h
   simp [f,eq]
 
 /-- Hypothesis: w >= 0. Conclusion: i and j are linked exactly when some r >= 0 has (h i - h j)^2 <= r
@@ -137,7 +145,7 @@ def ratios (a b : E → V) (w : E → ℝ) (S : V → V → Prop) : Set ℝ :=
     r = (h k - h l)^2 / energy a b w h}
 
 /-- The pair resistance, defined as the supremum of (h i - h j)^2 / E(h) over potentials with E(h) > 0.
-Lean assigns 0 to the supremum of an empty or unbounded set of reals. `resistance_spec` gives conditions
+Lean assigns 0 to the supremum of an empty set of reals or one unbounded above. `resistance_spec` gives conditions
 under which the quotient set is nonempty and bounded and the supremum is the positive least control
 constant. -/
 def resistance (a b : E → V) (w : E → ℝ) (i j : V) : ℝ :=

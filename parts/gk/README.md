@@ -41,11 +41,16 @@ Import `GrossmanKatz` for the core calculus, `GKRelatives` for the related calcu
 source line, kind and fully qualified name of every indexed public declaration; `Audit.lean`
 checks each row against the compiled environment.
 
-Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): `Audit.lean`
-walked 3,242 safe kernel declarations from the 55 modules of this part, checked 1,409 named
-theorems and 420 other public entries against `docs/LabAll.tsv`, and accepted only `propext`,
-`Quot.sound` and `Classical.choice` as transitive axioms. It rejects any project axiom and any
-unsafe public declaration; `sorry` would appear as `sorryAx` and fail it. Across the 276 library modules in the four new libraries, an axiom audit that imports all of them walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files of the GrossmanKatz, Synergetics and CrossMath parts are not library modules; each was run separately with `lake env lean` and exited 0.
+The index records 1,437 named theorems and lemmas and 435 other entries.
+The line is the one-based line of the name. The audit checks the module,
+source line and declaration kind. It treats lemma and theorem as the same
+kind and uses Lean's reducibility hint to recognize abbreviations.
+The audit also checks the
+reverse direction for public declarations with a source location, skipping
+compiler internals, private names, constructors, projections, instances
+and four generated helpers listed in `Audit.lean`. Safe private helpers and instances remain in the axiom check. The audit
+rejects project axioms and dependencies outside `propext`, `Classical.choice`
+and `Quot.sound`. See the command output for counts from the current build.
 
 The 4.28 port changed proofs, imports and seven statements. The seven statement edits are
 explicit-argument changes forced by Mathlib: `NormedSpace.exp R x` became `NormedSpace.exp x` in

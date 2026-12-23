@@ -15,11 +15,17 @@ scope = "leanprover-community"
 version = "git#v4.28.0"
 
 [[lean_lib]]
+name = "LabAudit"
+srcDir = "scripts"
+
+[[lean_lib]]
 name = "GccLeanLab"
+needs = ["LabAudit"]
 globs = ["GccLeanLab.*"]
 
 [[lean_lib]]
 name = "GrossmanKatz"
+needs = ["LabAudit"]
 srcDir = "parts/gk"
 roots = ["GrossmanKatz", "GKLogMetric", "GKResearchBridges", "GKRelatives", "GKResearchLab"]
 globs = ["GrossmanKatz.*", "GKLogMetric", "GKResearchBridges", "GKRelatives.*", "GKResearchLab.*"]
@@ -27,12 +33,14 @@ leanOptions = {weak.linter.mathlibStandardSet = false}
 
 [[lean_lib]]
 name = "Synergetics"
+needs = ["LabAudit"]
 srcDir = "parts/synergetics"
 globs = ["Synergetics.*", "Fuller.+"]
 leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
 
 [[lean_lib]]
 name = "CrossMath"
+needs = ["LabAudit"]
 srcDir = "parts/crossmath"
 roots = ["CrossMath", "Observations"]
 globs = ["CrossMath.*", "Observations.*"]
@@ -40,18 +48,21 @@ leanOptions = {weak.linter.mathlibStandardSet = false}
 
 [[lean_lib]]
 name = "Connections"
+needs = ["LabAudit"]
 srcDir = "parts/connections"
 globs = ["Connections.*"]
 leanOptions = {weak.linter.mathlibStandardSet = false}
 
 [[lean_lib]]
 name = "Discovery"
+needs = ["LabAudit"]
 srcDir = "parts/discovery"
 globs = ["Discovery.*"]
 leanOptions = {autoImplicit = false, weak.linter.mathlibStandardSet = false}
 
 [[lean_lib]]
 name = "Reconstruction"
+needs = ["LabAudit"]
 srcDir = "parts/recon"
 roots = ["Recon"]
 globs = ["Bridge.+", "Recon.*"]
@@ -63,7 +74,90 @@ root = "GccLeanLab.VectorGen"
 
 [[lean_lib]]
 name = "Kuramoto"
+needs = ["LabAudit"]
 srcDir = "parts/kuramoto"
 roots = ["Kur", "SourceReview"]
 globs = ["Kur.*", "SourceReview"]
 leanOptions = {weak.linter.mathlibStandardSet = false}
+
+# Opt-in research libraries retain the existing short module names.
+[[lean_lib]]
+name = "FullerResearch"
+srcDir = "research/fuller"
+roots = [
+  "Belief", "CouplerSigns", "FullerRevisit", "HalfAndLoad", "Gain", "Information", "Joints", "Radius", "Rank", "RankCost", "RankExample",
+  "RankExperiment",
+  "RankNetwork", "Synergy"
+]
+leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "ObserverResearch"
+srcDir = "research/observer"
+roots = [
+  "GlobalRecovery", "PhysicalRecovery", "PrecisionCost", "ReportRecovery",
+  "Decision", "DualReading", "PatchGeometry", "StableKnowledge", "ObservationTopology",
+  "TimingDesign", "UnifiedProbe",
+  "GravityAccess", "CopyProbe", "SequentialProbe", "SourceBridge",
+  "Interaction",
+  "Redistribution", "ChoiceAudit",
+  "Radiation", "Pulse",
+  "Shell", "Ambiguity", "ClockFilter", "Translation",
+  "FlagFisher", "HorizonError", "DiamondLimit", "ModularGap",
+  "ModeAccess", "BulkRecord", "Comparison", "Sufficiency",
+  "FisherPath", "LocalAgreement", "CoherenceCost", "EntropyRecovery", "EnergyCost",
+  "BalanceData", "TwoDetectors", "JoinedRecovery", "CrossRecovery", "TriangleStorage",
+  "CausalCost", "PlanarCost", "SpatialLimits", "ObserverAdvance",
+  "BallRule", "DesignLimits", "HeatBalance", "Inverse", "InverseDesign", "PhysicalInputs",
+  "Agreement", "Anchor", "Arrivals", "Born", "Calibration", "CausalDesign", "Certificate", "Chain",
+  "Combined", "Conservation", "Copies", "Cuts", "Damage", "Directional", "Frames", "Geometry",
+  "Gravity", "GravityNetwork", "HeightLoss", "Intervals", "Learning", "MetricRecovery", "LinearReading",
+  "Link", "LossCollision", "Meeting", "PackingDesign", "PairRecovery", "Parity", "Plan", "Prediction",
+  "QuantumInfo", "EntangledCut", "Records", "Reference", "ReferenceGain", "ReferenceNetwork",
+  "RelativityInfo", "Resolution", "RobustGain",
+  "Sampling", "Series", "Settings", "ShapeGap",
+  "StateSpace", "Survey", "CurvatureTest", "TieBreak", "Timing", "Tomography", "UnknownCount"
+]
+leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "EntropyResearch"
+srcDir = "research/entropy"
+roots = [
+  "Repricing"
+]
+leanOptions = {weak.linter.mathlibStandardSet = false}
+
+[[lean_lib]]
+name = "InformationTheory"
+srcDir = "research"
+
+# Standalone studies with local imports use their original source roots.
+[[lean_lib]]
+name = "CrystalOrbit"
+srcDir = "research/a00-n09"
+roots = ["OrbitConsensus"]
+
+[[lean_lib]]
+name = "VacancyReadings"
+srcDir = "research/a08-n00"
+roots = ["VacancyReading", "RankReading"]
+
+[[lean_lib]]
+name = "GasketResearch"
+srcDir = "research/gasket"
+roots = ["LogBound", "GasketWitness"]
+
+[[lean_lib]]
+name = "WallResearch"
+srcDir = "research/warp"
+roots = ["Wall", "FlatFamily", "Matching", "SlopeBudget"]
+
+[[lean_lib]]
+name = "Research"
+needs = ["LabAudit"]
+srcDir = "research"
+roots = [
+  "Research", "clock.ClockLoop", "coupling.Score", "e8.Modes", "ranking.Ranking",
+  "student.StrictFit", "warp.Frames", "warp.WarpAdvance"
+]

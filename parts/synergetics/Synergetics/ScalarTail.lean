@@ -1,3 +1,4 @@
+import Synergetics.WalkTwoWalls
 import Synergetics.ScalarFaces
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -14,61 +15,15 @@ set_option autoImplicit false
 namespace Synergetics.FCC.History.Scalar
 noncomputable section
 
--- These two recurrences follow the same decomposition as WalkTwoWalls.
-private def D (n : Nat) (h k : Int) : Int :=
-  (stay n (top h) : Int) - stay n (diag h k)
+open TwoWalls (topRec diagRec diagonalLoss)
 
-private theorem topRec (n : Nat) (h : Int) (hh : 0 ≤ h) :
-    stay (n+1) (top h) =
-    3*stay n (top (h-1)) + 6*stay n (top h) + 3*stay n (top (h+1)) := by
-  have e (d : Point) (u : Int) (he : H d = 2*u) :
-      stay n (pull d (top h)) = stay n (top (h-u)) := by
-    apply stay_congr
-    intro p _
-    simp only [pull,top,H,shift] at he ⊢
-    omega
-  rw [stay_step _ _ (by simp only [top,H]; omega)]
-  simp only [moves,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  rw [e (1,1,0) 1 (by decide), e (1,-1,0) 0 (by decide)]
-  rw [e (-1,1,0) 0 (by decide), e (-1,-1,0) (-1) (by decide)]
-  rw [e (1,0,1) 1 (by decide), e (1,0,-1) 0 (by decide)]
-  rw [e (-1,0,1) 0 (by decide), e (-1,0,-1) (-1) (by decide)]
-  rw [e (0,1,1) 1 (by decide), e (0,1,-1) 0 (by decide)]
-  rw [e (0,-1,1) 0 (by decide), e (0,-1,-1) (-1) (by decide)]
-  simp only [Int.sub_zero,show ∀ a : Int, a - -1 = a+1 from fun _ => by omega]
-  omega
-
-private theorem diagRec (n : Nat) (h k : Int) (hh : 0 ≤ h) (hk : 0 ≤ k) :
-    D (n+1) h k =
-    D n (h-1) (k-1) + 2*D n h (k-1) +
-    2*D n (h-1) k + 2*D n h k + 2*D n (h+1) k +
-    2*D n h (k+1) + D n (h+1) (k+1) := by
-  have e (d : Point) (u v : Int) (he : H d = 2*u ∧ J d = 2*v) :
-      stay n (pull d (diag h k)) = stay n (diag (h-u) (k-v)) := by
-    apply stay_congr
-    intro p _
-    simp only [pull,diag,H,J,shift] at he ⊢
-    omega
-  unfold D
-  rw [topRec _ _ hh,stay_step n (diag h k) (by simp only [diag,H,J]; omega)]
-  simp only [moves,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  rw [e (1,1,0) 1 1 (by decide), e (1,-1,0) 0 0 (by decide)]
-  rw [e (-1,1,0) 0 0 (by decide), e (-1,-1,0) (-1) (-1) (by decide)]
-  rw [e (1,0,1) 1 0 (by decide), e (1,0,-1) 0 1 (by decide)]
-  rw [e (-1,0,1) 0 (-1) (by decide), e (-1,0,-1) (-1) 0 (by decide)]
-  rw [e (0,1,1) 1 0 (by decide), e (0,1,-1) 0 1 (by decide)]
-  rw [e (0,-1,1) 0 (-1) (by decide), e (0,-1,-1) (-1) 0 (by decide)]
-  simp only [Int.sub_zero,show ∀ a : Int, a - -1 = a+1 from fun _ => by omega]
-  omega
-
-
-private def joint (n : ℕ) (h j : ℤ) := loss n j - D n h j
+private def joint (n : Nat) (h j : Int) := loss n j - diagonalLoss n h j
 
 private theorem joint_mono {h g : ℤ} (lh : h ≤ g) (j : ℤ) (n : ℕ) :
     joint n g j ≤ joint n h j := by
   have v : dropCount n (top h) (cap J j) ≤ dropCount n (top g) (cap J j) :=
     drop_mono _ (fun _ _ => by unfold top; omega)
-  change D n h j ≤ D n g j at v
+  change diagonalLoss n h j <= diagonalLoss n g j at v
   unfold joint
   omega
 
@@ -82,7 +37,7 @@ private theorem joint_neg {j : ℤ} (hj : j < 0) (n : ℕ) (h : ℤ) :
     joint n h j = loss n h := by
   have z := stay_fail n (top j) (by simp only [top,H]; omega)
   have w := stay_fail n (diag h j) (by simp only [diag,J]; omega)
-  rw [joint,loss,D,z,w,loss]
+  rw [joint,loss,diagonalLoss,z,w,loss]
   omega
 
 private def triple (n : ℕ) (h j : ℤ) := joint n (h-1) j + 2*joint n h j
@@ -129,7 +84,7 @@ private theorem bound (n : ℕ) (h j : ℤ) :
         simp only [diag,H,J,top]
         omega
       have a : joint 0 h j = 0 := by
-        simp only [joint,D,loss,e,stay_zero (top h) (by simp only [top,H]; omega),pow_zero]
+        simp only [joint,diagonalLoss,loss,e,stay_zero (top h) (by simp only [top,H]; omega),pow_zero]
         omega
       rw [a,zero_mul,zero_mul]
       exact mul_nonneg (mul_nonneg (loss_nonneg _ _) (by positivity)) (by positivity)
@@ -192,7 +147,7 @@ theorem J_six_sevenths {n : ℕ} {h : ℤ} (hn : 300 ≤ n)
   have z : 7 * joint n h j ≤ loss n j := by
     apply le_of_mul_le_mul_right _ (by positivity : 0 < (9:ℤ)^n*4^(h+1).toNat)
     linarith only [a,e]
-  change 6*loss n j ≤ 7*D n h j
+  change 6*loss n j <= 7*diagonalLoss n h j
   unfold joint at z
   omega
 

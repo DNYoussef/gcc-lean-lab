@@ -1,26 +1,20 @@
 import Discovery
-import Lean.Util.CollectAxioms
+import LabAudit
 
-/-! Axiom audit for the Discovery library. Run with
-`lake env lean parts/discovery/Audit.lean`.
+/-! Axiom audit for the Discovery library. From the repository root, run
+`lake build Discovery` before `lake env lean parts/discovery/Audit.lean`.
 
-The audited declarations are every constant whose defining module is
-`Discovery` or `Discovery.*`, private and compiler-generated ones included.
-Selection is by defining module, not by name, so a declaration placed in
-namespace Discovery by another module is not audited, and a Discovery
-declaration in another namespace is. The audit fails when:
-- an audited declaration is an axiom;
-- an audited declaration is unsafe, whatever its visibility;
-- no audited declaration is a theorem (one count over all Discovery modules,
-  not one per module);
-- a listed theorem below is missing, is not a theorem, or is defined in a
-  module other than the one paired with it;
-- an audited declaration depends on an axiom other than propext,
-  Classical.choice and Quot.sound.
-The listed names are the public theorems of the two original Lean 4.19 audits
-(74 + 102), each paired with the module its source audit placed it in. The
-list, not a count, is the floor, so compiler-generated lemmas may vary
-between Lean versions without changing the outcome. -/
+The root checks select every constant defined in `Discovery` or its submodules,
+including private and generated declarations regardless of namespace.
+The audit checks that the imported project modules match the files on disk,
+excluding this audit. For every reachable name it checks all stored proofs,
+even when Lean merges two copies with the same name and type.
+
+No root may be an axiom or unsafe. At least one root must be a theorem.
+Every listed theorem must exist in the specified module. Across the roots,
+only propext, Classical.choice and Quot.sound are allowed as axiom dependencies.
+The list includes the earlier audits, majority vote, snapshot decoding, the
+schedule, the two additive bounds and the entropy results. -/
 open Lean Elab Command
 
 def listedTheorems : Array (Prod Name Name) := #[
@@ -90,9 +84,25 @@ def listedTheorems : Array (Prod Name Name) := #[
   (`Discovery.Ring.readout_eq, `Discovery.Ring),
   (`Discovery.Ring.snapshot_eq, `Discovery.Snapshots),
   (`Discovery.Ring.slope_redundant, `Discovery.Snapshots),
+  (`Discovery.Additive.threshold, `Discovery.Additive),
+  (`Discovery.Additive.outside, `Discovery.Additive),
+  (`Discovery.Entropy.connected_dom, `Discovery.SharpLSI),
+  (`Discovery.Entropy.square_control, `Discovery.SharpLSI),
+  (`Discovery.Entropy.log_sobolev_of, `Discovery.SharpLSI),
+  (`Discovery.Entropy.log_sobolev, `Discovery.SharpLSI),
+  (`Discovery.Entropy.log_sobolev_iff, `Discovery.SharpLSI),
+  (`Discovery.Entropy.robust_pointwise, `Discovery.SharpLSI),
+  (`Discovery.Entropy.robust_rate, `Discovery.SharpLSI),
+  (`Discovery.Entropy.edge_scalar, `Discovery.SharpLSI),
+  (`Discovery.Entropy.single_edge, `Discovery.SharpLSI),
+  (`Discovery.Entropy.single_edge_half, `Discovery.SharpLSI),
+  (`Discovery.Entropy.linked_edge, `Discovery.Resistance),
   (`Discovery.Ring.overlap_iff, `Discovery.Snapshots),
   (`Discovery.Ring.snapshot_iff, `Discovery.Snapshots),
   (`Discovery.Ring.optimal_snapshots, `Discovery.Snapshots),
+  (`Discovery.Ring.majorityBit_correct, `Discovery.Majority),
+  (`Discovery.Ring.decode_snapshots, `Discovery.Decoder),
+  (`Discovery.Ring.decode_schedule, `Discovery.Scheduled),
   (`Discovery.Ring.wide_iff, `Discovery.Wide),
   (`Discovery.Ring.wide_spec, `Discovery.Wide),
   (`Discovery.Ring.wide_works, `Discovery.Wide),
@@ -202,6 +212,8 @@ def listedTheorems : Array (Prod Name Name) := #[
   (`Discovery.Entropy.sharp_pair, `Discovery.Uniform)
 ]
 
+#guard listedTheorems.contains (`Discovery.Ring.decode_schedule, `Discovery.Scheduled)
+
 set_option maxHeartbeats 0 in
 run_cmd do
   let env <- getEnv
@@ -223,24 +235,11 @@ run_cmd do
   for m in inEnv do
     unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
   let ok := [``propext, ``Classical.choice, ``Quot.sound]
-  let isDiscovery (m : Name) : Bool := (`Discovery).isPrefixOf m
-  -- Check every stored copy of every constant in every loaded module that is not from a
-  -- package. Lean merges equal-typed theorems of two modules into one constant, so a walk
-  -- by name can follow the clean copy and miss a sorry in the other, or in its helpers.
-  let packages := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
-    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli]
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless packages.contains mod.getRoot do
-      for ci in data.constants do
-        for c in ci.getUsedConstantsAsSet do
-          if env.find? c matches some (.axiomInfo _) then
-            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
-              throwError "{ci.name} in {mod} uses axiom {c}"
   let mut roots : Array Name := #[]
   let mut modules := 0
   let mut theorems := 0
   for modName in env.header.moduleNames, md in env.header.moduleData do
-    if isDiscovery modName then
+    if onDisk.contains modName then
       modules := modules + 1
       for ci in md.constants do
         if ci.isAxiom then throwError "Axiom {ci.name} declared in Discovery module {modName}"
@@ -249,15 +248,9 @@ run_cmd do
         if ci matches .thmInfo _ then theorems := theorems + 1
   if theorems == 0 then throwError "No theorems found in Discovery modules"
   for (n, expected) in listedTheorems do
-    let some ci := env.find? n | throwError "Listed theorem {n} is missing"
-    unless ci matches .thmInfo _ do throwError "Listed name {n} is not a theorem"
-    let some idx := env.getModuleIdxFor? n | throwError "Listed theorem {n} has no defining module"
-    let m := env.header.moduleNames[idx.toNat]!
-    unless m == expected do throwError "Listed theorem {n} is defined in {m}, expected {expected}"
-  let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
-  if state.axioms.any (fun a => !ok.contains a) then
-    for r in roots do
-      for a in <- liftCoreM (collectAxioms r) do
-        unless ok.contains a do throwError "{r} depends on unexpected axiom {a}"
-    throwError "Unexpected axioms {state.axioms} not attributed to a root"
+    unless LabAudit.hasTheorem env expected n do
+      throwError "Listed theorem {n} is missing from {expected}"
+  let state := LabAudit.collect env roots
+  let bad := state.axioms.filter (fun a => !ok.contains a)
+  unless bad.isEmpty do throwError "Unexpected axiom dependencies {bad}"
   logInfo m!"Discovery audit: {modules} modules, {roots.size} declarations, {theorems} theorems, {listedTheorems.size} listed theorems in their modules; axioms used: {state.axioms}"

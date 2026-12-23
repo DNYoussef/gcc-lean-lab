@@ -1,0 +1,659 @@
+{
+  "archive_rows": 1610208,
+  "total": {
+    "attempted": 428,
+    "reference": {
+      "earlier": 397,
+      "later": 0,
+      "tied": 0
+    },
+    "matched": 317,
+    "matched_wins": {
+      "earlier": 317,
+      "later": 0,
+      "tied": 0
+    },
+    "odd_rows": 36801,
+    "planned": {
+      "valid_events": 353,
+      "failed_choices": 75,
+      "ties": 0,
+      "agreement": 1.0
+    },
+    "quarter_duration": {
+      "valid_events": 365,
+      "failed_choices": 63,
+      "ties": 0,
+      "agreement": 1.0
+    },
+    "uniform55": {
+      "valid_events": 407,
+      "failed_choices": 3738,
+      "ties": 1,
+      "agreement": 0.94693139
+    },
+    "uniform120": {
+      "valid_events": 407,
+      "failed_choices": 8457,
+      "ties": 5,
+      "agreement": 0.71480032
+    }
+  },
+  "quarters": {
+    "2": {
+      "attempted": 36,
+      "reference": {
+        "earlier": 32,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 26,
+      "matched_wins": {
+        "earlier": 26,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 2986,
+      "planned": {
+        "valid_events": 28,
+        "failed_choices": 8,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 29,
+        "failed_choices": 7,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 33,
+        "failed_choices": 417,
+        "ties": 0,
+        "agreement": 0.9177813
+      },
+      "uniform120": {
+        "valid_events": 33,
+        "failed_choices": 951,
+        "ties": 0,
+        "agreement": 0.6911977
+      }
+    },
+    "3": {
+      "attempted": 34,
+      "reference": {
+        "earlier": 31,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 23,
+      "matched_wins": {
+        "earlier": 23,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 2624,
+      "planned": {
+        "valid_events": 26,
+        "failed_choices": 8,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 27,
+        "failed_choices": 7,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 32,
+        "failed_choices": 370,
+        "ties": 0,
+        "agreement": 0.94248188
+      },
+      "uniform120": {
+        "valid_events": 32,
+        "failed_choices": 811,
+        "ties": 0,
+        "agreement": 0.72214764
+      }
+    },
+    "4": {
+      "attempted": 9,
+      "reference": {
+        "earlier": 9,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 6,
+      "matched_wins": {
+        "earlier": 6,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 695,
+      "planned": {
+        "valid_events": 7,
+        "failed_choices": 2,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 7,
+        "failed_choices": 2,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 9,
+        "failed_choices": 87,
+        "ties": 0,
+        "agreement": 0.88741567
+      },
+      "uniform120": {
+        "valid_events": 9,
+        "failed_choices": 148,
+        "ties": 0,
+        "agreement": 0.70099278
+      }
+    },
+    "5": {
+      "attempted": 38,
+      "reference": {
+        "earlier": 36,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 30,
+      "matched_wins": {
+        "earlier": 30,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3549,
+      "planned": {
+        "valid_events": 34,
+        "failed_choices": 4,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 33,
+        "failed_choices": 5,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 37,
+        "failed_choices": 226,
+        "ties": 0,
+        "agreement": 0.94054041
+      },
+      "uniform120": {
+        "valid_events": 37,
+        "failed_choices": 552,
+        "ties": 0,
+        "agreement": 0.71782129
+      }
+    },
+    "6": {
+      "attempted": 37,
+      "reference": {
+        "earlier": 35,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 29,
+      "matched_wins": {
+        "earlier": 29,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3389,
+      "planned": {
+        "valid_events": 31,
+        "failed_choices": 6,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 33,
+        "failed_choices": 4,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 36,
+        "failed_choices": 314,
+        "ties": 0,
+        "agreement": 0.94629193
+      },
+      "uniform120": {
+        "valid_events": 36,
+        "failed_choices": 623,
+        "ties": 2,
+        "agreement": 0.70902565
+      }
+    },
+    "7": {
+      "attempted": 35,
+      "reference": {
+        "earlier": 33,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 27,
+      "matched_wins": {
+        "earlier": 27,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3126,
+      "planned": {
+        "valid_events": 28,
+        "failed_choices": 7,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 33,
+        "failed_choices": 2,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 34,
+        "failed_choices": 252,
+        "ties": 0,
+        "agreement": 0.93771163
+      },
+      "uniform120": {
+        "valid_events": 34,
+        "failed_choices": 580,
+        "ties": 0,
+        "agreement": 0.71522004
+      }
+    },
+    "9": {
+      "attempted": 39,
+      "reference": {
+        "earlier": 39,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 30,
+      "matched_wins": {
+        "earlier": 30,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3462,
+      "planned": {
+        "valid_events": 34,
+        "failed_choices": 5,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 34,
+        "failed_choices": 5,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 39,
+        "failed_choices": 213,
+        "ties": 1,
+        "agreement": 0.94450531
+      },
+      "uniform120": {
+        "valid_events": 39,
+        "failed_choices": 548,
+        "ties": 1,
+        "agreement": 0.72284968
+      }
+    },
+    "10": {
+      "attempted": 38,
+      "reference": {
+        "earlier": 36,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 27,
+      "matched_wins": {
+        "earlier": 27,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3078,
+      "planned": {
+        "valid_events": 33,
+        "failed_choices": 5,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 34,
+        "failed_choices": 4,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 38,
+        "failed_choices": 221,
+        "ties": 0,
+        "agreement": 0.9485181
+      },
+      "uniform120": {
+        "valid_events": 38,
+        "failed_choices": 599,
+        "ties": 2,
+        "agreement": 0.69969234
+      }
+    },
+    "11": {
+      "attempted": 38,
+      "reference": {
+        "earlier": 31,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 21,
+      "matched_wins": {
+        "earlier": 21,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 2425,
+      "planned": {
+        "valid_events": 27,
+        "failed_choices": 11,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 28,
+        "failed_choices": 10,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 33,
+        "failed_choices": 493,
+        "ties": 0,
+        "agreement": 0.95005223
+      },
+      "uniform120": {
+        "valid_events": 33,
+        "failed_choices": 1158,
+        "ties": 0,
+        "agreement": 0.73434485
+      }
+    },
+    "13": {
+      "attempted": 36,
+      "reference": {
+        "earlier": 34,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 28,
+      "matched_wins": {
+        "earlier": 28,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3252,
+      "planned": {
+        "valid_events": 30,
+        "failed_choices": 6,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 30,
+        "failed_choices": 6,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 34,
+        "failed_choices": 378,
+        "ties": 0,
+        "agreement": 0.96290406
+      },
+      "uniform120": {
+        "valid_events": 34,
+        "failed_choices": 810,
+        "ties": 0,
+        "agreement": 0.72076756
+      }
+    },
+    "14": {
+      "attempted": 39,
+      "reference": {
+        "earlier": 34,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 28,
+      "matched_wins": {
+        "earlier": 28,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3295,
+      "planned": {
+        "valid_events": 31,
+        "failed_choices": 8,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 33,
+        "failed_choices": 6,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 35,
+        "failed_choices": 391,
+        "ties": 0,
+        "agreement": 0.9640274
+      },
+      "uniform120": {
+        "valid_events": 35,
+        "failed_choices": 923,
+        "ties": 0,
+        "agreement": 0.72992147
+      }
+    },
+    "15": {
+      "attempted": 38,
+      "reference": {
+        "earlier": 36,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 31,
+      "matched_wins": {
+        "earlier": 31,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 3632,
+      "planned": {
+        "valid_events": 33,
+        "failed_choices": 5,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 33,
+        "failed_choices": 5,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 36,
+        "failed_choices": 331,
+        "ties": 0,
+        "agreement": 0.96269126
+      },
+      "uniform120": {
+        "valid_events": 36,
+        "failed_choices": 630,
+        "ties": 0,
+        "agreement": 0.70283534
+      }
+    },
+    "17": {
+      "attempted": 11,
+      "reference": {
+        "earlier": 11,
+        "later": 0,
+        "tied": 0
+      },
+      "matched": 11,
+      "matched_wins": {
+        "earlier": 11,
+        "later": 0,
+        "tied": 0
+      },
+      "odd_rows": 1288,
+      "planned": {
+        "valid_events": 11,
+        "failed_choices": 0,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "quarter_duration": {
+        "valid_events": 11,
+        "failed_choices": 0,
+        "ties": 0,
+        "agreement": 1.0
+      },
+      "uniform55": {
+        "valid_events": 11,
+        "failed_choices": 45,
+        "ties": 0,
+        "agreement": 0.96751946
+      },
+      "uniform120": {
+        "valid_events": 11,
+        "failed_choices": 124,
+        "ties": 0,
+        "agreement": 0.7265702
+      }
+    }
+  },
+  "epoch_range": [
+    423,
+    998
+  ],
+  "gap_minutes": [
+    4.07664,
+    9.87264
+  ],
+  "ideal_limit_ppm": [
+    696.351,
+    1686.395
+  ],
+  "planned_at_500ppm": 428,
+  "later_paper_favors_earlier": 428,
+  "stress": {
+    "0.25": {
+      "matched": 307,
+      "planned": [
+        0.73289902,
+        0.6514658,
+        0.69218241
+      ],
+      "quarter_duration": [
+        0.6514658,
+        0.66775244,
+        0.65960912
+      ],
+      "uniform55": [
+        0.61624974,
+        0.60827061,
+        0.61226018
+      ],
+      "uniform120": [
+        0.55686716,
+        0.5478273,
+        0.55234723
+      ]
+    },
+    "1": {
+      "matched": 256,
+      "planned": [
+        0.9921875,
+        0.98046875,
+        0.98632812
+      ],
+      "quarter_duration": [
+        0.95703125,
+        0.9453125,
+        0.95117188
+      ],
+      "uniform55": [
+        0.82340488,
+        0.82089899,
+        0.82215193
+      ],
+      "uniform120": [
+        0.65411499,
+        0.64939254,
+        0.65175377
+      ]
+    },
+    "2.5": {
+      "matched": 277,
+      "planned": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quarter_duration": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "uniform55": [
+        0.91473853,
+        0.90815371,
+        0.91144612
+      ],
+      "uniform120": [
+        0.69022377,
+        0.69010372,
+        0.69016374
+      ]
+    },
+    "5": {
+      "matched": 274,
+      "planned": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quarter_duration": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "uniform55": [
+        0.9539527,
+        0.95804653,
+        0.95599962
+      ],
+      "uniform120": [
+        0.71750836,
+        0.72065366,
+        0.71908101
+      ]
+    }
+  }
+}

@@ -1,0 +1,768 @@
+{
+  "archive_rows": 10806258,
+  "transits": 2480,
+  "constant": {
+    "scheduled": 0,
+    "covered": 2480,
+    "attempts": 2480,
+    "coverage": 1,
+    "earlier_hits": 2480,
+    "later_hits": 0,
+    "accuracy": 0.5,
+    "pass_target": false
+  },
+  "selected": {
+    "Kepler-2 b": {
+      "geometry": {
+        "readings": 4,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9810996563573883,
+            "coverage": 0.9208860759493671,
+            "scheduled": 2528
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9893992932862191,
+            "coverage": 0.8927444794952681,
+            "scheduled": 2536
+          }
+        }
+      },
+      "edge": {
+        "readings": 4,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.988135593220339,
+            "coverage": 0.9335443037974683,
+            "scheduled": 2528
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9928825622775801,
+            "coverage": 0.886435331230284,
+            "scheduled": 2536
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-3 b": {
+      "geometry": {
+        "readings": 4,
+        "confirmed": false,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 1.0,
+            "coverage": 0.8018867924528302,
+            "scheduled": 848
+          },
+          "late": {
+            "pass_target": false,
+            "accuracy": 1.0,
+            "coverage": 0.7924528301886793,
+            "scheduled": 848
+          }
+        }
+      },
+      "edge": {
+        "readings": 4,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 1.0,
+            "coverage": 0.8584905660377359,
+            "scheduled": 848
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 1.0,
+            "coverage": 0.8773584905660378,
+            "scheduled": 848
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-8 b": {
+      "geometry": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "edge": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-13 b": {
+      "geometry": {
+        "readings": 4,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9885496183206107,
+            "coverage": 0.8646864686468647,
+            "scheduled": 2424
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9925650557620818,
+            "coverage": 0.8848684210526315,
+            "scheduled": 2432
+          }
+        }
+      },
+      "edge": {
+        "readings": 4,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9887218045112782,
+            "coverage": 0.8778877887788779,
+            "scheduled": 2424
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9942528735632183,
+            "coverage": 0.8585526315789473,
+            "scheduled": 2432
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-6 b": {
+      "geometry": {
+        "readings": 16,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9719626168224299,
+            "coverage": 0.963963963963964,
+            "scheduled": 3552
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9858490566037735,
+            "coverage": 0.954954954954955,
+            "scheduled": 3552
+          }
+        }
+      },
+      "edge": {
+        "readings": 8,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9532710280373832,
+            "coverage": 0.963963963963964,
+            "scheduled": 1776
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9575471698113207,
+            "coverage": 0.954954954954955,
+            "scheduled": 1776
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-5 b": {
+      "geometry": {
+        "readings": 32,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9645669291338582,
+            "coverage": 0.9338235294117647,
+            "scheduled": 8704
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.967479674796748,
+            "coverage": 0.9044117647058824,
+            "scheduled": 8704
+          }
+        }
+      },
+      "edge": {
+        "readings": 64,
+        "confirmed": false,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.95703125,
+            "coverage": 0.9411764705882353,
+            "scheduled": 17408
+          },
+          "late": {
+            "pass_target": false,
+            "accuracy": 0.9344262295081968,
+            "coverage": 0.8970588235294118,
+            "scheduled": 17408
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-12 b": {
+      "geometry": {
+        "readings": 16,
+        "confirmed": false,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.961038961038961,
+            "coverage": 0.9390243902439024,
+            "scheduled": 2624
+          },
+          "late": {
+            "pass_target": false,
+            "accuracy": 0.9375,
+            "coverage": 0.963855421686747,
+            "scheduled": 2656
+          }
+        }
+      },
+      "edge": {
+        "readings": 32,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9805194805194806,
+            "coverage": 0.9390243902439024,
+            "scheduled": 5248
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.98125,
+            "coverage": 0.963855421686747,
+            "scheduled": 5312
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "Kepler-7 b": {
+      "geometry": {
+        "readings": 32,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9693877551020408,
+            "coverage": 0.9607843137254902,
+            "scheduled": 3264
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9693877551020408,
+            "coverage": 0.9423076923076923,
+            "scheduled": 3328
+          }
+        }
+      },
+      "edge": {
+        "readings": 32,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9795918367346939,
+            "coverage": 0.9607843137254902,
+            "scheduled": 3264
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9591836734693877,
+            "coverage": 0.9423076923076923,
+            "scheduled": 3328
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    },
+    "shared": {
+      "geometry": {
+        "readings": 16,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9500896880246454,
+            "coverage": 0.93227082651043,
+            "scheduled": 39616
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.9556684133904367,
+            "coverage": 0.9165818806316144,
+            "scheduled": 39744
+          }
+        }
+      },
+      "edge": {
+        "readings": 32,
+        "confirmed": true,
+        "scores": {
+          "early": {
+            "pass_target": true,
+            "accuracy": 0.9742475108405724,
+            "coverage": 0.9416592135792727,
+            "scheduled": 79232
+          },
+          "late": {
+            "pass_target": true,
+            "accuracy": 0.973576670386629,
+            "coverage": 0.9194421194696665,
+            "scheduled": 79488
+          }
+        }
+      },
+      "quarter": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      },
+      "random": {
+        "readings": null,
+        "confirmed": false,
+        "scores": null
+      }
+    }
+  },
+  "shared_curves": {
+    "geometry": {
+      "2": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.8397275131724817,
+          "coverage": 0.77650096644871,
+          "scheduled": 4952
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.8378170584756769,
+          "coverage": 0.7669826591609528,
+          "scheduled": 4968
+        }
+      },
+      "4": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.8727682764629048,
+          "coverage": 0.9145077506576669,
+          "scheduled": 9904
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.8825656294522514,
+          "coverage": 0.9017463070389549,
+          "scheduled": 9936
+        }
+      },
+      "8": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.9152773113389168,
+          "coverage": 0.9270584904332589,
+          "scheduled": 19808
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.9182535496649769,
+          "coverage": 0.9181723101251597,
+          "scheduled": 19872
+        }
+      },
+      "16": {
+        "early": {
+          "pass_target": true,
+          "accuracy": 0.9500896880246454,
+          "coverage": 0.93227082651043,
+          "scheduled": 39616
+        },
+        "late": {
+          "pass_target": true,
+          "accuracy": 0.9556684133904367,
+          "coverage": 0.9165818806316144,
+          "scheduled": 39744
+        }
+      },
+      "32": {
+        "early": {
+          "pass_target": true,
+          "accuracy": 0.9709521641802838,
+          "coverage": 0.9406083571825324,
+          "scheduled": 79232
+        },
+        "late": {
+          "pass_target": true,
+          "accuracy": 0.9776955005291323,
+          "coverage": 0.9205682455957926,
+          "scheduled": 79488
+        }
+      },
+      "64": {
+        "early": {
+          "pass_target": true,
+          "accuracy": 0.9770782228925085,
+          "coverage": 0.9407607708006978,
+          "scheduled": 158464
+        },
+        "late": {
+          "pass_target": true,
+          "accuracy": 0.975989939492899,
+          "coverage": 0.9225041350426999,
+          "scheduled": 158976
+        }
+      }
+    },
+    "edge": {
+      "2": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.8268371941099699,
+          "coverage": 0.7875745123895843,
+          "scheduled": 4952
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.8356118591434394,
+          "coverage": 0.7872494424140767,
+          "scheduled": 4968
+        }
+      },
+      "4": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.8697655496286412,
+          "coverage": 0.921437287474916,
+          "scheduled": 9904
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.8793248459954027,
+          "coverage": 0.9071760032196663,
+          "scheduled": 9936
+        }
+      },
+      "8": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.9149601868000979,
+          "coverage": 0.9297181050010158,
+          "scheduled": 19808
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.9275755276118199,
+          "coverage": 0.9133973016278584,
+          "scheduled": 19872
+        }
+      },
+      "16": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.944004486551016,
+          "coverage": 0.9408511027048942,
+          "scheduled": 39616
+        },
+        "late": {
+          "pass_target": true,
+          "accuracy": 0.9522895667413307,
+          "coverage": 0.9154894793934178,
+          "scheduled": 39744
+        }
+      },
+      "32": {
+        "early": {
+          "pass_target": true,
+          "accuracy": 0.9742475108405724,
+          "coverage": 0.9416592135792727,
+          "scheduled": 79232
+        },
+        "late": {
+          "pass_target": true,
+          "accuracy": 0.973576670386629,
+          "coverage": 0.9194421194696665,
+          "scheduled": 79488
+        }
+      },
+      "64": {
+        "early": {
+          "pass_target": true,
+          "accuracy": 0.9770782228925085,
+          "coverage": 0.9407607708006978,
+          "scheduled": 158464
+        },
+        "late": {
+          "pass_target": true,
+          "accuracy": 0.975989939492899,
+          "coverage": 0.9225041350426999,
+          "scheduled": 158976
+        }
+      }
+    },
+    "quarter": {
+      "2": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.5485066037861569,
+          "coverage": 0.7647164585370297,
+          "scheduled": 4952
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.532434345765688,
+          "coverage": 0.8046932007159194,
+          "scheduled": 4968
+        }
+      },
+      "4": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.5401199761161817,
+          "coverage": 0.9291448369694584,
+          "scheduled": 9904
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.5598169225798513,
+          "coverage": 0.9198858645817131,
+          "scheduled": 9936
+        }
+      },
+      "8": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.5557995891033323,
+          "coverage": 0.9324129371264233,
+          "scheduled": 19808
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.5765038123925863,
+          "coverage": 0.9195495701803773,
+          "scheduled": 19872
+        }
+      },
+      "16": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.5689710612668317,
+          "coverage": 0.9414301897866257,
+          "scheduled": 39616
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.5880049655661321,
+          "coverage": 0.9233847290536185,
+          "scheduled": 39744
+        }
+      },
+      "32": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.574893427620958,
+          "coverage": 0.9419180811539808,
+          "scheduled": 79232
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.5801501762794885,
+          "coverage": 0.9267205141483116,
+          "scheduled": 79488
+        }
+      },
+      "64": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.6136888159682311,
+          "coverage": 0.9458433775464944,
+          "scheduled": 158464
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.6159614256380804,
+          "coverage": 0.9298482274783194,
+          "scheduled": 158976
+        }
+      }
+    },
+    "random": {
+      "2": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.5825607565789774,
+          "coverage": 0.8095378611404304,
+          "scheduled": 4952
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.6136856633354187,
+          "coverage": 0.7965691357659941,
+          "scheduled": 4968
+        }
+      },
+      "4": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.6114788104952712,
+          "coverage": 0.9272079287467568,
+          "scheduled": 9904
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.638193634213135,
+          "coverage": 0.9201905094485338,
+          "scheduled": 9936
+        }
+      },
+      "8": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.6566004921457069,
+          "coverage": 0.9359198080502503,
+          "scheduled": 19808
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.662324826752933,
+          "coverage": 0.9262023473674039,
+          "scheduled": 19872
+        }
+      },
+      "16": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.725225138042474,
+          "coverage": 0.9416768346109544,
+          "scheduled": 39616
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.7221601745371008,
+          "coverage": 0.926681074531125,
+          "scheduled": 39744
+        }
+      },
+      "32": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.7777773622455486,
+          "coverage": 0.9418382660430044,
+          "scheduled": 79232
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.7753906997531027,
+          "coverage": 0.9241460411343754,
+          "scheduled": 79488
+        }
+      },
+      "64": {
+        "early": {
+          "pass_target": false,
+          "accuracy": 0.8354985794863369,
+          "coverage": 0.947395747081059,
+          "scheduled": 158464
+        },
+        "late": {
+          "pass_target": false,
+          "accuracy": 0.8312769547444182,
+          "coverage": 0.9326346151824774,
+          "scheduled": 158976
+        }
+      }
+    }
+  }
+}

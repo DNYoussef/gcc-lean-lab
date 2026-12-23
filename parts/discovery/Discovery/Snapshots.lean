@@ -1,3 +1,4 @@
+import Discovery.Additive
 import Discovery.Pairs
 import Mathlib.Tactic.LinearCombination
 
@@ -126,40 +127,8 @@ needs no match for either record. Outside E, B and C the position is outside the
 theorem overlap_iff {x z : ι → ℝ} (hη : 0 ≤ η) :
     Overlap s x z η e t ↔ ∃ d : Finset ι, d.card ≤ e+2*t ∧
       ∀ i ∈ s \ d, |x i-z i| ≤ 2*η := by
-  constructor
-  -- Forward: d = E, B, C together; its size is at most e + t + t by the union bound.
-  · rintro ⟨E,B,C,hE,hB,hC,y,p,q⟩
-    refine ⟨E ∪ (B ∪ C),?_,?_⟩
-    · have := card_union_le B C
-      have := card_union_le E (B ∪ C)
-      omega
-    -- Outside d, y is within eta of x and of z, so |x - z| <= |x - y| + |y - z| <= 2 eta.
-    · intro i hi
-      simp only [mem_sdiff,mem_union,not_or] at hi
-      have a := abs_le.mp (p i hi.1 hi.2.1 hi.2.2.1)
-      have b := abs_le.mp (q i hi.1 hi.2.1 hi.2.2.2)
-      rw [abs_le]; constructor <;> linarith
-  · rintro ⟨d,hd,h⟩
-    obtain ⟨E,B,C,hE,hB,hC,cover⟩ := split_budget hd
-    refine ⟨E,B,C,hE,hB,hC,fun i =>
-      if i ∈ B then z i else if i ∈ C then x i else (x i+z i)/2,?_,?_⟩
-    -- y against x, at a position outside E and B: on C, y = x exactly; elsewhere the position is
-    -- outside d (it is in none of E, B, C), so |x - z| <= 2 eta and the midpoint is within eta.
-    · intro i hi a b
-      simp only [if_neg b]
-      by_cases c : i ∈ C
-      · rwa [if_pos c,sub_self,abs_zero]
-      have r := abs_le.mp (h i (mem_sdiff.mpr ⟨hi,fun k =>
-        ((cover i k).resolve_left a).elim b c⟩))
-      rw [if_neg c,abs_le]; constructor <;> linarith
-    -- y against z, outside E and C: on B, y = z exactly; elsewhere the same midpoint argument.
-    · intro i hi a c
-      simp only [if_neg c]
-      by_cases b : i ∈ B
-      · rwa [if_pos b,sub_self,abs_zero]
-      have r := abs_le.mp (h i (mem_sdiff.mpr ⟨hi,fun k =>
-        ((cover i k).resolve_left a).elim b c⟩))
-      rw [if_neg b,abs_le]; constructor <;> linarith
+  exact Discovery.Additive.outside (s := s) (x := x) (z := z) (e := e) (t := t)
+    (err := fun _ => _) (by intro; assumption)
 
 /-- Gain is constant over the experiment, unknown and bounded below by g.
 The two competing candidate explanations may fit different gains (assume g > 0 and eta >= 0

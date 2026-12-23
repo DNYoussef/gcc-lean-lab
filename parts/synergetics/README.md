@@ -1,11 +1,16 @@
 # Synergetics in Lean 4
 
+[Revisiting four Fuller claims](../../research/fuller/FullerRevisit.md) gives
+precise readings of inversion and angle measurements. These later proofs
+leave the historical claim classifications unchanged. See also the later
+[boundary, Coupler and load tests](../../research/fuller/OpenClaims.md).
+
 **0.5.0 . Lean 4.28.0 . Mathlib v4.28.0 . part of gcc-lean-lab (`lean_lib Synergetics`, source in `parts/synergetics`)**
 
 Lean 4 checks of mathematical statements extracted from R. Buckminster Fuller, Synergetics 1
 and 2 (1975, 1979), with related geometry (Coxeter reflection groups, rigidity, FCC and E8
 packing and kissing numbers, foams, origami, rational trigonometry, gyrovector spaces). The
-project formalizes selected claims from these books and from *A Fuller Explanation* (197 of the
+project formalizes selected claims from these books and from Amy C. Edmondson, *A Fuller Explanation* (197 of the
 ledger entries, ids starting `explainer`).
 [ledger/status.tsv](ledger/status.tsv) records each ledger entry's claim identifier, its source
 location (paragraph or section number where available; some entries have a chapter only or
@@ -41,10 +46,11 @@ lake env lean parts/synergetics/Audit.lean
 lake env lean parts/synergetics/Examples.lean
 ```
 
-Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): `Audit.lean`
-checked 4,987 theorem declarations across 152 modules (150 `Synergetics` modules that contain
-theorems, plus `Fuller.Counts` and `Fuller.Volumes`) and found only `propext`, `Quot.sound` and
-`Classical.choice`. All 1,373 names in `ledger/Theorems.tsv` resolve to theorems. Across the 276 library modules in the four new libraries, an axiom audit that imports all of them walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files of the GrossmanKatz, Synergetics and CrossMath parts are not library modules; each was run separately with `lake env lean` and exited 0.
+The audit checks theorem dependencies in the Synergetics and Fuller modules
+against `propext`, `Quot.sound` and `Classical.choice`. The public ledger lists
+1,375 distinct theorem names in Synergetics. The check looks up each name,
+its declaring file and the one-based line of the name. It also rejects
+duplicate entries. The ledger is a selection, separate from the full axiom check.
 
 ## Find a proof
 

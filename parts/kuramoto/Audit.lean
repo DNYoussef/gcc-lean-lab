@@ -1,5 +1,5 @@
 import Kur
-import Lean.Util.CollectAxioms
+import LabAudit
 #print axioms Kur.original
 #print axioms Kur.exclusion
 #print axioms Kur.logExclusion
@@ -47,9 +47,12 @@ run_cmd do
     if p.extension == some "lean" then
       let m <- moduleNameOfFileName p (some src)
       unless excluded.contains m do onDisk := onDisk.push m
-  for line in <- IO.FS.lines (src / "SourceReview.lean") do
-    unless line.isEmpty || line.splitOn " " matches ["import", _] do
-      throwError "SourceReview must only import, found: {line}"
+  let allowedImports := ["import GKLogMetric", "import CrossMath.Rigidity",
+    "import Synergetics.FourierPacking"]
+  let lines <- IO.FS.lines (src / "SourceReview.lean")
+  let seen := lines.toList.filter fun s => !s.isEmpty
+  unless seen.length == allowedImports.length && allowedImports.all (fun n => seen.contains n) do
+    throwError "Unexpected imports or declarations in SourceReview.lean"
   if onDisk.isEmpty then throwError "No source files found under {src}"
   let tops := onDisk.map (fun m => m.getRoot)
   let inEnv := env.header.moduleNames.filter (fun m => tops.contains m.getRoot)
@@ -58,28 +61,16 @@ run_cmd do
   for m in inEnv do
     unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
   let ok := [``propext, ``Classical.choice, ``Quot.sound]
-  -- Check every stored copy of every constant in every loaded module that is not from a
-  -- package. Lean merges equal-typed theorems of two modules into one constant, so a walk
-  -- by name can follow the clean copy and miss a sorry in the other, or in its helpers.
-  let packages := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
-    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli]
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless packages.contains mod.getRoot do
-      for ci in data.constants do
-        for c in ci.getUsedConstantsAsSet do
-          if env.find? c matches some (.axiomInfo _) then
-            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
-              throwError "{ci.name} in {mod} uses axiom {c}"
   let mut roots : Array Name := #[]
   let mut modules := 0
   for modName in env.header.moduleNames, md in env.header.moduleData do
-    if (`Kur).isPrefixOf modName then
+    if onDisk.contains modName then
       modules := modules + 1
       for ci in md.constants do
         if ci.isAxiom then throwError "Axiom {ci.name} declared in {modName}"
         if ci.isUnsafe then throwError "Unsafe declaration {ci.name} in {modName}"
         roots := roots.push ci.name
-  for r in roots do
-    for a in <- liftCoreM (collectAxioms r) do
-      unless ok.contains a do throwError "{r} depends on unexpected axiom {a}"
+  let state := LabAudit.collect env roots
+  for a in state.axioms do
+    unless ok.contains a do throwError "Unexpected axiom dependency {a}"
   logInfo m!"Kuramoto audit: {modules} modules, {roots.size} declarations, all axioms within propext/Classical.choice/Quot.sound"

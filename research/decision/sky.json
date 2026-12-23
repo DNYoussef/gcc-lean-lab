@@ -1,0 +1,16 @@
+{
+  "targets": {"sky": "celestial", "ghost": "artifact", "flare": "artifact"},
+  "loss": {
+    "report": {"sky": 0, "ghost": 15, "flare": 15},
+    "dismiss": {"sky": 40, "ghost": 0, "flare": 0},
+    "defer": {"sky": 6, "ghost": 6, "flare": 6}
+  },
+  "tests": {
+    "brightness": {"radius": 1, "means": {"sky": 10, "ghost": 10, "flare": 14}},
+    "repeat": {"radius": 1, "means": {"sky": 10, "ghost": 10, "flare": 14}},
+    "roll": {"radius": 0.4, "means": {"sky": 1, "ghost": 0, "flare": 1}},
+    "spectrum": {"radius": 0.1, "means": {"sky": 1, "ghost": 0, "flare": 0}}
+  },
+  "observed": [{"test": "brightness", "value": 10}],
+  "costs": {"repeat": 0.1, "roll": 2, "spectrum": 7}
+}

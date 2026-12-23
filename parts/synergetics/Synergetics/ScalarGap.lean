@@ -1,3 +1,4 @@
+import Synergetics.WalkTwoWalls
 import Synergetics.WalkFaces
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Linarith
@@ -6,31 +7,13 @@ import Mathlib.Tactic.Ring
 /-!
 # Exact increment and tail comparison for a diagonal wall
 
-In the projection normal to (1,1,1), one letter changes half-height by
+Projecting onto the (1,1,1) axis, one letter changes half-height by
 -1, 0, 1 with multiplicities 3, 6, 3. Moving the wall by one layer gives
 a binomial coefficient from an odd row of Pascal's triangle.
 -/
 set_option autoImplicit false
 namespace Synergetics.FCC.History.Scalar
-private theorem topRec (n : Nat) (h : Int) (hh : 0 ≤ h) :
-    stay (n+1) (top h) =
-    3*stay n (top (h-1)) + 6*stay n (top h) + 3*stay n (top (h+1)) := by
-  have e (d : Point) (u : Int) (he : H d = 2*u) :
-      stay n (pull d (top h)) = stay n (top (h-u)) := by
-    apply stay_congr
-    intro p _
-    simp only [pull,top,H,shift] at he ⊢
-    omega
-  rw [stay_step _ _ (by simp only [top,H]; omega)]
-  simp only [moves,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  rw [e (1,1,0) 1 (by decide), e (1,-1,0) 0 (by decide)]
-  rw [e (-1,1,0) 0 (by decide), e (-1,-1,0) (-1) (by decide)]
-  rw [e (1,0,1) 1 (by decide), e (1,0,-1) 0 (by decide)]
-  rw [e (-1,0,1) 0 (by decide), e (-1,0,-1) (-1) (by decide)]
-  rw [e (0,1,1) 1 (by decide), e (0,1,-1) 0 (by decide)]
-  rw [e (0,-1,1) 0 (by decide), e (0,-1,-1) (-1) (by decide)]
-  simp only [Int.sub_zero,show ∀ a : Int, a - -1 = a+1 from fun _ => by omega]
-  omega
+open TwoWalls (topRec)
 
 private noncomputable def gap (n a : ℕ) : ℤ :=
   (stay n (top (a : ℤ)) : ℤ) - stay n (top ((a : ℤ)-1))
@@ -141,8 +124,8 @@ private theorem compare_loss {n a : ℕ} {k : ℤ}
     linarith only [step,diff]
 termination_by n-a
 
-/-- Pushing the wall out by one step multiplies the tail loss by
-strictly less than the reciprocal of the stated factor. -/
+/-- k times the loss at h+1 is strictly below the loss at h.
+For k > 0 the new loss is less than 1/k of the original. -/
 theorem loss_ratio {n : ℕ} {h : ℤ} {k : ℤ} (hh : 0 ≤ h) (hn : h < n) (hk : 0 ≤ k)
     (hr : (k+1)*(n-h-1) ≤ 2*(n:ℤ)+1) :
     k * (12^(n) - (stay n (top (h+1)) : ℤ)) < 12^n - (stay n (top h) : ℤ) := by

@@ -5,15 +5,15 @@ This is the merged Lean direction after comparing the two drafts:
 
 * use Mathlib and `Equiv`/ordinary algebra instead of a hand-rolled ring shim;
 * keep the chart/flow abstraction for real dynamics;
-* port the proof-bearing algebraic/discrete content: transport, razor,
+* port the proof-bearing algebraic and discrete results on transport,
   discrete FTC, straight-line iff, generated means, and Pareto soundness;
 * remove decorative enum-style claims entirely.
 
 There are no intentional proof placeholders in this file. The former analytic
 obligations are discharged in §7 and assembled into chart instruments below.
 
-Typeclass hygiene rule used here: each theorem asks for the weakest single
-class layer it needs; inherited ancestors are not stacked as separate binders.
+The theorems use convenient algebraic classes. Inherited ancestors are
+not stacked as separate binders. See GCC_CanonicalCore.lean for razor_add.
 
 ## What this file proves, in plain words
 
@@ -69,22 +69,19 @@ point would have a strictly smaller weighted sum. Ours splits it into the two ca
 is strictly smaller, because `Dominates` is stated that way. The counterexample is an explicit
 three-point instance with a computation that two linear inequalities are incompatible; the book shows
 the same phenomenon in a figure (Fig. 4.9) for a general achievable set, next to a supporting-hyperplane
-description of scalarization (eq. 4.61). For the discrete fundamental theorem and the generated mean
-invariance we read no published proof of the generated statements. This file proves both composition
-identities (`logit_sigmoid` and `sigmoid_logit`); [WikiLogistic2026] proves logistic of logit in a short
-argument, and we read no published proof of logit of logistic. In more detail: [WikiIndefProduct2026]
-gives the ratio operator and exp of a sum of logs but no telescoping theorem, and [WikiQuasiArith2026]
-states the invariance without proof. We did not find the generated discrete fundamental theorem stated
-in the sources consulted; it is the ordinary telescoping sum carried through the generator, so we
-claim nothing new for it.
+description of scalarization (eq. 4.61). The discrete fundamental theorem here is ordinary
+telescoping in the generator coordinates. The inverse identities logit_sigmoid and sigmoid_logit
+follow from log and exp on the stated domains. For the affine invariance of quasi-arithmetic
+means see [Pasteczka2018], p. 2. The proof here uses the explicit coordinate change.
 
 ## References
 
 * [GrossmanKatz1972] Michael Grossman and Robert Katz, "Non-Newtonian Calculus", ISBN 0912938013.
 * [BoydVandenberghe2004] Stephen Boyd and Lieven Vandenberghe, "Convex Optimization", Cambridge
   University Press, 2004, doi:10.1017/CBO9780511804441.
+* [Pasteczka2018] Pawel Pasteczka, "On a lattice-like property of quasi-arithmetic means",
+  https://arxiv.org/pdf/1811.04865#page=2 (2018).
 * [WikiQuasiArith2026] Wikipedia contributors, "Quasi-arithmetic mean", Wikipedia, 2026.
-* [WikiIndefProduct2026] Wikipedia contributors, "Indefinite product", Wikipedia, 2026.
 * [WikiLogit2026] Wikipedia contributors, "Logit", Wikipedia, 2026.
 * [WikiLogistic2026] Wikipedia contributors, "Logistic function", Wikipedia, 2026.
 * [YiHuZhao2020] Yulian Yi, Yaozhong Hu and Jingjun Zhao, "Positivity preserving logarithmic
@@ -307,8 +304,8 @@ coordinate group lets the two copies of the current coordinate sit next to each 
 opposite signs and cancel; `f` is an arbitrary sequence of states. For `n = 0` both sides are the
 transported zero. For the log chart on positive reals the left side is a product of ratios and the
 statement is that the ratios telescope; that instance is not stated in this file. This is a
-discrete analogue of the fundamental theorem of calculus; see the header for the comparison with
-[WikiIndefProduct2026]. -/
+discrete analogue of the fundamental theorem of calculus, proved by telescoping in the
+generator coordinates. -/
 theorem gFTC [AddCommGroup β] (g : Chart α β) (f : ℕ → α) (n : ℕ) :
     gsum g (gdiff g f) n = gsub g (f n) (f 0) := by
   -- induct on the number of terms `n`; both cases are proved by comparing coordinates.
@@ -482,13 +479,11 @@ def midpointMean : BMean ℝ where
   idem := by intro a; ring
   comm := by intro a b; ring
 
-/-- Nonzero rescaling of coordinates preserves the midpoint mean. This is the
+/-- Nonzero rescaling of coordinates preserves the midpoint mean.
+This explains why changing the logarithm base leaves a generated midpoint mean unchanged.
 
-The inverse of `x |-> c * x` is `y |-> y / c`, and this needs `c` nonzero. Compatibility says that
-scaling the average of `a` and `b` is the average of the scaled values, `(c * a + c * b) / 2 = c *
-((a + b) / 2)`.
-
-formal version of “log base is not observable” for generated midpoint means. -/
+The inverse of `x |-> c * x` is `y |-> y / c`, which needs `c` nonzero.
+Scaling the average gives the average of the scaled values by distributivity. -/
 def scaleMeanAuto (c : ℝ) (hc : c ≠ 0) : MeanAuto ℝ midpointMean where
   equiv :=
     { toFun := fun x => c * x

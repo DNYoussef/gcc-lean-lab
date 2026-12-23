@@ -12,8 +12,8 @@ determinant 2 in absolute value. Hence
     tetravolume = |det| / 2.
 
 What is proved: every tetrahedron with corners on the matrix has a
-whole-number tetravolume (Fuller's "rational volumes" claim in the
-form that is actually true; ledger syn2_03-C4, explainer_02-C*).
+whole-number tetravolume. This is an integrality statement in a
+specified lattice model. It does not cover all choices of corners.
 
 What Lean certifies for the solids below: the sum of the absolute
 values of the determinants of the listed triangles, each joined to the
@@ -24,6 +24,28 @@ exactly the faces of the named solid that do not pass through the apex
 of the fan (all faces when the apex is the centre; the three far faces
 for the cube seen from a corner), that the fan covers the solid without
 overlap, and so that half the sum is its tetravolume.
+
+To see why the factor of two appears, add columns one and two of the
+edge matrix to its third column. This leaves the determinant unchanged.
+Each entry of that column is even. Expanding instead with the three
+explicit half sums gives the witness in `det3_even_of_even_rows`.
+The unit tetrahedron has determinant of absolute value two. In the
+usual integer grid the same tetrahedron therefore has normalized volume
+two. Here it sets the unit. Compare [BlancoSantos2018], page 2.
+
+Section 987.051 of [Fuller1979] assigns the vector equilibrium volume
+20. Our check uses a list of triangles. Repeating one nonzero term in
+that list would increase the sum, even if the union of the triangles
+stayed fixed. Reading a determinant sum as a solid's volume therefore
+needs the geometric checks above.
+
+References
+[BlancoSantos2018] Monica Blanco and Francisco Santos.
+Non-spanning lattice 3-polytopes.
+Preprint, version 3, 2018. arxiv:1711.07603
+[Fuller1979] R. Buckminster Fuller with E. J. Applewhite.
+Synergetics 2: Explorations in the Geometry of Thinking.
+Macmillan, 1979. isbn:0-02-541880-7
 -/
 import Mathlib
 
@@ -58,8 +80,10 @@ structure Pt where
 /-- The point lies on the isotropic vector matrix. -/
 def Pt.onMatrix (p : Pt) : Prop := Even (p.x + p.y + p.z)
 
+/-- Subtract a common vertex to obtain an integer edge vector. -/
 def Pt.sub (p q : Pt) : Pt := Pt.mk (p.x - q.x) (p.y - q.y) (p.z - q.z)
 
+/-- A difference of points with even coordinate sums again has an even sum. -/
 theorem Pt.sub_onMatrix (p q : Pt) (hp : p.onMatrix) (hq : q.onMatrix) :
     (p.sub q).onMatrix := by
   unfold Pt.onMatrix Pt.sub at *
@@ -69,6 +93,7 @@ theorem Pt.sub_onMatrix (p q : Pt) (hp : p.onMatrix) (hq : q.onMatrix) :
   rw [e]
   exact Even.sub hp hq
 
+/-- The signed determinant of three row vectors, before taking its absolute value. -/
 def detPts (u v w : Pt) : Int := det3 u.x u.y u.z v.x v.y v.z w.x w.y w.z
 
 /-- Twice the tetravolume of the tetrahedron o u v w. -/
@@ -95,6 +120,7 @@ theorem tetravolume_whole (o u v w : Pt)
 theorem unit_tetrahedron_twice :
     twiceTetravolume (Pt.mk 0 0 0) (Pt.mk 1 1 0) (Pt.mk 1 0 1) (Pt.mk 0 1 1) = 2 := by decide
 
+/-- The chosen tetrahedron sets the volume unit. The preceding result checks the numerator. -/
 theorem unit_tetrahedron :
     tetravolume (Pt.mk 0 0 0) (Pt.mk 1 1 0) (Pt.mk 1 0 1) (Pt.mk 0 1 1) = 1 := by decide
 
@@ -105,11 +131,13 @@ theorem off_matrix_half :
 
 /-! ## Solids as fans of tetrahedra from the origin -/
 
+/-- An ordered triple of integer points. The type also permits collinear points and repetitions. -/
 structure Tri where
   a : Pt
   b : Pt
   c : Pt
 
+/-- Both sign choices, each listed once, for generating faces by symmetry. -/
 def signs : List Int := [1, -1]
 
 /-- Sum of twice the tetravolumes of the tetrahedra (origin, t), counted
@@ -123,6 +151,7 @@ def octahedronFaces : List Tri :=
   signs.flatMap fun s1 => signs.flatMap fun s2 => signs.map fun s3 =>
     Tri.mk (Pt.mk s1 0 0) (Pt.mk 0 s2 0) (Pt.mk 0 0 s3)
 
+/-- Eight triangles each contribute one to the doubled sum. -/
 theorem octahedron_volume : twiceFanVolume octahedronFaces = 2 * 4 := by decide
 
 /-- Cube with corners in {0, 1}^3 (face diagonal = unit edge), seen from
@@ -135,6 +164,7 @@ def cubeFaces : List Tri :=
     Tri.mk (Pt.mk 0 0 1) (Pt.mk 1 0 1) (Pt.mk 1 1 1),
     Tri.mk (Pt.mk 0 0 1) (Pt.mk 1 1 1) (Pt.mk 0 1 1) ]
 
+/-- The six listed triangles contribute six in doubled units. -/
 theorem cube_volume : twiceFanVolume cubeFaces = 2 * 3 := by decide
 
 /-- Vector equilibrium, corners the signed permutations of (1, 1, 0):
@@ -152,6 +182,7 @@ def veFaces : List Tri :=
 
 /-- 8 triangular faces plus 6 squares cut into 12 triangles. -/
 theorem ve_triangle_count : veFaces.length = 8 + 12 := by decide
+/-- The twenty listed triangles have combined absolute determinant forty. -/
 theorem ve_volume : twiceFanVolume veFaces = 2 * 20 := by decide
 
 /-- Rhombic dodecahedron at double scale, corners (+-2, 0, 0) and its

@@ -1,0 +1,12 @@
+SOURCE 2734192489ea3d8b9255d4a4b1b4be63daad2913184a5cc78affbcfd459b27c4
+Midpoint parity and Stone-Wales blocking beyond uniform grids
+
+In a closed simplicial surface triangulation with degrees five and six, a Stone-Wales flip preserving those degrees requires degree-six endpoints and two nonadjacent degree-five opposite corners. The endpoints lose one neighbor each and the corners gain one each.
+
+For uniform frequency refinement, give each coarse equilateral face side length equal to the frequency and each fine edge unit length. Unfold the two fine triangles incident to a candidate flip edge. They lie in a single coarse face or in two coarse faces unfolded across their shared edge. In either case the coarse corners lie in the triangular lattice scaled by the frequency. Squared lengths in the unit triangular lattice are integers because its two unit basis vectors have dot product one half. Thus two old opposite corners would have squared separation divisible by the square of the frequency. But the opposite corners across the shared edge of the unit rhombus have squared separation three. At frequency two this gives the mod-four obstruction from NB section 5, cited by Neon J12/B17. The same proof blocks the flip at every frequency at least two. Old degrees are preserved, and every new vertex has degree six, including on coarse edges.
+
+The blocking extends to nonuniform simplicial subdivisions. If old degrees are preserved, the first fine neighbor along each incident coarse edge exhausts an old vertex's neighbors. If every coarse edge is split, a common neighbor of two old vertices must therefore lie inside a coarse edge incident to both. There is at most one such coarse edge, and at most one vertex on it can be the first neighbor from both ends. A flip requires two distinct common neighbors of its opposite corners. Hence it is blocked whenever all degree-five vertices are old. Metric divisibility for general nonuniform subdivisions remains unresolved here.
+
+**Lean theorem target.** Every simplicial subdivision of a finite closed simplicial surface triangulation with degrees five and six that splits every coarse edge, preserves every old vertex's degree, and gives each new vertex degree six admits no edge flip preserving degrees five and six.
+
+**Negative test.** At frequency three the old endpoints of a coarse edge have squared separation nine in a coarse face. A fixed mod-four rule fails, while the frequency-squared rule holds.

@@ -2,8 +2,8 @@ import Synergetics.ParentGroup
 import Synergetics.ScalarInterior
 
 /-!
-# Recognizing pairs by a single unweighted count on a larger intact crystal
-
+# Recognizing ordered pairs by a single count on a larger intact crystal
+For unordered pairs, take the larger count from the two possible orders.
 This is a coordinate-aware alternative to the total after deleting two sites.
 The low balanced digit is a coordinate of p, the high digit a coordinate of q.
 One signed permutation acts on both digits. The image is sufficiently central

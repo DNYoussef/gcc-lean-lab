@@ -1,0 +1,16 @@
+SOURCE 828b8dffb50b0f9e3b6e9d7d2c23ed4a6953364f03c36115aa27bfdbc2fd8fc8
+Exact conditioning on fixed-trace differences and a four-orientation bound
+
+Use unit E8 roots, one row per antipodal pair, Euclidean output norm and symmetric-tensor Frobenius coefficient norm.
+
+**Lean target.** For any positive number m of orthogonal orientations and any equal-trace symmetric matrices A and B, the quartic given by squared radius times the quadratic form of A minus B has squared evaluation norm equal to 3m/2 times its squared coefficient norm. Every injective four-orientation homogeneous quartic stack has condition number at least the square root of 24.
+
+**Proof.** Before normalization by the square root of two, the roots have either two independently signed unit entries or eight signed half entries with an even number of minus signs. Counting over one unit root per antipodal pair gives sixth-moment sums 15/8, 3/8 and 1/8 for exponent patterns (6), (4,2) and (2,2,2). For (6) the sum before normalization over all roots is 28 + 128/64 = 30. Divide by two for antipodal pairs and by eight for the sixth power of the scale factor. Odd patterns vanish by flipping one odd and one even coordinate. Thus the sixth moment is the sum over coordinate pairings divided by eight. Contracting two indices gives the fourth moment, with coefficient 3/2 per pairing.
+
+For trace-free D, the fourth moment gives squared evaluation norm three times the squared Frobenius norm of D. The quartic coefficient tensor averages six placements of D and the identity. In its squared norm, six diagonal contractions contribute eight times the squared norm of D each, 24 overlapping placements contribute once each, and six disjoint placements vanish. Dividing by 36 gives the factor two and proves the first claim. This includes differences between positive semidefinite matrices of fixed trace.
+
+Every sixth-moment pairing between a harmonic quartic and a quadratic traces the harmonic tensor, so their evaluations are orthogonal. The quartic row Gram matrix is one quarter of the quadratic row Gram matrix plus three quarters of the identity: off-diagonal squared root inner products are zero or one quarter. Quadratic evaluations have rank 36 by the fourth moment. On their output complement, harmonic evaluation therefore has rank 84 and maximum squared gain 3/4. Three orientations leave a nonzero harmonic vector since 294 exceeds three times 84. Its stacked squared gain is at most 3/4.
+
+**Negative test.** Take A equal to the identity and B zero. The radial quartic has squared coefficient norm 80/3 by contracting its three averaged identity pairings. Its squared gain is 9/2 per orientation, violating the fixed-trace formula and giving stacked gain 18. This proves the condition-number bound.
+
+The theorem e8_four_orientations_needed in Connections/FisherOrientation/OrientationBound.lean gives a necessary count under a common-subspace hypothesis. It does not prove injectivity with four orientations or equality in the condition-number bound. RestrictedFisher's feasible differences still need analysis.

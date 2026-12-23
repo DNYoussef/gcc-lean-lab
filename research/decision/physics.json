@@ -1,0 +1,17 @@
+{
+  "targets": {"low": "low", "high": "high"},
+  "loss": {"choose_low": {"low": 0, "high": 10}, "choose_high": {"low": 10, "high": 0}},
+  "tests": {
+    "local": {"radius": 0, "means": {"low": 0, "high": 0}},
+    "weak_contrast": {"difference": [
+      {"radius": 0.125, "means": {"low": 0.25, "high": 0.75}},
+      {"radius": 0.125, "means": {"low": 0, "high": 0}}
+    ]},
+    "strong_contrast": {"difference": [
+      {"radius": 0.12, "means": {"low": 0.25, "high": 0.75}},
+      {"radius": 0.12, "means": {"low": 0, "high": 0}}
+    ]}
+  },
+  "observed": [{"test": "local", "value": 0}],
+  "costs": {"weak_contrast": 1, "strong_contrast": 3}
+}

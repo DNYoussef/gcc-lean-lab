@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "observer-audit"
+version = "0.3.0"
+description = "Finite worst-case decision planner and Kepler timing replays"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+kepler = ["numpy>=2", "astropy>=7"]
+
+[project.scripts]
+observer-decide = "observer_audit.decide:main"
+observer-kepler = "observer_audit.replay:main"
+
+observer-multistar = "observer_audit.multistar:main"
+observer-claim-check = "observer_audit.claim_check:main"
+
+[tool.setuptools]
+packages = ["observer_audit"]
+package-dir = {observer_audit = "."}
+
+[tool.setuptools.package-data]
+observer_audit = ["*.md", "*.json", "*.sha256", "*.csv", "files.txt"]

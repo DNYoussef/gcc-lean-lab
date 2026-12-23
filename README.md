@@ -26,7 +26,7 @@ weights selects.
 
 ## Library map
 
-The first six Lake targets build by default. CI also builds the last two.
+The first six Lake targets build by default. CI also checks the specialist and research targets.
 Follow a source link for the definitions, hypotheses and proof.
 
 | Lake target | Where to start | What you can use |
@@ -39,6 +39,8 @@ Follow a source link for the definitions, hypotheses and proof.
 | `Discovery` | [Measurement protocols](parts/discovery/Discovery), [references](parts/discovery/REFERENCES.md) | Experimental design under unknown calibration, missing data and corruption. Sharp entropy bounds on finite networks. |
 | `Reconstruction` | [Graph recovery](parts/recon/Recon), [geometry and probes](parts/recon/Bridge) | Which counts, compressed readings and probe responses determine a labelled structure. |
 | `Kuramoto` | [Synchronization results](parts/kuramoto/Kur/Frontier.lean), [references](parts/kuramoto/REFERENCES.md) | Energy minima for identical oscillators on weighted graphs, with explicit density and phase restrictions. |
+| `InformationTheory` | [Prediction and recovery](research/README.md), [module imports](research/InformationTheory.lean) | Information gain, ranking stability, shared references and limits of observer agreement. |
+| `Research` | [Combined imports](research/Research.lean), [audit](research/Audit.lean) | Includes InformationTheory, crystal readings, gasket bounds, fitting, clock loops and stationary shell models. |
 
 ## Research examples
 
@@ -98,6 +100,25 @@ For a general fixed encoding, the decisive counts are 1 and 27.
 See [`classification` and `one_bit`](parts/recon/Bridge/Coarse.lean).
 The Gram matrix gives all pairwise inner products. Absolute orientation
 remains free.
+
+### How much evidence changes the leading explanation?
+
+If two hypotheses have probabilities 90 and 10 percent, the cheapest
+update that erases the lead is a tie. It costs about 0.511 nats of
+relative entropy measured from the posterior against the prior. With more
+hypotheses, equalize the selected pair at their geometric mean, then
+renormalize all weights. This works for any strictly positive finite prior
+and any pair with a strict initial lead.
+
+The [exact cost](research/fuller/RankCost.lean) gives a
+[probability bound](research/fuller/RankExperiment.lean) for a finite
+experiment. With the 90 to 10 prior and at most 0.05 nats of expected
+gain, [Lean checks](research/fuller/RankExample.lean) that a tie or reversal
+can occur with probability 8.30 percent and must occur with probability
+below 8.31 percent. The proof uses a logarithm estimate from the gasket work.
+A [network version](research/fuller/RankNetwork.lean) uses
+effective resistance to measure how much the log updates must vary across
+edges. The [guide](research/README.md) explains the different assumptions.
 
 ### When can two defects look identical?
 
@@ -199,18 +220,23 @@ named hypothesis, and `#print axioms` to inspect axiom dependencies.
 
 [Lean](lean-toolchain) and [Mathlib](lakefile.toml) are pinned to 4.28.0.
 After fetching the cache, run these commands from the repository root.
-The two audit commands below are examples from the full CI workflow.
+Public CI checks the standalone core and repository-backed research
+targets. See the [separate instructions for the eleven studies requiring
+private inputs](research/README.md#studies-that-still-require-archive-sources).
+The audit commands below are examples from the full CI workflow.
 
 ```sh
 lake build
-lake build Reconstruction Kuramoto
+lean GCC_CanonicalCore.lean
+lake build Reconstruction Kuramoto Research FullerResearch ObserverResearch EntropyResearch InformationTheory CrystalOrbit VacancyReadings GasketResearch WallResearch
+lake env lean research/Audit.lean
 lake env lean parts/recon/Audit.lean
 lake env lean parts/connections/Audit.lean
 lake build gccvectors
 bash scripts/golden_gate.sh
 ```
 
-The [CI workflow](.github/workflows/lean_action_ci.yml) lists all seven
+The [CI workflow](.github/workflows/lean_action_ci.yml) lists all eight
 audit commands. The Connections audit also checks GccLeanLab. The audits
 check for unexpected dependencies beyond `propext`, `Classical.choice`
 and `Quot.sound`. A Lake target can include more modules than its umbrella

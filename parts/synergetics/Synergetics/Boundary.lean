@@ -9,6 +9,24 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 Claim ids (ledger/status.tsv): syn1_02-C8 to C10, C21, C23, syn1_18-C3, syn2_03-C9,
 syn2_04-C19, explainer_02-C5. Euler characteristic two is explicit.
 These are combinatorial statements. No embedding or rigidity is inferred.
+
+The angle deficit and divisibility by 720 degrees are different claims.
+Compare sections 224.01, 224.081 and 224.082 of [Fuller1975]. The first
+two give the deficit equation. The last asks for divisibility of the
+angle sum itself. The distinction survives even for triangles.
+
+Glue two triangular pyramids along a common base and discard the joined
+faces. Five vertices, nine edges and six remaining triangles give Euler
+characteristic two. Their angle sum is 1080 degrees, still 720 degrees
+short of five full turns. The sum is one and a half times 720 degrees.
+This witnesses the parity obstruction below. The Lean object is the list
+of vertex triples represented as a finite set. The proof checks incidence
+on that set and needs no coordinates.
+
+References
+[Fuller1975] R. Buckminster Fuller with E. J. Applewhite.
+Synergetics: Explorations in the Geometry of Thinking.
+Macmillan, 1975. isbn:0-02-541870-X
 -/
 namespace Synergetics
 open Finset
@@ -43,7 +61,9 @@ theorem polygon_deficit {ι : Type*} (faces : Finset ι) (sides : ι → ℕ)
 namespace Boundary
 variable {α : Type*} [DecidableEq α]
 
+/-- Collect all pairs from the faces. A nontriangular face would contribute its diagonals too. -/
 def edges (fs : Finset (Finset α)) : Finset (Finset α) := fs.biUnion pairs
+/-- Collect the labels used at least once. This omits any unused elements of the ambient type. -/
 def vertices (fs : Finset (Finset α)) : Finset α := fs.biUnion id
 
 /-- Each listed face is triangular, and each induced edge has exactly two faces. -/
@@ -70,6 +90,7 @@ theorem double_count (fs : Finset (Finset α)) (h : closedTriangles fs) :
       rfl
     _ = 2 * (edges fs).card := by simp [mul_comm]
 
+/-- Use incidence and Euler characteristic two. Subtract two before scaling. -/
 theorem nonpolar_counts {fs : Finset (Finset α)} (h : closedTriangles fs)
     (euler : (vertices fs).card + fs.card = (edges fs).card + 2) :
     fs.card = 2 * ((vertices fs).card - 2) ∧
@@ -81,13 +102,16 @@ theorem nonpolar_counts {fs : Finset (Finset α)} (h : closedTriangles fs)
 theorem divisibility {V E F : ℕ} (euler : V + F = E + 2) (inc : 3 * F = 2 * E) :
     (4 ∣ F ↔ 2 ∣ V) ∧ (6 ∣ E ↔ 2 ∣ V) ∧ (720 ∣ 180 * F ↔ 2 ∣ V) := by omega
 
+/-- The four triples on four labels, with each label omitted exactly once. -/
 def tetraFaces : Finset (Finset (Fin 4)) := univ.powersetCard 3
 
+/-- Every pair occurs on the tetrahedral boundary. The twelve incidences count each edge twice. -/
 theorem tetra_counts :
     (vertices tetraFaces).card = 4 ∧
     edges tetraFaces = pairs univ ∧ (edges tetraFaces).card = 6 ∧
     tetraFaces.card = 4 ∧ 3 * tetraFaces.card = 12 := by decide
 
+/-- Check the three vertices per face and two incident faces per edge by enumeration. -/
 theorem tetra_closed : closedTriangles tetraFaces := by
   unfold closedTriangles
   decide
@@ -97,6 +121,7 @@ theorem opposite_edge_pairs :
     ((pairs (edges tetraFaces)).filter fun p => (p.biUnion id).card = 4).card = 3 := by
   decide
 
+/-- The tetrahedron already rules out subtracting two after either multiplication. -/
 theorem misplaced_parentheses :
     tetraFaces.card ≠ 2 * (vertices tetraFaces).card - 2 ∧
     (edges tetraFaces).card ≠ 3 * (vertices tetraFaces).card - 2 := by decide
@@ -105,14 +130,18 @@ theorem misplaced_parentheses :
 def bipyramid : Finset (Finset (Fin 5)) :=
   {{0,1,3}, {1,2,3}, {2,0,3}, {0,1,4}, {1,2,4}, {2,0,4}}
 
+/-- Every equatorial edge occurs once with each pole. The other edges also occur twice. -/
 theorem bipyramid_closed : closedTriangles bipyramid := by
   unfold closedTriangles
   decide
 
+/-- The two poles add six edges to the three around the equator. -/
 theorem bipyramid_counts :
     (vertices bipyramid).card = 5 ∧ (edges bipyramid).card = 9 ∧ bipyramid.card = 6 := by
   decide
 
+/-- Euler holds while all three divisibility tests fail. The six triangle totals
+add to 1080 degrees. -/
 theorem bipyramid_counterexample :
     (vertices bipyramid).card + bipyramid.card = (edges bipyramid).card + 2 ∧
     ¬ 4 ∣ bipyramid.card ∧ ¬ 6 ∣ (edges bipyramid).card ∧

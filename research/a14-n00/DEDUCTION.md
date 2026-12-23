@@ -1,0 +1,14 @@
+SOURCE 1186780ed1abdde77e6f539f174ed755370c7f269867bf5334a91ca7d54c26bd
+Shared addition and the sharp Bayesian-versus-carry error
+
+Two real-valued bijective charts for the same fusion, each expressing fusion as ordinary addition, differ by a nonzero scalar if their transition is continuous at zero. Indeed, the transition is additive, so its values at integers and then rationals are those of multiplication by its value at one. Additivity transfers continuity at zero to every point, and rational density gives the result. Conversely, every nonzero scaling preserves addition. Complete equivalence under such a scaling also requires matching observations, costs, clocks, and feasible sets, with noise kernels pushed forward by the scaling. These identities propagate through successive interventions by induction on the history.
+
+For a concrete experiment, fuse probabilities by multiplying their odds, so log odds is an additive chart. Compare carry from p to c times p, with c strictly between zero and one, against conditioning on one event whose two state-conditional probabilities are fixed across priors. Require both probabilities to lie in [eta, 1], with eta positive and at most one. Their likelihood ratio ranges over [eta, 1/eta]. For priors in [a,b] strictly inside (0,1), with a < b, the likelihood ratio needed to match carry at p is c(1-p)/(1-cp), which strictly decreases.
+
+Write L and U for the logs of that required ratio at b and a, respectively. Conditioning adds the log likelihood ratio t to the prior log odds. The worst absolute error is therefore max(|t-L|, |t-U|), since the endpoints attain both extremes. This equals half the endpoint spread plus the distance from t to their midpoint. Thus the optimal t is the midpoint clipped to [log eta, -log eta]. The error is strictly positive even with unrestricted likelihood ratios. Positive chart rescaling multiplies the error by the same factor.
+
+Lean theorem target in plain English. Under the bounds above, the minimum over admissible pairs of event likelihoods of the maximum absolute posterior-versus-carry log-odds error is half the endpoint spread plus the distance from its midpoint to the feasible log likelihood interval, and the minimum is attained.
+
+Negative test. With a = 1/3, b = 2/3, c = 1/2 and eta = 1/3, the endpoint ratios are 2/5 and 1/4. Clipping selects 1/3 and gives error log(4/3). The unconstrained midpoint gives a different answer.
+
+This develops the shared-addition question linked to C/Knobs/Grammar and C/Knobs/Chart and gives a quantitative witness for an explicit conditioning model alongside OB/Port's incompatibility witness.

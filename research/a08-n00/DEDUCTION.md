@@ -1,0 +1,14 @@
+SOURCE e3f54c5bbf13d1099f1a3a380e6aeb725f3a995da9660b126292d75a2ac465d8
+Two-vacancy FCC placements under signed coordinate permutations
+
+Two vacancies drawn from the same orbit with three distinct nonzero coordinate magnitudes have exactly 33 relative placements. A coordinate profile classifies the placements even when a vacancy has repeated magnitudes or zero coordinates.
+
+**Lean theorem target.** For two ordered listings of distinct points in integer three-space, a signed coordinate permutation carries the first unordered pair onto the second if and only if their profile multisets agree, either directly or after reversing the second listing. A profile multiset contains one triple per coordinate, recording the first point's absolute coordinate, the second point's absolute coordinate, and the sign of their product, with zero recorded as its own sign.
+
+**Proof.** Coordinate permutations reorder the triples, and simultaneous sign changes preserve each triple. Reversing a listing exchanges the first two entries of every triple. Conversely, equality of multisets gives a bijection of coordinates matching triples. In each matched coordinate, choose the common sign change that aligns the first nonzero entry. If both entries are nonzero, the product sign forces the other entry to align as well. If both are zero, either sign works. These choices give the required signed permutation.
+
+For the count, fix a reference point in the common orbit. Its stabilizer is trivial, so an ordered placement is uniquely indexed by the signed permutation taking the reference point to the second point after normalization. There are 47 choices after excluding the identity. Reversing the listing inverts that permutation. Of the 48 signed permutations, 20 square to the identity. Eight leave every coordinate index fixed. The other twelve choose one of three transpositions, a common sign on the exchanged coordinates, and an independent sign on the fixed coordinate. Thus inversion gives 19 singleton classes and 14 classes of size two.
+
+**Negative test.** Pair (1,2,3) with (2,1,3), then pair (1,2,3) with (1,3,2). Both pairs have the same individual orbit types and FCC distance one. The first shares magnitude 3 in an unchanged coordinate, while the second shares magnitude 1. Their profile multisets differ under either listing.
+
+This makes the proposed double-coset reduction explicit and accounts for endpoint reversal in the same-orbit case. S/VacancyIso supplies the single-vacancy precedent. S/TwistSharp supplies the revised lower bound. For bounded placements, Synergetics/PairEncoding.lean already gives the orbit criterion Probe.unordered_iff_orbit using a coordinate encoding. Whether the different observations through pairDepth distinguish these placement classes remains open here. This deduction establishes no equivalence of those observations with Probe.unordered.

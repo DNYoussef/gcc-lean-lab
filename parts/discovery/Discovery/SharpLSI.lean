@@ -30,7 +30,7 @@ Idea of the argument. (1) The classical two-point inequality has the entropy of 
 bounded by half the squared oscillation of f. The scalar lemma `gap_control` proves the
 analogue for a positive function and any law; applying it to f^2 + e and letting e tend to
 0 removes the positivity. (2) Pair control (every (f i - f j)^2 is at most C E(f)) bounds
-the oscillation of f by C E(f), giving the log-Sobolev inequality. (3) For the converse,
+the squared oscillation of f by C E(f), giving the log-Sobolev inequality. (3) For the converse,
 a log-Sobolev inequality applied to f = sqrt u, together with 4 E(sqrt u) <= D
 (`sqrt_bound`), gives the entropy bound 8 H <= C D for all experiments, and the existing
 characterization `positive_iff` converts that to pair control. (4) Robustness is an edge by
@@ -42,20 +42,28 @@ Comparison with the literature. The sharp two-point log-Sobolev inequality for a
 Bernoulli law is Lemma 4.1 of [ChafaiMalrieu2010], who credit Diaconis and Saloff-Coste and,
 independently, Higuchi and Yoshida; [BobkovTetali2006] (Example 3.8, formula (3.11))
 attributes the non-symmetric case to Diaconis and Saloff-Coste, and in the discrete cube
-example just before it the symmetric constant to Gross. We did not open those original
-papers. For distinct masses p and q with p + q = 1 the sharp coefficient is
+example just before it the symmetric constant to Gross. See Diaconis and Saloff-Coste
+(1996), Theorem A.2, p. 743, https://pi.math.cornell.edu/~lsc/papers/log-aoap.pdf#page=49.
+The other historical credits are secondhand. For distinct masses p and q with p + q = 1
+the sharp coefficient is
 p q (log q - log p)/(q - p); at p = q = 1/2 its continuous value is 1/2, and it is at most
 1/2 everywhere. Indeed, for p != q the logarithmic mean L = (q - p)/(log q - log p) is the
 integral from 0 to 1 of p^t q^(1 - t), and the integrands at t and 1 - t have geometric mean
 sqrt(p q), so L >= sqrt(p q); thus p q/L <= sqrt(p q) <= 1/2. So the sharp inequality implies
 the oscillation bound 2 Ent <= osc^2 for two points. Our `square_control` is the
 multi-point version, which we proved from `gap_control` rather than from the two-point
-case; we did not find a multi-point oscillation bound stated in the sources consulted.
-That R/2, with R the effective-resistance diameter, is the best log-Sobolev constant
-uniform over laws (`log_sobolev`, `log_sobolev_iff`) we did not find stated in the
-sources consulted; several searches (log-Sobolev with effective resistance, comparison of
-Dirichlet forms, entropy against oscillation) found nothing of that form. The converse
-direction uses the same substitution f = sqrt u and the same estimate 4 E(sqrt u) <= E(u, log u)
+case. Compare Binette (2019), Corollary 2, eq. (7), https://arxiv.org/pdf/1805.05135.
+For a density of mean one, take the vertex law as reference, weight it by that
+density and use the convex function x log x. This gives the endpoint entropy
+bound. The convex endpoint step is also called the Edmundson-Madansky inequality.
+See Egozcue et al., proof of Theorem 1.2, https://caminos.udc.es/gmni/pdf/2012/The%20smallest%20upper%20bound.pdf#page=6.
+The oscillation estimate still requires the scalar inequality.
+Lenz, Schmidt and Stollmann, https://arxiv.org/pdf/1801.09279v2#page=12,
+Proposition 3.4 and Theorem 3.6, identify the oscillation constant with the
+resistance diameter R and give the infimum Neumann gap 4/R over full-support
+laws. That is the variance comparison. Here `log_sobolev_iff` identifies R/2
+as the optimal constant uniform over laws for the stated entropy inequality.
+The converse direction uses the same substitution f = sqrt u and the same estimate 4 E(sqrt u) <= E(u, log u)
 as the step of Proposition 3.6 in [BobkovTetali2006] that derives the modified inequality
 from the standard one; here `positive_iff` then converts the bound into pair control. So
 `log_sobolev` (standard inequality) and `sharp_infimum`
@@ -261,7 +269,7 @@ private theorem prod_dom (dom : forall e, t * w0 e <= w e) (u : V -> Pos) :
 omit [Fintype V] [Fintype E] [Nontrivial V] in
 /-- If t > 0 and t w0 e <= w e, an edge with positive conductance in w0 has positive conductance
 in w, so any path of positive edges for w0 is also a path for w: connectivity is inherited. -/
-private theorem connected_dom (ht : 0 < t) (dom : forall e, t * w0 e <= w e)
+theorem connected_dom (ht : 0 < t) (dom : forall e, t * w0 e <= w e)
     (conn : Connected a b w0) : Connected a b w := fun i j =>
   Relation.ReflTransGen.mono
     (fun _ _ h => Exists.elim h fun e hl =>

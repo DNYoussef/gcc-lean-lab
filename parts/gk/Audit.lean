@@ -1,5 +1,8 @@
 import GKResearchLab
-import Lean.Util.CollectAxioms
+import LabAudit
+import Lean.DeclarationRange
+import Lean.Meta.Instances
+import Lean.Structure
 
 /-! Fail the build if any safe kernel declaration in a toolkit module depends on an
 unapproved axiom, including the placeholder axiom. Checks private helpers,
@@ -26,27 +29,16 @@ run_cmd do
     unless inEnv.contains m do throwError "{m} is on disk under {src} but not imported"
   for m in inEnv do
     unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
-  -- Check every stored copy of every constant in every loaded module that is not from a
-  -- package. Lean merges equal-typed theorems of two modules into one constant, so a walk
-  -- by name can follow the clean copy and miss a sorry in the other, or in its helpers.
-  let packages := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
-    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli]
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless packages.contains mod.getRoot do
-      for ci in data.constants do
-        for c in ci.getUsedConstantsAsSet do
-          if env.find? c matches some (.axiomInfo _) then
-            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
-              throwError "{ci.name} in {mod} uses axiom {c}"
   let mut roots : Array Name := #[]
+  let mut publicModules : NameSet := {}
   let mut modules := 0
-  let mut sourceNames : NameSet := {}
+  let mut sourceNames : Std.HashMap Name Name := {}
   let mut thms := 0
   let mut other := 0
   for modName in env.header.moduleNames, md in env.header.moduleData do
-    if (`GKResearchLab).isPrefixOf modName || (`GKRelatives).isPrefixOf modName || (`GrossmanKatz).isPrefixOf modName ||
-      modName == `GKLogMetric || modName == `GKResearchBridges then
+    if onDisk.contains modName then
       modules := modules + 1
+      publicModules := publicModules.insert modName
       for ci in md.constants do
         if ci.isUnsafe && !ci.name.isInternal then throwError "Unsafe declaration {ci.name}"
         if ci.isUnsafe then continue
@@ -59,24 +51,46 @@ run_cmd do
     throwError "Unexpected header in parts/gk/docs/LabAll.tsv: {lines.headD ""}"
   for line in lines.drop 1 do
     if line.isEmpty then continue
-    let [mod, _, kind, id] := line.splitOn "\t" | throwError "Malformed index row {line}"
+    let [mod, sourceLine, kind, id] := line.splitOn "\t" | throwError "Malformed index row {line}"
     let n := id.toName
     if sourceNames.contains n then throwError "Duplicate source entry {n}"
-    sourceNames := sourceNames.insert n
-    let some ci := env.find? n | throwError "Missing declaration {n}"
-    let some mi := env.getModuleIdxFor? n | throwError "Missing module for {n}"
-    unless env.header.moduleNames[mi.toNat]! == mod.toName do
-      throwError "Incorrect index module for {n}"
-    if kind == "theorem" || kind == "lemma" then
-      unless ci matches .thmInfo _ do throwError "Expected theorem {n}"
+    sourceNames := sourceNames.insert n mod.toName
+    unless publicModules.contains mod.toName do throwError "Index entry outside this part {n}"
+    let some ci := LabAudit.entry? env mod.toName n | throwError "Missing {n} in {mod}"
+    let some pos := LabAudit.line? env mod.toName n | throwError "No source location for {n}"
+    unless sourceLine.toNat? == some pos do
+      throwError "Stale source line for {n}, expected {pos}"
+    let properKind := match ci with
+      | .thmInfo _ => kind == "theorem" || kind == "lemma"
+      | .inductInfo _ => kind == (if isStructure env n then "structure" else "inductive")
+      | .defnInfo v => kind == (if v.hints.isAbbrev then "abbrev" else "def")
+      | _ => false
+    unless properKind do throwError "Incorrect index kind {kind} for {n}"
+    if ci matches .thmInfo _ then
       thms := thms + 1
     else
-      if ci matches .thmInfo _ then throwError "Unexpected theorem {n}"
       other := other + 1
+  -- Count user declarations with source locations, omitting generated
+  -- constructors and projections. Instances still undergo the axiom check.
+  -- In Gasket, @[ext] and deriving DecidableEq generate declarations
+  -- whose source positions point at the attribute or deriving clause.
+  let generated := [``GK.Gasket.Tri.ext, ``GK.Gasket.Tri.ext_iff,
+                    ``GK.Gasket.instDecidableEqCell.decEq,
+                    ``GK.Gasket.instDecidableEqVertex.decEq]
+  for modName in env.header.moduleNames, md in env.header.moduleData do
+    unless publicModules.contains modName do continue
+    for ci in md.constants do
+      let n := ci.name
+      if ci.isUnsafe || generated.contains n then continue
+      if n.isInternal || isPrivateName n || env.isProjectionFn n || Meta.isInstanceCore env n then
+        continue
+      if ci matches .ctorInfo _ then continue
+      if (LabAudit.line? env modName n).isSome then
+        unless sourceNames[n]? == some modName do throwError "Unindexed declaration {n} in {modName}"
   if roots.isEmpty then throwError "No project declarations were imported"
   -- The index row count is pinned: an emptied or truncated index fails here.
-  unless thms + other == 1829 do throwError "Expected 1829 index entries, found {thms + other}"
-  let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
+  unless thms + other == 1872 do throwError "Expected 1872 index entries, found {thms + other}"
+  let state := LabAudit.collect env roots
   for a in state.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "Unexpected axiom dependency {a}"

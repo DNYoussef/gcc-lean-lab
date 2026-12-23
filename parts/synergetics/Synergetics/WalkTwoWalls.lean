@@ -18,10 +18,10 @@ private noncomputable def S (n : Nat) (h k : Int) : Int :=
   (stay n (top h) : Int) - stay n (sq h k)
 
 /-- Number lost to the second diagonal among walks surviving the common wall. -/
-private noncomputable def D (n : Nat) (h k : Int) : Int :=
+noncomputable def diagonalLoss (n : Nat) (h k : Int) : Int :=
   (stay n (top h) : Int) - stay n (diag h k)
 
-private theorem topRec (n : Nat) (h : Int) (hh : 0 ≤ h) :
+theorem topRec (n : Nat) (h : Int) (hh : 0 <= h) :
     stay (n+1) (top h) =
     3*stay n (top (h-1)) + 6*stay n (top h) + 3*stay n (top (h+1)) := by
   have e (d : Point) (u : Int) (he : H d = 2*u) :
@@ -64,18 +64,18 @@ private theorem sqRec (n : Nat) (h k : Int) (hh : 0 ≤ h) (hk : 0 ≤ k) :
   simp only [Int.sub_zero,show ∀ a : Int, a - -1 = a+1 from fun _ => by omega]
   omega
 
-private theorem diagRec (n : Nat) (h k : Int) (hh : 0 ≤ h) (hk : 0 ≤ k) :
-    D (n+1) h k =
-    D n (h-1) (k-1) + 2*D n h (k-1) +
-    2*D n (h-1) k + 2*D n h k + 2*D n (h+1) k +
-    2*D n h (k+1) + D n (h+1) (k+1) := by
+theorem diagRec (n : Nat) (h k : Int) (hh : 0 <= h) (hk : 0 <= k) :
+    diagonalLoss (n+1) h k =
+    diagonalLoss n (h-1) (k-1) + 2*diagonalLoss n h (k-1) +
+    2*diagonalLoss n (h-1) k + 2*diagonalLoss n h k + 2*diagonalLoss n (h+1) k +
+    2*diagonalLoss n h (k+1) + diagonalLoss n (h+1) (k+1) := by
   have e (d : Point) (u v : Int) (he : H d = 2*u ∧ J d = 2*v) :
       stay n (pull d (diag h k)) = stay n (diag (h-u) (k-v)) := by
     apply stay_congr
     intro p _
     simp only [pull,diag,H,J,shift] at he ⊢
     omega
-  unfold D
+  unfold diagonalLoss
   rw [topRec _ _ hh,stay_step n (diag h k) (by simp only [diag,H,J]; omega)]
   simp only [moves,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
   rw [e (1,1,0) 1 1 (by decide), e (1,-1,0) 0 0 (by decide)]
@@ -88,7 +88,7 @@ private theorem diagRec (n : Nat) (h k : Int) (hh : 0 ≤ h) (hk : 0 ≤ k) :
   omega
 
 private theorem far (n : Nat) (h k : Int) (hk : (n : Int) ≤ k) :
-    S n h k = 0 ∧ D n h k = 0 := by
+    S n h k = 0 /\ diagonalLoss n h k = 0 := by
   have a : stay n (sq h k) = stay n (top h) := by
     apply stay_congr
     intro p hp
@@ -99,21 +99,21 @@ private theorem far (n : Nat) (h k : Int) (hk : (n : Int) ≤ k) :
     intro p hp
     simp only [diag,top,J,Reach] at hp ⊢
     omega
-  unfold S D
+  unfold S diagonalLoss
   rw [a,b]
   omega
 
 private theorem over (n : Nat) (h k : Int) (hh : h < 0) :
-    S n h k = 0 ∧ D n h k = 0 := by
-  unfold S D
+    S n h k = 0 /\ diagonalLoss n h k = 0 := by
+  unfold S diagonalLoss
   rw [stay_fail n (top h) (by simp only [top,H]; omega),
     stay_fail n (sq h k) (by simp only [sq,H]; omega),
     stay_fail n (diag h k) (by simp only [diag,H]; omega)]
   omega
 
 private theorem hit0 (h : Int) (hh : 0 ≤ h) :
-    S 0 h (-1) = 1 ∧ D 0 h (-1) = 1 := by
-  unfold S D
+    S 0 h (-1) = 1 /\ diagonalLoss 0 h (-1) = 1 := by
+  unfold S diagonalLoss
   rw [stay_zero (top h) (by simp only [top,H]; omega),
     stay_fail 0 (sq h (-1)) (by simp only [sq,X]; omega),
     stay_fail 0 (diag h (-1)) (by simp only [diag,J]; omega)]
@@ -123,7 +123,7 @@ private theorem hit0 (h : Int) (hh : 0 ≤ h) :
 the second wall. Group the available moves by progress in H. -/
 private theorem hit (n : Nat) (h : Int) (hh : 0 ≤ h) :
     S (n+1) h n = 2*S n (h-1) (n-1) + 2*S n h (n-1) ∧
-    D (n+1) h n = D n (h-1) (n-1) + 2*D n h (n-1) := by
+    diagonalLoss (n+1) h n = diagonalLoss n (h-1) (n-1) + 2*diagonalLoss n h (n-1) := by
   have h₁ := far n (h-1) n (by omega)
   have h₂ := far n h n (by omega)
   have h₃ := far n (h+1) n (by omega)
@@ -133,11 +133,11 @@ private theorem hit (n : Nat) (h : Int) (hh : 0 ≤ h) :
   omega
 
 private theorem gain (n : Nat) (h : Int) (hh : 0 ≤ h) :
-    0 < D n h ((n : Int)-1) ∧ D n h ((n : Int)-1) ≤ S n h ((n : Int)-1) := by
+    0 < diagonalLoss n h ((n : Int)-1) /\ diagonalLoss n h ((n : Int)-1) <= S n h ((n : Int)-1) := by
   induction n generalizing h with
   | zero =>
     have a := hit0 h hh
-    change 0 < D 0 h (-1) ∧ D 0 h (-1) ≤ S 0 h (-1)
+    change 0 < diagonalLoss 0 h (-1) /\ diagonalLoss 0 h (-1) <= S 0 h (-1)
     omega
   | succ n ih =>
     rw [show ((n+1:Nat):Int)-1 = n by omega]
@@ -150,8 +150,8 @@ private theorem gain (n : Nat) (h : Int) (hh : 0 ≤ h) :
       omega
 
 private theorem tie (n : Nat) :
-    S n 0 ((n : Int)-1) = 2^n ∧ D n 0 ((n : Int)-1) = 2^n ∧
-    2*D n 1 ((n : Int)-1) - S n 1 ((n : Int)-1) = 2^n := by
+    S n 0 ((n : Int)-1) = 2^n /\ diagonalLoss n 0 ((n : Int)-1) = 2^n /\
+    2*diagonalLoss n 1 ((n : Int)-1) - S n 1 ((n : Int)-1) = 2^n := by
   induction n with
   | zero =>
     have a := hit0 0 (by decide)
@@ -167,10 +167,10 @@ private theorem tie (n : Nat) :
     omega
 
 private theorem late (d : Nat) :
-    D (d+1) 0 ((d : Int)-1) - S (d+1) 0 ((d : Int)-1) = (d : Int) * 2^d := by
+    diagonalLoss (d+1) 0 ((d : Int)-1) - S (d+1) 0 ((d : Int)-1) = (d : Int) * 2^d := by
   induction d with
   | zero =>
-    unfold D S
+    unfold diagonalLoss S
     simp only [Int.natCast_zero,show (0:Int)-1 = -1 by decide,
       stay_fail _ (sq 0 (-1)) (by unfold sq X H; decide),
       stay_fail _ (diag 0 (-1)) (by unfold diag J H; decide)]
@@ -198,8 +198,8 @@ theorem two_strict (k : Nat) (h : Int) (hh : 1 ≤ h) :
   have a := hit k h (by omega)
   have b := gain k h (by omega)
   have c := gain k (h-1) (by omega)
-  have d : D (k+1) h k < S (k+1) h k := by omega
-  unfold D S at d
+  have d : diagonalLoss (k+1) h k < S (k+1) h k := by omega
+  unfold diagonalLoss S at d
   omega
 
 open TwoWalls in
@@ -208,18 +208,18 @@ theorem two_tie (k : Nat) :
     stay (k+1) (sq 0 k) = stay (k+1) (diag 0 k) := by
   have a := tie (k+1)
   rw [show ((k+1:Nat):Int)-1 = k by omega] at a
-  unfold S D at a
+  unfold S diagonalLoss at a
   omega
 
 open TwoWalls in
-/-- When the starting point touches the shared wall, the two losses
-agree at the first possible exit, then differ by exactly d times 2^d. -/
+/-- Starting on the shared wall, at length k+2 the diagonal wall has
+removed (k+1)*2^(k+1) more walks. See two_tie for equality at k+1. -/
 theorem two_late (k : Nat) :
     stay (k+2) (sq 0 k) = stay (k+2) (diag 0 k) + (k+1)*2^(k+1) := by
   change stay (k+1+1) (sq 0 k) = stay (k+1+1) (diag 0 k) + (k+1)*2^(k+1)
   have a := late (k+1)
   rw [show ((k+1:Nat):Int)-1 = k by omega] at a
-  unfold D S at a
+  unfold diagonalLoss S at a
   have e : (((k+1)*2^(k+1) : Nat) : Int) = ((k+1 : Nat) : Int)*2^(k+1) := by
     rw [Int.natCast_mul, Int.natCast_pow]
     rfl

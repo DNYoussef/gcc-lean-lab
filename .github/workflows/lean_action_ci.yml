@@ -15,8 +15,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
+      - name: Check the standalone core
+        run: lean GCC_CanonicalCore.lean
       - name: Build libraries outside the default targets
-        run: lake build Reconstruction Kuramoto
+        run: lake build Reconstruction Kuramoto Research FullerResearch ObserverResearch EntropyResearch InformationTheory CrystalOrbit VacancyReadings GasketResearch WallResearch
+      - name: Check the InformationTheory interface on its own
+        run: |
+          lake env lean --stdin <<'LEAN'
+          import InformationTheory
+          #check Bridge.Repricing.reprice
+          #check Observer.Ambiguity.anchors_of_edges
+          #check Fuller.Revisit.angle_readings
+          LEAN
+      - name: Research axiom audit
+        run: lake env lean research/Audit.lean
       - name: Discovery axiom audit
         run: lake env lean parts/discovery/Audit.lean
       - name: Kuramoto axiom audit

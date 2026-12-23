@@ -1,0 +1,18 @@
+SOURCE 7a970a08f6ec4026919356544334ceb50c1692aea1bcdf171d66d1b7244f76e6
+Every single-bar deletion gives a finite flex with a smooth threshold
+
+Assume the excerpted twelve-vertex, thirty-bar frame data. U/FrameCircuit (`circuit`, `fits_missing`) supplies rank 29 after any deletion. U/FrameEnergy (`stress`) supplies the equilibrium row relation with weights 2 and -3. Explicit velocity premise: the velocity v in U/FrameMotion (`work96`) kills the retained differential and has weighted sum of squared relative velocities 96, using U/Acceleration's quadratic coefficient convention. The row relation and the nonzero omitted weight force the omitted first derivative on v to vanish.
+
+**Proof.** The vertices span three affine dimensions, since otherwise each vertex contributes at most two velocity components to the differential, bounding rank by 24. Choose four affinely independent vertices. Translate the first to the origin, use the second to set the positive x-axis, and use the third to set the positive y direction in their plane. Choose the perpendicular axis toward the fourth. This gives a smooth, Euclidean-invariant projection onto a 30-dimensional slice, with one representative per orbit. Project the base frame first. The inverse of its placing isometry returns slice motions to the original placement.
+
+The length map factors through this projection, so the retained differential on the slice remains onto. Let u be the projection derivative applied to v. It lies in the retained kernel and has stress work 96. Indeed, projecting the straight path with velocity v preserves all lengths, and equilibrium cancels the acceleration contribution to its weighted quadratic coefficient. Thus u spans the one-dimensional slice kernel.
+
+Choose a linear coordinate t centered at the projected frame with derivative one on u. By the implicit-function theorem, the retained squared-length changes y together with t give local coordinates. Write f(y,t) for the omitted squared-length change. Its t derivative vanishes at the origin. Along y = 0, equilibrium forces its quadratic coefficient to be c, equal to 96 divided by the omitted weight, hence 48 or -32.
+
+Since the second t derivative is twice c, the implicit-function theorem gives a smooth critical point t = a(y). Put h(y) = f(y,a(y)). Taylor's integral formula gives f = h(y) + (t-a(y)) squared times a smooth factor b with b(0,0) = c. Setting s = (t-a(y)) times the positive square root of b/c gives a smooth coordinate with t derivative one at the origin. Thus the omitted change is exactly h(y) plus c times s squared. The equilibrium relation also gives the derivative of h at zero: minus the weighted sum of retained changes divided by the omitted weight.
+
+Take a product neighborhood in these coordinates with |s| < delta. Its inverse image under the projection is a fixed invariant open neighborhood U. For every retained target in the product, the threshold h(y) gives one class. Offsets of the opposite sign to c give none. Offsets of c's sign with magnitude below |c| times delta squared give exactly two. At y = 0, the unique threshold class is the original frame.
+
+**Lean theorem target.** For every deletion, construct such a U and a smooth invariant slice projection on U. Prove that the retained slice level set in U is parametrized bijectively by a smooth curve on (-delta, delta), centered at the projected frame with derivative u and omitted change exactly c times s squared.
+
+**Negative test.** For weight -3 and unchanged retained lengths, a sufficiently small increase gives zero classes in U, while the equal decrease gives two.

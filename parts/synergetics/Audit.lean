@@ -1,18 +1,19 @@
 import Synergetics
 import Fuller.Counts
 import Fuller.Volumes
-import Lean.Util.CollectAxioms
+import LabAudit
+import Lean.DeclarationRange
 
 /-!
-Audit all project theorems, including private helpers and their transitive
-dependencies. Executable compiler artifacts are outside the proof roots.
-The command fails for any axiom outside the three standard logical axioms
-listed below. The dependency traversal shares work between roots.
+Audit every stored project declaration, including private helpers and
+unreferenced definitions. Reject direct project axioms and any nonstandard
+axiom reachable through transitive dependencies.
+The dependency traversal shares work between roots.
 -/
 
 open Lean Elab Command
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   -- Coverage: the project modules in this environment must be exactly the .lean files
@@ -32,34 +33,25 @@ run_cmd do
     unless inEnv.contains m do throwError "{m} is on disk under {src} but not imported"
   for m in inEnv do
     unless onDisk.contains m do throwError "{m} is imported but has no file under {src}"
-  -- Check every stored copy of every constant in every loaded module that is not from a
-  -- package. Lean merges equal-typed theorems of two modules into one constant, so a walk
-  -- by name can follow the clean copy and miss a sorry in the other, or in its helpers.
-  let packages := [`Init, `Std, `Lean, `Lake, `Mathlib, `Batteries, `Aesop, `Qq,
-    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli]
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless packages.contains mod.getRoot do
-      for ci in data.constants do
-        for c in ci.getUsedConstantsAsSet do
-          if env.find? c matches some (.axiomInfo _) then
-            unless [``propext, ``Classical.choice, ``Quot.sound].contains c do
-              throwError "{ci.name} in {mod} uses axiom {c}"
   let mut roots : Array Name := #[]
   let mut modules : NameSet := {}
-  for (name, info) in env.constants.toList do
-    unless info matches .thmInfo _ do continue
-    let some modIdx := env.getModuleIdxFor? name | continue
-    let modName := env.header.moduleNames[modIdx.toNat]!
-    if (`Synergetics).isPrefixOf modName || (`Fuller).isPrefixOf modName then
-      roots := roots.push name
-      modules := modules.insert modName
-  if roots.isEmpty then throwError "No project declarations found"
-  let (_, state) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
+  let mut theorems := 0
+  for modName in env.header.moduleNames, data in env.header.moduleData do
+    if onDisk.contains modName then
+      for ci in data.constants do
+        if ci.isAxiom then throwError "Axiom {ci.name} declared in {modName}"
+        roots := roots.push ci.name
+        if ci matches .thmInfo _ then
+          if ci.isUnsafe then throwError "Unsafe theorem {ci.name} in {modName}"
+          theorems := theorems + 1
+          modules := modules.insert modName
+  if theorems == 0 then throwError "No project theorems found"
+  let state := LabAudit.collect env roots
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let bad := state.axioms.filter fun a => !allowed.contains a
   unless bad.isEmpty do
     throwError "Unexpected axiom dependencies {bad}"
-  logInfo m!"Checked {roots.size} theorem declarations across {modules.toList.length} project modules."
+  logInfo m!"Checked {theorems} theorem declarations across {modules.toList.length} project modules."
   logInfo m!"Axiom dependencies {state.axioms}"
 
 
@@ -72,12 +64,17 @@ run_cmd do
     throwError "Unexpected header in ledger/Theorems.tsv: {lines.headD ""}"
   let entries := (lines.drop 1).filter (fun row => row != "")
   -- The distinct name count is pinned: an emptied or truncated ledger fails here.
-  let distinct := (entries.map fun row => (row.splitOn "\t").headD "").eraseDups.length
-  unless distinct == 1373 do throwError "Expected 1373 distinct ledger names, found {distinct}"
-  let mut missed : Array String := #[]
+  let distinct := (entries.map fun row => ((row.splitOn "\t").headD "").toName).eraseDups.length
+  unless distinct == 1375 do throwError "Expected 1375 distinct ledger names, found {distinct}"
+  unless entries.length == distinct do throwError "Duplicate ledger entries"
   for row in entries do
-    let n := ((row.splitOn "\t").headD "")
-    if !(env.find? n.toName matches some (.thmInfo _)) then
-      missed := missed.push n
-  unless missed.isEmpty do throwError "Missing public theorems {missed}"
+    let [item, file, line] := row.splitOn "\t" | throwError "Malformed ledger row {row}"
+    let n := item.toName
+    let modName := ((file.dropEnd 5).toString.replace "/" ".").toName
+    unless (`Synergetics).isPrefixOf modName && file == (modName.toString.replace "." "/") ++ ".lean" do
+      throwError "Incorrect ledger file for {n}"
+    unless LabAudit.hasTheorem env modName n do throwError "Missing theorem {n} in {modName}"
+    let some pos := LabAudit.line? env modName n | throwError "No source location for {n}"
+    unless line.toNat? == some pos do
+      throwError "Stale ledger line for {n}, expected {pos}"
   logInfo m!"Checked all {entries.length} names in ledger/Theorems.tsv."
