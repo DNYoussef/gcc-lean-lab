@@ -28,8 +28,9 @@ modules in the four new libraries (this part's six included) found only `propext
 of the other parts were run separately and exited 0. Build this
 part with `lake build Connections` from the repository root.
 
-The paragraphs above describe the first five modules. The modules listed next were added on
-2026-12-16. The audit also loads the base library. From the repository root, run
+The paragraphs above describe the first five modules. The question guides
+below precede the table of modules added on 2026-12-16.
+The audit also loads the base library. From the repository root, run
 `lake build Connections GccLeanLab` before `lake env lean parts/connections/Audit.lean`.
 This audit checks the axioms of every module in this part, and CI runs it.
 

@@ -49,6 +49,10 @@ the earlier folder codes. The [companion studies](studies/README.md)
 cover human agency, cooperation, reading Carse and Fuller, and choosing
 a mathematical representation. They have a separate proof check.
 
+[Start with a question](docs/reading/README.md) and test an example.
+[Find a theorem](docs/Guide-to-theorems.md) by question or folder name.
+[Read the companion proofs](docs/CompanionReading.md) through worked examples.
+
 ### When does changing coordinates simplify an equation?
 
 For a power law with positive input and coefficient, the slope in log-log
