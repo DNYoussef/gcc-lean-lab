@@ -36,9 +36,11 @@ This audit checks the axioms of every module in this part, and CI runs it.
 ## More questions with checked examples
 
 - [Choosing a representation](Connections/Choice.md)
+- [When does a small chart error mean a small physical error?](Connections/Conditioning.md)
 - [When is a report enough to act?](Connections/Decisions.md)
 - [Can the traveler skip the last test?](Connections/Departure.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
+- [What a matched clock bounds](Connections/WarpBounds.md)
 
 ## Modules added on 2026-12-16
 
