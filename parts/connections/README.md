@@ -33,6 +33,11 @@ The paragraphs above describe the first five modules. The modules listed next we
 `lake build Connections GccLeanLab` before `lake env lean parts/connections/Audit.lean`.
 This audit checks the axioms of every module in this part, and CI runs it.
 
+## More questions with checked examples
+
+- [When is a report enough to act?](Connections/Decisions.md)
+- [Can the traveler skip the last test?](Connections/Departure.md)
+
 ## Modules added on 2026-12-16
 
 Each file's header gives its source, its references and what it does not prove.
