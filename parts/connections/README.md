@@ -47,8 +47,10 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [When a midpoint looks informative](Connections/NoiseScale.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
 - [Why keep a setting that never wins?](Connections/Regret.md)
+- [What does one shared fact save?](Connections/RobustAgreement.md)
 - [Can two people act on a fact neither one can name?](Connections/SharedEvidence.md)
 - [What share can we promise before we know the game?](Connections/SurvivalShare.md)
+- [When a later surplus comes too late](Connections/TransitionReserve.md)
 - [When priorities cannot change the answer](Connections/UniversalChoice.md)
 - [What a matched clock bounds](Connections/WarpBounds.md)
 
