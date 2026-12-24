@@ -135,12 +135,12 @@ srcDir = "research"
 # Standalone studies with local imports use their original source roots.
 [[lean_lib]]
 name = "CrystalOrbit"
-srcDir = "research/a00-n09"
+srcDir = "research/orbit-consensus"
 roots = ["OrbitConsensus"]
 
 [[lean_lib]]
 name = "VacancyReadings"
-srcDir = "research/a08-n00"
+srcDir = "research/crystal-vacancies"
 roots = ["VacancyReading", "RankReading"]
 
 [[lean_lib]]

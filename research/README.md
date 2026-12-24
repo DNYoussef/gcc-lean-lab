@@ -37,18 +37,15 @@ repricing proofs. Add `import Inverse` for the loop, hidden-shape and
 phase studies. Use `import Research` for the wider collection.
 The [audit](Audit.lean) checks imports, required theorems and axiom
 dependencies. Its theorem count includes generated and private declarations.
-Each numbered study has a DEDUCTION.md with the question digest on the
-SOURCE line. Its REVIEW.md records the original review packet and the
-SHA256 of the current text with LF line endings. The review status
-belongs to the recorded answer. It does not certify subsequent edits
-or any Lean target.
+The [study index](study-index.md) lists 22 original research drafts by
+question, with links to their review records and a lookup for old study IDs.
 
 Three smaller studies reuse earlier geometry and calculus results.
 
-- [OrbitConsensus.row_total](a00-n09/OrbitConsensus.lean) counts 60
+- [OrbitConsensus.row_total](orbit-consensus/OrbitConsensus.lean) counts 60
   common orthogonal neighbors in each row under the stated isometry
   and quarter-turn hypotheses.
-- [VacancyReading.collision_resolved](a08-n00/VacancyReading.lean)
+- [VacancyReading.collision_resolved](crystal-vacancies/VacancyReading.lean)
   uses a coordinate-aware probe on a size-four crystal to distinguish
   two pairs tied by the quartic reading. That original reading still fails.
 - [Warp.geometric_action](warp/Wall.lean) uses the public
@@ -598,7 +595,7 @@ same Lean environment.
 
 | Question | Sources | Scope |
 |---|---|---|
-| Which crystal distinctions survive averaging or a change of coordinates? | [Orbit averages](a00-n09/OrbitConsensus.lean), [vacancy reading](a08-n00/VacancyReading.lean), [rank reading](a08-n00/RankReading.lean), [E8 modes](e8/Modes.lean) | The E8 mode relations are hypotheses. |
+| Which crystal distinctions survive averaging or a change of coordinates? | [Orbit averages](orbit-consensus/OrbitConsensus.lean), [vacancy reading](crystal-vacancies/VacancyReading.lean), [rank reading](crystal-vacancies/RankReading.lean), [E8 modes](e8/Modes.lean) | The E8 mode relations are hypotheses. |
 | Which entropy and fitting estimates can be certified on finite data? | [Gasket logarithm](gasket/LogBound.lean), [gasket witness](gasket/GasketWitness.lean), [score transport](coupling/Score.lean), [strict fit](student/StrictFit.lean), [ranking](ranking/Ranking.lean) | The gasket witness is finite. Ranking takes bounds from an external computation. |
 | What can a clock loop or stationary shell constrain? | [Clock](clock/ClockLoop.lean), [frame](warp/Frames.lean), [wall](warp/Wall.lean), [matching](warp/Matching.lean), [flat family](warp/FlatFamily.lean), [slope budget](warp/SlopeBudget.lean) | The shell results are conditional model calculations. The warp module is `warp.Frames` and the observer module is `Frames`. |
 

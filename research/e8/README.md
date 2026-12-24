@@ -1,7 +1,8 @@
 # Reading five E8 modes with two probes
 
-Modes.lean uses the joint eigenvalue pairs supplied by the E8 contact and
-orthogonality calculation in A10-N00. The first coordinate is the adjacency
+Modes.lean uses the joint eigenvalue pairs from the
+[contact and orthogonality study](../e8-mode-recovery/contact-and-orthogonality.md).
+The first coordinate is the adjacency
 for inner product one on roots of squared length two. The second is the
 adjacency for orthogonality. The proof does not construct those matrices.
 It checks the claims conditional on the given joint data. Completeness and

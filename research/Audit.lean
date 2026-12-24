@@ -23,7 +23,7 @@ run_cmd do
     -- Lake gives these libraries their own source roots. The two warp.*
     -- entries in Research instead use the outer research source root.
     let mut m := rel
-    for folder in ["fuller", "observer", "entropy", "a00-n09", "a08-n00", "gasket", "warp"] do
+    for folder in ["fuller", "observer", "entropy", "orbit-consensus", "crystal-vacancies", "gasket", "warp"] do
       if rel.getRoot == Name.mkSimple folder && rel != `warp.Frames && rel != `warp.WarpAdvance then
         m <- moduleNameOfFileName path (some (src / folder))
     if modules.contains m then throwError "Duplicate research module {m}"
