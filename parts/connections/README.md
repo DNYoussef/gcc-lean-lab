@@ -49,6 +49,7 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [When one Newton step is enough](Connections/InverseCharts.md)
 - [When a midpoint looks informative](Connections/NoiseScale.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
+- [Can both travelers leave if one owner withdraws?](Connections/OwnerOutage.md)
 - [What happens when the step is zero?](Connections/RealCharts.md)
 - [Can a refinement certify one answer?](Connections/Refinement.md)
 - [Why keep a setting that never wins?](Connections/Regret.md)
