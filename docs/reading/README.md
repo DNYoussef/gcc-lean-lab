@@ -59,3 +59,6 @@ run it from the repository root with the path beginning at
 `docs/examples/`. For example, run
 `python -I -S -B docs/examples/Rigidity/check.py`. Keep the
 [chosen rows](../examples/Orientations/minor.json) beside the four-view script.
+
+The [review record](review-record.md) says how these pages were reviewed
+and what is still open.
