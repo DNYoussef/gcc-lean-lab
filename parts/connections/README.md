@@ -35,6 +35,7 @@ This audit checks the axioms of every module in this part, and CI runs it.
 
 ## More questions with checked examples
 
+- [When two midpoint calculations agree](Connections/AffineTransfer.md)
 - [How close can a shortcut come and still be safe?](Connections/ApproximateChoice.md)
 - [Choosing a representation](Connections/Choice.md)
 - [Who can supply the bit?](Connections/CollectiveObservation.md)
@@ -44,8 +45,12 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [A bad neighbor is a forecast. When can we skip a setting?](Connections/Forecast.md)
 - [What a frontier choice guarantees](Connections/FrontierChoice.md)
 - [Which power counts toward a funding threshold?](Connections/Funding.md)
+- [One step for the slope of a hanging cable](Connections/HangingCable.md)
+- [When one Newton step is enough](Connections/InverseCharts.md)
 - [When a midpoint looks informative](Connections/NoiseScale.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
+- [What happens when the step is zero?](Connections/RealCharts.md)
+- [Can a refinement certify one answer?](Connections/Refinement.md)
 - [Why keep a setting that never wins?](Connections/Regret.md)
 - [What does one shared fact save?](Connections/RobustAgreement.md)
 - [Can two people act on a fact neither one can name?](Connections/SharedEvidence.md)
