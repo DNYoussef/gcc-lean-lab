@@ -35,6 +35,7 @@ This audit checks the axioms of every module in this part, and CI runs it.
 
 ## More questions with checked examples
 
+- [How close can a shortcut come and still be safe?](Connections/ApproximateChoice.md)
 - [Choosing a representation](Connections/Choice.md)
 - [Who can supply the bit?](Connections/CollectiveObservation.md)
 - [When does a small chart error mean a small physical error?](Connections/Conditioning.md)
@@ -45,8 +46,10 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [Which power counts toward a funding threshold?](Connections/Funding.md)
 - [When a midpoint looks informative](Connections/NoiseScale.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
+- [Why keep a setting that never wins?](Connections/Regret.md)
 - [Can two people act on a fact neither one can name?](Connections/SharedEvidence.md)
 - [What share can we promise before we know the game?](Connections/SurvivalShare.md)
+- [When priorities cannot change the answer](Connections/UniversalChoice.md)
 - [What a matched clock bounds](Connections/WarpBounds.md)
 
 ## Modules added on 2026-12-16
