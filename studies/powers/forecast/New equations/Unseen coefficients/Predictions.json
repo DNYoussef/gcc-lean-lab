@@ -1,0 +1,8322 @@
+{
+  "U001": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-3.6738702176e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000256168950627",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-3.6738702176e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-3.6738702176e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U002": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "2.73900225378e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00019098315715",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "2.73900225378e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "2.73900225378e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U003": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-9.35087225627e-06",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000652010820051",
+        "literal": 1405,
+        "reduced": 334,
+        "state": "1",
+        "steps": 26,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-9.35087225627e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-9.35087225627e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U004": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "6.30410532427e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000439568071247",
+        "literal": 1185,
+        "reduced": 289,
+        "state": "1",
+        "steps": 21,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "6.30410532427e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "6.30410532427e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U005": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-3.46550398339e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "-1",
+        "steps": 6,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.00241640141387",
+        "literal": 2461,
+        "reduced": 550,
+        "state": "1",
+        "steps": 50,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-3.46550398339e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-3.46550398339e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U006": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "1.92005601611e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "-1",
+        "steps": 5,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00133880269487",
+        "literal": 1889,
+        "reduced": 433,
+        "state": "1",
+        "steps": 37,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "1.92005601611e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "1.92005601611e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U007": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-9.4219686371e-05",
+        "literal": 989,
+        "reduced": 256,
+        "state": "-1",
+        "steps": 10,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.00656968176787",
+        "literal": 3869,
+        "reduced": 838,
+        "state": "1",
+        "steps": 82,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-9.4219686371e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "-1",
+      "steps": 10,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-9.4219686371e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "-1",
+      "steps": 10,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U008": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "4.24904191146e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "-1",
+        "steps": 7,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.0029627410419",
+        "literal": 2681,
+        "reduced": 595,
+        "state": "1",
+        "steps": 55,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "4.24904191146e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "4.24904191146e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U009": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-8.44644022167e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "-1",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.00018328775281",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-8.44644022167e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "-1",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-8.44644022167e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "-1",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U010": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "6.91961956618e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "-1",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000150155744586",
+        "literal": 833,
+        "reduced": 217,
+        "state": "1",
+        "steps": 13,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "6.91961956618e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "-1",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "6.91961956618e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "-1",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U011": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-1.51965068956e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000329764199635",
+        "literal": 1097,
+        "reduced": 271,
+        "state": "1",
+        "steps": 19,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-1.51965068956e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-1.51965068956e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U012": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "1.1944054554e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000259185983822",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "1.1944054554e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "1.1944054554e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U013": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-7.5253669551e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.00163300462926",
+        "literal": 2065,
+        "reduced": 469,
+        "state": "1",
+        "steps": 41,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-7.5253669551e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-7.5253669551e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U014": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "5.04559335337e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00109489375768",
+        "literal": 1757,
+        "reduced": 406,
+        "state": "1",
+        "steps": 34,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "5.04559335337e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "5.04559335337e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U015": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "-1.38760632405e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.00301110572319",
+        "literal": 2681,
+        "reduced": 595,
+        "state": "1",
+        "steps": 55,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-1.38760632405e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "-1.38760632405e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U016": {
+    "candidates": [
+      {
+        "chart": 21,
+        "degree": "2",
+        "lead": "8.55693920765e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00185685580806",
+        "literal": 2197,
+        "reduced": 496,
+        "state": "1",
+        "steps": 44,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "8.55693920765e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 21,
+      "degree": "2",
+      "lead": "8.55693920765e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U017": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-4.30934830166e-06",
+        "literal": 393,
+        "reduced": 127,
+        "state": "1",
+        "steps": 3,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-4.30934830166e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-4.30934830166e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U018": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "5.33853827363e-06",
+        "literal": 393,
+        "reduced": 127,
+        "state": "1",
+        "steps": 3,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "5.33853827363e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "5.33853827363e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U019": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-2.64821107917e-06",
+        "literal": 349,
+        "reduced": 118,
+        "state": "1",
+        "steps": 2,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-2.64821107917e-06",
+      "literal": 349,
+      "reduced": 118,
+      "state": "1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-2.64821107917e-06",
+      "literal": 349,
+      "reduced": 118,
+      "state": "1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U020": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "3.17390661634e-06",
+        "literal": 349,
+        "reduced": 118,
+        "state": "1",
+        "steps": 2,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "3.17390661634e-06",
+      "literal": 349,
+      "reduced": 118,
+      "state": "1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "3.17390661634e-06",
+      "literal": 349,
+      "reduced": 118,
+      "state": "1",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U021": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-3.12235819939e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-3.12235819939e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-3.12235819939e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U022": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "4.79778289559e-05",
+        "literal": 569,
+        "reduced": 163,
+        "state": "1",
+        "steps": 7,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "4.79778289559e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "4.79778289559e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U023": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-1.94643597063e-05",
+        "literal": 481,
+        "reduced": 145,
+        "state": "1",
+        "steps": 5,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-1.94643597063e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-1.94643597063e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U024": {
+    "candidates": [
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "2.79799458751e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "2.79799458751e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "2.79799458751e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U025": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "2.2857206871e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-2.74286482452e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-2.74286482452e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-2.74286482452e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U026": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "-3.7613675892e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "4.51364110704e-05",
+        "literal": 569,
+        "reduced": 163,
+        "state": "1",
+        "steps": 7,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "4.51364110704e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "4.51364110704e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U027": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "8.50138124135e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "3/2",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-1.02016574896e-05",
+        "literal": 437,
+        "reduced": 136,
+        "state": "1",
+        "steps": 4,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-1.02016574896e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-1.02016574896e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U028": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "-1.20573668531e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "1.44688402237e-05",
+        "literal": 437,
+        "reduced": 136,
+        "state": "1",
+        "steps": 4,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "1.44688402237e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "1.44688402237e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U029": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "1.48349958684e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "3/2",
+        "steps": 4,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.00017801995042",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 26,
+      "degree": "2",
+      "lead": "1.48349958684e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 26,
+      "degree": "2",
+      "lead": "1.48349958684e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U030": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "-4.08185450185e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "3/2",
+        "steps": 7,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000489822540222",
+        "literal": 1273,
+        "reduced": 307,
+        "state": "1",
+        "steps": 23,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 26,
+      "degree": "2",
+      "lead": "-4.08185450185e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "3/2",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 26,
+      "degree": "2",
+      "lead": "-4.08185450185e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "3/2",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U031": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "5.82917309302e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "3/2",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-6.99500771162e-05",
+        "literal": 657,
+        "reduced": 181,
+        "state": "1",
+        "steps": 9,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-6.99500771162e-05",
+      "literal": 657,
+      "reduced": 181,
+      "state": "1",
+      "steps": 9,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-6.99500771162e-05",
+      "literal": 657,
+      "reduced": 181,
+      "state": "1",
+      "steps": 9,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U032": {
+    "candidates": [
+      {
+        "chart": 26,
+        "degree": "2",
+        "lead": "-1.17892306176e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "3/2",
+        "steps": 4,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000141470767411",
+        "literal": 789,
+        "reduced": 208,
+        "state": "1",
+        "steps": 12,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 26,
+      "degree": "2",
+      "lead": "-1.17892306176e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 26,
+      "degree": "2",
+      "lead": "-1.17892306176e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U033": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-3.89625286113e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-5.72199600376e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-3.89625286113e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-5.72199600376e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U034": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-8.10973919253e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000102793100269",
+        "literal": 745,
+        "reduced": 199,
+        "state": "1",
+        "steps": 11,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-8.10973919253e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-8.10973919253e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U035": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-8.6738922623e-08",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-1.86617826561e-05",
+        "literal": 481,
+        "reduced": 145,
+        "state": "1",
+        "steps": 5,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-1.86617826561e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-1.86617826561e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U036": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-1.41320223757e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "2.75717830066e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "2.75717830066e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "2.75717830066e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U037": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-4.65082107983e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000360433183245",
+        "literal": 1097,
+        "reduced": 271,
+        "state": "1",
+        "steps": 19,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-4.65082107983e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-4.65082107983e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U038": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-2.09257678092e-05",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00119416613829",
+        "literal": 1801,
+        "reduced": 415,
+        "state": "1",
+        "steps": 35,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-2.09257678092e-05",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-2.09257678092e-05",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U039": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-1.12554114335e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000125970413695",
+        "literal": 789,
+        "reduced": 208,
+        "state": "1",
+        "steps": 12,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-1.12554114335e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-1.12554114335e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U040": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "3",
+        "lead": "-3.02048793299e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000277065818653",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-3.02048793299e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "3",
+      "lead": "-3.02048793299e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U041": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "4.96805991547e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-9.93611983095e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "4.96805991547e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-9.93611983095e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U042": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "-9.79179759101e-06",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00019583595182",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "-9.79179759101e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "-9.79179759101e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U043": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "1.42398499283e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-2.84796998566e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-2.84796998566e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "-2.84796998566e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U044": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "-2.18720412399e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "4.37440824797e-05",
+        "literal": 569,
+        "reduced": 163,
+        "state": "1",
+        "steps": 7,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "4.37440824797e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 25,
+      "degree": "2",
+      "lead": "4.37440824797e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U045": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "3.03765322973e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "2",
+        "steps": 6,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000607530645945",
+        "literal": 1361,
+        "reduced": 325,
+        "state": "1",
+        "steps": 25,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "3.03765322973e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "2",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "3.03765322973e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "2",
+      "steps": 6,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U046": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "-0.000122997157037",
+        "literal": 1077,
+        "reduced": 274,
+        "state": "2",
+        "steps": 12,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.00245994314074",
+        "literal": 2461,
+        "reduced": 550,
+        "state": "1",
+        "steps": 50,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "-0.000122997157037",
+      "literal": 1077,
+      "reduced": 274,
+      "state": "2",
+      "steps": 12,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "-0.000122997157037",
+      "literal": 1077,
+      "reduced": 274,
+      "state": "2",
+      "steps": 12,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U047": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "9.47392485321e-06",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "-0.000189478497064",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "9.47392485321e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "9.47392485321e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U048": {
+    "candidates": [
+      {
+        "chart": 27,
+        "degree": "2",
+        "lead": "-2.25782558258e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "2",
+        "steps": 5,
+        "time": "-1/2"
+      },
+      {
+        "chart": 25,
+        "degree": "2",
+        "lead": "0.000451565116517",
+        "literal": 1229,
+        "reduced": 298,
+        "state": "1",
+        "steps": 22,
+        "time": "-1/2"
+      }
+    ],
+    "literal": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "-2.25782558258e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "reduced": {
+      "chart": 27,
+      "degree": "2",
+      "lead": "-2.25782558258e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "-1/2"
+    },
+    "status": "ok"
+  },
+  "U049": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-6.99577852693e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000487796557287",
+        "literal": 1273,
+        "reduced": 307,
+        "state": "1",
+        "steps": 23,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-6.99577852693e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-6.99577852693e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U050": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "4.88092258418e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000340333420188",
+        "literal": 1097,
+        "reduced": 271,
+        "state": "1",
+        "steps": 19,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "4.88092258418e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "4.88092258418e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U051": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-1.80518915772e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "-1",
+        "steps": 5,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.00125870916725",
+        "literal": 1845,
+        "reduced": 424,
+        "state": "1",
+        "steps": 36,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-1.80518915772e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-1.80518915772e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U052": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "1.11293565461e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000776019679171",
+        "literal": 1493,
+        "reduced": 352,
+        "state": "1",
+        "steps": 28,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "1.11293565461e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "1.11293565461e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U053": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-6.88797254393e-05",
+        "literal": 945,
+        "reduced": 247,
+        "state": "-1",
+        "steps": 9,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.00480279540108",
+        "literal": 3341,
+        "reduced": 730,
+        "state": "1",
+        "steps": 70,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-6.88797254393e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "-1",
+      "steps": 9,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-6.88797254393e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "-1",
+      "steps": 9,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U054": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "3.33310576765e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "-1",
+        "steps": 6,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.0023240837489",
+        "literal": 2417,
+        "reduced": 541,
+        "state": "1",
+        "steps": 49,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "3.33310576765e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "3.33310576765e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U055": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-0.000193811670572",
+        "literal": 1165,
+        "reduced": 292,
+        "state": "-1",
+        "steps": 14,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.0135139592117",
+        "literal": 5409,
+        "reduced": 1153,
+        "state": "1",
+        "steps": 117,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-0.000193811670572",
+      "literal": 1165,
+      "reduced": 292,
+      "state": "-1",
+      "steps": 14,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-0.000193811670572",
+      "literal": 1165,
+      "reduced": 292,
+      "state": "-1",
+      "steps": 14,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U056": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "7.26016197378e-05",
+        "literal": 945,
+        "reduced": 247,
+        "state": "-1",
+        "steps": 9,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.0050623129399",
+        "literal": 3429,
+        "reduced": 748,
+        "state": "1",
+        "steps": 72,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "7.26016197378e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "-1",
+      "steps": 9,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "7.26016197378e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "-1",
+      "steps": 9,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U057": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-1.58892499896e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000344796724774",
+        "literal": 1097,
+        "reduced": 271,
+        "state": "1",
+        "steps": 19,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-1.58892499896e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-1.58892499896e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U058": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "1.24453449168e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000270063984694",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "1.24453449168e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "1.24453449168e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U059": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-2.87383288852e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000623621736809",
+        "literal": 1361,
+        "reduced": 325,
+        "state": "1",
+        "steps": 25,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-2.87383288852e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-2.87383288852e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U060": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "2.13936787438e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000464242828741",
+        "literal": 1229,
+        "reduced": 298,
+        "state": "1",
+        "steps": 22,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "2.13936787438e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "2.13936787438e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U061": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-1.4538970351e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.00315495656616",
+        "literal": 2769,
+        "reduced": 613,
+        "state": "1",
+        "steps": 57,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-1.4538970351e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-1.4538970351e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U062": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "8.90314168924e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.00193198174656",
+        "literal": 2197,
+        "reduced": 496,
+        "state": "1",
+        "steps": 44,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "8.90314168924e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "8.90314168924e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U063": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "-2.71337415556e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "-1",
+        "steps": 6,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.00588802191756",
+        "literal": 3649,
+        "reduced": 793,
+        "state": "1",
+        "steps": 77,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-2.71337415556e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "-2.71337415556e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U064": {
+    "candidates": [
+      {
+        "chart": 41,
+        "degree": "2",
+        "lead": "1.49881008117e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.00325241787613",
+        "literal": 2813,
+        "reduced": 622,
+        "state": "1",
+        "steps": 58,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "1.49881008117e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 41,
+      "degree": "2",
+      "lead": "1.49881008117e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U065": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-7.73914386331e-06",
+        "literal": 393,
+        "reduced": 127,
+        "state": "1",
+        "steps": 3,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-7.73914386331e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-7.73914386331e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U066": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "1.00614802577e-05",
+        "literal": 437,
+        "reduced": 136,
+        "state": "1",
+        "steps": 4,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "1.00614802577e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "1.00614802577e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U067": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-4.77179108664e-06",
+        "literal": 393,
+        "reduced": 127,
+        "state": "1",
+        "steps": 3,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-4.77179108664e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-4.77179108664e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U068": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "5.9570354357e-06",
+        "literal": 393,
+        "reduced": 127,
+        "state": "1",
+        "steps": 3,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "5.9570354357e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "5.9570354357e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U069": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-5.49485287681e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-5.49485287681e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-5.49485287681e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U070": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "9.30858336945e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "9.30858336945e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "9.30858336945e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U071": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-3.44611206819e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-3.44611206819e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-3.44611206819e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U072": {
+    "candidates": [
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "5.37803166987e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "5.37803166987e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "5.37803166987e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U073": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "3.99856551318e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-4.79827861582e-05",
+        "literal": 569,
+        "reduced": 163,
+        "state": "1",
+        "steps": 7,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-4.79827861582e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-4.79827861582e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U074": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "-7.37113398633e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "3/2",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "8.8453607836e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "-7.37113398633e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "3/2",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "8.8453607836e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U075": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "1.50701796493e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-1.80842155792e-05",
+        "literal": 481,
+        "reduced": 145,
+        "state": "1",
+        "steps": 5,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-1.80842155792e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-1.80842155792e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U076": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "-2.31327199514e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "2.77592639417e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "2.77592639417e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "2.77592639417e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U077": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "2.49747493743e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "3/2",
+        "steps": 5,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000299696992491",
+        "literal": 1053,
+        "reduced": 262,
+        "state": "1",
+        "steps": 18,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "2.49747493743e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "2.49747493743e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U078": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "-8.74576615566e-05",
+        "literal": 989,
+        "reduced": 256,
+        "state": "3/2",
+        "steps": 10,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.00104949193868",
+        "literal": 1713,
+        "reduced": 397,
+        "state": "1",
+        "steps": 33,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "-8.74576615566e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "3/2",
+      "steps": 10,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "-8.74576615566e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "3/2",
+      "steps": 10,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U079": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "1.00286940841e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "3/2",
+        "steps": 4,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000120344329009",
+        "literal": 745,
+        "reduced": 199,
+        "state": "1",
+        "steps": 11,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "1.00286940841e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-0.000120344329009",
+      "literal": 745,
+      "reduced": 199,
+      "state": "1",
+      "steps": 11,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U080": {
+    "candidates": [
+      {
+        "chart": 46,
+        "degree": "2",
+        "lead": "-2.38689769545e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "3/2",
+        "steps": 5,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000286427723453",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "-2.38689769545e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 46,
+      "degree": "2",
+      "lead": "-2.38689769545e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U081": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-8.17977846676e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-9.93684478829e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-8.17977846676e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-8.17977846676e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U082": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-2.01498252259e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000204159539578",
+        "literal": 921,
+        "reduced": 235,
+        "state": "1",
+        "steps": 15,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-2.01498252259e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-2.01498252259e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U083": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-1.85865058457e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-3.29575700871e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-3.29575700871e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-3.29575700871e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U084": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-3.3830457028e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "5.31979428037e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-3.3830457028e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "5.31979428037e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U085": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-9.28053418128e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000599869656981",
+        "literal": 1361,
+        "reduced": 325,
+        "state": "1",
+        "steps": 25,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-9.28053418128e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-9.28053418128e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U086": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-6.05220262086e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.0026618951294",
+        "literal": 2549,
+        "reduced": 568,
+        "state": "1",
+        "steps": 52,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-6.05220262086e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-6.05220262086e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U087": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-2.31886677609e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000215368295291",
+        "literal": 921,
+        "reduced": 235,
+        "state": "1",
+        "steps": 15,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-2.31886677609e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-2.31886677609e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U088": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "3",
+        "lead": "-7.84021855821e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000569110461939",
+        "literal": 1317,
+        "reduced": 316,
+        "state": "1",
+        "steps": 24,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-7.84021855821e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "3",
+      "lead": "-7.84021855821e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U089": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "8.56420156083e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000171284031217",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "8.56420156083e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "8.56420156083e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U090": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "-1.97399192417e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "2",
+        "steps": 5,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000394798384833",
+        "literal": 1141,
+        "reduced": 280,
+        "state": "1",
+        "steps": 20,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-1.97399192417e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-1.97399192417e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U091": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "2.50607574787e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-5.01215149574e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-5.01215149574e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "-5.01215149574e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U092": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "-4.24333595141e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "8.48667190283e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-4.24333595141e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 45,
+      "degree": "2",
+      "lead": "8.48667190283e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U093": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "4.99934621769e-05",
+        "literal": 901,
+        "reduced": 238,
+        "state": "2",
+        "steps": 8,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000999869243538",
+        "literal": 1669,
+        "reduced": 388,
+        "state": "1",
+        "steps": 32,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "4.99934621769e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "2",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "4.99934621769e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "2",
+      "steps": 8,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U094": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "-0.000287684656166",
+        "literal": 1297,
+        "reduced": 319,
+        "state": "2",
+        "steps": 17,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.00575369312331",
+        "literal": 3605,
+        "reduced": 784,
+        "state": "1",
+        "steps": 76,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-0.000287684656166",
+      "literal": 1297,
+      "reduced": 319,
+      "state": "2",
+      "steps": 17,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-0.000287684656166",
+      "literal": 1297,
+      "reduced": 319,
+      "state": "2",
+      "steps": 17,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U095": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "1.61046042369e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "2",
+        "steps": 5,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "-0.000322092084738",
+        "literal": 1053,
+        "reduced": 262,
+        "state": "1",
+        "steps": 18,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "1.61046042369e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "1.61046042369e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U096": {
+    "candidates": [
+      {
+        "chart": 47,
+        "degree": "2",
+        "lead": "-4.70535210069e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "2",
+        "steps": 7,
+        "time": "1/2"
+      },
+      {
+        "chart": 45,
+        "degree": "2",
+        "lead": "0.000941070420139",
+        "literal": 1625,
+        "reduced": 379,
+        "state": "1",
+        "steps": 31,
+        "time": "1/2"
+      }
+    ],
+    "literal": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-4.70535210069e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "2",
+      "steps": 7,
+      "time": "1/2"
+    },
+    "reduced": {
+      "chart": 47,
+      "degree": "2",
+      "lead": "-4.70535210069e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "2",
+      "steps": 7,
+      "time": "1/2"
+    },
+    "status": "ok"
+  },
+  "U097": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-1.40508348511e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.000979726393705",
+        "literal": 1669,
+        "reduced": 388,
+        "state": "1",
+        "steps": 32,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-1.40508348511e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-1.40508348511e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U098": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "8.98081137396e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000626207483985",
+        "literal": 1405,
+        "reduced": 334,
+        "state": "1",
+        "steps": 26,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "8.98081137396e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "8.98081137396e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U099": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-3.69519110107e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "-1",
+        "steps": 7,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00257655597684",
+        "literal": 2505,
+        "reduced": 559,
+        "state": "1",
+        "steps": 51,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-3.69519110107e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-3.69519110107e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U100": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "2.02369830571e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "-1",
+        "steps": 5,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.0014110696368",
+        "literal": 1933,
+        "reduced": 442,
+        "state": "1",
+        "steps": 38,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "2.02369830571e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "2.02369830571e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U101": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-0.000146953826701",
+        "literal": 1121,
+        "reduced": 283,
+        "state": "-1",
+        "steps": 13,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.0102466895527",
+        "literal": 4749,
+        "reduced": 1018,
+        "state": "1",
+        "steps": 102,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-0.000146953826701",
+      "literal": 1121,
+      "reduced": 283,
+      "state": "-1",
+      "steps": 13,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-0.000146953826701",
+      "literal": 1121,
+      "reduced": 283,
+      "state": "-1",
+      "steps": 13,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U102": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "5.93491184994e-05",
+        "literal": 901,
+        "reduced": 238,
+        "state": "-1",
+        "steps": 8,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00413825217173",
+        "literal": 3121,
+        "reduced": 685,
+        "state": "1",
+        "steps": 65,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "5.93491184994e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "-1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "5.93491184994e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "-1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U103": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-0.000435004177569",
+        "literal": 1473,
+        "reduced": 355,
+        "state": "-1",
+        "steps": 21,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.0303316549269",
+        "literal": 7961,
+        "reduced": 1675,
+        "state": "1",
+        "steps": 175,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-0.000435004177569",
+      "literal": 1473,
+      "reduced": 355,
+      "state": "-1",
+      "steps": 21,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-0.000435004177569",
+      "literal": 1473,
+      "reduced": 355,
+      "state": "-1",
+      "steps": 21,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U104": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "0.000126792551782",
+        "literal": 1077,
+        "reduced": 274,
+        "state": "-1",
+        "steps": 12,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00884089883787",
+        "literal": 4441,
+        "reduced": 955,
+        "state": "1",
+        "steps": 95,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "0.000126792551782",
+      "literal": 1077,
+      "reduced": 274,
+      "state": "-1",
+      "steps": 12,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "0.000126792551782",
+      "literal": 1077,
+      "reduced": 274,
+      "state": "-1",
+      "steps": 12,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U105": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-3.13883403279e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.000681126985115",
+        "literal": 1449,
+        "reduced": 343,
+        "state": "1",
+        "steps": 27,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-3.13883403279e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-3.13883403279e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U106": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "2.31713891252e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000502819144017",
+        "literal": 1273,
+        "reduced": 307,
+        "state": "1",
+        "steps": 23,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "2.31713891252e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "2.31713891252e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U107": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-5.71785076117e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00124077361517",
+        "literal": 1845,
+        "reduced": 424,
+        "state": "1",
+        "steps": 36,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-5.71785076117e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-5.71785076117e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U108": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "3.96218694378e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.0008597945668",
+        "literal": 1581,
+        "reduced": 370,
+        "state": "1",
+        "steps": 30,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "3.96218694378e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "3.96218694378e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U109": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-2.97931297015e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "-1",
+        "steps": 6,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00646510914522",
+        "literal": 3825,
+        "reduced": 829,
+        "state": "1",
+        "steps": 81,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-2.97931297015e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-2.97931297015e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U110": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "1.61788602106e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "-1",
+        "steps": 5,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.0035108126657",
+        "literal": 2901,
+        "reduced": 640,
+        "state": "1",
+        "steps": 60,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "1.61788602106e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "1.61788602106e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U111": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "-5.65538164777e-05",
+        "literal": 901,
+        "reduced": 238,
+        "state": "-1",
+        "steps": 8,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.0122721781757",
+        "literal": 5145,
+        "reduced": 1099,
+        "state": "1",
+        "steps": 111,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-5.65538164777e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "-1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "-5.65538164777e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "-1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U112": {
+    "candidates": [
+      {
+        "chart": 61,
+        "degree": "2",
+        "lead": "2.69861699298e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "-1",
+        "steps": 6,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00585599887477",
+        "literal": 3649,
+        "reduced": 793,
+        "state": "1",
+        "steps": 77,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "2.69861699298e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 61,
+      "degree": "2",
+      "lead": "2.69861699298e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U113": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-1.4381763378e-05",
+        "literal": 437,
+        "reduced": 136,
+        "state": "1",
+        "steps": 4,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-1.4381763378e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-1.4381763378e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U114": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "1.99261819124e-05",
+        "literal": 481,
+        "reduced": 145,
+        "state": "1",
+        "steps": 5,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "1.99261819124e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "1.99261819124e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U115": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-8.90554971435e-06",
+        "literal": 393,
+        "reduced": 127,
+        "state": "1",
+        "steps": 3,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-8.90554971435e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-8.90554971435e-06",
+      "literal": 393,
+      "reduced": 127,
+      "state": "1",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U116": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "1.17314613921e-05",
+        "literal": 437,
+        "reduced": 136,
+        "state": "1",
+        "steps": 4,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "1.17314613921e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "1.17314613921e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U117": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-9.95193275e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-9.95193275e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-9.95193275e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U118": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000191884035489",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "0.000191884035489",
+      "literal": 877,
+      "reduced": 226,
+      "state": "1",
+      "steps": 14,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "0.000191884035489",
+      "literal": 877,
+      "reduced": 226,
+      "state": "1",
+      "steps": 14,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U119": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-6.28884392217e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-6.28884392217e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-6.28884392217e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U120": {
+    "candidates": [
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000109421053568",
+        "literal": 745,
+        "reduced": 199,
+        "state": "1",
+        "steps": 11,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "0.000109421053568",
+      "literal": 745,
+      "reduced": 199,
+      "state": "1",
+      "steps": 11,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "0.000109421053568",
+      "literal": 745,
+      "reduced": 199,
+      "state": "1",
+      "steps": 11,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U121": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "7.18815133855e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "3/2",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-8.62578160626e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "7.18815133855e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "3/2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-8.62578160626e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U122": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "-1.54108959787e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "3/2",
+        "steps": 4,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000184930751744",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "-1.54108959787e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "-1.54108959787e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U123": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "2.75449109825e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-3.30538931791e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-3.30538931791e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-3.30538931791e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U124": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "-4.69452444202e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "3/2",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "5.63342933042e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "5.63342933042e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "5.63342933042e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U125": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "4.28449628082e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "3/2",
+        "steps": 7,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.000514139553698",
+        "literal": 1273,
+        "reduced": 307,
+        "state": "1",
+        "steps": 23,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "4.28449628082e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "3/2",
+      "steps": 7,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "4.28449628082e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "3/2",
+      "steps": 7,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U126": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "-0.000209082629153",
+        "literal": 1209,
+        "reduced": 301,
+        "state": "3/2",
+        "steps": 15,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00250899154983",
+        "literal": 2505,
+        "reduced": 559,
+        "state": "1",
+        "steps": 51,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "-0.000209082629153",
+      "literal": 1209,
+      "reduced": 301,
+      "state": "3/2",
+      "steps": 15,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "-0.000209082629153",
+      "literal": 1209,
+      "reduced": 301,
+      "state": "3/2",
+      "steps": 15,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U127": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "1.76612870643e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "3/2",
+        "steps": 5,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.000211935444772",
+        "literal": 921,
+        "reduced": 235,
+        "state": "1",
+        "steps": 15,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "1.76612870643e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "1.76612870643e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U128": {
+    "candidates": [
+      {
+        "chart": 66,
+        "degree": "2",
+        "lead": "-5.23185529862e-05",
+        "literal": 901,
+        "reduced": 238,
+        "state": "3/2",
+        "steps": 8,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000627822635835",
+        "literal": 1405,
+        "reduced": 334,
+        "state": "1",
+        "steps": 26,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "-5.23185529862e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "3/2",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 66,
+      "degree": "2",
+      "lead": "-5.23185529862e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "3/2",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U129": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-1.77993375595e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.000177018368494",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-1.77993375595e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-1.77993375595e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U130": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-5.49346904371e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.000435108691244",
+        "literal": 1185,
+        "reduced": 289,
+        "state": "1",
+        "steps": 21,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-5.49346904371e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-5.49346904371e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U131": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-4.1483514071e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-5.99551498479e-05",
+        "literal": 613,
+        "reduced": 172,
+        "state": "1",
+        "steps": 8,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-4.1483514071e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-5.99551498479e-05",
+      "literal": 613,
+      "reduced": 172,
+      "state": "1",
+      "steps": 8,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U132": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-8.74563378338e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00010881113275",
+        "literal": 745,
+        "reduced": 199,
+        "state": "1",
+        "steps": 11,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-8.74563378338e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-8.74563378338e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U133": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-1.90064647463e-05",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00101519366646",
+        "literal": 1669,
+        "reduced": 388,
+        "state": "1",
+        "steps": 32,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-1.90064647463e-05",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-1.90064647463e-05",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U134": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-0.000209602166316",
+        "literal": 813,
+        "reduced": 220,
+        "state": "2",
+        "steps": 6,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00678794512671",
+        "literal": 3913,
+        "reduced": 847,
+        "state": "1",
+        "steps": 83,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-0.000209602166316",
+      "literal": 813,
+      "reduced": 220,
+      "state": "2",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-0.000209602166316",
+      "literal": 813,
+      "reduced": 220,
+      "state": "2",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U135": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-4.93180539614e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.000376393496944",
+        "literal": 1141,
+        "reduced": 280,
+        "state": "1",
+        "steps": 20,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-4.93180539614e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-4.93180539614e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U136": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "3",
+        "lead": "-2.28124659644e-05",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00127458438186",
+        "literal": 1845,
+        "reduced": 424,
+        "state": "1",
+        "steps": 36,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-2.28124659644e-05",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "3",
+      "lead": "-2.28124659644e-05",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U137": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "1.51189000475e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00030237800095",
+        "literal": 1053,
+        "reduced": 262,
+        "state": "1",
+        "steps": 18,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "1.51189000475e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "1.51189000475e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U138": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "-4.2994772647e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "2",
+        "steps": 7,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00085989545294",
+        "literal": 1581,
+        "reduced": 370,
+        "state": "1",
+        "steps": 30,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-4.2994772647e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "2",
+      "steps": 7,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-4.2994772647e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "2",
+      "steps": 7,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U139": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "4.53904937363e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-9.07809874725e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "4.53904937363e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 65,
+      "degree": "2",
+      "lead": "-9.07809874725e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U140": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "-8.74636722048e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00017492734441",
+        "literal": 877,
+        "reduced": 226,
+        "state": "1",
+        "steps": 14,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-8.74636722048e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-8.74636722048e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U141": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "8.35058304521e-05",
+        "literal": 989,
+        "reduced": 256,
+        "state": "2",
+        "steps": 10,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00167011660904",
+        "literal": 2065,
+        "reduced": 469,
+        "state": "1",
+        "steps": 41,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "8.35058304521e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "2",
+      "steps": 10,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "8.35058304521e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "2",
+      "steps": 10,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U142": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "-0.000797271664699",
+        "literal": 1825,
+        "reduced": 427,
+        "state": "2",
+        "steps": 29,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.015945433294",
+        "literal": 5849,
+        "reduced": 1243,
+        "state": "1",
+        "steps": 127,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-0.000797271664699",
+      "literal": 1825,
+      "reduced": 427,
+      "state": "2",
+      "steps": 29,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-0.000797271664699",
+      "literal": 1825,
+      "reduced": 427,
+      "state": "2",
+      "steps": 29,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U143": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "2.7950807702e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "2",
+        "steps": 6,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "-0.00055901615404",
+        "literal": 1317,
+        "reduced": 316,
+        "state": "1",
+        "steps": 24,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "2.7950807702e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "2",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "2.7950807702e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "2",
+      "steps": 6,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U144": {
+    "candidates": [
+      {
+        "chart": 67,
+        "degree": "2",
+        "lead": "-0.000107725825698",
+        "literal": 1033,
+        "reduced": 265,
+        "state": "2",
+        "steps": 11,
+        "time": "3/2"
+      },
+      {
+        "chart": 65,
+        "degree": "2",
+        "lead": "0.00215451651396",
+        "literal": 2329,
+        "reduced": 523,
+        "state": "1",
+        "steps": 47,
+        "time": "3/2"
+      }
+    ],
+    "literal": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-0.000107725825698",
+      "literal": 1033,
+      "reduced": 265,
+      "state": "2",
+      "steps": 11,
+      "time": "3/2"
+    },
+    "reduced": {
+      "chart": 67,
+      "degree": "2",
+      "lead": "-0.000107725825698",
+      "literal": 1033,
+      "reduced": 265,
+      "state": "2",
+      "steps": 11,
+      "time": "3/2"
+    },
+    "status": "ok"
+  },
+  "U145": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-2.03431525614e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "-1",
+        "steps": 5,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00141847254678",
+        "literal": 1933,
+        "reduced": 442,
+        "state": "1",
+        "steps": 38,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-2.03431525614e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-2.03431525614e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U146": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "1.23165732056e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "-1",
+        "steps": 4,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00085880105897",
+        "literal": 1581,
+        "reduced": 370,
+        "state": "1",
+        "steps": 30,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "1.23165732056e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "1.23165732056e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "-1",
+      "steps": 4,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U147": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-5.41603265811e-05",
+        "literal": 901,
+        "reduced": 238,
+        "state": "-1",
+        "steps": 8,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00377645186252",
+        "literal": 2989,
+        "reduced": 658,
+        "state": "1",
+        "steps": 62,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-5.41603265811e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "-1",
+      "steps": 8,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-5.41603265811e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "-1",
+      "steps": 8,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U148": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "2.75592069269e-05",
+        "literal": 813,
+        "reduced": 220,
+        "state": "-1",
+        "steps": 6,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00192162833754",
+        "literal": 2197,
+        "reduced": 496,
+        "state": "1",
+        "steps": 44,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "2.75592069269e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "2.75592069269e-05",
+      "literal": 813,
+      "reduced": 220,
+      "state": "-1",
+      "steps": 6,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U149": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-0.000221376485802",
+        "literal": 1209,
+        "reduced": 301,
+        "state": "-1",
+        "steps": 15,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.0154359786009",
+        "literal": 5761,
+        "reduced": 1225,
+        "state": "1",
+        "steps": 125,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-0.000221376485802",
+      "literal": 1209,
+      "reduced": 301,
+      "state": "-1",
+      "steps": 15,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-0.000221376485802",
+      "literal": 1209,
+      "reduced": 301,
+      "state": "-1",
+      "steps": 15,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U150": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "7.98345965854e-05",
+        "literal": 945,
+        "reduced": 247,
+        "state": "-1",
+        "steps": 9,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00556664868918",
+        "literal": 3561,
+        "reduced": 775,
+        "state": "1",
+        "steps": 75,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "7.98345965854e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "-1",
+      "steps": 9,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "7.98345965854e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "-1",
+      "steps": 9,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U151": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-0.000678588089914",
+        "literal": 1737,
+        "reduced": 409,
+        "state": "-1",
+        "steps": 27,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.0473160968149",
+        "literal": 9853,
+        "reduced": 2062,
+        "state": "1",
+        "steps": 218,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-0.000678588089914",
+      "literal": 1737,
+      "reduced": 409,
+      "state": "-1",
+      "steps": 27,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-0.000678588089914",
+      "literal": 1737,
+      "reduced": 409,
+      "state": "-1",
+      "steps": 27,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U152": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "0.000168659612454",
+        "literal": 1121,
+        "reduced": 283,
+        "state": "-1",
+        "steps": 13,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.0117601747957",
+        "literal": 5057,
+        "reduced": 1081,
+        "state": "1",
+        "steps": 109,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "0.000168659612454",
+      "literal": 1121,
+      "reduced": 283,
+      "state": "-1",
+      "steps": 13,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "0.000168659612454",
+      "literal": 1121,
+      "reduced": 283,
+      "state": "-1",
+      "steps": 13,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U153": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-4.49676310563e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000975797593922",
+        "literal": 1669,
+        "reduced": 388,
+        "state": "1",
+        "steps": 32,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-4.49676310563e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-4.49676310563e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U154": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "3.2004042876e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "-1",
+        "steps": 2,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000694487730408",
+        "literal": 1449,
+        "reduced": 343,
+        "state": "1",
+        "steps": 27,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "3.2004042876e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "3.2004042876e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "-1",
+      "steps": 2,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U155": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-8.22876104089e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00178564114587",
+        "literal": 2153,
+        "reduced": 487,
+        "state": "1",
+        "steps": 43,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-8.22876104089e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-8.22876104089e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U156": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "5.45515313459e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "-1",
+        "steps": 3,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00118376823021",
+        "literal": 1801,
+        "reduced": 415,
+        "state": "1",
+        "steps": 35,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "5.45515313459e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "5.45515313459e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "-1",
+      "steps": 3,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U157": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-4.36983984066e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "-1",
+        "steps": 7,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00948255245422",
+        "literal": 4573,
+        "reduced": 982,
+        "state": "1",
+        "steps": 98,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-4.36983984066e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-4.36983984066e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U158": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "2.20246276118e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "-1",
+        "steps": 5,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00477934419177",
+        "literal": 3341,
+        "reduced": 730,
+        "state": "1",
+        "steps": 70,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "2.20246276118e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "2.20246276118e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "-1",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U159": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "-8.38779156963e-05",
+        "literal": 989,
+        "reduced": 256,
+        "state": "-1",
+        "steps": 10,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.0182015077061",
+        "literal": 6201,
+        "reduced": 1315,
+        "state": "1",
+        "steps": 135,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-8.38779156963e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "-1",
+      "steps": 10,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "-8.38779156963e-05",
+      "literal": 989,
+      "reduced": 256,
+      "state": "-1",
+      "steps": 10,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U160": {
+    "candidates": [
+      {
+        "chart": 71,
+        "degree": "2",
+        "lead": "3.65375916747e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "-1",
+        "steps": 7,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.0079286573934",
+        "literal": 4221,
+        "reduced": 910,
+        "state": "1",
+        "steps": 90,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "3.65375916747e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 71,
+      "degree": "2",
+      "lead": "3.65375916747e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "-1",
+      "steps": 7,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U161": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-1.98411785572e-05",
+        "literal": 481,
+        "reduced": 145,
+        "state": "1",
+        "steps": 5,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-1.98411785572e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-1.98411785572e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U162": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "2.85923787635e-05",
+        "literal": 525,
+        "reduced": 154,
+        "state": "1",
+        "steps": 6,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "2.85923787635e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "2.85923787635e-05",
+      "literal": 525,
+      "reduced": 154,
+      "state": "1",
+      "steps": 6,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U163": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-1.23179222603e-05",
+        "literal": 437,
+        "reduced": 136,
+        "state": "1",
+        "steps": 4,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-1.23179222603e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-1.23179222603e-05",
+      "literal": 437,
+      "reduced": 136,
+      "state": "1",
+      "steps": 4,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U164": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "1.67739603711e-05",
+        "literal": 481,
+        "reduced": 145,
+        "state": "1",
+        "steps": 5,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "1.67739603711e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "1.67739603711e-05",
+      "literal": 481,
+      "reduced": 145,
+      "state": "1",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U165": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000135210390565",
+        "literal": 789,
+        "reduced": 208,
+        "state": "1",
+        "steps": 12,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-0.000135210390565",
+      "literal": 789,
+      "reduced": 208,
+      "state": "1",
+      "steps": 12,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-0.000135210390565",
+      "literal": 789,
+      "reduced": 208,
+      "state": "1",
+      "steps": 12,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U166": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000282532801544",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "0.000282532801544",
+      "literal": 1009,
+      "reduced": 253,
+      "state": "1",
+      "steps": 17,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "0.000282532801544",
+      "literal": 1009,
+      "reduced": 253,
+      "state": "1",
+      "steps": 17,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U167": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-8.58260613628e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-8.58260613628e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-8.58260613628e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U168": {
+    "candidates": [
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000159747080666",
+        "literal": 833,
+        "reduced": 217,
+        "state": "1",
+        "steps": 13,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "0.000159747080666",
+      "literal": 833,
+      "reduced": 217,
+      "state": "1",
+      "steps": 13,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "0.000159747080666",
+      "literal": 833,
+      "reduced": 217,
+      "state": "1",
+      "steps": 13,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U169": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "9.72335384456e-06",
+        "literal": 725,
+        "reduced": 202,
+        "state": "3/2",
+        "steps": 4,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000116680246135",
+        "literal": 745,
+        "reduced": 199,
+        "state": "1",
+        "steps": 11,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "9.72335384456e-06",
+      "literal": 725,
+      "reduced": 202,
+      "state": "3/2",
+      "steps": 4,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-0.000116680246135",
+      "literal": 745,
+      "reduced": 199,
+      "state": "1",
+      "steps": 11,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U170": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "-2.29034649472e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "3/2",
+        "steps": 5,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000274841579366",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-2.29034649472e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-2.29034649472e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U171": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "3.76265379666e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "3/2",
+        "steps": 2,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-4.51518455599e-05",
+        "literal": 569,
+        "reduced": 163,
+        "state": "1",
+        "steps": 7,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-4.51518455599e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "-4.51518455599e-05",
+      "literal": 569,
+      "reduced": 163,
+      "state": "1",
+      "steps": 7,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U172": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "-6.84232387309e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "3/2",
+        "steps": 3,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "8.2107886477e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-6.84232387309e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "3/2",
+      "steps": 3,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 75,
+      "degree": "2",
+      "lead": "8.2107886477e-05",
+      "literal": 701,
+      "reduced": 190,
+      "state": "1",
+      "steps": 10,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U173": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "5.64168476183e-05",
+        "literal": 901,
+        "reduced": 238,
+        "state": "3/2",
+        "steps": 8,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000677002171419",
+        "literal": 1449,
+        "reduced": 343,
+        "state": "1",
+        "steps": 27,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "5.64168476183e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "3/2",
+      "steps": 8,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "5.64168476183e-05",
+      "literal": 901,
+      "reduced": 238,
+      "state": "3/2",
+      "steps": 8,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U174": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "-0.000341379932506",
+        "literal": 1385,
+        "reduced": 337,
+        "state": "3/2",
+        "steps": 19,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00409655919007",
+        "literal": 3121,
+        "reduced": 685,
+        "state": "1",
+        "steps": 65,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-0.000341379932506",
+      "literal": 1385,
+      "reduced": 337,
+      "state": "3/2",
+      "steps": 19,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-0.000341379932506",
+      "literal": 1385,
+      "reduced": 337,
+      "state": "3/2",
+      "steps": 19,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U175": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "2.3606221705e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "3/2",
+        "steps": 5,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00028327466046",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "2.3606221705e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "2.3606221705e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "3/2",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U176": {
+    "candidates": [
+      {
+        "chart": 76,
+        "degree": "2",
+        "lead": "-8.02791092143e-05",
+        "literal": 945,
+        "reduced": 247,
+        "state": "3/2",
+        "steps": 9,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000963349310572",
+        "literal": 1669,
+        "reduced": 388,
+        "state": "1",
+        "steps": 32,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-8.02791092143e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "3/2",
+      "steps": 9,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 76,
+      "degree": "2",
+      "lead": "-8.02791092143e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "3/2",
+      "steps": 9,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U177": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-2.6564960493e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000238184922867",
+        "literal": 965,
+        "reduced": 244,
+        "state": "1",
+        "steps": 16,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-2.6564960493e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-2.6564960493e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U178": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-9.4447751752e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00065499436461",
+        "literal": 1405,
+        "reduced": 334,
+        "state": "1",
+        "steps": 26,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-9.4447751752e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-9.4447751752e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U179": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-6.28361521595e-07",
+        "literal": 593,
+        "reduced": 175,
+        "state": "2",
+        "steps": 1,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-8.1670112324e-05",
+        "literal": 701,
+        "reduced": 190,
+        "state": "1",
+        "steps": 10,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-6.28361521595e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-6.28361521595e-07",
+      "literal": 593,
+      "reduced": 175,
+      "state": "2",
+      "steps": 1,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U180": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-1.45130443896e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000159403999786",
+        "literal": 833,
+        "reduced": 217,
+        "state": "1",
+        "steps": 13,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-1.45130443896e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-1.45130443896e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U181": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-2.74108894968e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00132659624411",
+        "literal": 1889,
+        "reduced": 433,
+        "state": "1",
+        "steps": 37,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-2.74108894968e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-2.74108894968e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U182": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-0.000429796627094",
+        "literal": 901,
+        "reduced": 238,
+        "state": "2",
+        "steps": 8,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.0116432202143",
+        "literal": 5013,
+        "reduced": 1072,
+        "state": "1",
+        "steps": 108,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-0.000429796627094",
+      "literal": 901,
+      "reduced": 238,
+      "state": "2",
+      "steps": 8,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-0.000429796627094",
+      "literal": 901,
+      "reduced": 238,
+      "state": "2",
+      "steps": 8,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U183": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-7.26469796138e-06",
+        "literal": 637,
+        "reduced": 184,
+        "state": "2",
+        "steps": 2,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000500885871748",
+        "literal": 1273,
+        "reduced": 307,
+        "state": "1",
+        "steps": 23,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-7.26469796138e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-7.26469796138e-06",
+      "literal": 637,
+      "reduced": 184,
+      "state": "2",
+      "steps": 2,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U184": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "3",
+        "lead": "-4.10318521467e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00198527119566",
+        "literal": 2241,
+        "reduced": 505,
+        "state": "1",
+        "steps": 45,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-4.10318521467e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "3",
+      "lead": "-4.10318521467e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U185": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "2.02364118844e-05",
+        "literal": 769,
+        "reduced": 211,
+        "state": "2",
+        "steps": 5,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000404728237687",
+        "literal": 1185,
+        "reduced": 289,
+        "state": "1",
+        "steps": 21,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "2.02364118844e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "2.02364118844e-05",
+      "literal": 769,
+      "reduced": 211,
+      "state": "2",
+      "steps": 5,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U186": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "-6.56856880982e-05",
+        "literal": 945,
+        "reduced": 247,
+        "state": "2",
+        "steps": 9,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00131371376196",
+        "literal": 1889,
+        "reduced": 433,
+        "state": "1",
+        "steps": 37,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-6.56856880982e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "2",
+      "steps": 9,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-6.56856880982e-05",
+      "literal": 945,
+      "reduced": 247,
+      "state": "2",
+      "steps": 9,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U187": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "6.16707102819e-06",
+        "literal": 681,
+        "reduced": 193,
+        "state": "2",
+        "steps": 3,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000123341420564",
+        "literal": 789,
+        "reduced": 208,
+        "state": "1",
+        "steps": 12,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "6.16707102819e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "6.16707102819e-06",
+      "literal": 681,
+      "reduced": 193,
+      "state": "2",
+      "steps": 3,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U188": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "-1.28775975149e-05",
+        "literal": 725,
+        "reduced": 202,
+        "state": "2",
+        "steps": 4,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.000257551950297",
+        "literal": 1009,
+        "reduced": 253,
+        "state": "1",
+        "steps": 17,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-1.28775975149e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-1.28775975149e-05",
+      "literal": 725,
+      "reduced": 202,
+      "state": "2",
+      "steps": 4,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U189": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "0.000108328615726",
+        "literal": 1033,
+        "reduced": 265,
+        "state": "2",
+        "steps": 11,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.00216657231451",
+        "literal": 2329,
+        "reduced": 523,
+        "state": "1",
+        "steps": 47,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "0.000108328615726",
+      "literal": 1033,
+      "reduced": 265,
+      "state": "2",
+      "steps": 11,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "0.000108328615726",
+      "literal": 1033,
+      "reduced": 265,
+      "state": "2",
+      "steps": 11,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U190": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "-0.00146368609284",
+        "literal": 2265,
+        "reduced": 517,
+        "state": "2",
+        "steps": 39,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.0292737218567",
+        "literal": 7829,
+        "reduced": 1648,
+        "state": "1",
+        "steps": 172,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-0.00146368609284",
+      "literal": 2265,
+      "reduced": 517,
+      "state": "2",
+      "steps": 39,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-0.00146368609284",
+      "literal": 2265,
+      "reduced": 517,
+      "state": "2",
+      "steps": 39,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U191": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "3.70481809091e-05",
+        "literal": 857,
+        "reduced": 229,
+        "state": "2",
+        "steps": 7,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "-0.000740963618181",
+        "literal": 1493,
+        "reduced": 352,
+        "state": "1",
+        "steps": 28,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "3.70481809091e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "2",
+      "steps": 7,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "3.70481809091e-05",
+      "literal": 857,
+      "reduced": 229,
+      "state": "2",
+      "steps": 7,
+      "time": "2"
+    },
+    "status": "ok"
+  },
+  "U192": {
+    "candidates": [
+      {
+        "chart": 77,
+        "degree": "2",
+        "lead": "-0.000170428731989",
+        "literal": 1165,
+        "reduced": 292,
+        "state": "2",
+        "steps": 14,
+        "time": "2"
+      },
+      {
+        "chart": 75,
+        "degree": "2",
+        "lead": "0.00340857463978",
+        "literal": 2857,
+        "reduced": 631,
+        "state": "1",
+        "steps": 59,
+        "time": "2"
+      }
+    ],
+    "literal": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-0.000170428731989",
+      "literal": 1165,
+      "reduced": 292,
+      "state": "2",
+      "steps": 14,
+      "time": "2"
+    },
+    "reduced": {
+      "chart": 77,
+      "degree": "2",
+      "lead": "-0.000170428731989",
+      "literal": 1165,
+      "reduced": 292,
+      "state": "2",
+      "steps": 14,
+      "time": "2"
+    },
+    "status": "ok"
+  }
+}

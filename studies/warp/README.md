@@ -1,0 +1,3 @@
+These four modules study scalar bounds. TangentComparison compares endpoints using local supporting functions. VariableCap permits a slope limit that varies with radius. Ramp and RampCost treat a specific profile under such a limit. The estimates depend on the stated constraints. They do not establish that a physical shell realizes the profile or satisfies any field equation.
+
+Use Lean 4.28.0 and the lab's pinned Mathlib. Build WallResearch for the sole direct lab import, Wall from research/warp/Wall.lean. Use Proofs as the Lean source root. TangentComparison is independent. Compile VariableCap, Ramp and RampCost in that order with the earlier objects on the search path.

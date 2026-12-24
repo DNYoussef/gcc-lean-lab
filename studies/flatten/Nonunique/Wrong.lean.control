@@ -1,0 +1,7 @@
+import Nonunique
+open BalancedRectangle NonuniqueOptimum
+
+-- The larger margin at this point is one half; the true optimum is one quarter.
+example : |residual unitBox (fun x y => x*y) (1/2) 0| + 2 * margin unitBox 1 (1/2)
+    <= full unitBox (fun x y => x*y) / 4 := by
+  norm_num [full, inc, BalancedRectangle.residual, rowPart, colPart, margin, unitBox]

@@ -1,0 +1,17 @@
+import Balanced
+open BalancedRectangle
+
+private def unit : Rect := { x0 := 0, x1 := 1, y0 := 0, y1 := 1,
+                              orderedX := by norm_num, orderedY := by norm_num }
+
+private def productSurface : Surface := fun x y => x*y
+
+private theorem positiveIncrements : Super unit productSurface := by
+  intro u v w z _ hx _ _ hy _
+  have h := mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)
+  unfold inc productSurface
+  nlinarith only [h]
+
+-- The full increment is one, so this deliberately false 1/5 target must fail.
+example : feasible unit productSurface (1/5) :=
+  (minimax unit productSurface positiveIncrements).1

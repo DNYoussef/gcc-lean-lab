@@ -1,0 +1,8 @@
+import InvisibleClock
+open InvisibleClock
+
+-- The cubic clock fixes the midpoint, but its derivative there is three quarters.
+example : HasDerivAt cubicClock 1 (1/2) := by
+  have actual := cubicSlope ((1:Real)/2)
+  norm_num at actual
+  exact actual

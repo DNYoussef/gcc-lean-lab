@@ -1,0 +1,8 @@
+import ContinuousSteps
+open ContinuousSteps
+
+-- The signs on the two sides of the parameter jump differ. Zero is never hit.
+example : ContinuousOn jump (Set.Icc (-1) 1) := by
+  have flat : ContinuousOn (fun _ : Real => (0 : Real)) (Set.Icc (-1) 1) :=
+    continuousOn_const
+  exact flat

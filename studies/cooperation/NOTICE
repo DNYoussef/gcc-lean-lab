@@ -1,0 +1,23 @@
+Source and adaptation notes
+
+Carse/Channel.lean and Carse/Clarification.lean adapt code from the local
+gcc-lean-lab tree at dd86f67 under Apache-2.0. See LICENSE for the upstream
+license text. Source locations in that tree are
+
+parts/discovery/Discovery/Faults.lean (budget split, rewritten in ASCII)
+parts/discovery/Discovery/Additive.lean (threshold)
+research/fuller/Belief.lean (packet and capacity)
+research/observer/GlobalRecovery.lean (decoder, shared and blind criteria)
+research/observer/ReportRecovery.lean (report, collision and recovery)
+
+Carse/Evidence.lean adapts the finite-law argument from
+research/observer/EntropyRecovery.lean and draws on research/fuller/Gain.lean
+in the same tree. The new Resilience results are inspired by
+research/fuller/RankNetwork.lean and research/observer/StableKnowledge.lean.
+
+The extracts change imports, namespaces, wording and dependencies, and omit
+unrelated results. The shortlist instantiation, coalition communication
+application and clarification cost link these results to the Carse models.
+The other files develop local mathematical models of cooperation and
+alignment. This package contains no copy of the source book. The included
+upstream license text does not grant new rights in other materials.

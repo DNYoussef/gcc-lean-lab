@@ -44,6 +44,11 @@ Follow a source link for the definitions, hypotheses and proof.
 
 ## Research examples
 
+The [research index](research/study-index.md) lists 22 questions and
+the earlier folder codes. The [companion studies](studies/README.md)
+cover human agency, cooperation, reading Carse and Fuller, and choosing
+a mathematical representation. They have a separate proof check.
+
 ### When does changing coordinates simplify an equation?
 
 For a power law with positive input and coefficient, the slope in log-log

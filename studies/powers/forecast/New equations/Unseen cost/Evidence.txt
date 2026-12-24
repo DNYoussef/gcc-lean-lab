@@ -1,0 +1,10 @@
+REJECTED missing cheaper test and unseen equal-price competitor
+COST_OK 192 inputs 38400 cost lines 352 candidates 181 same choices
+REJECTED changed literal charge, reduced charge and step count
+TRIALS 105341
+literal {'tasks': 192, 'winning_settings': 197, 'tie_tasks': 5, 'max_limit': 38, 'exact': 83, 'pass_but_costly': 104, 'miss': 5, 'ordinary_hindsight': 12, 'leader_hindsight': 74, 'identity_state_hindsight': 32, 'either_hindsight': 83}
+reduced {'tasks': 192, 'winning_settings': 192, 'tie_tasks': 0, 'max_limit': 46, 'exact': 182, 'pass_but_costly': 3, 'miss': 7, 'ordinary_hindsight': 1, 'leader_hindsight': 163, 'identity_state_hindsight': 58, 'either_hindsight': 189}
+HINDSIGHT 544 first passes and all earlier tests
+dcf83f901bc94489ef66ca7618e8f87b1eb571a42c7f21b1a39d5c6a57ca4309 Trials.csv
+4858fa0deab1c6da04ad47055d1143ad0f81bf6d5e0d44aeb85be8f5db916d47 Winners.csv
+UNSEEN_COST_OK 384 complete winner sets, 38400 inclusive cost bounds
