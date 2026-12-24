@@ -181,3 +181,6 @@ an exact chart for `1 - y^2` on `-1 < y < 1` (at `y = 1/2` the two derivatives a
 |---|---|
 | `slope_hasDerivAt` | For a positive power mixture, the CrossMath slope is the derivative of the log of the mixture total in log input: the elasticity. |
 | `bigeometric_eq_exp_slope` | The GK bigeometric derivative of the mixture is the exponential of that slope. |
+
+The [review record](review-record.md) says how the questions added on
+December 24, 2026 were reviewed and what is still open.
