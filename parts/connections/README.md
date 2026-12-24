@@ -39,6 +39,8 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [When does a small chart error mean a small physical error?](Connections/Conditioning.md)
 - [When is a report enough to act?](Connections/Decisions.md)
 - [Can the traveler skip the last test?](Connections/Departure.md)
+- [A bad neighbor is a forecast. When can we skip a setting?](Connections/Forecast.md)
+- [What a frontier choice guarantees](Connections/FrontierChoice.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
 - [What a matched clock bounds](Connections/WarpBounds.md)
 
