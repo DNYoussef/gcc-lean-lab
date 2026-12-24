@@ -36,12 +36,14 @@ This audit checks the axioms of every module in this part, and CI runs it.
 ## More questions with checked examples
 
 - [Choosing a representation](Connections/Choice.md)
+- [Who can supply the bit?](Connections/CollectiveObservation.md)
 - [When does a small chart error mean a small physical error?](Connections/Conditioning.md)
 - [When is a report enough to act?](Connections/Decisions.md)
 - [Can the traveler skip the last test?](Connections/Departure.md)
 - [A bad neighbor is a forecast. When can we skip a setting?](Connections/Forecast.md)
 - [What a frontier choice guarantees](Connections/FrontierChoice.md)
 - [Which power counts toward a funding threshold?](Connections/Funding.md)
+- [When a midpoint looks informative](Connections/NoiseScale.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
 - [Can two people act on a fact neither one can name?](Connections/SharedEvidence.md)
 - [What share can we promise before we know the game?](Connections/SurvivalShare.md)
