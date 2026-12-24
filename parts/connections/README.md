@@ -41,7 +41,10 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [Can the traveler skip the last test?](Connections/Departure.md)
 - [A bad neighbor is a forecast. When can we skip a setting?](Connections/Forecast.md)
 - [What a frontier choice guarantees](Connections/FrontierChoice.md)
+- [Which power counts toward a funding threshold?](Connections/Funding.md)
 - [Three reports that fit in pairs](Connections/ObservationGeometry.md)
+- [Can two people act on a fact neither one can name?](Connections/SharedEvidence.md)
+- [What share can we promise before we know the game?](Connections/SurvivalShare.md)
 - [What a matched clock bounds](Connections/WarpBounds.md)
 
 ## Modules added on 2026-12-16
