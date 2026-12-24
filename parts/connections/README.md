@@ -56,6 +56,7 @@ This audit checks the axioms of every module in this part, and CI runs it.
 - [Can two people act on a fact neither one can name?](Connections/SharedEvidence.md)
 - [What share can we promise before we know the game?](Connections/SurvivalShare.md)
 - [When a later surplus comes too late](Connections/TransitionReserve.md)
+- [What can a local bound tell us about a whole trip?](Connections/TripBounds.md)
 - [When priorities cannot change the answer](Connections/UniversalChoice.md)
 - [What a matched clock bounds](Connections/WarpBounds.md)
 
