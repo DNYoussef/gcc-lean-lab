@@ -100,6 +100,34 @@ justify rounding near equality or certify a physical solver. A numerical
 implementation needs reliable enclosures for transformed values and
 arithmetic, or an independent exact comparison.
 
+## Why each condition is needed
+
+Each theorem below is in
+[MovingScaleNecessity.lean](MovingScaleNecessity.lean). It gives explicit
+columns that satisfy every other hypothesis of allWinners while the
+proposed list is wrong.
+
+- Secondary score: in [tie_needed](MovingScaleNecessity.lean#L66) a listed
+  key agrees on all three values but has a larger secondary score, and it
+  does not win.
+- Values: in [value_needed](MovingScaleNecessity.lean#L106) a listed key
+  agrees on the secondary score and on two columns but not on the third,
+  and it does not win.
+- Strict gap: in [strict_needed](MovingScaleNecessity.lean#L133) the gap
+  condition holds only with "at most", and a key outside the list wins.
+- Bound by b: in [bound_needed](MovingScaleNecessity.lean#L160) the
+  representative lies above b in one column where b equals left, and it
+  loses to a key outside the list.
+
+With the columns of tie_needed and one constant secondary score,
+[tie_constant](MovingScaleNecessity.lean#L90) shows that both listed keys
+win. So the secondary score alone changed the winners.
+
+The bound by b matters only in that degenerate case.
+[allWinners_of_wide](MovingScaleNecessity.lean#L209) reaches the same
+conclusion when the representative is required to be at most b only in
+columns where b equals left.
+
 ## Replay
 
 This page describes the version of
