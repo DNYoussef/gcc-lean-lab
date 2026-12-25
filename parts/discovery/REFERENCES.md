@@ -62,6 +62,9 @@ On the three-vertex path with unit conductances, R = 2 and the uniform lower bou
 minimization estimates the best rate at 6.0 for the uniform law and 4.08 for (0.49, 0.02, 0.49). Along
 symmetric laws (a, 1-2a, a), the best rate tends to 4 as a tends to 1/2.
 
+The same diameter is compared with the number of states and the spectral gap in
+[Can resistance stand in for the spectral gap?](Discovery/ResistanceGap.md), which gives its own sources.
+
 ## Four-oscillator ring and dense-network Kuramoto synchronization
 
 The four-oscillator measurement results in `Discovery.Ring` and `Discovery.Optimal` concern a fixed ring.
