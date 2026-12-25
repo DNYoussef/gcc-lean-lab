@@ -22,7 +22,8 @@ gives a Pareto optimum that no weighted sum with positive integer
 weights selects.
 
 [Library map](#library-map) | [Research examples](#research-examples) |
-[Try a proof](#try-a-proof) | [Build and audit](#build-and-audit)
+[Try a proof](#try-a-proof) | [Build and audit](#build-and-audit) |
+[Review status](#how-the-reading-pages-were-reviewed)
 
 ## Library map
 
@@ -52,6 +53,12 @@ a mathematical representation. They have a separate proof check.
 [Start with a question](docs/reading/README.md) and test an example.
 [Find a theorem](docs/Guide-to-theorems.md) by question or folder name.
 [Read the companion proofs](docs/CompanionReading.md) through worked examples.
+The [Connections guide](parts/connections/README.md#more-questions-with-checked-examples)
+lists 47 short reading pages, one question each. The sixteen newest each
+have their own Lean file. Most ask which settings a search must test,
+when an option can be dropped, or whether one ranking can explain
+several choices. Others cover hinges, odds, rounding, tie-breaking
+weights and future options.
 
 ### When does changing coordinates simplify an equation?
 
@@ -256,6 +263,21 @@ imports five modules. Import a specific file such as
 When the ball diameter equals the bar length, the balls avoid overlap
 through the icosahedral configuration along the prescribed motion.
 Six pairs overlap afterward.
+
+## How the reading pages were reviewed
+
+Lean checks the proofs in the Lean files. It does not check that a
+reading page describes a theorem correctly. Two sets of pages have
+review records: the [reading guides](docs/reading/review-record.md) and
+[sixteen questions](parts/connections/review-record.md) in the
+Connections guide. The other 31 pages in that guide have no published
+review record.
+
+The reviewers were AI models, two for each set. The first approved
+every packet of pages in its final review. The second still had open
+requests for changes when the pages were published. Each record gives
+the rule that allowed this and lists the open items. Read them before
+relying on a page.
 
 ## Open questions
 
