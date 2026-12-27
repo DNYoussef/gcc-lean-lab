@@ -14,6 +14,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: true
 
+env:
+  LIBRARIES: >-
+    GccLeanLab GrossmanKatz Synergetics CrossMath Connections Discovery
+    Reconstruction Kuramoto Research FullerResearch ObserverResearch
+    EntropyResearch InformationTheory CrystalOrbit VacancyReadings
+    GasketResearch WallResearch
+
 jobs:
   # Decides whether the Lean jobs are needed. It compares the whole branch with
   # main, not just the latest push, whose earlier code may never have passed.
@@ -54,11 +61,7 @@ jobs:
       # library must be built here. Anything built later is rebuilt on each run.
       - uses: leanprover/lean-action@v1
         with:
-          build-args: >-
-            GccLeanLab GrossmanKatz Synergetics CrossMath Connections Discovery
-            Reconstruction Kuramoto Research FullerResearch ObserverResearch
-            EntropyResearch InformationTheory CrystalOrbit VacancyReadings
-            GasketResearch WallResearch
+          build-args: ${{ env.LIBRARIES }}
       - name: Check the standalone core
         run: lean GCC_CanonicalCore.lean
       - name: Check the InformationTheory interface on its own
@@ -89,3 +92,55 @@ jobs:
         run: |
           lake build gccvectors
           bash scripts/golden_gate.sh
+
+  # No library target covers these files. A file that Lean rejects is listed and
+  # gives a warning, but does not fail the run yet. Any other failure in this
+  # job does. Once every file passes, replace each warning with a failure.
+  studies:
+    needs: build
+    # As above, a failed scope job must not skip this one.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      # Normally this restores the cache that the build job has just saved. If
+      # that cache is missing, it builds the libraries again.
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: ${{ env.LIBRARIES }}
+      - name: Check the studies
+        run: |
+          code=0
+          lake env python3 -I -S -B studies/check.py --total 7200 --output "$RUNNER_TEMP/studies" || code=$?
+          if [ "$code" -eq 3 ]; then
+            echo "::warning::Lean rejected at least one study, so the final axiom audit did not run. See the list in this step."
+            code=0
+          fi
+          exit "$code"
+      - name: Check the example files
+        run: |
+          lake env lean --version
+          rejected=0
+          check() {
+            local code=0
+            # Lake also exits with 1 when its own setup fails, so give a file that
+            # Lean rejects its own code. Every other failure ends the step.
+            lake env bash -c '
+              LEAN_PATH="$RUNNER_TEMP/studies:$LEAN_PATH" lean "$1"
+              case $? in 0) exit 0 ;; 1) exit 3 ;; *) exit 4 ;; esac
+            ' _ "$1" || code=$?
+            case "$code" in
+              0) echo "PASS $1" ;;
+              3) echo "FAIL $1"; rejected=1 ;;
+              *) echo "ERROR $1: exit code $code"; exit "$code" ;;
+            esac
+          }
+          check parts/gk/Examples.lean
+          check parts/crossmath/Examples.lean
+          check parts/synergetics/Examples.lean
+          # This one imports a study, so it fails if that study did.
+          check docs/examples/Fuller/SevenContacts.lean
+          if [ "$rejected" -ne 0 ]; then
+            echo "::warning::Lean rejected at least one example. See the list in this step."
+          fi
