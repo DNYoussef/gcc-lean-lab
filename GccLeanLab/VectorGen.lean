@@ -31,6 +31,10 @@ def kOfF (slope intercept L : Float) : Float :=
 def signSqrtF (x : Float) : Float :=
   if 0 ≤ x then Float.sqrt x else -(Float.sqrt (-x))
 
+/-- Float shadow of `GCC.signSqrtInv`, the inverse in `signSqrtChart`. -/
+def signSqrtInvF (y : Float) : Float :=
+  if 0 <= y then y * y else -(y * y)
+
 def jnum (x : Float) : String := toString x
 
 def jpair (a b : Float) : String :=
@@ -57,11 +61,12 @@ def kOfEntries : List String :=
     "    {\"L\": " ++ jnum L ++ ", \"expected_k\": " ++
     jnum (kOfF (-0.0137) 0.1593 L) ++ "}"
 
-/-- `round_trip` is the expected recovered input. This generator evaluates the forward map. -/
+/-- `round_trip` applies the inverse to the unrounded forward value. The gate requires it
+to print the same as `x`. -/
 def signSqrtEntries : List String :=
   XS.map fun x =>
     "    {\"x\": " ++ jnum x ++ ", \"expected\": " ++ jnum (signSqrtF x) ++
-    ", \"round_trip\": " ++ jnum x ++ "}"
+    ", \"round_trip\": " ++ jnum (signSqrtInvF (signSqrtF x)) ++ "}"
 
 /-- F007 specialization triples: (family, point, expected value), per the
 theorems f007_classical (f = t^2 -> 2a), f007_geometric (f = exp(2t) -> 2),

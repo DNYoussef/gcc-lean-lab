@@ -55,6 +55,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+      - name: Test the golden-vector gate
+        run: bash scripts/test_golden_gate.sh
       - name: Test the study checker
         run: python3 -B studies/test_check.py
       # The action saves the build cache right after its own build step, so every
@@ -92,6 +94,7 @@ jobs:
         run: |
           lake build gccvectors
           bash scripts/golden_gate.sh
+          bash scripts/test_golden_gate.sh --with-lean
 
   # No library target covers these files. A file that Lean rejects is listed and
   # gives a warning, but does not fail the run yet. Any other failure in this
