@@ -5,16 +5,29 @@ Commit e09a4d2 added sixteen Lean files and their reading pages under
 `parts/connections/README.md`. This record says how they were reviewed,
 what the reviews found, and what is still open.
 
+The review decisions and the local build results below are reported from
+retained release records. The review packets, the reviewers' answers, the
+audit and the local build logs are not in this repository, so a reader
+cannot confirm them from it.
+
 ## What was checked by machine
 
 - All sixteen Lean files compile with Lean 4.28.0 and the pinned Mathlib.
   The recorded builds show no warnings from these files.
 - The axiom audit passed on 109 Connections modules and 10 GccLeanLab
   modules, covering 3794 declarations, including 2538 theorems. It
-  reported only `propext`, `Quot.sound` and `Classical.choice`.
+  reported only `propext`, `Quot.sound` and `Classical.choice`. The
+  [CI run on e09a4d2](https://github.com/DNYoussef/gcc-lean-lab/actions/runs/51682521067)
+  passed and printed the same counts.
 - Seven Lean files had stray carriage returns removed before release. One
-  of the seven, `MovingScale.lean`, also had its doc comments corrected
-  after review. No declaration, proof or name changed in any of them.
+  of the seven, `MovingScale.lean`, also had two doc comments corrected
+  after the first review round. The corrected file was in the second
+  round, where the first reviewer approved its packet and the second asked
+  for changes. No declaration, proof or name changed in any of the seven.
+- A comparison on December 26, 2026 found that all sixteen Lean files and
+  their pages at e09a4d2 have the same SHA-256 digests as in the retained
+  input of their packet's last review. It did not cover the sixteen links
+  added to the README.
 
 The recorded builds show that Lean accepted the checked source files.
 They do not show that a page describes a theorem correctly. That is what
@@ -57,25 +70,28 @@ Second round, six packets:
 
 For this release, the owner required the first reviewer's approval of the
 same snapshot. The second reviewer's request for changes could be
-accepted when the audit found no false or unsupported statement in a
-published file. The exceptions apply only to the recorded reviews for
-this release. One packet, `TenScales`, has two approvals. The other
-eleven were published under that rule.
+accepted when the audit ruled that none of that reviewer's findings showed
+a false or unsupported statement in a published file. The exceptions apply
+only to the recorded reviews for this release. One packet, `TenScales`,
+has two approvals. The other eleven were published under that rule.
 
 ## Open items
 
-The second reviewer asked for the changes below. The audit found no
-remaining false or unsupported statement in the published files.
+The second reviewer asked for the changes below. The audit ruled that none
+of these requests showed a false or unsupported statement in a published
+file. It judged the reviewers' findings and the corrections. It does not
+certify every sentence on the pages.
 
 - Replay sections. `FixedScore`, `MovingScale` and `ScalePeeling` give
-  expected source digests and leave comparison to the reader. The
-  reviewer asked for digest checks in the replay instructions and a
-  source digest for `ThreeRankings`, `NineScales`, `SumWeights` and
-  `RoundingTie`. `RoundingTie` and `SumWeights` could identify the
-  checkout more precisely. `RoundingTie` could also give the Mathlib
-  revision and say that the recorded check used prebuilt imports in an
-  isolated checkout, without rebuilding or verifying the dependency
-  cache.
+  expected source digests and leave comparison to the reader.
+  `FixedScore` already tells the reader to check the file first and names
+  `sha256sum`. The reviewer asked for digest checks in the replay
+  instructions and a source digest for `ThreeRankings`, `NineScales`,
+  `SumWeights` and `RoundingTie`. `RoundingTie` and `SumWeights` could
+  identify the checkout more precisely. `RoundingTie` already says that
+  the recorded check used imports that were built beforehand. It could
+  also give the Mathlib revision and say that the check ran in an isolated
+  checkout, without rebuilding or verifying the dependency cache.
 - `FixedScore`. The page could label the caveat about unattainable bounds
   and correlated answers as a hand deduction, specify how work below one
   is scored, and state that the Lean score type is in the base universe.
@@ -86,8 +102,8 @@ remaining false or unsupported statement in the published files.
   break.
 - `ScalePeeling`. If no real-valued scores satisfy the comparisons, the
   natural-score premise of the linked theorem follows, because a
-  natural-score solution is a real-score solution. The page does not say
-  so.
+  natural-score solution is a real-score solution. The page states that
+  inclusion but does not spell out this consequence.
 - `RoundingTie`. The public replay does not reproduce the recorded solver
   rows, the frontier and ranking claims, or the separate check of
   binary64 spacing and decimal display. The `witness` doc comment should
@@ -104,8 +120,11 @@ remaining false or unsupported statement in the published files.
   the tally definition and the supporting lemma. The lemma starts at line
   127 and its induction at line 132.
 - `ChoiceQueries` and `DisjointQueries`. The reviewer asked for a Lean
-  theorem for the two-failure run in `ChoiceQueries` and a full survey
-  citation in both pages, including title, journal and page range.
+  theorem that `Tie.choose` in `ChoiceQueries` reads both keys and
+  abstains when both settings fail. The lower bound of two calls and the
+  separate one-call run of `Interaction.probe` are already proved. The
+  reviewer also asked for a full survey citation in both pages, including
+  title, journal and page range.
 - `ThreeRankings` and `NineScales`. `ThreeRankings` gives a conditional
   construction. The reviewer asked the page to report the separate
   certificate check on unpublished inputs, link the related

@@ -7,6 +7,11 @@ link to them. Start at `docs/reading/README.md`. This record says how the
 release was reviewed, where the reviewers disagreed, and what is still
 open.
 
+The review decisions and the local check results below are reported from
+retained release records. The review packets, the reviewers' answers, the
+audit and the local run logs are not in this repository, so a reader
+cannot confirm them from it.
+
 ## How the pages were reviewed
 
 The release was covered by 17 paired reviews of written packets. The
@@ -61,8 +66,11 @@ All of these are open.
 4. Two link texts in `InformationLoss.md` say "partition text" and "patch
    text" but open review records, not the texts themselves. The status
    sentences beside them are correct.
-5. Five reading pages pin their source links to two different commits.
-   The cited files are identical at both.
+5. Eight reading pages pin their source links to one of two commits,
+   four pages to each. `Consistency.md`, `ContactModes.md`,
+   `PositiveKernels.md` and `TensorReadings.md` use f8bceed.
+   `InformationLoss.md`, `NetworkStability.md`, `Prediction.md` and
+   `Rings.md` use 4077b70. The linked files are identical at both.
 6. The passage overview lists the sources and dependencies for the Lean
    modules. The second reviewer found that `PassageReference.md` could be
    read as promising all the passages used for the contact counts and
@@ -89,7 +97,7 @@ All of these are open.
   `sharpLinked`.
 - The scan of the outgoing commit for private text and line endings
   reported zero new findings.
-- The Lean Action CI workflow passed on commit 3dfda23.
+- The Lean Action CI workflow [passed on commit 3dfda23](https://github.com/DNYoussef/gcc-lean-lab/actions/runs/51636818676).
 
 A passing run shows that the checked sources compile and pass the
 recorded axiom audit. It does not show that a page describes a theorem

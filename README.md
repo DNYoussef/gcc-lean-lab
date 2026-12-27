@@ -54,8 +54,8 @@ a mathematical representation. They have a separate proof check.
 [Find a theorem](docs/Guide-to-theorems.md) by question or folder name.
 [Read the companion proofs](docs/CompanionReading.md) through worked examples.
 The [Connections guide](parts/connections/README.md#more-questions-with-checked-examples)
-lists 47 short reading pages, one question each. The sixteen newest each
-have their own Lean file. Most ask which settings a search must test,
+lists 47 short reading pages. The sixteen newest each have their own
+Lean file. Most of those sixteen ask which settings a search must test,
 when an option can be dropped, or whether one ranking can explain
 several choices. Others cover hinges, odds, rounding, tie-breaking
 weights and future options.
@@ -273,11 +273,15 @@ review records: the [reading guides](docs/reading/review-record.md) and
 Connections guide. The other 31 pages in that guide have no published
 review record.
 
-The reviewers were AI models, two for each set. The first approved
-every packet of pages in its final review. The second still had open
-requests for changes when the pages were published. Each record gives
-the rule that allowed this and lists the open items. Read them before
-relying on a page.
+The reviewers were AI models, two for each set, and a further AI model
+audited their findings. The records name the models requested. The
+identities actually served were not verified. The first reviewer
+approved each packet of pages as it stood at that packet's last review.
+Some reading guide files later changed in line endings or recorded
+hashes and were compared, not reviewed again. The second reviewer still
+had open requests for changes when the pages were published. Each record
+gives the rule that allowed this and lists the open items. Read them
+before relying on a page.
 
 ## Open questions
 
