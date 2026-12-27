@@ -48,6 +48,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+      - name: Test the study checker
+        run: python3 -B studies/test_check.py
       # The action saves the build cache right after its own build step, so every
       # library must be built here. Anything built later is rebuilt on each run.
       - uses: leanprover/lean-action@v1

@@ -49,7 +49,7 @@ lake build LabAudit GrossmanKatz Synergetics CrossMath Connections FullerResearc
 lake env python -I -S -B studies/check.py --output ../seven-study-build
 ```
 
-Wait for `All companion modules passed.` The [study checker](../../../studies/check.py#L126-L140)
+Wait for `All companion modules passed.` The [study checker](../../../studies/check.py#L318-L326)
 normally discards its temporary output. With this option it retains
 the modules, including HalfSeven.olean at the top level. Reuse that
 same verified output for the same checkout by running only the next

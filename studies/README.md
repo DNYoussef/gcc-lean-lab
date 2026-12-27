@@ -65,6 +65,17 @@ examples with conflicting declarations in separate groups. To retain
 the objects, append `--output` followed by a new directory outside this
 repository. Expect `All companion modules passed.`
 
+By default the checker runs one Lean process per CPU, up to four at once.
+Use `--jobs` to choose another number, such as `--jobs 1` on a machine short
+of memory. With any number it continues past a failure and lists every
+module as PASS, FAIL (Lean rejected it), BLOCKED (an import did not pass) or
+ERROR (a timeout or another problem running Lean). `--timeout` sets the
+limit in seconds for each Lean process, 1800 by default. `--total` sets a
+limit for the whole check, after which the remaining modules are listed as
+UNREACHED. The exit code is 0
+if everything passed, 3 if Lean rejected a module and nothing else went
+wrong, and another nonzero code otherwise.
+
 When importing retained objects, use these names to distinguish the four
 studies from modules with the same filenames in the lab.
 
