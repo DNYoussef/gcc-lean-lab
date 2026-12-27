@@ -14,11 +14,17 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+      # The action saves the build cache right after its own build step, so every
+      # library must be built here. Anything built later is rebuilt on each run.
       - uses: leanprover/lean-action@v1
+        with:
+          build-args: >-
+            GccLeanLab GrossmanKatz Synergetics CrossMath Connections Discovery
+            Reconstruction Kuramoto Research FullerResearch ObserverResearch
+            EntropyResearch InformationTheory CrystalOrbit VacancyReadings
+            GasketResearch WallResearch
       - name: Check the standalone core
         run: lean GCC_CanonicalCore.lean
-      - name: Build libraries outside the default targets
-        run: lake build Reconstruction Kuramoto Research FullerResearch ObserverResearch EntropyResearch InformationTheory CrystalOrbit VacancyReadings GasketResearch WallResearch
       - name: Check the InformationTheory interface on its own
         run: |
           lake env lean --stdin <<'LEAN'
