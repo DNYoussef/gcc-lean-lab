@@ -8,9 +8,43 @@ on:
 permissions:
   contents: read
 
+# A newer push to a branch cancels the older run. Each run on main has its own
+# group, so none of them is canceled or dropped from the queue.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  # Decides whether the Lean jobs are needed. It compares the whole branch with
+  # main, not just the latest push, whose earlier code may never have passed.
+  # Main, tags, runs started by hand and pull requests into other branches
+  # always run everything.
+  scope:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      text_only: ${{ steps.scope.outputs.text_only }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Test the text-only check
+        run: bash scripts/test_text_only.sh
+      - name: Compare the branch with main
+        id: scope
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          answer=$(bash scripts/text_only.sh "$GITHUB_EVENT_NAME" "$GITHUB_REF" "$GITHUB_BASE_REF" "$BASE_COMMIT")
+          echo "Text only: $answer"
+          echo "text_only=$answer" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: scope
+    # If the scope job fails, this one still runs.
+    if: ${{ !cancelled() && needs.scope.outputs.text_only != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
 
     steps:
       - uses: actions/checkout@v5
