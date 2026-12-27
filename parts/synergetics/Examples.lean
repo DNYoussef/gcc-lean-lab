@@ -1,6 +1,6 @@
 import Synergetics
 
-/-! Small checks of the public API. Run with `lake env lean Examples.lean`. -/
+/-! Small checks of the public API. Run with `lake env lean parts/synergetics/Examples.lean`. -/
 open Synergetics
 open Synergetics.Lattice
 

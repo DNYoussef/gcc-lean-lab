@@ -1,7 +1,7 @@
 import GrossmanKatz
 
 /-! # Example client
-Run with `lake env lean Examples.lean` after building the library.
+Run with `lake env lean parts/gk/Examples.lean` after building the library.
 These examples use only the public import. -/
 noncomputable section
 open GK Set
