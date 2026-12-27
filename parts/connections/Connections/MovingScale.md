@@ -102,8 +102,8 @@ arithmetic, or an independent exact comparison.
 
 ## Why each condition is needed
 
-Each theorem below is in
-[MovingScaleNecessity.lean](MovingScaleNecessity.lean). It gives explicit
+The four theorems listed below are in
+[MovingScaleNecessity.lean](MovingScaleNecessity.lean). Each gives explicit
 columns that satisfy every other hypothesis of allWinners while the
 proposed list is wrong.
 
@@ -113,8 +113,8 @@ proposed list is wrong.
 - Values: in [value_needed](MovingScaleNecessity.lean#L106) a listed key
   agrees on the secondary score and on two columns but not on the third,
   and it does not win.
-- Strict gap: in [strict_needed](MovingScaleNecessity.lean#L133) the gap
-  condition holds only with "at most", and a key outside the list wins.
+- Strict gap: in [strict_needed](MovingScaleNecessity.lean#L133) the two
+  numbers in the gap condition are equal, and a key outside the list wins.
 - Bound by b: in [bound_needed](MovingScaleNecessity.lean#L160) the
   representative lies above b in one column where b equals left, and it
   loses to a key outside the list.

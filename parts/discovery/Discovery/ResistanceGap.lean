@@ -7,13 +7,13 @@ What is proved, in plain words. A finite network has vertices V, edges e from a 
 conductance w e >= 0, and energy E(h) = sum_e w e (h (a e) - h (b e))^2. R is the resistance
 diameter of `Discovery.Resistance`, p a probability law on V, and g is a Poincare constant when
 g Var_p(h) <= E(h) for every h (`Poincare`).
-* `poincare_of_diameter`: on a connected network 4/R is a Poincare constant for every law.
-* `diameter_of_poincare`: if every mass is at least m > 0 and g > 0 is a Poincare constant, then
-  R <= 2/(m g).
-* `card_le_diameter`: on a connected network with n vertices and total conductance W,
+* `poincare_of_diameter`: on a connected network with |V| >= 2, 4/R is a Poincare constant for p.
+* `diameter_of_poincare`: if |V| >= 2, every mass is at least m > 0 and g > 0 is a Poincare
+  constant, then R <= 2/(m g).
+* `card_le_diameter`: on a connected network with n >= 2 vertices and total conductance W,
   n - 1 <= R W.
 * `chain_diameter`: with the weights p x P x y / 2 of a stochastic matrix P, W = 1/2 and so
-  R >= 2 (n - 1).
+  R >= 2 (n - 1) when the network is connected and n >= 2.
 * `resistance_not_enough`: for symmetric chains with uniform law, R <= 3n does not bound the
   Poincare constants away from 0 as n grows.
 

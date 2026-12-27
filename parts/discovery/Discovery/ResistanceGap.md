@@ -1,10 +1,10 @@
 # Can resistance stand in for the spectral gap?
 
-A random walk on a finite network forgets its starting point at a rate set
-by its spectral gap. Resistance is another number attached to the same
-network. A small resistance does force a large gap. For a chain whose
-probabilities add up to one, though, resistance has to grow with the
-number of states, and then it says less than one might hope.
+The spectral gap and the resistance are two numbers attached to a
+reversible random walk on a finite network. On a connected network with at
+least two vertices, a small resistance does force a large gap. For a
+connected chain whose probabilities add up to one, though, resistance has
+to grow with the number of states, and then it says less than one might hope.
 
 ## The two numbers
 
@@ -36,13 +36,15 @@ Conductances are nonnegative and there are at least two vertices.
   and the weight p(x) P(x,y) / 2 on each ordered pair. If this network is
   connected then R is at least 2(n - 1).
 
-So no fixed bound on R can hold for chains whose number of states grows.
+So no fixed bound on R can hold for connected chains whose number of states
+grows.
 
 ## Dividing by the number of states does not repair it
 
-Suppose every mass is at least c/n, and write r = R/n. The first two
-results place the spectral gap between 4/(n r) and 2/(c r). A gap bounded
-below therefore bounds r. The converse fails.
+Fix c > 0. Take connected reversible chains on n >= 2 states in which every
+mass is at least c/n, and write r = R/n. The first two results place the
+spectral gap between 4/(n r) and 2/(c r). With c fixed, a gap bounded below
+by a positive number therefore bounds r. The converse fails.
 
 Take two blocks of m states each, so n = 2m. From any state, step to each
 state of the same block with probability (m - 1)/m^2 and to each state of
