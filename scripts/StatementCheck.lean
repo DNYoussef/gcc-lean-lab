@@ -8,10 +8,11 @@ proof never uses is a sign that the two may differ.
 Run `lake env lean scripts/StatementCheck.lean` from the repository root after
 building the eight libraries below. It runs the unusedArguments linter of
 Batteries on their theorem declarations. It fails when the set of theorem names
-and argument positions differs from scripts/unused_hypotheses.txt. To accept a
+and reported argument positions differs from scripts/unused_hypotheses.txt. To accept a
 finding, read the statement, then add the line that the failure prints.
 
-It does not read the Audit.lean and Examples.lean files, `research` or `studies`,
+The linter skips private and other internal declarations. The check does not read
+the Audit.lean and Examples.lean files, `research` or `studies`,
 and it cannot see a true theorem that is about the wrong claim. -/
 open Lean Elab Command
 
@@ -79,4 +80,4 @@ run_cmd do
   let gone := listed.filter fun l => !found.contains l
   unless fresh.isEmpty && gone.isEmpty do
     throwError "Findings not in the list: {fresh}\nListed but no longer found: {gone}\nAll findings:{shown}"
-  logInfo m!"Read {theorems.size} theorems in {mods.size} modules. All {found.size} theorem findings are listed."
+  logInfo m!"Passed {theorems.size} theorems to the linter from {mods.size} modules. All {found.size} theorem findings are listed."

@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 # Four leaves have the same names as modules already in the parent lab.
 # Rule imports the lab's Decision. The unrelated cost example is a leaf.
 LEAVES = {"Decision", "Calibration", "Resolution", "Certificate"}
-RELEASE = "f5d38aae9a9cf7166550c502b5eed7500866da491ca858fb86a4399212eb01fc"
+RELEASE = "5656374f8e1eb645468a30528f441bbe2bcbb7ac4011603af8f04b2d7b6aff30"
 
 LEAN = ["lean"]
 # Exit code when Lean rejected a study and nothing else went wrong.

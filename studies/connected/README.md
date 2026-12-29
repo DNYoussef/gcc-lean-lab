@@ -24,8 +24,9 @@ we try to carry a conclusion from one subject to another.
   The integer abc inequality for positive coprime a and b is equivalent,
   with the same constants, to a bound on four primitive integer rows. Their
   six pair determinants are nonzero, and no prime divides all three pair
-  determinants of any triple. For such rows some common frame of determinant
-  one keeps the product of the four transformed lengths within the bound.
+  determinants of any triple. The equivalent bound asks for a common frame of
+  determinant one in which the product of the four transformed Euclidean
+  lengths is within the bound.
   The proof translates the statement. It proves neither side.
 - [What a height inequality would give](Shtukas%20and%20Tensor%20Geometry/MarkedLine.lean).
   The file assumes a height inequality on a line with marked points. Two

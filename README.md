@@ -49,8 +49,7 @@ The [research index](research/study-index.md) lists 22 questions and
 the earlier folder codes. The [companion studies](studies/README.md)
 cover human agency, cooperation, reading Carse and Fuller, and choosing
 a mathematical representation. They have a separate proof check. After
-the build job passes, CI checks all 268 study files and reports one result
-for each.
+the build job passes, CI runs that check on the 268 study files.
 
 [Start with a question](docs/reading/README.md) and test an example.
 [Find a theorem](docs/Guide-to-theorems.md) by question or folder name.
@@ -270,8 +269,9 @@ When the ball diameter equals the bar length, the balls avoid overlap
 through the icosahedral configuration along the prescribed motion.
 Six pairs overlap afterward.
 
-If the build job passes, a separate CI job compiles the 268 companion
-studies and four example files against those libraries. The
+If the build job passes, a separate CI job checks the 268 companion
+studies against those libraries, then four example files unless the
+study step fails. The
 [study checker](studies/README.md) continues past a failure and lists
 every study as PASS, FAIL, BLOCKED, ERROR or UNREACHED. If Lean rejects
 a study or an example and nothing else goes wrong, that job gives a
@@ -284,10 +284,11 @@ A proof can be correct while its statement says something else than was
 meant. After the build job passes, a separate job runs the
 [statement check](scripts/StatementCheck.lean): Batteries'
 `unusedArguments` linter on the theorem declarations of the eight main
-libraries. It fails when the set of theorem names and argument positions
-differs from the [known cases](scripts/unused_hypotheses.txt). It does
-not read `Audit.lean`, `Examples.lean`, or the research and studies
-folders, and an unused argument is not always a mistake.
+libraries. It fails when the set of theorem names and reported argument
+positions differs from the [known cases](scripts/unused_hypotheses.txt),
+and prints the findings. The linter skips private and other internal
+theorems. The check does not read `Audit.lean`, `Examples.lean`, or the
+research and studies folders. An unused argument is not always a mistake.
 
 The study checker, the drift check and the text-only check each have
 their own tests, which CI also runs. A branch whose whole difference

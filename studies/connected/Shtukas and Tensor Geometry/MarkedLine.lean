@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
    marked at 0, 1 and infinity.
    Here r counts the marks, including infinity only when it too is marked.
    The log heights, truncated contact and bounded terms are real variables,
-   and every inequality between them is a hypothesis. Nothing here proves
+   and the starting estimates and comparisons are hypotheses. Nothing here proves
    that such a bound exists or checks the preprint. -/
 namespace MarkedLine
 
