@@ -96,6 +96,24 @@ jobs:
           bash scripts/golden_gate.sh
           bash scripts/test_golden_gate.sh --with-lean
 
+  # Lean checks that a proof fits its statement. This looks for statements that
+  # may say something else than was meant. It has a job of its own so that a
+  # finding does not stop any other check.
+  statements:
+    needs: build
+    # As above, a failed scope job must not skip this one.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      # Normally this restores the cache that the build job has just saved.
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: ${{ env.LIBRARIES }}
+      - name: Run Batteries' unusedArguments linter
+        run: lake env lean scripts/StatementCheck.lean
+
   # No library target covers these files. A file that Lean rejects is listed and
   # gives a warning, but does not fail the run yet. Any other failure in this
   # job does. Once every file passes, replace each warning with a failure.

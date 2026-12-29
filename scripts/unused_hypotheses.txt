@@ -1,0 +1,21 @@
+# Theorems whose proof leaves a hypothesis or an instance unused, with the
+# positions of those arguments. scripts/StatementCheck.lean compares this list
+# with what it finds. These entries were there when the check was added.
+# Being listed means known. It does not mean that someone reviewed the statement.
+Bridge.Arithmetic.real_reading 4
+Connections.EntropyPath.gain_small 4
+Connections.FisherOrientation.fisher_apply 4
+Connections.FisherOrientation.readout_eq_add_offset 4
+Connections.FisherOrientation.scatter_apply 3 4
+Connections.FisherOrientation.scatter_posSemidef 3
+Connections.TwoSettings.one 6
+GCC.middle_not_scalar_min 4
+Recon.A.slot_mem 3
+Recon.Mixed.even_set 2
+Recon.Mixed.unique_flip 2
+Recon.close_regular 2
+Recon.simple_rows 3
+Synergetics.FCC.History.witness 2
+Synergetics.Vacancy.Twist.count_other 5
+Synergetics.Vacancy.Twist.count_target 5
+Synergetics.Vacancy.hit_eq_box 6

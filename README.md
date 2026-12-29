@@ -252,6 +252,7 @@ lake build Reconstruction Kuramoto Research FullerResearch ObserverResearch Entr
 lake env lean research/Audit.lean
 lake env lean parts/recon/Audit.lean
 lake env lean parts/connections/Audit.lean
+lake env lean scripts/StatementCheck.lean
 lake build gccvectors
 bash scripts/golden_gate.sh
 lake env python -I -S -B studies/check.py
@@ -278,6 +279,15 @@ warning and does not yet fail the run. A rejected study also means the
 studies' final axiom audit did not run, so no study was axiom-audited
 in that run. Any other error fails the job. Read the job's lists before
 relying on a study.
+
+A proof can be correct while its statement says something else than was
+meant. After the build job passes, a separate job runs the
+[statement check](scripts/StatementCheck.lean): Batteries'
+`unusedArguments` linter on the theorem declarations of the eight main
+libraries. It fails when the set of theorem names and argument positions
+differs from the [known cases](scripts/unused_hypotheses.txt). It does
+not read `Audit.lean`, `Examples.lean`, or the research and studies
+folders, and an unused argument is not always a mistake.
 
 The study checker, the drift check and the text-only check each have
 their own tests, which CI also runs. A branch whose whole difference
