@@ -48,7 +48,7 @@ the dependencies as in the [lab guide](../README.md).
     lake env python -I -S -B studies/check.py
 
 The second command is a separate release check. It checks a SHA-256
-digest of the 266 relative source paths and their file contents. Preserve
+digest of the 268 relative source paths and their file contents. Preserve
 the original line endings. The digest catches a truncated or missing
 source, even if all the remaining proofs compile. It does not authenticate
 the checker itself. Use a trusted checkout.

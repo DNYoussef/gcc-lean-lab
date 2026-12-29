@@ -35,7 +35,8 @@ asks whether a split can pay C at least the promised amount.
 
 ## What the count means
 
-The guides cover 266 distinct Lean files under `studies`. Some files
+The guides cover 266 of the 268 Lean files under `studies`. They do not
+yet describe FourPointStatement or MarkedLine. Some files
 define models, check examples or collect imports. One result can draw
 on several files. The [proof replay instructions](../../studies/README.md#reproduce-the-proof-checks)
 explain how to check the collection. A proof leaves open how well the

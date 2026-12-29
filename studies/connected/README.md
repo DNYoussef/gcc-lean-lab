@@ -4,7 +4,7 @@ One pair of models uses exactly the same operation. In another pair, the
 same local rates can give different averages. The difference matters when
 we try to carry a conclusion from one subject to another.
 
-## Three examples
+## Examples
 
 - [Counting repeated reports](Matching%20equations/RepeatedReports.lean).
   The smooth maximum in two libraries has the same definition. With a
@@ -20,6 +20,19 @@ we try to carry a conclusion from one subject to another.
   The result depends on a specified distance inequality. The proof works
   with the numbers it assigns. It does not construct a geometric space
   that realizes the distances.
+- [One estimate in two notations](Matching%20equations/FourPointStatement.lean).
+  The integer abc inequality for positive coprime a and b is equivalent,
+  with the same constants, to a bound on four primitive integer rows. Their
+  six pair determinants are nonzero, and no prime divides all three pair
+  determinants of any triple. For such rows some common frame of determinant
+  one keeps the product of the four transformed lengths within the bound.
+  The proof translates the statement. It proves neither side.
+- [What a height inequality would give](Shtukas%20and%20Tensor%20Geometry/MarkedLine.lean).
+  The file assumes a height inequality on a line with marked points. Two
+  further hypotheses, a comparison of heights and an upper bound on the
+  contact count, give an approximation bound. With three marks, a
+  comparison of heights gives a bound of abc shape. The file does not
+  prove the inequality it starts from.
 
 For related calculations, see [grouping by recorded values](Adelic%20Evidence/GroupedRecords.lean)
 and [nested readings](Shtukas%20and%20Tensor%20Geometry/NestedDistance.lean).
