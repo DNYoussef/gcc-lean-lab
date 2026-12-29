@@ -48,8 +48,9 @@ Follow a source link for the definitions, hypotheses and proof.
 The [research index](research/study-index.md) lists 22 questions and
 the earlier folder codes. The [companion studies](studies/README.md)
 cover human agency, cooperation, reading Carse and Fuller, and choosing
-a mathematical representation. They have a separate proof check, which
-CI runs on all 266 study files and reports one result for each file.
+a mathematical representation. They have a separate proof check. When
+the Lean jobs run, CI checks all 266 study files and reports one result
+for each.
 
 [Start with a question](docs/reading/README.md) and test an example.
 [Find a theorem](docs/Guide-to-theorems.md) by question or folder name.
@@ -241,7 +242,8 @@ Public CI checks the standalone core and repository-backed research
 targets. See the [separate instructions for the eleven studies requiring
 private inputs](research/README.md#studies-that-still-require-archive-sources).
 The audit commands below are examples from the full CI workflow.
-The last command is the companion studies' own check.
+The last command is the companion studies' own check. The
+[studies guide](studies/README.md) gives its options.
 
 ```sh
 lake build
@@ -267,17 +269,20 @@ When the ball diameter equals the bar length, the balls avoid overlap
 through the icosahedral configuration along the prescribed motion.
 Six pairs overlap afterward.
 
-A second CI job compiles the 266 companion studies and four example
-files against the libraries built by the first job. The
+If the build job passes, a separate CI job compiles the 266 companion
+studies and four example files against those libraries. The
 [study checker](studies/README.md) continues past a failure and lists
-every file as passed, rejected, blocked by an import, stopped by an
-error, or not reached. If Lean rejects a study or an example, that job
-gives a warning and does not yet fail the run. A rejected study also
-means the studies' final axiom audit did not run. Any other error fails
-the job. Read its list before relying on a study.
-The checker and the drift check each have their own tests, which CI
-runs first. A branch that changes only text skips the Lean jobs. Main,
-tags and runs started by hand always run everything.
+every study as PASS, FAIL, BLOCKED, ERROR or UNREACHED. If Lean rejects
+a study or an example and nothing else goes wrong, that job gives a
+warning and does not yet fail the run. A rejected study also means the
+studies' final axiom audit did not run, so no study was axiom-audited
+in that run. Any other error fails the job. Read the job's lists before
+relying on a study.
+
+The study checker, the drift check and the text-only check each have
+their own tests, which CI also runs. A branch whose whole difference
+from main is Markdown files or the LICENSE skips the Lean jobs. Pushes
+to main, tags and runs started by hand always run them.
 
 ## How the reading pages were reviewed
 
