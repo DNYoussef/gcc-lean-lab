@@ -21,7 +21,9 @@ The same file proves a discrete fundamental theorem of calculus and
 gives a Pareto optimum that no weighted sum with positive integer
 weights selects.
 
-[Library map](#library-map) | [Research examples](#research-examples) |
+[Library map](#library-map) | [Carse's infinite games](#carses-infinite-games-in-lean) |
+[Results we did not find in our sources](#results-we-did-not-find-in-our-sources) |
+[Connections](#connections-between-subjects) | [Research examples](#research-examples) |
 [Try a proof](#try-a-proof) | [Build and audit](#build-and-audit) |
 [Review status](#how-the-reading-pages-were-reviewed)
 
@@ -42,6 +44,133 @@ Follow a source link for the definitions, hypotheses and proof.
 | `Kuramoto` | [Synchronization results](parts/kuramoto/Kur/Frontier.lean), [references](parts/kuramoto/REFERENCES.md) | Energy minima for identical oscillators on weighted graphs, with explicit density and phase restrictions. |
 | `InformationTheory` | [Prediction and recovery](research/README.md), [module imports](research/InformationTheory.lean) | Information gain, ranking stability, shared references and limits of observer agreement. |
 | `Research` | [Combined imports](research/Research.lean), [audit](research/Audit.lean) | Includes InformationTheory, crystal readings, gasket bounds, fitting, clock loops and stationary shell models. |
+
+## Carse's infinite games in Lean
+
+James P. Carse's *Finite and Infinite Games* (1986) separates games played
+to be won from play whose purpose is to keep going. It is a work of
+philosophy. We wrote definitions for parts of it and proved what follows
+from them. Each theorem is about our definitions. Whether they capture the
+book is a matter of interpretation.
+
+Game theorists also study infinite games, meaning games whose fixed rules
+allow unbounded play. The question here is different: can anyone still take
+a next step, and who has a say in it?
+
+**Endless play does not fit inside a game that must end.** Start at a
+viable position in an open game where every viable position has a move to
+another viable position. Take a finite game that ends from every position,
+however it is played. No translation can preserve every step while sending
+every viable position to a position where the finite game has not ended.
+The other direction works. Any finite game can run inside a larger process
+whose clock can always tick. See `noSimulation` and `containing` in
+[Foundations](studies/cooperation/Carse/Foundations.lean).
+
+**When can play go on and still answer everyone?** Take at least one
+history, and order histories by extension. One rule can always strictly
+extend the present history and include any requested history exactly when
+three things hold. All histories are linked by extensions, followed in
+either direction. Any two extensions of a shared past have a common
+extension. Every history can be strictly extended. See `responseIff` in
+[Continuing](studies/passages/Continuing.lean). No final state is needed.
+
+**People must act on what they can see.** Several people must choose the
+same action, each from their own record, and at least one action exists.
+Link two situations if somebody sees the same record in both, and group
+everything connected by such links. A joint rule exists exactly when each
+whole group has one action allowed throughout it. A group can join
+situations that no single person confuses. See `agreementIff` in
+[Cooperation](studies/cooperation/Carse/Cooperation.lean).
+
+**Hiding a fact can cost 40 out of 100.** In one three-person example, two
+people know which of two situations holds and the third does not. Payments
+must total 100 and meet every individual and pair claim, and everyone must
+independently name the same complete split. The largest payment that can be
+guaranteed to the third person is 20. Tell them which situation holds and
+it becomes 60. Telling them changes neither the pot nor the claims in
+either situation. If each person names only their own payment, 60 is
+possible without telling them. See `silent`, `disclosed` and `privateLimit`
+in [SettlementInformation](studies/agency/SettlementInformation.lean).
+
+**A safety test can pass while freedom is lost.** One toy system keeps its
+survival flag at every step and clears its freedom flag from the first step
+on. See `stasisBox` in
+[Counterexamples](studies/cooperation/Carse/Counterexamples.lean). A
+[revised model](studies/cooperation/Carse/Alignment_v2.lean) also asks
+whether a person's choice reaches the outcome. It rejects a device that
+replaces every vote with a fixed one (`ignoredCommand`).
+
+**Two exits may not be enough.** One of two routes is blocked, you cannot
+tell which, and you get one try. A working route always exists, yet neither
+choice is safe in both cases. See `disjointFailsBlind` in
+[Departure](studies/agency/Departure.lean).
+
+**Related work.** Pierre Lescanne studied [infinite extensive
+games](https://arxiv.org/abs/0904.3528) with the Coq proof assistant.
+Sharing a payoff under private information has its own literature,
+including [Wilson (1978)](https://doi.org/10.2307/1909750) and [Yannelis
+(1991)](https://doi.org/10.1007/bf01211533). A brief web search on
+2026-12-30 for a formal model of Carse's book found none. Several of these
+proofs are elementary, and we have not searched for each theorem
+separately.
+
+Start with the [worked example](docs/reading/Carse.md), then [when can
+someone actually leave?](docs/reading/AgencyAndExit.md) or [cooperation by
+question](docs/reading/CooperationReference.md).
+
+## Results we did not find in our sources
+
+For each row, the linked file or its notes name the outside sources we read
+and say what we did not find in them. The frame classification and the
+matrix example were already in our private notes. The searches were
+limited, so an earlier source may exist. If you know one, please open an
+issue.
+
+| Result | Known from the sources | What the Lean adds |
+| --- | --- | --- |
+| [Resistance and entropy](parts/discovery/Discovery/SharpRate.lean) | The sharp constant for one edge. Our [notes](parts/discovery/REFERENCES.md) also derive a weaker general bound from a published theorem. | Take a finite network with at least two vertices, connected by edges of positive conductance. Divide entropy dissipation by entropy, when the entropy is positive. Over all probability laws and positive densities of mean one, the greatest lower bound is exactly 8/R. R is the largest effective resistance. |
+| [A fixed law does better](parts/connections/Connections/EntropyPath/Path3.lean) | An upper bound from the spectral gap. | On a three-vertex path with positive conductances, fix a probability law that gives every vertex positive weight. The greatest lower bound of the ratios for that law is strictly above 8/R. The proven margin depends on the law. |
+| [Which readouts recover any graph](parts/recon/Recon/Universal.lean) | Different labelled graphs can share all their common-neighbor counts. | For each pair of distinct vertices, count common neighbors twice, the second time letting each vertex neighbor itself. Apply one encoding to both counts. This recovers every finite labelled simple graph exactly when the encoding separates counts two apart. Exactly four yes-or-no encodings work. |
+| [Finding a missing atom](parts/discovery/Discovery/Crystal.lean) | How walk counts change after a deletion, and repetition codes. | Remove one site from a face-centered cubic crystal shaped like a truncated octahedron, of positive whole-number scale m. Total walk counts from length zero through length 3m/2, rounded down, identify the vacancy up to symmetry, and no shorter prefix always does. At that cutoff, with no ordinary noise and the same number of copies at each length, recovery works exactly when the number of copies per length exceeds the allowed losses plus twice the allowed corruptions. |
+| [Zeros of symmetric recurrences](parts/connections/Connections/JaySkolem/SkolemParity.lean) | The Skolem-Mahler-Lech theorem in characteristic zero: finitely many exceptions plus repeating progressions. | Follow the same entry across successive powers of a real symmetric matrix. The powers where it is zero form a finite set together with up to two arithmetic progressions of period two. |
+| [When the path matters](parts/gk/GrossmanKatz/Meta.lean) | Grossman's weighted calculus, and path independence for vector fields. | On an interval of positive length with positive continuous weights, endpoint values fix the average rate for all continuously differentiable paths exactly when the second weight is constant there. Otherwise, for any two endpoint values and any prescribed rate, there is a continuously differentiable path with those values and that rate. |
+| [What moving a joint costs](parts/connections/Connections/SingularControl/Frame.lean) | Standard stress tests for bar frameworks. | For the studied approaches of positive index to one singular frame, brace commands fall into four classes. The least squared speed they need, in the Euclidean norm, grows at one of three rates or stays bounded. |
+| [Every direction passes, the whole fails](parts/connections/Connections/Track1A/SpectralCounterexample.lean) | The joint positivity condition for matrix moments. | Three explicit matrices pass the moment test in every fixed direction and fail the joint condition. We did not search the lattice field theory literature for this one. |
+
+## Connections between subjects
+
+These proofs join parts of the library that began as separate topics.
+
+- **Grossman and Katz's calculus and exact charts.** Some changes of
+  variable make an equation advance at unit speed. If applying such a chart
+  to the real value gives the Grossman-Katz output coordinate, then with
+  ordinary time as input the solution has a constant Grossman-Katz
+  derivative wherever its real value lies in the chart's domain. We did not
+  find this combination in our sources. See
+  [Generated](parts/connections/Connections/Generated.lean).
+- **Electrical resistance and information.** The largest effective
+  resistance R in a network sets the sharp constant 8/R in the first row
+  above. This gives exact constants for [gasket
+  graphs](parts/discovery/Discovery/GasketSharp.lean) with rescaled
+  conductances and for the [240-vector contact
+  graph](parts/discovery/Discovery/Code240.lean) with unit conductances.
+  The values are [below](#how-does-resistance-control-entropy-dissipation).
+- **Sphere packing, soft maximum and entropy.** Take two labelled sets of
+  240 unit vectors in eight dimensions, with inner products of distinct
+  vectors at most one half. Compare their tables of inner products, one
+  soft-maximum reading at a specially chosen list of inputs, and the total
+  entropy possible for each list of incoming weights when each vector
+  spreads one unit of weight over its contacts. If the two sets agree on
+  any one of these, they agree on all three. See
+  [Carrier](parts/recon/Bridge/Carrier.lean).
+- **Crystals and Carse.** The [two defects
+  below](#when-can-two-defects-look-identical) leave the same record
+  through length 28. We added a rule of our own: play continues for ever
+  exactly when a forecast of the count at length 29 is close enough, and
+  otherwise stops after a set delay. One forecast works for both defects
+  exactly when the allowed error is at least 35,925,282,264,300, half the
+  gap between the true counts. The rule says nothing about real crystals.
+  See [FullerBridge](studies/agency/FullerBridge.lean).
 
 ## Research examples
 
