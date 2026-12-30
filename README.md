@@ -49,7 +49,7 @@ The [research index](research/study-index.md) lists 22 questions and
 the earlier folder codes. The [companion studies](studies/README.md)
 cover human agency, cooperation, reading Carse and Fuller, and choosing
 a mathematical representation. They have a separate proof check. After
-the build job passes, CI runs that check on the 268 study files.
+the build job passes, CI runs that check on the 269 study files.
 
 [Start with a question](docs/reading/README.md) and test an example.
 [Find a theorem](docs/Guide-to-theorems.md) by question or folder name.
@@ -269,7 +269,7 @@ When the ball diameter equals the bar length, the balls avoid overlap
 through the icosahedral configuration along the prescribed motion.
 Six pairs overlap afterward.
 
-If the build job passes, a separate CI job checks the 268 companion
+If the build job passes, a separate CI job checks the 269 companion
 studies against those libraries, then four example files unless the
 study step fails. The
 [study checker](studies/README.md) continues past a failure and lists

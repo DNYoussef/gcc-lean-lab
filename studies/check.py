@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 # Four leaves have the same names as modules already in the parent lab.
 # Rule imports the lab's Decision. The unrelated cost example is a leaf.
 LEAVES = {"Decision", "Calibration", "Resolution", "Certificate"}
-RELEASE = "5656374f8e1eb645468a30528f441bbe2bcbb7ac4011603af8f04b2d7b6aff30"
+RELEASE = "481e71a323ad56aa46a5d5a0d1b44c2cb529932d9238f10f7e51efbf4077d37f"
 
 LEAN = ["lean"]
 # Exit code when Lean rejected a study and nothing else went wrong.
@@ -56,7 +56,7 @@ def sources(root):
         digest.update(p.relative_to(root).as_posix().encode("utf-8") + b"\0")
         digest.update(sha256(data).digest())
         files[name] = data
-    if len(files) != 268 or digest.hexdigest() != RELEASE:
+    if len(files) != 269 or digest.hexdigest() != RELEASE:
         sys.exit("Study sources differ from this release")
     return files
 

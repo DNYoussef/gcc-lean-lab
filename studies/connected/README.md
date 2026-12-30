@@ -20,6 +20,12 @@ we try to carry a conclusion from one subject to another.
   The result depends on a specified distance inequality. The proof works
   with the numbers it assigns. It does not construct a geometric space
   that realizes the distances.
+- [One distance that meets the rules](Shtukas%20and%20Tensor%20Geometry/VariationDistance.lean).
+  The square root of variation of information, a textbook quantity,
+  satisfies every rule in `DistanceLaws`. For this distance the corner
+  inequality tested in Four readings is a theorem, and it holds for any
+  four readings. Other distances also satisfy the rules, so this does not
+  show that the rules determine the distance.
 - [One estimate in two notations](Matching%20equations/FourPointStatement.lean).
   The integer abc inequality for positive coprime a and b is equivalent,
   with the same constants, to a bound on four primitive integer rows. Their

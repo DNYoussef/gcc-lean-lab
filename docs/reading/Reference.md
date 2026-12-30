@@ -17,7 +17,7 @@ carrying a result into a different setting.
 
 | Guide | Files | Question |
 | --- | ---: | --- |
-| [Connections](ConnectionReference.md) | 60 | When do two descriptions preserve the same information, distance or calculation? |
+| [Connections](ConnectionReference.md) | 61 | When do two descriptions preserve the same information, distance or calculation? |
 | [Powers](PowerReference.md) | 70 | How does a change of variables affect accuracy and cost in a modeled power equation? |
 | [Bounds](BoundsReference.md) | 34 | How far does a guarantee extend under a given model, budget or error measure? |
 
@@ -35,7 +35,7 @@ asks whether a split can pay C at least the promised amount.
 
 ## What the count means
 
-The guides cover 266 of the 268 Lean files under `studies`. They do not
+The guides cover 267 of the 269 Lean files under `studies`. They do not
 yet describe FourPointStatement or MarkedLine. Some files
 define models, check examples or collect imports. One result can draw
 on several files. The [proof replay instructions](../../studies/README.md#reproduce-the-proof-checks)

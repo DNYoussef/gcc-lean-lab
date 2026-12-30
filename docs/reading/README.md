@@ -19,7 +19,7 @@ claims. Each article explains where its conclusions stop.
   corner shared by three, how many pairs can share a corner? Try
   [seven contacts in Lean](../examples/Fuller/SevenContacts.md).
 
-The [guide to 266 Lean study files](Reference.md) groups the
+The [guide to 267 Lean study files](Reference.md) groups the
 [agency](AgencyReference.md), [cooperation](CooperationReference.md),
 [book passages](PassageReference.md), [connections](ConnectionReference.md),
 [power charts](PowerReference.md) and [bounds](BoundsReference.md)

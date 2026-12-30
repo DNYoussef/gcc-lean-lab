@@ -77,6 +77,8 @@ Read the hypotheses above the declaration too. A matching formula transfers a co
 - [UpperDistance.upper_bound](../../studies/connected/Shtukas%20and%20Tensor%20Geometry/UpperDistance.lean#L63) - The specified upper distance bounds every admissible distance for any pair of readings on the same finite nonempty source.
 - [SharpDistance.rows_columns](../../studies/connected/Shtukas%20and%20Tensor%20Geometry/SharpDistance.lean#L57) - On the four Boolean pairs, reading the first or second coordinate gives different distances under the two constructions.
 - [FourCorners.endpoints](../../studies/connected/Shtukas%20and%20Tensor%20Geometry/FourCorners.lean#L126) - For the row and column example, the corner test allows zero distance and also a distance whose square is twice log two. The witnesses use different laws.
+- [VariationDistance.model](../../studies/connected/Shtukas%20and%20Tensor%20Geometry/VariationDistance.lean#L34) - The square root of variation of information, a textbook quantity, satisfies every distance rule for all readings of a finite nonempty uniform source.
+- [VariationDistance.four_corners](../../studies/connected/Shtukas%20and%20Tensor%20Geometry/VariationDistance.lean#L61) - For that distance and any four readings taken in cyclic order, the two squared diagonals total at most the four squared sides. The proof uses strong subadditivity.
 - [RectangleError.midpoint_bound](../../studies/connected/Shtukas%20and%20Tensor%20Geometry/RectangleError.lean#L80) - For six lengths close to those of a unit square, the assumed quadrilateral inequality limits the midpoint term. The theorem assumes that inequality and errors at most one.
 
 ## How do finite copies control the distance bounds?
