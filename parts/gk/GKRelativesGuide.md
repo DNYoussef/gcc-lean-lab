@@ -121,7 +121,7 @@ For a coefficient bound $K$, Lipschitz constant $L$, interval length $T$ and mes
 
 ### 4 · Maslov and Litvinov
 
-`GKRelatives.Maslov` uses the Grossman–Katz chart $x\mapsto e^{x/h}$ onto the positive reals. Ordinary positive multiplication corresponds to addition in the score coordinate. Pulling back positive addition produces log-sum-exp. The former has the GK addition law on the positive realm. The latter tends to max. The limit uses an idempotent semiring with its own additive zero, $-\infty$. `GKRelatives.TropicalPaths` treats finite nonempty state spaces with finite edge and terminal scores.
+`GKRelatives.Maslov` uses the Grossman–Katz chart $x\mapsto e^{x/h}$ onto the positive reals. Ordinary positive multiplication corresponds to addition in the score coordinate. Pulling back positive addition produces log-sum-exp. The former has the GK addition law on the positive realm. The latter tends to max. The limit uses an idempotent semiring with its own additive zero, $-\infty$. `GKRelatives.TropicalPaths` treats finite nonempty state spaces with finite edge and terminal scores. `GKRelatives.MaslovErrors` tracks separate lower and upper error budgets through sums, differences and soft maxima.
 
 ### 5 · Tsallis and Borges
 

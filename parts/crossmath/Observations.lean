@@ -1,6 +1,7 @@
 import Observations.Contacts
 import Observations.Noise
 import Observations.Moments
+import Observations.MomentUniqueness
 import Observations.Phase
 import Observations.Motion
 import Observations.Flux

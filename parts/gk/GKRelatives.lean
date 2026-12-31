@@ -2,6 +2,7 @@ import GKRelatives.Volterra
 import GKRelatives.QuasiArithmetic
 import GKRelatives.Bashirov
 import GKRelatives.Maslov
+import GKRelatives.MaslovErrors
 import GKRelatives.TropicalPaths
 import GKRelatives.Tsallis
 import GKRelatives.Hilger

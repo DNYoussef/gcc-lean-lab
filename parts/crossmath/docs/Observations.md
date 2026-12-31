@@ -35,6 +35,7 @@ open Observations
 | Can the 24 starting bars move continuously? | `Motion.lean` |
 | What survives vertex deletions and measurement error? | `Contacts.lean`, `Noise.lean` |
 | Can five data points rule out positive mixtures? | `Moments.lean`, `Phase.lean` |
+| At the exact error threshold, how many sequences still fit? | `MomentUniqueness.lean` (one, in both examples; a worked case of known moment theory) |
 | What is lost when positive channels are pooled? | `Flux.lean` |
 
 `../Audit.lean` rejects project axioms, unsafe public declarations and unexpected transitive axioms. The three standard axioms allowed by this check are `propext`, `Classical.choice` and `Quot.sound`. The audit covers imported project modules, including safe generated declarations. Neither the experimental Python nor browser JavaScript is trusted by a Lean proof.

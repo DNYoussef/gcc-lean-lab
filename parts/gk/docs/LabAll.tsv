@@ -780,12 +780,17 @@ GKLogMetric	197	def	GK.LogMetric.wave
 GKLogMetric	200	theorem	GK.LogMetric.wave_bounds
 GKLogMetric	205	theorem	GK.LogMetric.wave_pos
 GKRelatives.Maslov	188	abbrev	GK.Maslov.MaxPlus
+GKRelatives.MaslovErrors	6	def	GK.Maslov.Within
+GKRelatives.MaslovErrors	10	theorem	GK.Maslov.Within.add
+GKRelatives.MaslovErrors	18	theorem	GK.Maslov.Within.soft
+GKRelatives.MaslovErrors	14	theorem	GK.Maslov.Within.sub
 GKRelatives.TropicalPaths	59	def	GK.Maslov.best
 GKRelatives.TropicalPaths	80	theorem	GK.Maslov.best_power
 GKRelatives.Maslov	38	def	GK.Maslov.chart
 GKRelatives.Maslov	66	theorem	GK.Maslov.chart_mul
 GKRelatives.Maslov	56	theorem	GK.Maslov.chart_plus
 GKRelatives.Maslov	124	theorem	GK.Maslov.dequantize
+GKRelatives.MaslovErrors	36	theorem	GK.Maslov.difference_bound
 GKRelatives.Maslov	145	theorem	GK.Maslov.finite_bounds
 GKRelatives.Maslov	174	theorem	GK.Maslov.finite_limit
 GKRelatives.Maslov	211	theorem	GK.Maslov.finite_ne_zero
@@ -807,6 +812,7 @@ GKRelatives.TropicalPaths	73	def	GK.Maslov.positiveMatrix
 GKRelatives.Maslov	140	def	GK.Maslov.smoothMax
 GKRelatives.TropicalPaths	65	def	GK.Maslov.soft
 GKRelatives.TropicalPaths	95	theorem	GK.Maslov.soft_power
+GKRelatives.MaslovErrors	45	theorem	GK.Maslov.tie_budget
 GKRelatives.TropicalPaths	70	def	GK.Maslov.tropicalMatrix
 GKRelatives.TropicalPaths	42	theorem	GK.Maslov.tropical_sum
 GrossmanKatz.Averages	698	structure	GK.Means.IsAverage

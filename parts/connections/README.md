@@ -94,6 +94,7 @@ Each file's header gives its source, its references and what it does not prove.
 | `Track1A.RedshiftWitness`, `RedshiftGeneral` | The test weights five samples of the squared Hubble rate `H(z)^2`. With `t = log(1 + z)`, the weighted sum is nonnegative for every finite mixture of terms `c * exp(p * t)` with `c >= 0` and real `p`. It vanishes for matter plus a cosmological constant (exponents 3 and 0). The first module gives weights for `z_i = (6/5)^i - 1` with `i = 0,...,4`. The second constructs weights for any five strictly increasing values of `t`. |
 | `Track1A.SpectralCounterexample`, `JaySkolem.JayNorm` | Three moment matrices that pass every fixed-direction test and fail the joint block test, the smallest repair in operator norm (0.03), and a noise radius within which the failure persists. |
 | `JaySkolem.SkolemParity` | For a real symmetric matrix `A`, the steps `k` at which `u . A^k v` is zero eventually repeat with period 1 or 2. |
+| `JaySkolem.ParityBlock` | For an `n` by `n` real symmetric matrix and one parity `e`, `u . A^(2j+e) v` is zero for all large `j` exactly when it is zero at any `n` consecutive positive `j`. Textbook Vandermonde elimination. For `e = 0` the zero matrix shows why `j = 0` is excluded. |
 | `Track1A.ShellSum` | A tail bound for sums with a shellwise decay inequality. |
 | `Track1B.Blind` | A quartic that vanishes on all 240 E8 roots and is not the zero function. |
 | `Track1B.Endpoint` | Endpoint work under a variation budget. |

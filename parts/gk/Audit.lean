@@ -89,7 +89,7 @@ run_cmd do
         unless sourceNames[n]? == some modName do throwError "Unindexed declaration {n} in {modName}"
   if roots.isEmpty then throwError "No project declarations were imported"
   -- The index row count is pinned: an emptied or truncated index fails here.
-  unless thms + other == 1872 do throwError "Expected 1872 index entries, found {thms + other}"
+  unless thms + other == 1878 do throwError "Expected 1878 index entries, found {thms + other}"
   let state := LabAudit.collect env roots
   for a in state.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
