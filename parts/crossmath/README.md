@@ -13,7 +13,7 @@ with AI assistance; the Lean kernel check is the evidence.
 
 The most useful crossover is an exact test for what survives a change of coordinates. The frequency law of a mesh records its Euler characteristic. The log derivative of a positive sum of powers records the mean of its exponents. The next derivative records their variance. These results work together, yet the same shell counts can still describe two solids of different volume and different first-order rigidity.
 
-The project adds **581 named public theorems** and **277 other named public declarations** in 36 topic modules. It imports modules of the GrossmanKatz and Synergetics parts of this repository. The index counts explicitly named public source entries once each. It excludes the imported libraries, private proofs, generated declarations and examples.
+The project adds **587 named public theorems** and **280 other named public declarations** in 37 topic modules. It imports modules of the GrossmanKatz and Synergetics parts of this repository. The index counts explicitly named public source entries once each. It excludes the imported libraries, private proofs, generated declarations and examples.
 
 ## Start here
 
@@ -280,7 +280,7 @@ The `Jitterbug` modules in Connections also give a continuous motion through the
 The figures of 276 library modules and 12,726 safe kernel declarations below refer to the build before the Connections additions of 2026-12-16. See `parts/connections/Audit.lean` for the audit that includes the later modules.
 
 Measured on the Lean 4.28 build (clean `lake build` of the repository, exit 0): the 59 modules of
-this part (37 `CrossMath`, 22 `Observations`) compiled. `Observations.MomentUniqueness` was added later. `Audit.lean` walked 5,948 safe kernel
+this part (37 `CrossMath`, 22 `Observations`) compiled. `Observations.MomentUniqueness` and `CrossMath.FinitePoisson` were added later. `Audit.lean` walked 5,948 safe kernel
 declarations from 121 project modules (this part plus the GrossmanKatz and Synergetics modules
 it imports), rejected project axioms and unsafe public declarations, and found only `propext`,
 `Classical.choice` and `Quot.sound`. Across the 276 library modules in the four new libraries, an axiom audit that imports all of them walked 12,726 safe kernel declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The six standalone `Audit.lean` and `Examples.lean` files of the GrossmanKatz, Synergetics and CrossMath parts are not library modules; each was run separately with `lake env lean` and exited 0. The wider mathematical goals identified as
