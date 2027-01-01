@@ -11,3 +11,4 @@ import Discovery.GasketSharp
 import Discovery.Code240
 import Discovery.SharpLSI
 import Discovery.ResistanceGap
+import Discovery.Pieces
